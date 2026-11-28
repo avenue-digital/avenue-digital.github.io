@@ -5,7 +5,7 @@
 
 ## Имена
 
-**Avenue**, **Avenue Studio** — бренд для людей: сайт, логотип `avenue.`, оферта, Telegram
+**Avenue**, **Avenue Digital** — бренд для людей: сайт, логотип `avenue.`, оферта, Telegram
 `@avenue_studio_ua`. Клиенту и лиду говорим только «Avenue».
 
 **Zapys** — внутреннее имя движка записи. Живёт в коде и инфраструктуре: функции `zapys-*`,
