@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Avenue Digital: знак і аватари</title>
+<!-- Джерело для PNG: python -X utf8 scripts/brand-render.py знімає кожен .art у assets/brand/.
+     Знак «a.» скрипт вставляє з mark.svg у кожен [data-m], щоб не було двох копій контуру. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Golos+Text:wght@500;600&display=block" rel="stylesheet">
+<style>
+  :root { --paper:#F5F0E6; --ink:#17140F; --terra:#B8431A; --mute:#6B6358; }
+  body { margin:0; background:#ddd; display:flex; flex-wrap:wrap; gap:40px; padding:40px; font-family:"Golos Text",sans-serif; }
+  .art { position:relative; display:grid; place-items:center; overflow:hidden; }
+  /* Аватар: квадрат 1080, Instagram і Telegram обрізають колом, поля вже закладені в знак. */
+  .av { width:1080px; height:1080px; }
+  .av svg { width:1080px; height:1080px; }
+  .ink { background:var(--ink); } .ink path { fill:var(--paper); }
+  .paper { background:var(--paper); }
+  .terra { background:var(--terra); } .terra path, .terra circle { fill:var(--paper); }
+  /* Словесний знак: шапка сайту, підпис листа. Знак «a.» поруч не ставимо, він повторив би «a». */
+  .lockup { width:1600px; height:560px; background:var(--paper); color:var(--ink); }
+  .word { font-family:"Unbounded",sans-serif; font-weight:700; font-size:200px; letter-spacing:-.02em; line-height:.9; }
+  .word b { color:var(--terra); }
+  .sub { font-weight:600; font-size:52px; letter-spacing:.42em; text-transform:uppercase; color:var(--mute); margin-top:30px; padding-left:8px; }
+  /* Обкладинка Telegram-каналу і Threads 1280x720. */
+  .cover { width:1280px; height:720px; background:var(--ink); color:var(--paper); }
+  .cover .word { font-size:150px; }
+  .cover .sub { color:#B9AFA2; font-size:40px; }
+  .cover .tag { position:absolute; left:0; right:0; bottom:72px; text-align:center; font-size:40px; font-weight:500; color:#E8E0D2; margin:0; }
+  .cover .tag b { color:#E07A4F; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="art av ink" id="avatar-ink" data-m></div>
+<div class="art av paper" id="avatar-paper" data-m></div>
+<div class="art av terra" id="avatar-terra" data-m></div>
+<div class="art lockup" id="lockup"><div><div class="word">avenue<b>.</b></div><div class="sub">digital</div></div></div>
+<div class="art cover" id="cover"><div><div class="word">avenue<b>.</b></div><div class="sub">digital</div></div><p class="tag">Від «хочу» до запису <b>за 3 тапи</b></p></div>
+</body>
+</html>
