@@ -23,7 +23,7 @@
 <style>
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{overflow-x:hidden}
+body{overflow-x:clip} /* hidden робить body контейнером прокрутки, і scrollIntoView зсуває сторінку вбік через бігучий рядок */
 .wrap{max-width:1240px;margin:0 auto;padding:0 var(--s-4)}
 a{text-decoration:none;color:inherit}
 h1,h2,h3{text-wrap:balance}
@@ -357,6 +357,15 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 .steps small{font:700 var(--t-sm) var(--font-display);color:var(--acc)}
 .steps h3{font:700 var(--t-xl)/1.2 var(--font-display);margin:6px 0}
 .steps p{color:var(--mute)}
+/* Б9: посилання-інструменти, фінальний призив, 4 кроки, текст на телефоні до 3 рядків */
+.tlink{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-2);font:600 var(--t-sm)/1.2 var(--font-text);color:var(--acc);text-decoration:none}
+.tlink::after{content:"→";margin-left:6px}
+.tlink:hover{color:var(--text)}
+.final{text-align:left}
+.final .h2{max-width:18ch}
+.steps li.last h3{font-size:clamp(22px,3vw,30px)}
+.steps li:nth-child(4)::after{transition-delay:.75s}
+@media (max-width:519px){.sub,.lead{font-size:16px}}
 
 /* FAQ */
 .faq details{border-bottom:1px solid var(--line)}
@@ -395,7 +404,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 @media (min-width:720px){
   .wrap{padding:0 var(--s-6)}
   .feed{height:calc(4 * 112px)}
-  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(4,1fr)}
   .svcs li{grid-template-columns:1fr auto auto;column-gap:var(--s-6)}
   .svcs h3,.svcs p{grid-column:1}
   .svcs .cost{grid-column:2;grid-row:1/span 2}
@@ -451,7 +460,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
   <div class="wrap">
     <a class="logo" href="./" aria-label="Avenue, на головну" translate="no">avenue<b>.</b></a>
     <nav class="nav" aria-label="Розділи">
-      <a href="#try">Спробувати</a><a href="#loop">Як&nbsp;працює</a><a href="#sites">Сайти</a><a href="#calc">Калькулятор</a><a href="#price">Ціни</a><a href="#partners">Партнерам</a><a href="#faq">Питання</a>
+      <a href="#sites">Сайти</a><a href="#loop">Як&nbsp;працює</a><a href="#price">Ціни</a><a href="#try">Спробувати</a><a href="#calc">Калькулятор</a><a href="#faq">Питання</a><a href="#partners">Партнерам</a>
     </nav>
     <a class="btn btn-ink btn-sm" data-href="bot" href="https://t.me/zapysua_demo_bot?start=barber" target="_blank" rel="noopener">Демо в&nbsp;Telegram</a>
   </div>
@@ -467,7 +476,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
       <span class="ln" aria-hidden="true"><span>записуються</span></span>
       <span class="ln" aria-hidden="true"><span>о&nbsp;<span class="clock" id="clock">23:40</span></span></span>
     </h1>
-    <p class="lead">Сайт із&nbsp;записом і&nbsp;оплатою для <span class="swap" data-text="phrase">вашого барбершопу</span> за&nbsp;1&nbsp;день. <strong>Платите після запуску, коли сайт уже приймає записи</strong></p>
+    <p class="lead">Запис і&nbsp;оплата для <span class="swap" data-text="phrase">вашого барбершопу</span> за&nbsp;1&nbsp;день. <strong>Платите після запуску, коли записи вже йдуть</strong></p>
     <div class="cta">
       <a class="btn btn-acc" data-href="bot" href="https://t.me/zapysua_demo_bot?start=barber" target="_blank" rel="noopener">Спробувати демо <span class="arr" aria-hidden="true">→</span><em class="pill">безкоштовно</em></a>
       <a class="btn btn-line" href="#price">Ціни від&nbsp;950&nbsp;грн</a>
@@ -502,70 +511,11 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
   <div class="track" id="track"></div>
 </div>
 
-<section id="try">
-  <div class="wrap try">
-    <div class="rv">
-      <h2 class="h2">Запис за&nbsp;три натиски, без&nbsp;реєстрації</h2>
-      <p class="sub">Оберіть послугу, день і&nbsp;вільний час у&nbsp;телефоні поруч. Так само це&nbsp;бачить ваш клієнт у&nbsp;Telegram або за&nbsp;посиланням з&nbsp;Instagram.</p>
-      <ol class="points">
-        <li data-n="01"><div><b>Зайнятий час не&nbsp;видно</b><p>Розклад один на&nbsp;бот, застосунок і&nbsp;сторінку. Подвійного запису не&nbsp;буде.</p></div></li>
-        <li data-n="02"><div><b>Квиток з&nbsp;нагадуванням</b><p>За&nbsp;2&nbsp;години і&nbsp;ще раз за&nbsp;15&nbsp;хвилин. Клієнт тисне «буду вчасно» або «запізнююсь на&nbsp;10&nbsp;хв», і&nbsp;майстер одразу знає, чи чекати.</p></div></li>
-        <li data-n="03"><div><b>Ваш бренд, а&nbsp;не&nbsp;наш</b><p>Назва, логотип і&nbsp;кольори вашого бізнесу. Клієнт бачить вас.</p></div></li>
-      </ol>
-      <div class="live">
-        <a class="btn btn-line btn-sm" data-href="book" href="book/?v=barber">Справжня сторінка запису</a>
-        <a class="btn btn-line btn-sm" data-href="gift" href="gift/?v=barber">Сертифікат</a>
-        <a class="btn btn-line btn-sm" data-href="bot" href="https://t.me/zapysua_demo_bot?start=barber" target="_blank" rel="noopener">Бот і&nbsp;Пульт</a>
-      </div>
-    </div>
-    <div class="stage rv">
-      <div class="phone" id="phone" aria-label="Приклад сторінки запису">
-        <div class="screen">
-          <div class="notch" aria-hidden="true"></div>
-          <iframe id="ph-frame" class="ph-frame" title="Сторінка запису барбершопу, демо" src="book/?v=barber&amp;embed=1" loading="lazy"></iframe>
-        </div>
-      </div>
-      <p class="stage-cap">Це&nbsp;справжня сторінка запису: товари до&nbsp;візиту, оплата, вільний час наживо. Записи тестові.</p>
-    </div>
-  </div>
-</section>
-
-<section id="loop" class="dark">
-  <div class="wrap loop">
-    <div class="ring rv" aria-hidden="true">
-      <svg viewBox="-80 -12 560 424">
-        <circle class="track-c" cx="200" cy="200" r="150"/>
-        <circle class="arc" id="arc" cx="200" cy="200" r="150" transform="rotate(-90 200 200)"/>
-        <g id="nodes"></g>
-        <g class="runner" id="runner"><rect x="186" y="38" width="28" height="24" rx="6"/></g>
-      </svg>
-      <div class="ring-c"><small>візит</small><div class="ring-n" id="ring-n">1</div><div class="ring-m" id="ring-m">+450&nbsp;грн</div></div>
-    </div>
-    <div>
-      <div class="rv">
-        <h2 class="h2">Петля, яка повертає клієнтів</h2>
-        <p class="sub">Запис це&nbsp;лише початок. Кожне коло приводить клієнта назад і&nbsp;додає вам грошей.</p>
-      </div>
-      <div class="stops" role="group" aria-label="Етапи петлі" id="stops">
-        <button class="stop" type="button" aria-expanded="true" data-i="0"><span class="t"><span>01</span>Запис 24/7</span><span class="tx">Бот у&nbsp;Telegram, застосунок усередині Telegram і&nbsp;сторінка за&nbsp;посиланням для&nbsp;Instagram, Google Maps і&nbsp;Viber.<br><span class="tag ok">Працює</span></span></button>
-        <button class="stop" type="button" aria-expanded="false" data-i="1"><span class="t"><span>02</span>Нагадування</span><span class="tx">За&nbsp;2&nbsp;години і&nbsp;за&nbsp;15&nbsp;хвилин до&nbsp;візиту. Клієнт попереджає одним натиском, що&nbsp;запізнюється, або скасовує, і&nbsp;бот сам напише тим, хто чекав на&nbsp;цей час.<br><span class="tag ok">Працює</span></span></button>
-        <button class="stop" type="button" aria-expanded="false" data-i="2"><span class="t"><span>03</span>Відгук</span><span class="tx">Після візиту бот просить оцінку. Задоволених веде на&nbsp;Google Maps, про незадоволених пише тільки вам.<br><span class="tag ok">Працює</span></span></button>
-        <button class="stop" type="button" aria-expanded="false" data-i="3"><span class="t"><span>04</span>Повернення</span><span class="tx">Через 3–4&nbsp;тижні бот кличе клієнта знову. Хто давно не&nbsp;приходив, отримує персональне запрошення зі&nbsp;старої бази.<br><span class="tag ok">Працює · база з&nbsp;грудня</span></span></button>
-        <button class="stop" type="button" aria-expanded="false" data-i="4"><span class="t"><span>05</span>Сертифікати</span><span class="tx">Клієнт купує подарунок онлайн і&nbsp;приводить нового клієнта. Гасите одним натиском, двічі не&nbsp;вийде.<br><span class="tag ok">Працює</span></span></button>
-      </div>
-      <div class="extras rv">
-        <div class="extra"><h3>Пульт власника</h3><p>Розклад на&nbsp;день і&nbsp;тиждень, запис вручну, закриття часу, розсилка і&nbsp;звіт щопонеділка.</p><span class="tag ok">Працює</span></div>
-        <div class="extra"><h3>AI-менеджер</h3><p>Відповідає за&nbsp;вашим прайсом і&nbsp;графіком, записує у&nbsp;вільне вікно, складне передає вам.</p><span class="tag soon">Пілот з&nbsp;грудня</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="sites">
   <div class="wrap">
     <div class="rv">
-      <h2 class="h2">Так виглядає ваш бізнес з&nbsp;Avenue</h2>
-      <p class="sub">Сім ніш, по&nbsp;чотири ідеї на&nbsp;кожну. Не&nbsp;шаблон з&nbsp;іншим кольором, а&nbsp;своя концепція для&nbsp;кожного бізнесу. Ваші фото, прайс і&nbsp;запис прямо на&nbsp;сторінці. Відкрийте будь-який і&nbsp;запишіться як&nbsp;клієнт.</p>
+      <h2 class="h2">28 ідей сайту: оберіть свою нішу</h2>
+      <p class="sub">Сім ніш, по&nbsp;чотири концепції на&nbsp;кожну. У&nbsp;вашому сайті ваші фото, прайс і&nbsp;запис</p>
     </div>
     <div class="sites">
       <a class="site s-bar rv" href="demo/barber/">
@@ -601,8 +551,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 
     <div class="cx" id="concepts">
       <div class="cx-h rv">
-        <span class="kicker">Чотири ідеї на&nbsp;нішу</span>
-        <h3 class="cx-t">Той самий бізнес, ціни й&nbsp;запис. Різні сайти.</h3>
+        <h3 class="cx-t">Той самий бізнес, ціни й&nbsp;запис. Різні сайти</h3>
         <p class="sub">Оберіть нішу й&nbsp;ідею. У&nbsp;вікні живий сайт: натисніть «Записатися» і&nbsp;пройдіть запис як&nbsp;клієнт.</p>
       </div>
       <div class="cx-ctl rv">
@@ -621,40 +570,41 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
   </div>
 </section>
 
-<section id="calc">
-  <div class="wrap calc">
-    <div class="rv">
-      <h2 class="h2">Скільки ви втрачаєте щомісяця</h2>
-      <p class="sub">Неявки і&nbsp;повідомлення, на&nbsp;які не&nbsp;встигли відповісти, помножені на&nbsp;середній чек. Підставте свої цифри.</p>
-      <div class="field">
-        <label for="c-check">Середній чек <output id="o-check">450&nbsp;грн</output></label>
-        <input id="c-check" type="range" min="200" max="3000" step="50" value="450">
-      </div>
-      <div class="field">
-        <label for="c-noshow">Не&nbsp;прийшли без&nbsp;попередження <output id="o-noshow">2 на&nbsp;тиждень</output></label>
-        <input id="c-noshow" type="range" min="0" max="15" step="1" value="2">
-      </div>
-      <div class="field">
-        <label for="c-missed">Написали, але не&nbsp;записались <output id="o-missed">3 на&nbsp;тиждень</output></label>
-        <input id="c-missed" type="range" min="0" max="20" step="1" value="3">
-        <small>Ви відповіли зранку, а&nbsp;людина вже записалась деінде.</small>
-      </div>
+<section id="loop" class="dark">
+  <div class="wrap loop">
+    <div class="ring rv" aria-hidden="true">
+      <svg viewBox="-80 -12 560 424">
+        <circle class="track-c" cx="200" cy="200" r="150"/>
+        <circle class="arc" id="arc" cx="200" cy="200" r="150" transform="rotate(-90 200 200)"/>
+        <g id="nodes"></g>
+        <g class="runner" id="runner"><rect x="186" y="38" width="28" height="24" rx="6"/></g>
+      </svg>
+      <div class="ring-c"><small>візит</small><div class="ring-n" id="ring-n">1</div><div class="ring-m" id="ring-m">+450&nbsp;грн</div></div>
     </div>
-    <div class="loss av-ticket rv" aria-live="polite">
-      <small>Втрати на&nbsp;місяць</small>
-      <div class="loss-n" id="c-out">9 675 <span>грн</span></div>
-      <small>за&nbsp;4,3 тижня, якщо нічого не&nbsp;змінювати</small>
-      <hr class="cut">
-      <p id="c-note">Якщо запис і&nbsp;нагадування повернуть хоча б третину, це <b>3 225&nbsp;грн</b> на&nbsp;місяць. Підписка «Старт» коштує <b>390&nbsp;грн</b>.</p>
-      <a class="btn btn-acc" href="#zayavka" data-interest="Ще не знаю">Порахувати разом з&nbsp;нами <span class="arr" aria-hidden="true">→</span></a>
+    <div>
+      <div class="rv">
+        <h2 class="h2">Петля, яка повертає клієнтів</h2>
+        <p class="sub">Запис це&nbsp;лише початок. Кожне коло приводить клієнта назад і&nbsp;додає вам грошей.</p>
+      </div>
+      <div class="stops" role="group" aria-label="Етапи петлі" id="stops">
+        <button class="stop" type="button" aria-expanded="true" data-i="0"><span class="t"><span>01</span>Запис 24/7</span><span class="tx">Бот у&nbsp;Telegram, застосунок усередині Telegram і&nbsp;сторінка за&nbsp;посиланням для&nbsp;Instagram, Google Maps і&nbsp;Viber.<br><span class="tag ok">Працює</span></span></button>
+        <button class="stop" type="button" aria-expanded="false" data-i="1"><span class="t"><span>02</span>Нагадування</span><span class="tx">За&nbsp;2&nbsp;години і&nbsp;за&nbsp;15&nbsp;хвилин до&nbsp;візиту. Клієнт попереджає одним натиском, що&nbsp;запізнюється, або скасовує, і&nbsp;бот сам напише тим, хто чекав на&nbsp;цей час.<br><span class="tag ok">Працює</span></span></button>
+        <button class="stop" type="button" aria-expanded="false" data-i="2"><span class="t"><span>03</span>Відгук</span><span class="tx">Після візиту бот просить оцінку. Задоволених веде на&nbsp;Google Maps, про незадоволених пише тільки вам.<br><span class="tag ok">Працює</span></span></button>
+        <button class="stop" type="button" aria-expanded="false" data-i="3"><span class="t"><span>04</span>Повернення</span><span class="tx">Через 3–4&nbsp;тижні бот кличе клієнта знову. Хто давно не&nbsp;приходив, отримує персональне запрошення зі&nbsp;старої бази.<br><span class="tag ok">Працює · база з&nbsp;грудня</span></span></button>
+        <button class="stop" type="button" aria-expanded="false" data-i="4"><span class="t"><span>05</span>Сертифікати</span><span class="tx">Клієнт купує подарунок онлайн і&nbsp;приводить нового клієнта. Гасите одним натиском, двічі не&nbsp;вийде.<br><span class="tag ok">Працює</span></span></button>
+      </div>
+      <div class="extras rv">
+        <div class="extra"><h3>Пульт власника</h3><p>Розклад на&nbsp;день і&nbsp;тиждень, запис вручну, закриття часу, розсилка і&nbsp;звіт щопонеділка.</p><span class="tag ok">Працює</span></div>
+        <div class="extra"><h3>AI-менеджер</h3><p>Відповідає за&nbsp;вашим прайсом і&nbsp;графіком, записує у&nbsp;вільне вікно, складне передає вам.</p><span class="tag soon">Пілот з&nbsp;грудня</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="price" style="padding-top:0">
+<section id="price">
   <div class="wrap">
   <div class="rv">
-    <h2 class="h2">Ціни відкриті</h2>
+    <h2 class="h2">Запуск від&nbsp;950&nbsp;грн, оплата після нього</h2>
     <p class="sub">Одна ціна за&nbsp;точку, а&nbsp;не&nbsp;за&nbsp;кожного майстра. Без&nbsp;відсотків із&nbsp;записів і&nbsp;прихованих платежів.</p>
   </div>
 
@@ -747,11 +697,130 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
   </div>
 </section>
 
+<section id="zayavka" class="dark lead-sec">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="h2">Зберемо демо з&nbsp;вашою назвою і&nbsp;прайсом</h2>
+      <p class="sub">Протягом дня напишемо в&nbsp;Telegram або зателефонуємо. Безкоштовно і&nbsp;без&nbsp;зобов'язань</p>
+      <a class="btn btn-line" href="https://t.me/avenue_studio_ua" target="_blank" rel="noopener">Або напишіть @avenue_studio_ua</a>
+    </div>
+    <form id="lead" class="form rv" novalidate>
+      <label>Телефон або Telegram *<input name="contact" required maxlength="80" autocomplete="tel" placeholder="+380… або @нік"></label>
+      <label>Назва бізнесу<input name="business" maxlength="120" autocomplete="organization" placeholder="Барбершоп «Борода і Ко»"></label>
+      <input type="hidden" name="interest" id="f-interest" value="Ще не знаю">
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-acc" type="submit">Отримати своє демо <span class="arr" aria-hidden="true">→</span><em class="pill">за&nbsp;1&nbsp;день</em></button>
+      <p class="msg" id="lead-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="launch">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="h2">Від&nbsp;вас 15&nbsp;хвилин. Решту робимо ми</h2>
+    </div>
+    <ol class="steps" id="steps">
+      <li><small>Сьогодні</small><h3>Ми пишемо вам</h3><p>Протягом дня, у&nbsp;Telegram або дзвінком. Показуємо демо з&nbsp;вашою назвою.</p></li>
+      <li><small>День 1</small><h3>Ви надсилаєте прайс</h3><p>Послуги, ціни, графік і&nbsp;майстри. Можна просто фото.</p></li>
+      <li><small>День 1–2</small><h3>Ми налаштовуємо</h3><p>Бот, сторінку запису і&nbsp;Пульт з&nbsp;вашою назвою, логотипом і&nbsp;кольорами.</p></li>
+      <li class="last"><small>Після запуску</small><h3>Ви платите і&nbsp;ставите посилання</h3><p>Оплата, коли сайт уже приймає записи. Посилання в&nbsp;шапку Instagram, на&nbsp;Google Maps і&nbsp;QR-код на&nbsp;рецепції.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="try">
+  <div class="wrap try">
+    <div class="rv">
+      <h2 class="h2">Запис за&nbsp;три натиски, без&nbsp;реєстрації</h2>
+      <p class="sub">Оберіть послугу і&nbsp;час у&nbsp;телефоні поруч. Так клієнт записується з&nbsp;Instagram або Telegram</p>
+      <ol class="points">
+        <li data-n="01"><div><b>Зайнятий час не&nbsp;видно</b><p>Розклад один на&nbsp;бот, застосунок і&nbsp;сторінку. Подвійного запису не&nbsp;буде.</p></div></li>
+        <li data-n="02"><div><b>Квиток з&nbsp;нагадуванням</b><p>За&nbsp;2&nbsp;години і&nbsp;ще раз за&nbsp;15&nbsp;хвилин. Клієнт тисне «буду вчасно» або «запізнююсь на&nbsp;10&nbsp;хв», і&nbsp;майстер одразу знає, чи чекати.</p></div></li>
+        <li data-n="03"><div><b>Ваш бренд, а&nbsp;не&nbsp;наш</b><p>Назва, логотип і&nbsp;кольори вашого бізнесу. Клієнт бачить вас.</p></div></li>
+      </ol>
+      <div class="live">
+        <a class="tlink" data-href="book" href="book/?v=barber">Справжня сторінка запису</a>
+        <a class="tlink" data-href="gift" href="gift/?v=barber">Сертифікат</a>
+        <a class="tlink" data-href="bot" href="https://t.me/zapysua_demo_bot?start=barber" target="_blank" rel="noopener">Бот і&nbsp;Пульт</a>
+      </div>
+    </div>
+    <div class="stage rv">
+      <div class="phone" id="phone" aria-label="Приклад сторінки запису">
+        <div class="screen">
+          <div class="notch" aria-hidden="true"></div>
+          <iframe id="ph-frame" class="ph-frame" title="Сторінка запису барбершопу, демо" src="book/?v=barber&amp;embed=1" loading="lazy"></iframe>
+        </div>
+      </div>
+      <p class="stage-cap">Це&nbsp;справжня сторінка запису: товари до&nbsp;візиту, оплата, вільний час наживо. Записи тестові.</p>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap calc">
+    <div class="rv">
+      <h2 class="h2">Скільки ви втрачаєте щомісяця</h2>
+      <p class="sub">Неявки і&nbsp;повідомлення, на&nbsp;які не&nbsp;встигли відповісти, помножені на&nbsp;середній чек. Підставте свої цифри.</p>
+      <div class="field">
+        <label for="c-check">Середній чек <output id="o-check">450&nbsp;грн</output></label>
+        <input id="c-check" type="range" min="200" max="3000" step="50" value="450">
+      </div>
+      <div class="field">
+        <label for="c-noshow">Не&nbsp;прийшли без&nbsp;попередження <output id="o-noshow">2 на&nbsp;тиждень</output></label>
+        <input id="c-noshow" type="range" min="0" max="15" step="1" value="2">
+      </div>
+      <div class="field">
+        <label for="c-missed">Написали, але не&nbsp;записались <output id="o-missed">3 на&nbsp;тиждень</output></label>
+        <input id="c-missed" type="range" min="0" max="20" step="1" value="3">
+        <small>Ви відповіли зранку, а&nbsp;людина вже записалась деінде.</small>
+      </div>
+    </div>
+    <div class="loss av-ticket rv" aria-live="polite">
+      <small>Втрати на&nbsp;місяць</small>
+      <div class="loss-n" id="c-out">9 675 <span>грн</span></div>
+      <small>за&nbsp;4,3 тижня, якщо нічого не&nbsp;змінювати</small>
+      <hr class="cut">
+      <p id="c-note">Якщо запис і&nbsp;нагадування повернуть хоча б третину, це <b>3 225&nbsp;грн</b> на&nbsp;місяць. Підписка «Старт» коштує <b>390&nbsp;грн</b>.</p>
+      <a class="btn btn-acc" href="#zayavka" data-interest="Ще не знаю">Порахувати разом з&nbsp;нами <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="lab" class="dark">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="h2">Що&nbsp;ми будуємо далі</h2>
+      <p class="sub">Що&nbsp;набере п'ять голосів за&nbsp;місяць, запускаємо першим і&nbsp;пишемо тим, хто голосував</p>
+    </div>
+    <div class="labf" role="group" aria-label="Сфера" id="labf">
+      <button type="button" class="chip" data-f="all" aria-pressed="true">Усі</button>
+      <button type="button" class="chip" data-f="beauty" aria-pressed="false">Салони і&nbsp;барбершопи</button>
+      <button type="button" class="chip" data-f="auto" aria-pressed="false">СТО і&nbsp;шиномонтаж</button>
+      <button type="button" class="chip" data-f="pets" aria-pressed="false">Грумінг</button>
+    </div>
+    <div class="next" id="labgrid"></div>
+  </div>
+</section>
+
+<section id="faq" class="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2 rv">Питання і&nbsp;відповіді</h2>
+    <details><summary>Клієнтам потрібно щось встановлювати?</summary><p>Ні. Бот працює у&nbsp;звичайному Telegram. Хто ним не&nbsp;користується, записується через сторінку за&nbsp;посиланням у&nbsp;будь-якому браузері.</p></details>
+    <details><summary>А&nbsp;якщо вимкнуть світло?</summary><p>Бот працює на&nbsp;сервері, а&nbsp;не&nbsp;на&nbsp;вашому телефоні. Клієнти записуються і&nbsp;отримують нагадування, навіть коли у&nbsp;вас немає світла чи зв'язку.</p></details>
+    <details><summary>Клієнт записався по&nbsp;телефону чи в&nbsp;директ. Що&nbsp;робити?</summary><p>Додайте його в&nbsp;Пульті кнопкою «Запис вручну», це&nbsp;кілька секунд. Розклад лишається в&nbsp;одному місці, і&nbsp;бот не&nbsp;запише іншого на&nbsp;цей час.</p></details>
+    <details><summary>Чим це&nbsp;краще за&nbsp;DIKIDI чи Altegio?</summary><p>Це&nbsp;програми, які ви налаштовуєте і&nbsp;ведете самі. Ми сервіс: налаштовуємо, підтримуємо, а&nbsp;ціна одна за&nbsp;точку, скільки б майстрів у&nbsp;вас не&nbsp;було. Клієнтам не&nbsp;треба реєструватися в&nbsp;окремому застосунку. Переїзд з&nbsp;цих сервісів безкоштовний.</p></details>
+    <details><summary>Що&nbsp;буде після безкоштовного місяця?</summary><p>Підписка за&nbsp;ціною вашого пакета. Не&nbsp;хочете продовжувати, напишіть нам: вимкнемо бота і&nbsp;віддамо всі записи й&nbsp;контакти таблицею.</p></details>
+    <details><summary>Чия база клієнтів?</summary><p>Ваша. На&nbsp;запит вивантажимо її в&nbsp;будь-який момент.</p></details>
+    <details><summary>Можна змінити ціни чи графік?</summary><p>Так. Напишіть нам, оновимо протягом доби, а&nbsp;в&nbsp;«Преміумі» того ж дня.</p></details>
+  </div>
+</section>
+
 <section id="partners">
   <div class="wrap pp rv">
     <div>
       <h2 class="h2">Знаєте майстрів чи салони? Отримуйте з&nbsp;кожного</h2>
-      <p class="sub">Порекомендуйте Avenue бізнесу, який вам довіряє. Ми проведемо розмову, налаштуємо і&nbsp;підтримуємо, а&nbsp;ви отримуєте відсоток весь перший рік.</p>
+      <p class="sub">Ми проводимо розмову і&nbsp;налаштовуємо, а&nbsp;ви отримуєте відсоток весь перший рік</p>
       <ul class="pp-f"><li><b>30%</b> від&nbsp;запуску</li><li><b>20%</b> від&nbsp;підписки щомісяця</li><li><b>1&nbsp;хв</b> на&nbsp;посилання, без&nbsp;договору</li></ul>
       <div class="cta"><a class="btn btn-acc" href="partners/">Отримати партнерське посилання</a><a class="btn btn-line" href="partners/#earn">Скільки можна заробити</a></div>
     </div>
@@ -773,69 +842,13 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
   </div>
 </section>
 
-<section id="lab" class="dark">
-  <div class="wrap">
-    <div class="rv">
-      <h2 class="h2">Що&nbsp;ми будуємо далі</h2>
-      <p class="sub">Беремо болі, про які говорять власники барбершопів, салонів, СТО і&nbsp;грумінгу. Що&nbsp;набере п'ять голосів за&nbsp;місяць, запускаємо першим і&nbsp;пишемо тим, хто голосував.</p>
+<section id="final" class="final">
+  <div class="wrap rv">
+    <h2 class="h2">Сайт із&nbsp;записом за&nbsp;1&nbsp;день. Платите після запуску</h2>
+    <div class="cta">
+      <a class="btn btn-acc" data-href="bot" href="https://t.me/zapysua_demo_bot?start=barber" target="_blank" rel="noopener">Спробувати демо <span class="arr" aria-hidden="true">→</span><em class="pill">безкоштовно</em></a>
+      <a class="btn btn-line" href="#zayavka">Демо з&nbsp;моєю назвою</a>
     </div>
-    <div class="labf" role="group" aria-label="Сфера" id="labf">
-      <button type="button" class="chip" data-f="all" aria-pressed="true">Усі</button>
-      <button type="button" class="chip" data-f="beauty" aria-pressed="false">Салони і&nbsp;барбершопи</button>
-      <button type="button" class="chip" data-f="auto" aria-pressed="false">СТО і&nbsp;шиномонтаж</button>
-      <button type="button" class="chip" data-f="pets" aria-pressed="false">Грумінг</button>
-    </div>
-    <div class="next" id="labgrid"></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="rv">
-      <h2 class="h2">Від&nbsp;вас 15&nbsp;хвилин. Решту робимо ми</h2>
-    </div>
-    <ol class="steps" id="steps">
-      <li><small>День 1</small><h3>Ви надсилаєте прайс</h3><p>Послуги, ціни, графік і&nbsp;майстри. Можна просто фото.</p></li>
-      <li><small>День 1–2</small><h3>Ми налаштовуємо</h3><p>Бот, сторінку запису і&nbsp;Пульт з&nbsp;вашою назвою, логотипом і&nbsp;кольорами.</p></li>
-      <li><small>Далі</small><h3>Ви ставите посилання</h3><p>У&nbsp;шапку Instagram, на&nbsp;Google Maps і&nbsp;QR-код на&nbsp;рецепції. Записи йдуть самі.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section id="faq" class="faq" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="h2 rv">Питання і&nbsp;відповіді</h2>
-    <details><summary>Клієнтам потрібно щось встановлювати?</summary><p>Ні. Бот працює у&nbsp;звичайному Telegram. Хто ним не&nbsp;користується, записується через сторінку за&nbsp;посиланням у&nbsp;будь-якому браузері.</p></details>
-    <details><summary>А&nbsp;якщо вимкнуть світло?</summary><p>Бот працює на&nbsp;сервері, а&nbsp;не&nbsp;на&nbsp;вашому телефоні. Клієнти записуються і&nbsp;отримують нагадування, навіть коли у&nbsp;вас немає світла чи зв'язку.</p></details>
-    <details><summary>Клієнт записався по&nbsp;телефону чи в&nbsp;директ. Що&nbsp;робити?</summary><p>Додайте його в&nbsp;Пульті кнопкою «Запис вручну», це&nbsp;кілька секунд. Розклад лишається в&nbsp;одному місці, і&nbsp;бот не&nbsp;запише іншого на&nbsp;цей час.</p></details>
-    <details><summary>Чим це&nbsp;краще за&nbsp;DIKIDI чи Altegio?</summary><p>Це&nbsp;програми, які ви налаштовуєте і&nbsp;ведете самі. Ми сервіс: налаштовуємо, підтримуємо, а&nbsp;ціна одна за&nbsp;точку, скільки б майстрів у&nbsp;вас не&nbsp;було. Клієнтам не&nbsp;треба реєструватися в&nbsp;окремому застосунку. Переїзд з&nbsp;цих сервісів безкоштовний.</p></details>
-    <details><summary>Що&nbsp;буде після безкоштовного місяця?</summary><p>Підписка за&nbsp;ціною вашого пакета. Не&nbsp;хочете продовжувати, напишіть нам: вимкнемо бота і&nbsp;віддамо всі записи й&nbsp;контакти таблицею.</p></details>
-    <details><summary>Чия база клієнтів?</summary><p>Ваша. На&nbsp;запит вивантажимо її в&nbsp;будь-який момент.</p></details>
-    <details><summary>Можна змінити ціни чи графік?</summary><p>Так. Напишіть нам, оновимо протягом доби, а&nbsp;в&nbsp;«Преміумі» того ж дня.</p></details>
-  </div>
-</section>
-
-<section id="zayavka" class="dark lead-sec">
-  <div class="wrap">
-    <div class="rv">
-      <h2 class="h2">Покажемо, як&nbsp;це&nbsp;виглядатиме у&nbsp;вас</h2>
-      <p class="sub">Залиште контакт. Протягом дня напишемо в&nbsp;Telegram або зателефонуємо і&nbsp;зберемо демо з&nbsp;вашою назвою і&nbsp;прайсом.</p>
-      <a class="btn btn-line" href="https://t.me/avenue_studio_ua" target="_blank" rel="noopener">Або напишіть @avenue_studio_ua</a>
-    </div>
-    <form id="lead" class="form rv" novalidate>
-      <label>Телефон або Telegram *<input name="contact" required maxlength="80" autocomplete="tel" placeholder="+380… або @нік"></label>
-      <label>Назва бізнесу<input name="business" maxlength="120" autocomplete="organization" placeholder="Барбершоп «Борода і Ко»"></label>
-      <label>Що&nbsp;цікавить
-        <select name="interest" id="f-interest">
-          <option>Ще не&nbsp;знаю</option><option>Пакет Старт</option><option>Пакет Бізнес</option><option>Пакет Преміум</option>
-          <option>Google Maps</option><option>Сертифікати</option><option>Повернення бази</option><option>AI-менеджер</option><option>Своя задача</option>
-        </select>
-      </label>
-      <label>Ваше ім'я<input name="name" autocomplete="given-name" maxlength="80" placeholder="Олена"></label>
-      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-acc" type="submit">Надіслати <span class="arr" aria-hidden="true">→</span></button>
-      <p class="msg" id="lead-msg" role="status"></p>
-    </form>
   </div>
 </section>
 </main>
@@ -979,12 +992,13 @@ var LAB = [
   { f: "all", tag: "Усі сфери", t: "Подарунки міста", key: "Подарунки міста", pain: "Перед святами люди шукають подарунок і не знаходять ваш бізнес.", get: "Сертифікати бізнесів Avenue у Дніпрі на одній сторінці, ваш серед них.", when: "До свят, якщо буде попит" }
 ];
 (function () {
-  var grid = $("labgrid"), sel = $("f-interest");
+  var grid = $("labgrid");
+  // Нерозривний пробіл після коротких слів (як scripts/nbsp.py для статичного тексту).
+  function nbj(t) { return t.replace(/(?<=^|[\s«(])(в|у|з|із|до|за|на|по|від|о|і|й|та|а|не|що|як|для|без)\s/gi, "$1 "); }
   grid.innerHTML = LAB.map(function (x) {
-    return '<article class="nx rv" data-f="' + x.f + '"><span class="when">' + esc(x.tag) + " · " + esc(x.when) + "</span><h3>" + esc(x.t) + '</h3><p class="pain">' + esc(x.pain) + '</p><p class="get">' + esc(x.get) + "</p>" +
+    return '<article class="nx rv" data-f="' + x.f + '"><span class="when">' + esc(x.tag) + " · " + esc(x.when) + "</span><h3>" + nbj(esc(x.t)) + '</h3><p class="pain">' + nbj(esc(x.pain)) + '</p><p class="get">' + nbj(esc(x.get)) + "</p>" +
       '<a class="btn btn-line btn-sm" href="#zayavka" data-interest="' + esc(x.key) + '">Хочу першим</a></article>';
   }).join("");
-  LAB.forEach(function (x) { var o = document.createElement("option"); o.textContent = x.key; sel.appendChild(o); });
   $("labf").addEventListener("click", function (e) {
     var b = e.target.closest("[data-f]"); if (!b) return; var f = b.dataset.f;
     [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
