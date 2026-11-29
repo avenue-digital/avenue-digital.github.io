@@ -19,14 +19,18 @@ CTA_SEL = "[data-book], [data-cta], a.btn, button.btn, .cta, a[class*='btn'], bu
 PROBE = r"""(CTA_SEL) => {
   const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
   // Строки считаем по текстовым узлам: иконка в flex-кнопке стоит на другой высоте, но это не перенос.
-  const lines = e => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); const tops = new Set(); let n; while ((n = w.nextNode())) { if (!n.nodeValue.trim()) continue; const r = document.createRange(); r.selectNodeContents(n); for (const b of r.getClientRects()) if (b.width > 1) tops.add(Math.round(b.bottom / 4)); } return tops.size; };
+  // Строки считаем по текстовым узлам: иконка в flex-кнопке стоит на другой высоте, но это не перенос.
+  // Текст абсолютных потомков (пігулка над кнопкою) не считаем.
+  const abs = n => { for (let x = n.parentElement; x; x = x.parentElement) { if (/^(absolute|fixed)$/.test(getComputedStyle(x).position)) return !x.matches('[data-book],[data-cta],.btn,.cta,button'); if (x.matches('[data-book],[data-cta],.btn,.cta,button,a')) return false; } return false; };
+  const lines = e => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); const tops = new Set(); let n; while ((n = w.nextNode())) { if (!n.nodeValue.trim() || abs(n)) continue; const r = document.createRange(); r.selectNodeContents(n); for (const b of r.getClientRects()) if (b.width > 1) tops.add(Math.round(b.bottom / 4)); } return tops.size; };
   const txt = e => (e.innerText || e.textContent || '').replace(/[ \t\n\r]+/g, ' ').trim(); // \s съел бы nbsp
   const h1 = document.querySelector('h1');
   const ctas = [...document.querySelectorAll(CTA_SEL)].filter(vis).filter(e => !e.closest('header, nav, footer, dialog'));
   const first = ctas[0];
   const fr = first && first.getBoundingClientRect();
   // Карточка-ссылка (внутри блочные элементы) не кнопка: ей можно в несколько строк.
-  const card = e => [...e.querySelectorAll('*')].some(c => /^(block|flex|grid|list-item|table)$/.test(getComputedStyle(c).display) && c.tagName !== 'svg');
+  // Карточка-ссылка: grid или дочерние блоки в несколько рядов. Ей можно в несколько строк; кнопке нет.
+  const card = e => { if (getComputedStyle(e).display.includes('grid')) return true; const kids = [...e.children].filter(c => !/^(absolute|fixed)$/.test(getComputedStyle(c).position) && c.tagName !== 'svg'); return new Set(kids.map(c => Math.round(c.getBoundingClientRect().top / 8))).size > 1 && kids.some(c => c.textContent.trim().length > 2); };
   const wrapped = [...document.querySelectorAll(CTA_SEL)].filter(vis).filter(e => !card(e) && txt(e).length > 2 && lines(e) > 1).map(txt);
   // Надзаголовок: короткий мелкий текст прямо перед h2 внутри того же блока.
   const eyebrows = [...document.querySelectorAll('h2')].filter(vis).map(h => { const p = h.previousElementSibling; if (!p || !vis(p) || /^H[1-6]$/.test(p.tagName)) return null; const fs = parseFloat(getComputedStyle(p).fontSize); const t = txt(p); return fs <= 15 && t.length > 0 && t.length < 40 ? t + ' → ' + txt(h).slice(0, 40) : null; }).filter(Boolean);

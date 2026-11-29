@@ -385,6 +385,29 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 .form input:focus,.form select:focus{outline:2px solid #E8835A;outline-offset:1px;border-color:transparent}
 .form .btn{width:100%}
 .form button:disabled{opacity:.6}
+/* 1.5: світлі форми «Своя задача» і «Не знайшли нішу» */
+.form.light input,.form.light textarea{color:var(--text);background:var(--card);border-color:var(--line)}
+.form textarea{font:inherit;font-size:16px;border:1.5px solid;border-radius:var(--r-sm);padding:12px 14px;width:100%;resize:vertical;min-height:96px}
+.form.light textarea:focus,.form.light input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.form.light input::placeholder,.form.light textarea::placeholder{color:#8E867A}
+.form.light .msg.ok{color:var(--av-ok,#2F7A4F)}.form.light .msg.err{color:var(--av-danger,#B42318)}
+.form .cnt{justify-self:end;color:var(--mute);font-weight:400}
+.f2{display:grid;gap:var(--s-4)}
+.rchips{border:0;display:flex;flex-wrap:wrap;gap:8px}
+.rchips legend{font-weight:500;font-size:var(--t-sm);margin-bottom:6px;width:100%}
+.rchips label{display:block}
+.rchips input{position:absolute;opacity:0;width:1px;height:1px}
+.rchips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:var(--r-pill);border:1.5px solid var(--line);background:var(--card);font:500 var(--t-sm) var(--font-text);cursor:pointer}
+.rchips input:checked+span{background:var(--text);border-color:var(--text);color:var(--av-paper)}
+.rchips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.form .falt{font-size:var(--t-sm);color:var(--mute)}
+.form .falt a{color:var(--acc);font-weight:600;text-decoration:none}
+.own .form{max-width:none}
+.chip-more{display:inline-flex;align-items:center;text-decoration:none;border-style:dashed}
+.nreq{margin-top:var(--s-7);padding:var(--s-6) var(--s-5);background:var(--card);border-radius:var(--r-lg);display:grid;gap:var(--s-5)}
+.nreq h3{font:700 var(--t-xl)/1.2 var(--font-display);margin-bottom:var(--s-2)}
+.nreq p{color:var(--mute);max-width:34em}
+@media (min-width:760px){.f2{grid-template-columns:1fr 1.4fr;align-items:end}.nreq{grid-template-columns:1fr 1.2fr;align-items:center}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .msg{font-size:var(--t-sm);min-height:1.5em}
 .msg.ok{color:#7FC79B;font-weight:600}
@@ -488,6 +511,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
       <button class="chip" type="button" data-s="groom" aria-pressed="false">Грумінг</button>
       <button class="chip" type="button" data-s="massage" aria-pressed="false">Масаж</button>
       <button class="chip" type="button" data-s="dental" aria-pressed="false">Стоматологія</button>
+      <a class="chip chip-more" href="#niche-req">Інша ніша +</a>
     </div>
     <p class="note">Демо відкривається в&nbsp;Telegram. Чотири ідеї сайту на&nbsp;кожну нішу: <a href="#concepts">подивитись</a>. Без&nbsp;Telegram? <a data-href="book" href="book/?v=barber">Сторінка запису</a></p>
   </div>
@@ -557,7 +581,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
       <div class="cx-ctl rv">
         <div class="chips" role="group" aria-label="Ніша" id="cx-n">
           <button class="chip" type="button" data-n="barber" aria-pressed="true">Барбершоп</button><button class="chip" type="button" data-n="nails" aria-pressed="false">Манікюр</button><button class="chip" type="button" data-n="sto" aria-pressed="false">СТО</button><button class="chip" type="button" data-n="groom" aria-pressed="false">Грумінг</button><button class="chip" type="button" data-n="massage" aria-pressed="false">Масаж</button><button class="chip" type="button" data-n="dental" aria-pressed="false">Стоматологія</button><button class="chip" type="button" data-n="lash" aria-pressed="false">Вії та&nbsp;брови</button>
-        </div>
+        <a class="chip chip-more" href="#niche-req">Інша ніша +</a></div>
         <div class="cx-tabs" role="group" aria-label="Ідея сайту" id="cx-a">
           <button type="button" data-a="own" aria-pressed="true"><span>01</span>Авторська</button><button type="button" data-a="gazeta" aria-pressed="false"><span>02</span>Газета</button><button type="button" data-a="catalog" aria-pressed="false"><span>03</span>Каталог</button><button type="button" data-a="afisha" aria-pressed="false"><span>04</span>Афіша</button>
         </div>
@@ -566,6 +590,19 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
         <div class="cx-win"><span class="bbar" aria-hidden="true"><i></i><i></i><i></i><span id="cx-url">zapys-ua.github.io/demo/barber</span></span><div class="cx-port" id="cx-port"><iframe id="cx-f" title="Демо-сайт: барбершоп, авторська концепція" loading="lazy" tabindex="-1"></iframe></div></div>
         <div class="cx-info" aria-live="polite"><p class="cx-k" id="cx-k">Барбершоп · Авторська</p><p class="cx-d" id="cx-d"></p><a class="btn btn-ink btn-sm" id="cx-open" href="demo/barber/">Відкрити на&nbsp;весь екран <span aria-hidden="true">→</span></a></div>
       </div>
+    </div>
+    <div class="nreq rv" id="niche-req">
+      <div>
+        <h3>Не&nbsp;знайшли свою нішу?</h3>
+        <p>Напишіть, чим займаєтесь. Зберемо образець сайту із&nbsp;записом під&nbsp;ваш бізнес і&nbsp;покажемо безкоштовно</p>
+      </div>
+      <form class="form light" id="nform" novalidate>
+        <label>Ваша ніша *<input name="niche" required maxlength="40" placeholder="Тату-студія, автомийка, репетитор"></label>
+        <label>Телефон або Telegram *<input name="contact" required maxlength="80" autocomplete="tel" inputmode="tel" placeholder="+380 (__) ___-__-__ або @нік"></label>
+        <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-ink" type="submit">Хочу образець для&nbsp;своєї ніші</button>
+        <p class="msg" role="status"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -688,11 +725,21 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 
   <div class="own rv">
     <h3>Своя задача</h3>
-    <p>Потрібно те, чого немає в&nbsp;списку: розклад кабінетів, черга на&nbsp;переобування, запис на&nbsp;корти? Опишіть, оцінимо за&nbsp;24&nbsp;години і&nbsp;назвемо фіксовану ціну.</p>
-    <div class="cta">
-      <a class="btn btn-acc" href="https://t.me/avenue_studio_ua" target="_blank" rel="noopener">Описати в&nbsp;Telegram</a>
-      <a class="btn btn-line" href="#zayavka" data-interest="Своя задача">Залишити контакт</a>
-    </div>
+    <p>Потрібно те, чого немає в&nbsp;списку: розклад кабінетів, черга на&nbsp;переобування, запис на&nbsp;корти? Опишіть, оцінимо за&nbsp;24&nbsp;години і&nbsp;назвемо фіксовану ціну</p>
+    <form class="form light" id="custom" novalidate>
+      <label>Що&nbsp;потрібно зробити *<textarea name="task" required maxlength="107" rows="3" placeholder="Наприклад: запис на&nbsp;корти з&nbsp;оплатою за&nbsp;годину"></textarea><small class="cnt" aria-live="polite">0 / 107</small></label>
+      <div class="f2">
+        <label>Сфера<input name="sphere" maxlength="24" placeholder="Тенісний клуб"></label>
+        <fieldset class="rchips"><legend>Бюджет</legend>
+          <label><input type="radio" name="budget" value="до 3 тис грн"><span>до&nbsp;3&nbsp;тис</span></label><label><input type="radio" name="budget" value="3–10 тис грн"><span>3–10&nbsp;тис</span></label><label><input type="radio" name="budget" value="понад 10 тис грн"><span>10+&nbsp;тис</span></label><label><input type="radio" name="budget" value="бюджет не знаю" checked><span>Не&nbsp;знаю</span></label>
+        </fieldset>
+      </div>
+      <label>Телефон або Telegram *<input name="contact" required maxlength="80" autocomplete="tel" inputmode="tel" placeholder="+380 (__) ___-__-__ або @нік"></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-acc" type="submit">Отримати оцінку <span class="arr" aria-hidden="true">→</span><em class="pill">за&nbsp;24&nbsp;години</em></button>
+      <p class="msg" role="status"></p>
+      <p class="falt">Зручніше голосом або з&nbsp;фото? <a href="https://t.me/avenue_studio_ua" target="_blank" rel="noopener">Напишіть у&nbsp;Telegram</a></p>
+    </form>
   </div>
   </div>
 </section>
@@ -782,7 +829,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
       <small>за&nbsp;4,3 тижня, якщо нічого не&nbsp;змінювати</small>
       <hr class="cut">
       <p id="c-note">Якщо запис і&nbsp;нагадування повернуть хоча б третину, це <b>3 225&nbsp;грн</b> на&nbsp;місяць. Підписка «Старт» коштує <b>390&nbsp;грн</b>.</p>
-      <a class="btn btn-acc" href="#zayavka" data-interest="Ще не знаю">Порахувати разом з&nbsp;нами <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-acc" href="#zayavka" data-interest="Ще не знаю">Порахувати з&nbsp;нами <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -1087,6 +1134,35 @@ form.addEventListener("submit", function (e) {
     .catch(function () { msg.className = "msg err"; msg.textContent = "Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram @avenue_studio_ua."; })
     .finally(function () { btn.disabled = false; });
 });
+
+// ---------- «Своя задача» і «Не знайшли нішу» йдуть у ту саму zapys-lead ----------
+// Функція приймає лише name, business (120), niche (40), contact, source, тому тип заявки в source,
+// а опис задачі в business з позначкою, щоб у Telegram власник одразу бачив, що це.
+function leadForm(id, need, build) {
+  var f = $(id), m = f.querySelector(".msg");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = Object.fromEntries(new FormData(f).entries());
+    Object.keys(d).forEach(function (k) { d[k] = String(d[k]).trim(); });
+    m.className = "msg";
+    if (!d[need]) { m.className = "msg err"; m.textContent = need === "task" ? "Опишіть задачу хоча б одним реченням." : "Вкажіть вашу нішу."; f[need].focus(); return; }
+    if (!d.contact || d.contact.length < 5) { m.className = "msg err"; m.textContent = "Вкажіть телефон або Telegram, щоб ми могли відповісти."; f.contact.focus(); return; }
+    var btn = f.querySelector("button"); btn.disabled = true; m.textContent = "Надсилаємо…";
+    var body = build(d); body.contact = d.contact; body.website = d.website; body.partner = P;
+    fetch(LEAD_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function () { f.reset(); m.className = "msg ok"; m.textContent = "Отримали. Напишемо вам протягом дня."; var c = f.querySelector(".cnt"); if (c) c.textContent = "0 / 107"; })
+      .catch(function () { m.className = "msg err"; m.textContent = "Не вдалося надіслати. Напишіть нам у Telegram @avenue_studio_ua."; })
+      .finally(function () { btn.disabled = false; });
+  });
+}
+leadForm("custom", "task", function (d) {
+  return { business: ("Своя задача: " + d.task).slice(0, 120), niche: [d.sphere, d.budget].filter(Boolean).join(" · ").slice(0, 40), source: "site-custom" };
+});
+leadForm("nform", "niche", function (d) {
+  return { business: "Образець сайту для своєї ніші", niche: d.niche.slice(0, 40), source: "site-niche" };
+});
+(function () { var t = $("custom").task, c = $("custom").querySelector(".cnt"); t.addEventListener("input", function () { c.textContent = t.value.length + " / 107"; }); })();
 
 // ---------- Поява під час прокрутки, пауза анімацій поза екраном ----------
 function placeCuts() {
