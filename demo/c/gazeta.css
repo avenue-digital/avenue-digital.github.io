@@ -65,3 +65,11 @@
   .g-coupon{grid-template-columns:2fr 1fr;align-items:end}
   .coupon{grid-template-columns:1fr auto;align-items:end;padding:40px 32px 32px}
 }
+/* Спільні блоки мовою газети: шпальтові лінійки, номери «№» курсивом, питання як підзаголовки статей */
+.b-steps ol{border-top:3px double var(--rule)}
+.b-steps li{border-top:1px solid var(--line)}
+.b-steps li::before{content:"№" counter(s);font:italic 700 24px/1 var(--fd)}
+.b-fear{background:var(--paper2)}
+.b-fear h2{font-style:italic}
+.b-faq summary{font:700 20px/1.25 var(--fd)}
+.b-faq>div{border-top:3px double var(--rule)}

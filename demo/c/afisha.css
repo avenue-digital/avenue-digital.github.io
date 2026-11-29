@@ -64,3 +64,12 @@
   .stub{left:24px;right:auto;bottom:24px;width:420px}
   .f-num b{font-size:clamp(80px,10vw,150px)}
 }
+/* Спільні блоки мовою афіші: гігантські цифри кроків, гучний фон у блоці страху, питання дисплейним шрифтом */
+.b-steps li{grid-template-columns:80px 1fr;border-top:2px solid var(--deep)}
+.b-steps li::before{font:400 clamp(56px,12vw,96px)/.8 var(--fd);color:var(--acc)}
+.b-steps b{font:400 22px/1.1 var(--fd);color:var(--deep)}
+.b-fear{background:var(--loud);color:var(--deep)}
+.b-fear p{color:var(--deep)}
+.b-faq summary{font:400 20px/1.2 var(--fd);color:var(--deep)}
+.b-faq details{border-bottom:2px solid var(--deep)}
+@media (min-width:960px){.b-steps li{grid-template-columns:1fr}}

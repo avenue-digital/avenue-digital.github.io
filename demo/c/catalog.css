@@ -6,7 +6,7 @@
    Перший екран: оффер і кнопка над фото, щоб на телефоні кнопку видно без прокрутки. */
 :root{--bg:#F6F8F7;--ink:#0F0E12;--carbon:#0F0E12;--line:#D9DCDB;--mute:#5F6366;--ft:"Inter Tight",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,monospace;
   --fd:var(--ft);--hw:300;--r:0px;--wrap:100%;--dark:var(--carbon);--on-dark:#F6F8F7;--cta:var(--ink);--on-cta:var(--bg);--pill:var(--acc);--on-pill:#fff}
-.mono{font:400 12px/1.3 var(--fm);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.mono{font:400 13px/1.3 var(--fm);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
 .k{font-weight:300}
 .k-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:0 16px;height:56px;background:rgba(246,248,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink)}
 .k-logo{font:500 17px/1 var(--ft);text-decoration:none;margin-right:auto}
@@ -24,7 +24,7 @@
 .k-facts{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-top:1px solid #3A3D40;margin-top:8px}
 .k-facts div{padding:12px 8px 0 0}
 .k-facts dt{font:300 28px/1 var(--ft);letter-spacing:-.03em}
-.k-facts dd{font:400 12px/1.35 var(--fm);text-transform:uppercase;letter-spacing:.04em;color:#A8ADB0;margin-top:4px}
+.k-facts dd{font:400 13px/1.35 var(--fm);text-transform:uppercase;letter-spacing:.04em;color:#A8ADB0;margin-top:4px}
 .b-gal{border-bottom:1px solid var(--ink)}
 .k-h{font:300 clamp(26px,3.6vw,40px)/1.1 var(--ft);letter-spacing:-.025em;padding:48px 16px 16px;border-bottom:1px solid var(--ink);max-width:none}
 .k-grid{display:grid}
@@ -66,3 +66,11 @@
   .k-fin{grid-template-columns:auto auto;align-items:center;justify-content:start;gap:48px;padding:32px}
   .k-foot{padding:24px 32px 40px}
 }
+/* Спільні блоки мовою каталогу: лінії 1 px, тонкий шрифт, біла панель специфікації для блоку страху */
+.b-steps ol{border-top:1px solid var(--ink)}
+.b-steps b{font-weight:500}
+.b-steps li.last b{font-weight:300}
+.b-fear{background:#fff;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.b-faq h2{font-weight:300}
+.b-faq summary{font:400 18px/1.35 var(--ft)}
+.b-faq summary::after{font-family:var(--fm)}
