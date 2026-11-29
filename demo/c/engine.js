@@ -56,7 +56,7 @@
       '<nav aria-label="Розділи"><a href="#news">Головне</a><a href="#ads">Прайс</a><a href="#people">Хто працює</a><a href="#coupon">Купон</a><a class="g-cta" ' + book("", null) + '>Записатися</a></nav></header>' +
       '<main>' +
       '<section class="g-lead" id="news">' +
-      '<div class="g-col g-story"><p class="g-k">Головне</p><h2>' + esc(P.lead.split(". ")[0]) + '.</h2><p class="g-drop">' + esc(P.lead) + ' Запис працює вдень і вночі: вільний час видно одразу, а подвійного запису не буде.</p></div>' +
+      '<div class="g-col g-story"><p class="g-k">Головне</p><h2>' + esc(lead1) + '</h2><p class="g-drop">' + esc(lead2) + ' Запис працює вдень і вночі: вільний час видно одразу, а подвійного запису не буде.</p></div>' +
       '<figure class="g-photo"><img src="' + img(P.ph[0][0], 1100) + '" srcset="' + srcset(P.ph[0][0]) + '" sizes="(min-width:960px) 46vw, 100vw" alt="' + esc(P.ph[0][1]) + '" fetchpriority="high"><figcaption>' + esc(P.ph[0][1]) + '. Фото: Unsplash</figcaption></figure>' +
       '<aside class="g-col g-today"><p class="g-k">Розклад на сьогодні</p><p class="g-free">Вільно<br>' + free(first.id, null, "сьогодні", "") + '</p><p class="g-small">' + esc(first.name) + ', ' + hm(first.min) + ', ' + grn(first.price) + '.</p><a class="g-btn" ' + book(first.id, null, first.name) + '>Забронювати ' + ARROW + '</a>' +
       '<ul class="g-facts">' + P.facts.map(function (f) { return '<li><b>' + esc(f[0]) + '</b> ' + esc(f[1]) + '</li>'; }).join("") + '</ul></aside>' +
@@ -96,7 +96,7 @@
       var x = D.s[i];
       [].forEach.call(app.querySelectorAll(".cell"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.i === i)); });
       var who = x.m.length ? x.m.map(function (id) { return esc(D.mn[id] || id); }).join(", ") : "будь-хто з кабінету";
-      el(".spec").innerHTML = '<p class="mono">Обрано · ' + String(i + 1).padStart(2, "0") + '</p><h3>' + esc(x.name) + '</h3><table><tr><th class="mono">тривалість</th><td>' + hm(x.min) + '</td></tr><tr><th class="mono">ціна</th><td>' + grn(x.price) + '</td></tr><tr><th class="mono">' + (D.m.length ? "майстри" : "хто") + '</th><td>' + who + '</td></tr><tr><th class="mono">найближче</th><td>' + free(x.id, null, "перевіряємо…", "") + '</td></tr></table><a class="k-go" ' + book(x.id, null, x.name) + '>Записатися · ' + esc(x.name) + ' ' + ARROW + '</a>';
+      el(".spec").innerHTML = '<p class="mono">Обрано · ' + String(i + 1).padStart(2, "0") + '</p><h3>' + esc(x.name) + '</h3><table><tr><th class="mono">тривалість</th><td>' + hm(x.min) + '</td></tr><tr><th class="mono">ціна</th><td>' + grn(x.price) + '</td></tr><tr><th class="mono">' + (D.m.length ? "майстри" : "хто") + '</th><td>' + who + '</td></tr><tr><th class="mono">найближче</th><td>' + free(x.id, null, "видно у вікні запису", "") + '</td></tr></table><a class="k-go" ' + book(x.id, null, x.name) + '>Записатися · ' + esc(x.name) + ' ' + ARROW + '</a>';
       AV.fillFree(el(".spec"));
     }
     app.addEventListener("click", function (e) { var b = e.target.closest(".cell"); if (b) pick(+b.dataset.i); });
@@ -138,6 +138,8 @@
   // Старт: шрифти й стиль архетипу, розмітка, потім спільний demo.js (вікно запису, живий час, поява).
   document.documentElement.className = "a-" + a + " n-" + n;
   var st = document.documentElement.style;
+  function longest(t) { return Math.max.apply(null, t.split(" ").map(function (w) { return w.length; })); }
+  st.setProperty("--len", longest(P.name)); st.setProperty("--wlen", longest(P.word));
   st.setProperty("--acc", P.pal.acc); st.setProperty("--loud", P.pal.loud); st.setProperty("--whisper", P.pal.whisper); st.setProperty("--deep", P.pal.deep);
   var lf = document.createElement("link"); lf.rel = "stylesheet"; lf.href = "https://fonts.googleapis.com/css2?family=" + FONTS[a] + "&display=swap"; document.head.appendChild(lf);
   var lc = document.createElement("link"); lc.rel = "stylesheet"; lc.href = a + ".css"; document.head.appendChild(lc);

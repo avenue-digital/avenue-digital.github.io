@@ -4,7 +4,8 @@
    Наше поверх джерела: програма послуг як афіша концертів з ціною першою, відривний квиток знизу
    з живим вільним часом (форма «квиток» Avenue), контраст тексту ≥ 4,5:1 на кожному фоні. */
 :root{--bg:#FFF8F6;--ink:var(--deep);--fd:"Dela Gothic One","Arial Black",sans-serif;--ft:"Onest",system-ui,sans-serif}
-.f{font-family:var(--ft)}
+.f{font-family:var(--ft);overflow-x:clip}
+/* Розмір дисплея від довжини найдовшого слова (--len, --wlen ставить engine.js): слово не рветься і не виходить за екран. */
 .f-k{font:600 13px/1.2 var(--ft);text-transform:uppercase;letter-spacing:.14em}
 .f-top{position:fixed;inset:12px 12px auto;z-index:6;display:flex;justify-content:space-between;pointer-events:none}
 .f-dot{pointer-events:auto;width:50px;height:50px;border-radius:50%;background:var(--loud);color:var(--deep);display:grid;place-items:center;text-decoration:none;font:400 22px/1 var(--fd)}
@@ -12,11 +13,11 @@
 .f-s1{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--whisper);padding:96px 16px 140px}
 .f-echo{position:absolute;top:8vh;left:-2vw;font:400 clamp(120px,34vw,520px)/.8 var(--fd);color:var(--loud);opacity:.18;white-space:nowrap;letter-spacing:-.04em;pointer-events:none}
 .f-s1-t{position:relative}
-.f-s1 h1{font:400 clamp(72px,20vw,300px)/.8 var(--fd);letter-spacing:-.035em;color:var(--deep);margin:10px 0 22px;word-break:break-word}
+.f-s1 h1{font:400 min(300px,calc(90vw / var(--len,6)))/.86 var(--fd);letter-spacing:-.035em;color:var(--deep);margin:10px 0 22px;hyphens:none}
 .f-lead{font-size:clamp(18px,2vw,22px);line-height:1.4;max-width:34ch;color:var(--deep)}
 .f-s2{position:relative;height:88svh;overflow:hidden;background:var(--deep)}
 .f-s2 img{width:100%;height:100%;object-fit:cover;opacity:.78}
-.f-over{position:absolute;left:16px;bottom:5vh;font:400 clamp(64px,16vw,240px)/.8 var(--fd);color:var(--whisper);letter-spacing:-.04em}
+.f-over{position:absolute;left:16px;bottom:5vh;font:400 min(240px,calc(90vw / var(--wlen,6)))/.8 var(--fd);color:var(--whisper);letter-spacing:-.04em}
 .f-s3{padding:80px 16px;background:var(--bg)}
 .f-s3 header{margin-bottom:24px;color:var(--deep)}
 .f-s3 h2{font:400 clamp(40px,8vw,110px)/.85 var(--fd);letter-spacing:-.03em;margin-top:10px}
@@ -31,7 +32,7 @@
 .f-num b{display:block;font:400 clamp(80px,18vw,220px)/.8 var(--fd);color:var(--loud);letter-spacing:-.04em}
 .f-num span{display:block;font:500 20px/1.3 var(--ft);margin-top:10px;max-width:22ch}
 .f-s5{min-height:80svh;background:var(--loud);color:var(--deep);padding:80px 16px 160px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
-.f-s5 h2{font:400 clamp(72px,19vw,280px)/.8 var(--fd);letter-spacing:-.04em}
+.f-s5 h2{font:400 min(280px,calc(88vw / var(--wlen,6)))/.9 var(--fd);letter-spacing:-.04em;padding-bottom:.12em}
 .f-s5 p{font:500 18px/1.45 var(--ft)}
 .f-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:var(--deep);color:#fff;text-decoration:none;font:600 17px/1 var(--ft);padding:0 26px;height:56px;border-radius:28px;transition:transform .2s}
 .f-btn:hover{transform:translateY(-2px)}
@@ -55,5 +56,6 @@
   .f-s4{grid-template-columns:repeat(3,1fr);padding:120px 48px}
   .f-s5{padding:120px 48px}
   .f-foot{padding:24px 48px 40px}
-  .stub{left:auto;right:24px;bottom:24px;width:420px}
+  .stub{left:24px;right:auto;bottom:24px;width:420px}
+  .f-num b{font-size:clamp(80px,10vw,150px)}
 }
