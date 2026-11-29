@@ -1136,8 +1136,8 @@ form.addEventListener("submit", function (e) {
 });
 
 // ---------- «Своя задача» і «Не знайшли нішу» йдуть у ту саму zapys-lead ----------
-// Функція приймає лише name, business (120), niche (40), contact, source, тому тип заявки в source,
-// а опис задачі в business з позначкою, щоб у Telegram власник одразу бачив, що це.
+// zapys-lead v3 приймає type і details (до 500 знаків). Поки v3 не задеплоєна, функція бачить лише business
+// (120 знаків) і source, тому опис дублюємо в business, а ліміт поля тримаємо 107. Після деплою v3: maxlength="500".
 function leadForm(id, need, build) {
   var f = $(id), m = f.querySelector(".msg");
   f.addEventListener("submit", function (e) {
@@ -1151,18 +1151,18 @@ function leadForm(id, need, build) {
     var body = build(d); body.contact = d.contact; body.website = d.website; body.partner = P;
     fetch(LEAD_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function () { f.reset(); m.className = "msg ok"; m.textContent = "Отримали. Напишемо вам протягом дня."; var c = f.querySelector(".cnt"); if (c) c.textContent = "0 / 107"; })
+      .then(function () { f.reset(); m.className = "msg ok"; m.textContent = "Отримали. Напишемо вам протягом дня."; var c = f.querySelector(".cnt"); if (c) c.textContent = "0 / " + f.task.maxLength; })
       .catch(function () { m.className = "msg err"; m.textContent = "Не вдалося надіслати. Напишіть нам у Telegram @avenue_studio_ua."; })
       .finally(function () { btn.disabled = false; });
   });
 }
 leadForm("custom", "task", function (d) {
-  return { business: ("Своя задача: " + d.task).slice(0, 120), niche: [d.sphere, d.budget].filter(Boolean).join(" · ").slice(0, 40), source: "site-custom" };
+  return { type: "custom", details: d.task, business: ("Своя задача: " + d.task).slice(0, 120), niche: [d.sphere, d.budget].filter(Boolean).join(" · ").slice(0, 40), source: "site-custom" };
 });
 leadForm("nform", "niche", function (d) {
-  return { business: "Образець сайту для своєї ніші", niche: d.niche.slice(0, 40), source: "site-niche" };
+  return { type: "niche", business: "Образець сайту для своєї ніші", niche: d.niche.slice(0, 40), source: "site-niche" };
 });
-(function () { var t = $("custom").task, c = $("custom").querySelector(".cnt"); t.addEventListener("input", function () { c.textContent = t.value.length + " / 107"; }); })();
+(function () { var t = $("custom").task, c = $("custom").querySelector(".cnt"); t.addEventListener("input", function () { c.textContent = t.value.length + " / " + t.maxLength; }); })();
 
 // ---------- Поява під час прокрутки, пауза анімацій поза екраном ----------
 function placeCuts() {
