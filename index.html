@@ -482,6 +482,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 .cx-d{color:var(--mute);margin-bottom:var(--s-4);max-width:36em}
 @media (min-width:980px){.cx-view{grid-template-columns:1fr 280px;align-items:end}.cx-port{height:640px}.cx-ctl{grid-template-columns:1fr 440px;align-items:center}}
 </style>
+<script src="assets/analytics.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">До&nbsp;змісту</a>
@@ -1144,7 +1145,7 @@ form.addEventListener("submit", function (e) {
     niche: (S[cur].short + " · " + d.interest).slice(0, 40), source: "site", partner: P };
   fetch(LEAD_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function () { form.reset(); msg.className = "msg ok"; msg.innerHTML = 'Дякуємо, заявку отримали. Напишемо вам протягом дня. Поки чекаєте, <a href="https://t.me/zapysua_demo_bot?start=' + cur + '" target="_blank" rel="noopener">відкрийте демо</a>.'; })
+    .then(function () { if (window.avTrack) avTrack("lead_sent"); form.reset(); msg.className = "msg ok"; msg.innerHTML = 'Дякуємо, заявку отримали. Напишемо вам протягом дня. Поки чекаєте, <a href="https://t.me/zapysua_demo_bot?start=' + cur + '" target="_blank" rel="noopener">відкрийте демо</a>.'; })
     .catch(function () { msg.className = "msg err"; msg.textContent = "Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram @avenue_studio_ua."; })
     .finally(function () { btn.disabled = false; });
 });
@@ -1165,7 +1166,7 @@ function leadForm(id, need, build) {
     var body = build(d); body.contact = d.contact; body.website = d.website; body.partner = P;
     fetch(LEAD_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function () { f.reset(); m.className = "msg ok"; m.textContent = "Отримали. Напишемо вам протягом дня."; var c = f.querySelector(".cnt"); if (c) c.textContent = "0 / " + f.task.maxLength; })
+      .then(function () { if (window.avTrack) avTrack("lead_" + body.type); f.reset(); m.className = "msg ok"; m.textContent = "Отримали. Напишемо вам протягом дня."; var c = f.querySelector(".cnt"); if (c) c.textContent = "0 / " + f.task.maxLength; })
       .catch(function () { m.className = "msg err"; m.textContent = "Не вдалося надіслати. Напишіть нам у Telegram @avenue_studio_ua."; })
       .finally(function () { btn.disabled = false; });
   });
