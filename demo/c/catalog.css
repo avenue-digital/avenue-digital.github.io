@@ -48,6 +48,7 @@
 .mod .is-live{color:var(--acc)}
 .k-gal{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ink)}
 .k-gal img{width:100%;aspect-ratio:1;object-fit:cover}
+.k-gal figure:only-child{grid-column:1/-1}.k-gal figure:only-child img{aspect-ratio:16/7}
 .k-spec dl{display:grid;grid-template-columns:1fr 1fr}
 .k-spec dl div{padding:18px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
 .k-spec dl div:nth-child(2n){border-right:0}

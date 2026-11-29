@@ -34,7 +34,7 @@
     if (n === "dental") masters.d_iryna = "лікарка Ірина";
     return { s: s.map(function (x) { return { id: x[0], name: x[1], price: x[2], min: x[3], m: x[4] }; }), m: m, mn: masters, h: (c && c.hours) || P.h, addr: "м. Дніпро, Центр (демо-адреса)" };
   }
-  var D = model(null);
+  var D = model(null), ready = false;
 
   var dateL = new Intl.DateTimeFormat("uk-UA", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Kiev" }).format(new Date());
   var doy = Math.floor((new Date(AV.TODAY) - new Date(AV.TODAY.slice(0, 4) + "-01-01")) / 864e5) + 1;
@@ -42,7 +42,7 @@
   // ───────────── Газета: шпальта, колонки, оголошення, купон ─────────────
   function gazeta() {
     var s = D.s, first = s[0], cut = P.lead.indexOf(". ");
-    var lead1 = P.lead.slice(0, cut + 1), lead2 = P.lead.slice(cut + 2);
+    var lead1 = cut < 0 ? P.lead : P.lead.slice(0, cut + 1), lead2 = cut < 0 ? "" : P.lead.slice(cut + 2);
     var ads = s.map(function (x, i) {
       return '<article class="ad rv"><p class="ad-k">Оголошення № ' + (i + 1) + '</p><h3>' + esc(x.name) + '</h3><p class="ad-p"><span>' + hm(x.min) + '</span><i aria-hidden="true"></i><b>' + grn(x.price) + '</b></p><a class="ad-a" ' + book(x.id, null, x.name) + '>Записатися ' + ARROW + '</a></article>';
     }).join("");
@@ -87,8 +87,8 @@
       '<section class="k-cfg" id="cfg"><header class="k-h"><p class="mono">01 · Конфігуратор візиту</p><h2>Оберіть послугу. Час і ціна видно до запису.</h2></header>' +
       '<div class="k-grid"><div class="cells" role="group" aria-label="Послуги">' + cells + '</div><aside class="spec" aria-live="polite"></aside></div></section>' +
       '<section class="k-mods" id="mods"><header class="k-h"><p class="mono">02 · ' + (D.m.length ? "Майстри" : "Кабінет") + '</p><h2>Хто прийме вас найближче</h2></header><ul>' + mods + '</ul></section>' +
-      '<section class="k-gal"><figure><img src="' + img(P.ph[1][0], 900) + '" alt="' + esc(P.ph[1][1]) + '" loading="lazy"></figure><figure><img src="' + img(P.ph[2][0], 900) + '" alt="' + esc(P.ph[2][1]) + '" loading="lazy"></figure></section>' +
-      '<section class="k-spec" id="spec"><header class="k-h"><p class="mono">03 · Специфікація</p><h2>Коротко про ' + esc(P.name) + '</h2></header><dl>' +
+      '<section class="k-gal">' + P.ph.slice(1).filter(function (p) { return p[0] !== P.ph[0][0]; }).map(function (p) { return '<figure><img src="' + img(p[0], 900) + '" alt="' + esc(p[1]) + '" loading="lazy"></figure>'; }).join("") + '</section>' +
+      '<section class="k-spec" id="spec"><header class="k-h"><p class="mono">03 · Специфікація</p><h2>Коротко: ' + esc(P.name) + '</h2></header><dl>' +
       P.facts.map(function (f) { return '<div><dt class="mono">' + esc(f[1]) + '</dt><dd>' + esc(f[0]) + '</dd></div>'; }).join("") +
       '<div><dt class="mono">адреса</dt><dd class="sm">' + esc(D.addr) + '</dd></div><div><dt class="mono">графік</dt><dd class="sm">' + esc(D.h) + '</dd></div><div><dt class="mono">нагадування</dt><dd class="sm">за 2 год і за 15 хв</dd></div></dl></section>' +
       '</main><footer class="k-foot"><span class="mono">' + esc(P.name) + ' · ' + new Date().getFullYear() + '</span><span class="mono">сайт і запис: Avenue Digital · демо, записи тестові</span></footer></div>';
@@ -97,7 +97,7 @@
       [].forEach.call(app.querySelectorAll(".cell"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.i === i)); });
       var who = x.m.length ? x.m.map(function (id) { return esc(D.mn[id] || id); }).join(", ") : "будь-хто з кабінету";
       el(".spec").innerHTML = '<p class="mono">Обрано · ' + String(i + 1).padStart(2, "0") + '</p><h3>' + esc(x.name) + '</h3><table><tr><th class="mono">тривалість</th><td>' + hm(x.min) + '</td></tr><tr><th class="mono">ціна</th><td>' + grn(x.price) + '</td></tr><tr><th class="mono">' + (D.m.length ? "майстри" : "хто") + '</th><td>' + who + '</td></tr><tr><th class="mono">найближче</th><td>' + free(x.id, null, "видно у вікні запису", "") + '</td></tr></table><a class="k-go" ' + book(x.id, null, x.name) + '>Записатися · ' + esc(x.name) + ' ' + ARROW + '</a>';
-      AV.fillFree(el(".spec"));
+      if (ready) AV.fillFree(el(".spec")); // до AV.init запит пішов би без ніші і зіпсував кеш
     }
     app.addEventListener("click", function (e) { var b = e.target.closest(".cell"); if (b) pick(+b.dataset.i); });
     pick(0);
@@ -139,7 +139,7 @@
   document.documentElement.className = "a-" + a + " n-" + n;
   var st = document.documentElement.style;
   function longest(t) { return Math.max.apply(null, t.split(" ").map(function (w) { return w.length; })); }
-  st.setProperty("--len", longest(P.name)); st.setProperty("--wlen", longest(P.word));
+  st.setProperty("--len", longest(P.name)); st.setProperty("--wlen", longest(P.word)); st.setProperty("--wtot", P.word.length);
   st.setProperty("--acc", P.pal.acc); st.setProperty("--loud", P.pal.loud); st.setProperty("--whisper", P.pal.whisper); st.setProperty("--deep", P.pal.deep);
   var lf = document.createElement("link"); lf.rel = "stylesheet"; lf.href = "https://fonts.googleapis.com/css2?family=" + FONTS[a] + "&display=swap"; document.head.appendChild(lf);
   var lc = document.createElement("link"); lc.rel = "stylesheet"; lc.href = a + ".css"; document.head.appendChild(lc);
@@ -147,7 +147,7 @@
   var R = { gazeta: gazeta, catalog: catalog, afisha: afisha }[a];
   R();
   var bg = { gazeta: "E9E4DC", catalog: "F6F8F7", afisha: "FFF8F6" }[a];
-  AV.init({ v: n, name: P.name, acc: P.pal.acc.slice(1), font: BRAND[a], bg: bg });
+  AV.init({ v: n, name: P.name, acc: P.pal.acc.slice(1), font: BRAND[a], bg: bg }); ready = true;
   // Живий конфіг демо-бізнесу: якщо ціни чи послуги змінились, сторінка перемальовується.
   fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ a: "cfg", b: "demo", v: n, tg: "" }) })
     .then(function (r) { return r.json(); })

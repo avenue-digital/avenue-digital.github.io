@@ -30,7 +30,7 @@
 .g-facts li{padding:10px 0;border-bottom:1px solid rgba(29,29,27,.25);font-size:15px}
 .g-facts b{font:700 22px/1 var(--fd);margin-right:4px}
 .g-banner{background:var(--ink);color:var(--bg);overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);padding:4px 0 10px}
-.g-banner span{display:block;white-space:nowrap;font:700 clamp(96px,26vw,380px)/.8 var(--fd);letter-spacing:-.06em;padding-left:2vw}
+.g-banner span{display:block;white-space:nowrap;font:700 min(380px,calc(160vw / var(--wtot,6)))/.8 var(--fd);letter-spacing:-.06em;padding-left:2vw} /* розмір від довжини слова (--wtot з engine.js), щоб не обрізалось */
 .g-h{display:grid;gap:4px;padding:36px 0 18px;border-bottom:1px solid var(--rule)}
 .g-h h2{font:700 clamp(30px,5vw,56px)/1 var(--fd);letter-spacing:-.03em}
 .ads{display:grid;gap:0}
