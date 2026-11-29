@@ -727,7 +727,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
     <h3>Своя задача</h3>
     <p>Потрібно те, чого немає в&nbsp;списку: розклад кабінетів, черга на&nbsp;переобування, запис на&nbsp;корти? Опишіть, оцінимо за&nbsp;24&nbsp;години і&nbsp;назвемо фіксовану ціну</p>
     <form class="form light" id="custom" novalidate>
-      <label>Що&nbsp;потрібно зробити *<textarea name="task" required maxlength="107" rows="3" placeholder="Наприклад: запис на&nbsp;корти з&nbsp;оплатою за&nbsp;годину"></textarea><small class="cnt" aria-live="polite">0 / 107</small></label>
+      <label>Що&nbsp;потрібно зробити *<textarea name="task" required maxlength="500" rows="3" placeholder="Наприклад: запис на&nbsp;корти з&nbsp;оплатою за&nbsp;годину"></textarea><small class="cnt" aria-live="polite">0 / 500</small></label>
       <div class="f2">
         <label>Сфера<input name="sphere" maxlength="24" placeholder="Тенісний клуб"></label>
         <fieldset class="rchips"><legend>Бюджет</legend>
@@ -1136,8 +1136,8 @@ form.addEventListener("submit", function (e) {
 });
 
 // ---------- «Своя задача» і «Не знайшли нішу» йдуть у ту саму zapys-lead ----------
-// zapys-lead v3 приймає type і details (до 500 знаків). Поки v3 не задеплоєна, функція бачить лише business
-// (120 знаків) і source, тому опис дублюємо в business, а ліміт поля тримаємо 107. Після деплою v3: maxlength="500".
+// zapys-lead v3 (задеплоєна 29.11) приймає type і details до 500 знаків. У business лише позначка «Своя задача»,
+// повний текст у details, щоб у сповіщенні він не дублювався.
 function leadForm(id, need, build) {
   var f = $(id), m = f.querySelector(".msg");
   f.addEventListener("submit", function (e) {
@@ -1157,7 +1157,7 @@ function leadForm(id, need, build) {
   });
 }
 leadForm("custom", "task", function (d) {
-  return { type: "custom", details: d.task, business: ("Своя задача: " + d.task).slice(0, 120), niche: [d.sphere, d.budget].filter(Boolean).join(" · ").slice(0, 40), source: "site-custom" };
+  return { type: "custom", details: d.task, business: "Своя задача", niche: [d.sphere, d.budget].filter(Boolean).join(" · ").slice(0, 40), source: "site-custom" };
 });
 leadForm("nform", "niche", function (d) {
   return { type: "niche", business: "Образець сайту для своєї ніші", niche: d.niche.slice(0, 40), source: "site-niche" };
