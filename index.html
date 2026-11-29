@@ -251,6 +251,11 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 @media (min-width:980px){.pp{grid-template-columns:1.2fr 1fr}}
 .founder{display:grid;gap:var(--s-2);padding:var(--s-5);border-radius:var(--r-lg);background:#EFE6D6;margin-bottom:var(--s-6)}
 .seats{font:700 var(--t-sm) var(--font-display);color:var(--acc)}
+/* «Окупається»: місячна підписка ділиться на середній чек 450 грн (чек барбершопу з калькулятора) */
+.pays{display:inline-flex;align-items:center;gap:6px;font:600 var(--t-sm)/1.3 var(--font-text);color:var(--av-ok,#2F7A4F);margin:2px 0 var(--s-3)}
+.pays::before{content:"✓";font-weight:700}
+.plan.main .pays{color:#7FC79B}
+.sub-p:has(+ .pays){margin-bottom:var(--s-2)}
 .plans{display:grid;gap:var(--s-4);align-items:stretch}
 .plan{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-6) var(--s-5)}
 .plan h3{font-size:var(--t-2xl)}
@@ -660,7 +665,8 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
       <p class="who">Майстер, що&nbsp;працює сам</p>
       <div class="price">950<small>грн за&nbsp;запуск</small></div>
       <p class="was">для&nbsp;перших 10, далі <s>1 900&nbsp;грн</s></p>
-      <p class="sub-p">+ 390&nbsp;грн на&nbsp;місяць<span>перший місяць безкоштовно</span></p>
+      <p class="sub-p">+ 390&nbsp;грн на&nbsp;місяць<span>13&nbsp;грн на&nbsp;день, перший місяць безкоштовно</span></p>
+      <p class="pays">Окупається одним клієнтом на&nbsp;місяць</p>
       <ul class="ticks">
         <li class="site-l"><b>Сторінка бізнесу</b> з&nbsp;записом: ваші логотип, кольори і&nbsp;прайс</li>
         <li>Бот, застосунок у&nbsp;Telegram і&nbsp;сторінка запису</li>
@@ -671,12 +677,13 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
       <a class="btn btn-line" href="#zayavka" data-interest="Пакет Старт">Обрати Старт</a>
     </article>
     <article class="plan main av-ticket rv">
-      <span class="pin">Для студій і&nbsp;СТО</span>
+      <span class="pin">Рекомендуємо</span>
       <h3>Бізнес</h3>
       <p class="who">Студія або СТО до&nbsp;6 майстрів</p>
       <div class="price">2 950<small>грн за&nbsp;запуск</small></div>
       <p class="was">для&nbsp;перших 10, далі <s>5 900&nbsp;грн</s></p>
-      <p class="sub-p">+ 790&nbsp;грн на&nbsp;місяць<span>перший місяць безкоштовно</span></p>
+      <p class="sub-p">+ 790&nbsp;грн на&nbsp;місяць<span>26&nbsp;грн на&nbsp;день, перший місяць безкоштовно</span></p>
+      <p class="pays">Окупається двома клієнтами на&nbsp;місяць</p>
       <hr class="cut">
       <ul class="ticks">
         <li class="site-l"><b>Сайт-візитка</b> в&nbsp;одній з <a href="#concepts">28 концепцій</a>, з&nbsp;вашими фото і&nbsp;вашим доменом</li>
@@ -694,7 +701,8 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
       <p class="who">Салон з&nbsp;адміністратором або кілька точок</p>
       <div class="price">6 450<small>грн за&nbsp;запуск</small></div>
       <p class="was">для&nbsp;перших 10, далі <s>12 900&nbsp;грн</s></p>
-      <p class="sub-p">+ 1 490&nbsp;грн на&nbsp;місяць<span>перший місяць безкоштовно</span></p>
+      <p class="sub-p">+ 1 490&nbsp;грн на&nbsp;місяць<span>50&nbsp;грн на&nbsp;день, перший місяць безкоштовно</span></p>
+      <p class="pays">Окупається чотирма клієнтами на&nbsp;місяць</p>
       <ul class="ticks">
         <li class="site-l"><b>Брендовий сайт</b> з&nbsp;власною концепцією під&nbsp;вас: товари до&nbsp;візиту й&nbsp;оплата онлайн</li>
         <li>Усе з&nbsp;«Бізнесу»</li>
@@ -872,8 +880,8 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 <section id="partners">
   <div class="wrap pp rv">
     <div>
-      <h2 class="h2">Знаєте майстрів чи салони? Отримуйте з&nbsp;кожного</h2>
-      <p class="sub">Ми проводимо розмову і&nbsp;налаштовуємо, а&nbsp;ви отримуєте відсоток весь перший рік</p>
+      <h2 class="h2">Знаєте бізнес без&nbsp;сайту з&nbsp;записом? Отримуйте 30%</h2>
+      <p class="sub">Ніша будь-яка: салон, СТО, клініка, репетитор, корти. Ми налаштовуємо, а&nbsp;ви отримуєте відсоток весь перший рік</p>
       <ul class="pp-f"><li><b>30%</b> від&nbsp;запуску</li><li><b>20%</b> від&nbsp;підписки щомісяця</li><li><b>1&nbsp;хв</b> на&nbsp;посилання, без&nbsp;договору</li></ul>
       <div class="cta"><a class="btn btn-acc" href="partners/">Отримати партнерське посилання</a><a class="btn btn-line" href="partners/#earn">Скільки можна заробити</a></div>
     </div>
