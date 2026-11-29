@@ -73,3 +73,5 @@
 .b-faq summary{font:400 20px/1.2 var(--fd);color:var(--deep)}
 .b-faq details{border-bottom:2px solid var(--deep)}
 @media (min-width:960px){.b-steps li{grid-template-columns:1fr}}
+/* Підпис Avenue над квитком, а не поверх нього (квиток теж у лівому нижньому куті) */
+.a-afisha .av-credit{bottom:132px!important}
