@@ -108,14 +108,16 @@
     if (!mine && /^[0-9a-f]{8}$/.test(l)) fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ a: "seen", l: l }), keepalive: true }).catch(function () {});
     if (!name && !c) return;
     var swap = function (s) {
-      if (name) s = s.split(cfg.name).join(name);
+      // У тексті назва може стояти з нерозривним пробілом («Борода і&nbsp;Ко»), тому пробіл = будь-який пробіл.
+      if (name) s = s.replace(new RegExp(cfg.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "[\\s\\u00A0]"), "g"), name);
       if (c) s = s.replace(/Дніпрі/g, c[0]).replace(/Дніпра/g, c[1]).replace(/Дніпро/g, city);
       return s;
     };
     document.title = swap(document.title);
     // Назва, розбита на частини («Борода <em>і Ко</em>»): такий елемент цілком отримує нову назву. Від глибших до зовнішніх.
     if (name) [].slice.call(document.querySelectorAll("body *")).reverse().forEach(function (el) {
-      if (el.children.length && el.textContent.replace(/\s+/g, " ").trim() === cfg.name) el.textContent = name;
+      // Порівнюємо без пробілів: у заголовку назва буває розбита на рядки-спани без пробілу між ними («Борода» + «і Ко»).
+      if (el.children.length && el.textContent.replace(/\s+/g, "") === cfg.name.replace(/\s+/g, "")) el.textContent = name;
     });
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) { var t = swap(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
-<title>Avenue Digital: клієнти записуються самі і повертаються</title>
+<title>Avenue Digital: клієнти записуються самі і&nbsp;повертаються</title>
 <meta name="description" content="Бот запису в Telegram, сторінка запису за посиланням, сертифікати і повернення клієнтів для барбершопів, салонів, СТО і грумінгу. Налаштуємо за вас за один день, ціни відкриті.">
 <meta property="og:title" content="Avenue: клієнти записуються самі і повертаються">
 <meta property="og:description" content="Клієнти записуються 24/7, а бот кличе їх знову. Налаштуємо за вас за один день, ціни відкриті на сайті.">
@@ -51,6 +51,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .btn:hover .arr{transform:translateX(4px)}
 .btn-acc{background:var(--acc);color:var(--acct)}
 .btn-acc:hover{background:#A33A15}
+/* Підсилювач-пігулка на 3–4 ключових кнопках (метод service-site-director) */
+.btn{position:relative}
+.pill{position:absolute;top:-11px;right:-6px;background:var(--text);color:var(--av-paper);font:700 11.5px/1 var(--font-text);font-style:normal;padding:5px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px -4px rgba(0,0,0,.35)}
 .btn-ink{background:var(--text);color:var(--av-paper)}
 .btn-ink:hover{background:#2A251D}
 .btn-line{border-color:var(--text);color:var(--text);background:transparent}
@@ -441,16 +444,16 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 </style>
 </head>
 <body>
-<a class="skip" href="#main">До змісту</a>
+<a class="skip" href="#main">До&nbsp;змісту</a>
 <div class="progress" aria-hidden="true"></div>
 
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="./" aria-label="Avenue, на головну" translate="no">avenue<b>.</b></a>
     <nav class="nav" aria-label="Розділи">
-      <a href="#try">Спробувати</a><a href="#loop">Як працює</a><a href="#sites">Сайти</a><a href="#calc">Калькулятор</a><a href="#price">Ціни</a><a href="#partners">Партнерам</a><a href="#faq">Питання</a>
+      <a href="#try">Спробувати</a><a href="#loop">Як&nbsp;працює</a><a href="#sites">Сайти</a><a href="#calc">Калькулятор</a><a href="#price">Ціни</a><a href="#partners">Партнерам</a><a href="#faq">Питання</a>
     </nav>
-    <a class="btn btn-ink btn-sm" data-href="bot" href="https://t.me/zapysua_demo_bot?start=barber" target="_blank" rel="noopener">Демо в Telegram</a>
+    <a class="btn btn-ink btn-sm" data-href="bot" href="https://t.me/zapysua_demo_bot?start=barber" target="_blank" rel="noopener">Демо в&nbsp;Telegram</a>
   </div>
 </header>
 
@@ -458,14 +461,17 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 <div class="wrap">
 <div class="hero">
   <div>
-    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Avenue Digital · сайти й онлайн-запис для сервісного бізнесу</p>
-    <h1 class="display" aria-label="Сайт, де записуються і платять. Навіть о 23:40.">
+    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Avenue Digital · сайти й&nbsp;онлайн-запис для&nbsp;сервісного бізнесу</p>
+    <h1 class="display" aria-label="Сайт, де записуються о 23:40">
       <span class="ln" aria-hidden="true"><span>Сайт, де</span></span>
       <span class="ln" aria-hidden="true"><span>записуються</span></span>
-      <span class="ln" aria-hidden="true"><span>і платять. Навіть</span></span>
-      <span class="ln" aria-hidden="true"><span>о <span class="clock" id="clock">23:40</span>.</span></span>
+      <span class="ln" aria-hidden="true"><span>о&nbsp;<span class="clock" id="clock">23:40</span></span></span>
     </h1>
-    <p class="lead">Сайт із записом для <span class="swap" data-text="phrase">вашого барбершопу</span> за один день: оплата онлайн, бот у Telegram, який сам кличе клієнтів знову. <strong>Платите після запуску, коли сайт уже приймає записи.</strong></p>
+    <p class="lead">Сайт із&nbsp;записом і&nbsp;оплатою для <span class="swap" data-text="phrase">вашого барбершопу</span> за&nbsp;1&nbsp;день. <strong>Платите після запуску, коли сайт уже приймає записи</strong></p>
+    <div class="cta">
+      <a class="btn btn-acc" data-href="bot" href="https://t.me/zapysua_demo_bot?start=barber" target="_blank" rel="noopener">Спробувати демо <span class="arr" aria-hidden="true">→</span><em class="pill">безкоштовно</em></a>
+      <a class="btn btn-line" href="#price">Ціни від&nbsp;950&nbsp;грн</a>
+    </div>
     <div class="chips" role="group" aria-label="Ваша сфера">
       <button class="chip" type="button" data-s="barber" aria-pressed="true">Барбершоп</button>
       <button class="chip" type="button" data-s="nails" aria-pressed="false">Манікюр</button>
@@ -474,11 +480,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
       <button class="chip" type="button" data-s="massage" aria-pressed="false">Масаж</button>
       <button class="chip" type="button" data-s="dental" aria-pressed="false">Стоматологія</button>
     </div>
-    <div class="cta">
-      <a class="btn btn-acc" data-href="bot" href="https://t.me/zapysua_demo_bot?start=barber" target="_blank" rel="noopener">Відкрити демо в Telegram <span class="arr" aria-hidden="true">→</span></a>
-      <a class="btn btn-line" href="#price">Ціни від 950 грн</a>
-    </div>
-    <p class="note">Демо безкоштовне. Чотири ідеї сайту на кожну нішу: <a href="#concepts">подивитись</a>. Без Telegram? <a data-href="book" href="book/?v=barber">Сторінка запису</a></p>
+    <p class="note">Демо відкривається в&nbsp;Telegram. Чотири ідеї сайту на&nbsp;кожну нішу: <a href="#concepts">подивитись</a>. Без&nbsp;Telegram? <a data-href="book" href="book/?v=barber">Сторінка запису</a></p>
   </div>
 
   <div class="show">
@@ -490,7 +492,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
   <div class="stream" aria-hidden="true">
     <div class="stream-head"><b><span class="pulse"></span>Пульт власника</b><span>нові записи</span></div>
     <ol class="feed" id="feed"></ol>
-    <p class="stream-cap">Так записи приходять вам у Telegram, поки ви спите. Імена і час для прикладу.</p>
+    <p class="stream-cap">Так записи приходять вам у&nbsp;Telegram, поки ви спите. Імена і&nbsp;час для&nbsp;прикладу.</p>
   </div>
   </div>
 </div>
@@ -503,18 +505,17 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 <section id="try">
   <div class="wrap try">
     <div class="rv">
-      <span class="kicker">Спробуйте як ваш клієнт</span>
-      <h2 class="h2">Запис за три натиски, без реєстрації</h2>
-      <p class="sub">Оберіть послугу, день і вільний час у телефоні поруч. Так само це бачить ваш клієнт у Telegram або за посиланням з Instagram.</p>
+      <h2 class="h2">Запис за&nbsp;три натиски, без&nbsp;реєстрації</h2>
+      <p class="sub">Оберіть послугу, день і&nbsp;вільний час у&nbsp;телефоні поруч. Так само це&nbsp;бачить ваш клієнт у&nbsp;Telegram або за&nbsp;посиланням з&nbsp;Instagram.</p>
       <ol class="points">
-        <li data-n="01"><div><b>Зайнятий час не видно</b><p>Розклад один на бот, застосунок і сторінку. Подвійного запису не буде.</p></div></li>
-        <li data-n="02"><div><b>Квиток з нагадуванням</b><p>За 2 години і ще раз за 15 хвилин. Клієнт тисне «буду вчасно» або «запізнююсь на 10 хв», і майстер одразу знає, чи чекати.</p></div></li>
-        <li data-n="03"><div><b>Ваш бренд, а не наш</b><p>Назва, логотип і кольори вашого бізнесу. Клієнт бачить вас.</p></div></li>
+        <li data-n="01"><div><b>Зайнятий час не&nbsp;видно</b><p>Розклад один на&nbsp;бот, застосунок і&nbsp;сторінку. Подвійного запису не&nbsp;буде.</p></div></li>
+        <li data-n="02"><div><b>Квиток з&nbsp;нагадуванням</b><p>За&nbsp;2&nbsp;години і&nbsp;ще раз за&nbsp;15&nbsp;хвилин. Клієнт тисне «буду вчасно» або «запізнююсь на&nbsp;10&nbsp;хв», і&nbsp;майстер одразу знає, чи чекати.</p></div></li>
+        <li data-n="03"><div><b>Ваш бренд, а&nbsp;не&nbsp;наш</b><p>Назва, логотип і&nbsp;кольори вашого бізнесу. Клієнт бачить вас.</p></div></li>
       </ol>
       <div class="live">
         <a class="btn btn-line btn-sm" data-href="book" href="book/?v=barber">Справжня сторінка запису</a>
         <a class="btn btn-line btn-sm" data-href="gift" href="gift/?v=barber">Сертифікат</a>
-        <a class="btn btn-line btn-sm" data-href="bot" href="https://t.me/zapysua_demo_bot?start=barber" target="_blank" rel="noopener">Бот і Пульт</a>
+        <a class="btn btn-line btn-sm" data-href="bot" href="https://t.me/zapysua_demo_bot?start=barber" target="_blank" rel="noopener">Бот і&nbsp;Пульт</a>
       </div>
     </div>
     <div class="stage rv">
@@ -524,7 +525,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
           <iframe id="ph-frame" class="ph-frame" title="Сторінка запису барбершопу, демо" src="book/?v=barber&amp;embed=1" loading="lazy"></iframe>
         </div>
       </div>
-      <p class="stage-cap">Це справжня сторінка запису: товари до візиту, оплата, вільний час наживо. Записи тестові.</p>
+      <p class="stage-cap">Це&nbsp;справжня сторінка запису: товари до&nbsp;візиту, оплата, вільний час наживо. Записи тестові.</p>
     </div>
   </div>
 </section>
@@ -538,24 +539,23 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
         <g id="nodes"></g>
         <g class="runner" id="runner"><rect x="186" y="38" width="28" height="24" rx="6"/></g>
       </svg>
-      <div class="ring-c"><small>візит</small><div class="ring-n" id="ring-n">1</div><div class="ring-m" id="ring-m">+450 грн</div></div>
+      <div class="ring-c"><small>візит</small><div class="ring-n" id="ring-n">1</div><div class="ring-m" id="ring-m">+450&nbsp;грн</div></div>
     </div>
     <div>
       <div class="rv">
-        <span class="kicker">Як працює Avenue</span>
         <h2 class="h2">Петля, яка повертає клієнтів</h2>
-        <p class="sub">Запис це лише початок. Кожне коло приводить клієнта назад і додає вам грошей.</p>
+        <p class="sub">Запис це&nbsp;лише початок. Кожне коло приводить клієнта назад і&nbsp;додає вам грошей.</p>
       </div>
       <div class="stops" role="group" aria-label="Етапи петлі" id="stops">
-        <button class="stop" type="button" aria-expanded="true" data-i="0"><span class="t"><span>01</span>Запис 24/7</span><span class="tx">Бот у Telegram, застосунок усередині Telegram і сторінка за посиланням для Instagram, Google Maps і Viber.<br><span class="tag ok">Працює</span></span></button>
-        <button class="stop" type="button" aria-expanded="false" data-i="1"><span class="t"><span>02</span>Нагадування</span><span class="tx">За 2 години і за 15 хвилин до візиту. Клієнт попереджає одним натиском, що запізнюється, або скасовує, і бот сам напише тим, хто чекав на цей час.<br><span class="tag ok">Працює</span></span></button>
-        <button class="stop" type="button" aria-expanded="false" data-i="2"><span class="t"><span>03</span>Відгук</span><span class="tx">Після візиту бот просить оцінку. Задоволених веде на Google Maps, про незадоволених пише тільки вам.<br><span class="tag ok">Працює</span></span></button>
-        <button class="stop" type="button" aria-expanded="false" data-i="3"><span class="t"><span>04</span>Повернення</span><span class="tx">Через 3–4 тижні бот кличе клієнта знову. Хто давно не приходив, отримує персональне запрошення зі старої бази.<br><span class="tag ok">Працює · база з грудня</span></span></button>
-        <button class="stop" type="button" aria-expanded="false" data-i="4"><span class="t"><span>05</span>Сертифікати</span><span class="tx">Клієнт купує подарунок онлайн і приводить нового клієнта. Гасите одним натиском, двічі не вийде.<br><span class="tag ok">Працює</span></span></button>
+        <button class="stop" type="button" aria-expanded="true" data-i="0"><span class="t"><span>01</span>Запис 24/7</span><span class="tx">Бот у&nbsp;Telegram, застосунок усередині Telegram і&nbsp;сторінка за&nbsp;посиланням для&nbsp;Instagram, Google Maps і&nbsp;Viber.<br><span class="tag ok">Працює</span></span></button>
+        <button class="stop" type="button" aria-expanded="false" data-i="1"><span class="t"><span>02</span>Нагадування</span><span class="tx">За&nbsp;2&nbsp;години і&nbsp;за&nbsp;15&nbsp;хвилин до&nbsp;візиту. Клієнт попереджає одним натиском, що&nbsp;запізнюється, або скасовує, і&nbsp;бот сам напише тим, хто чекав на&nbsp;цей час.<br><span class="tag ok">Працює</span></span></button>
+        <button class="stop" type="button" aria-expanded="false" data-i="2"><span class="t"><span>03</span>Відгук</span><span class="tx">Після візиту бот просить оцінку. Задоволених веде на&nbsp;Google Maps, про незадоволених пише тільки вам.<br><span class="tag ok">Працює</span></span></button>
+        <button class="stop" type="button" aria-expanded="false" data-i="3"><span class="t"><span>04</span>Повернення</span><span class="tx">Через 3–4&nbsp;тижні бот кличе клієнта знову. Хто давно не&nbsp;приходив, отримує персональне запрошення зі&nbsp;старої бази.<br><span class="tag ok">Працює · база з&nbsp;грудня</span></span></button>
+        <button class="stop" type="button" aria-expanded="false" data-i="4"><span class="t"><span>05</span>Сертифікати</span><span class="tx">Клієнт купує подарунок онлайн і&nbsp;приводить нового клієнта. Гасите одним натиском, двічі не&nbsp;вийде.<br><span class="tag ok">Працює</span></span></button>
       </div>
       <div class="extras rv">
-        <div class="extra"><h3>Пульт власника</h3><p>Розклад на день і тиждень, запис вручну, закриття часу, розсилка і звіт щопонеділка.</p><span class="tag ok">Працює</span></div>
-        <div class="extra"><h3>AI-менеджер</h3><p>Відповідає за вашим прайсом і графіком, записує у вільне вікно, складне передає вам.</p><span class="tag soon">Пілот з грудня</span></div>
+        <div class="extra"><h3>Пульт власника</h3><p>Розклад на&nbsp;день і&nbsp;тиждень, запис вручну, закриття часу, розсилка і&nbsp;звіт щопонеділка.</p><span class="tag ok">Працює</span></div>
+        <div class="extra"><h3>AI-менеджер</h3><p>Відповідає за&nbsp;вашим прайсом і&nbsp;графіком, записує у&nbsp;вільне вікно, складне передає вам.</p><span class="tag soon">Пілот з&nbsp;грудня</span></div>
       </div>
     </div>
   </div>
@@ -564,51 +564,50 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 <section id="sites">
   <div class="wrap">
     <div class="rv">
-      <span class="kicker">Сайт у кожному пакеті</span>
-      <h2 class="h2">Так виглядає ваш бізнес з Avenue</h2>
-      <p class="sub">Сім ніш, по чотири ідеї на кожну. Не шаблон з іншим кольором, а своя концепція для кожного бізнесу. Ваші фото, прайс і запис прямо на сторінці. Відкрийте будь-який і запишіться як клієнт.</p>
+      <h2 class="h2">Так виглядає ваш бізнес з&nbsp;Avenue</h2>
+      <p class="sub">Сім ніш, по&nbsp;чотири ідеї на&nbsp;кожну. Не&nbsp;шаблон з&nbsp;іншим кольором, а&nbsp;своя концепція для&nbsp;кожного бізнесу. Ваші фото, прайс і&nbsp;запис прямо на&nbsp;сторінці. Відкрийте будь-який і&nbsp;запишіться як&nbsp;клієнт.</p>
     </div>
     <div class="sites">
       <a class="site s-bar rv" href="demo/barber/">
         <figure><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=760&q=70" srcset="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=480&q=70 480w,https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=760&q=70 760w" sizes="(min-width:980px) 33vw, 100vw" alt="Сайт барбершопу «Борода і Ко»" loading="lazy" width="760" height="560"></figure>
-        <div class="cap"><span class="cn">Барбершоп · концепція «Ритуал»</span><b>Борода <i>і Ко</i></b><ul><li>Візит як ритуал на 45 хвилин, крок за кроком</li><li>Прайс, як друковане меню, запис з рядка</li><li>Найближчий вільний час кожного майстра наживо</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
+        <div class="cap"><span class="cn">Барбершоп · концепція «Ритуал»</span><b>Борода <i>і&nbsp;Ко</i></b><ul><li>Візит як&nbsp;ритуал на&nbsp;45&nbsp;хвилин, крок за&nbsp;кроком</li><li>Прайс, як&nbsp;друковане меню, запис з&nbsp;рядка</li><li>Найближчий вільний час кожного майстра наживо</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
       </a>
       <a class="site s-sto rv" href="demo/sto/">
         <figure><img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=760&q=70" srcset="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=480&q=70 480w,https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=760&q=70 760w" sizes="(min-width:980px) 33vw, 100vw" alt="Сайт шиномонтажу «Шина Плюс»" loading="lazy" width="760" height="560"></figure>
-        <div class="cap"><span class="cn">СТО · концепція «Табло»</span><b>Шина <i>Плюс</i></b><ul><li>Табло боксів: коли вільний кожен, наживо</li><li>Погода Дніпра і правило +7 °C: коли переобуватися</li><li>Номер авто українським знаком прямо у записі</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
+        <div class="cap"><span class="cn">СТО · концепція «Табло»</span><b>Шина <i>Плюс</i></b><ul><li>Табло боксів: коли вільний кожен, наживо</li><li>Погода Дніпра і&nbsp;правило +7 °C: коли переобуватися</li><li>Номер авто українським знаком прямо у&nbsp;записі</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
       </a>
       <a class="site s-groom rv" href="demo/groom/">
         <figure><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=760&q=70" srcset="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=480&q=70 480w,https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=760&q=70 760w" sizes="(min-width:980px) 33vw, 100vw" alt="Сайт грумінг-салону «Хвостик»" loading="lazy" width="760" height="560"></figure>
-        <div class="cap"><span class="cn">Грумінг · концепція «Картка улюбленця»</span><b>Хвостик</b><ul><li>Підбір догляду за вагою улюбленця за 30 секунд</li><li>Картка улюбленця, що заповнюється на очах</li><li>Полароїди клієнтів і м'які анімації</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
+        <div class="cap"><span class="cn">Грумінг · концепція «Картка улюбленця»</span><b>Хвостик</b><ul><li>Підбір догляду за&nbsp;вагою улюбленця за&nbsp;30 секунд</li><li>Картка улюбленця, що&nbsp;заповнюється на&nbsp;очах</li><li>Полароїди клієнтів і&nbsp;м'які анімації</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
       </a>
       <a class="site s-nails rv" href="demo/nails/">
         <figure><img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=760&q=70" srcset="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=480&q=70 480w,https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=760&q=70 760w" sizes="(min-width:980px) 33vw, 100vw" alt="Сайт нейл-студії «Мигдаль»" loading="lazy" width="760" height="560"></figure>
-        <div class="cap"><span class="cn">Манікюр · концепція «Палітра»</span><b>Мигдаль nail</b><ul><li>Приміряйте відтінок і форму нігтів до запису</li><li>Стерильність по кроках: сухожар, крафт-пакет</li><li>Запис до майстрині з її вільним часом</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
+        <div class="cap"><span class="cn">Манікюр · концепція «Палітра»</span><b>Мигдаль nail</b><ul><li>Приміряйте відтінок і&nbsp;форму нігтів до&nbsp;запису</li><li>Стерильність по&nbsp;кроках: сухожар, крафт-пакет</li><li>Запис до&nbsp;майстрині з&nbsp;її вільним часом</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
       </a>
       <a class="site s-mass rv" href="demo/massage/">
         <figure><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=760&q=70" srcset="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=480&q=70 480w,https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=760&q=70 760w" sizes="(min-width:980px) 33vw, 100vw" alt="Сайт масажного кабінету «Тиша»" loading="lazy" width="760" height="560"></figure>
-        <div class="cap"><span class="cn">Масаж · концепція «Дихання»</span><b>Тиша</b><ul><li>Коло дихання на першому екрані, повільний ритм</li><li>Карта напруги: покажіть, де болить, і отримайте масаж</li><li>Сертифікат як подарунок для тих, хто все встигає</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
+        <div class="cap"><span class="cn">Масаж · концепція «Дихання»</span><b>Тиша</b><ul><li>Коло дихання на&nbsp;першому екрані, повільний ритм</li><li>Карта напруги: покажіть, де болить, і&nbsp;отримайте масаж</li><li>Сертифікат як&nbsp;подарунок для&nbsp;тих, хто все встигає</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
       </a>
       <a class="site s-dent rv" href="demo/dental/">
         <figure><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=760&q=70" srcset="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=480&q=70 480w,https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=760&q=70 760w" sizes="(min-width:980px) 33vw, 100vw" alt="Сайт стоматології «Посмішка»" loading="lazy" width="760" height="560"></figure>
-        <div class="cap"><span class="cn">Стоматологія · концепція «Прозорий кошторис»</span><b>Посміш<i>ка</i></b><ul><li>Кошторис за скаргою: план, ціна, відчуття</li><li>Шкала відтінку: як зміняться зуби після відбілювання</li><li>Лікарі з найближчим вільним часом</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
+        <div class="cap"><span class="cn">Стоматологія · концепція «Прозорий кошторис»</span><b>Посміш<i>ка</i></b><ul><li>Кошторис за&nbsp;скаргою: план, ціна, відчуття</li><li>Шкала відтінку: як&nbsp;зміняться зуби після відбілювання</li><li>Лікарі з&nbsp;найближчим вільним часом</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
       </a>
       <a class="site s-lash rv" href="demo/lash/">
         <figure><img src="https://images.unsplash.com/photo-1747823489881-982182fc3ce9?auto=format&fit=crop&w=760&q=70" srcset="https://images.unsplash.com/photo-1747823489881-982182fc3ce9?auto=format&fit=crop&w=480&q=70 480w,https://images.unsplash.com/photo-1747823489881-982182fc3ce9?auto=format&fit=crop&w=760&q=70 760w" sizes="(min-width:980px) 38vw, 100vw" alt="Сайт студії вій і брів «Погляд»" loading="lazy" width="760" height="560"></figure>
-        <div class="cap"><span class="cn">Вії та брови · концепція «Примірка»</span><b>Погляд</b><ul><li>Приміряйте ефект вій до запису: натуральний, лисичка, лялька</li><li>Корекція сама нагадує про себе через 3 тижні</li><li>Ціна остаточна: зняття і догляд уже в ній</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
+        <div class="cap"><span class="cn">Вії та&nbsp;брови · концепція «Примірка»</span><b>Погляд</b><ul><li>Приміряйте ефект вій до&nbsp;запису: натуральний, лисичка, лялька</li><li>Корекція сама нагадує про себе через 3&nbsp;тижні</li><li>Ціна остаточна: зняття і&nbsp;догляд уже в&nbsp;ній</li></ul><span class="go">Відкрити сайт <span aria-hidden="true">→</span></span></div>
       </a>
     </div>
-    <p class="note rv">Фото, назви й адреси демо-бізнесів для прикладу. Ваш сайт збираємо з вашими фото і прайсом.</p>
+    <p class="note rv">Фото, назви й&nbsp;адреси демо-бізнесів для&nbsp;прикладу. Ваш сайт збираємо з&nbsp;вашими фото і&nbsp;прайсом.</p>
 
     <div class="cx" id="concepts">
       <div class="cx-h rv">
-        <span class="kicker">Чотири ідеї на нішу</span>
-        <h3 class="cx-t">Той самий бізнес, ціни й запис. Різні сайти.</h3>
-        <p class="sub">Оберіть нішу й ідею. У вікні живий сайт: натисніть «Записатися» і пройдіть запис як клієнт.</p>
+        <span class="kicker">Чотири ідеї на&nbsp;нішу</span>
+        <h3 class="cx-t">Той самий бізнес, ціни й&nbsp;запис. Різні сайти.</h3>
+        <p class="sub">Оберіть нішу й&nbsp;ідею. У&nbsp;вікні живий сайт: натисніть «Записатися» і&nbsp;пройдіть запис як&nbsp;клієнт.</p>
       </div>
       <div class="cx-ctl rv">
         <div class="chips" role="group" aria-label="Ніша" id="cx-n">
-          <button class="chip" type="button" data-n="barber" aria-pressed="true">Барбершоп</button><button class="chip" type="button" data-n="nails" aria-pressed="false">Манікюр</button><button class="chip" type="button" data-n="sto" aria-pressed="false">СТО</button><button class="chip" type="button" data-n="groom" aria-pressed="false">Грумінг</button><button class="chip" type="button" data-n="massage" aria-pressed="false">Масаж</button><button class="chip" type="button" data-n="dental" aria-pressed="false">Стоматологія</button><button class="chip" type="button" data-n="lash" aria-pressed="false">Вії та брови</button>
+          <button class="chip" type="button" data-n="barber" aria-pressed="true">Барбершоп</button><button class="chip" type="button" data-n="nails" aria-pressed="false">Манікюр</button><button class="chip" type="button" data-n="sto" aria-pressed="false">СТО</button><button class="chip" type="button" data-n="groom" aria-pressed="false">Грумінг</button><button class="chip" type="button" data-n="massage" aria-pressed="false">Масаж</button><button class="chip" type="button" data-n="dental" aria-pressed="false">Стоматологія</button><button class="chip" type="button" data-n="lash" aria-pressed="false">Вії та&nbsp;брови</button>
         </div>
         <div class="cx-tabs" role="group" aria-label="Ідея сайту" id="cx-a">
           <button type="button" data-a="own" aria-pressed="true"><span>01</span>Авторська</button><button type="button" data-a="gazeta" aria-pressed="false"><span>02</span>Газета</button><button type="button" data-a="catalog" aria-pressed="false"><span>03</span>Каталог</button><button type="button" data-a="afisha" aria-pressed="false"><span>04</span>Афіша</button>
@@ -616,7 +615,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
       </div>
       <div class="cx-view">
         <div class="cx-win"><span class="bbar" aria-hidden="true"><i></i><i></i><i></i><span id="cx-url">zapys-ua.github.io/demo/barber</span></span><div class="cx-port" id="cx-port"><iframe id="cx-f" title="Демо-сайт: барбершоп, авторська концепція" loading="lazy" tabindex="-1"></iframe></div></div>
-        <div class="cx-info" aria-live="polite"><p class="cx-k" id="cx-k">Барбершоп · Авторська</p><p class="cx-d" id="cx-d"></p><a class="btn btn-ink btn-sm" id="cx-open" href="demo/barber/">Відкрити на весь екран <span aria-hidden="true">→</span></a></div>
+        <div class="cx-info" aria-live="polite"><p class="cx-k" id="cx-k">Барбершоп · Авторська</p><p class="cx-d" id="cx-d"></p><a class="btn btn-ink btn-sm" id="cx-open" href="demo/barber/">Відкрити на&nbsp;весь екран <span aria-hidden="true">→</span></a></div>
       </div>
     </div>
   </div>
@@ -625,30 +624,29 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 <section id="calc">
   <div class="wrap calc">
     <div class="rv">
-      <span class="kicker">Калькулятор</span>
       <h2 class="h2">Скільки ви втрачаєте щомісяця</h2>
-      <p class="sub">Неявки і повідомлення, на які не встигли відповісти, помножені на середній чек. Підставте свої цифри.</p>
+      <p class="sub">Неявки і&nbsp;повідомлення, на&nbsp;які не&nbsp;встигли відповісти, помножені на&nbsp;середній чек. Підставте свої цифри.</p>
       <div class="field">
-        <label for="c-check">Середній чек <output id="o-check">450 грн</output></label>
+        <label for="c-check">Середній чек <output id="o-check">450&nbsp;грн</output></label>
         <input id="c-check" type="range" min="200" max="3000" step="50" value="450">
       </div>
       <div class="field">
-        <label for="c-noshow">Не прийшли без попередження <output id="o-noshow">2 на тиждень</output></label>
+        <label for="c-noshow">Не&nbsp;прийшли без&nbsp;попередження <output id="o-noshow">2 на&nbsp;тиждень</output></label>
         <input id="c-noshow" type="range" min="0" max="15" step="1" value="2">
       </div>
       <div class="field">
-        <label for="c-missed">Написали, але не записались <output id="o-missed">3 на тиждень</output></label>
+        <label for="c-missed">Написали, але не&nbsp;записались <output id="o-missed">3 на&nbsp;тиждень</output></label>
         <input id="c-missed" type="range" min="0" max="20" step="1" value="3">
-        <small>Ви відповіли зранку, а людина вже записалась деінде.</small>
+        <small>Ви відповіли зранку, а&nbsp;людина вже записалась деінде.</small>
       </div>
     </div>
     <div class="loss av-ticket rv" aria-live="polite">
-      <small>Втрати на місяць</small>
+      <small>Втрати на&nbsp;місяць</small>
       <div class="loss-n" id="c-out">9 675 <span>грн</span></div>
-      <small>за 4,3 тижня, якщо нічого не змінювати</small>
+      <small>за&nbsp;4,3 тижня, якщо нічого не&nbsp;змінювати</small>
       <hr class="cut">
-      <p id="c-note">Якщо запис і нагадування повернуть хоча б третину, це <b>3 225 грн</b> на місяць. Підписка «Старт» коштує <b>390 грн</b>.</p>
-      <a class="btn btn-acc" href="#zayavka" data-interest="Ще не знаю">Порахувати разом з нами <span class="arr" aria-hidden="true">→</span></a>
+      <p id="c-note">Якщо запис і&nbsp;нагадування повернуть хоча б третину, це <b>3 225&nbsp;грн</b> на&nbsp;місяць. Підписка «Старт» коштує <b>390&nbsp;грн</b>.</p>
+      <a class="btn btn-acc" href="#zayavka" data-interest="Ще не знаю">Порахувати разом з&nbsp;нами <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -656,63 +654,62 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 <section id="price" style="padding-top:0">
   <div class="wrap">
   <div class="rv">
-    <span class="kicker">Ціни</span>
     <h2 class="h2">Ціни відкриті</h2>
-    <p class="sub">Одна ціна за точку, а не за кожного майстра. Без відсотків із записів і прихованих платежів.</p>
+    <p class="sub">Одна ціна за&nbsp;точку, а&nbsp;не&nbsp;за&nbsp;кожного майстра. Без&nbsp;відсотків із&nbsp;записів і&nbsp;прихованих платежів.</p>
   </div>
 
   <div class="founder rv">
-    <div><b>Ціна засновника для перших 10 бізнесів:</b> запуск зі знижкою 50%, перший місяць підписки безкоштовно, ціна підписки для вас не зросте, поки ви з нами. Натомість просимо відгук і дозвіл показати ваш результат.</div>
-    <div class="seats" id="seats">Вільно 10 з 10</div>
+    <div><b>Ціна засновника для&nbsp;перших 10 бізнесів:</b> запуск зі&nbsp;знижкою 50%, перший місяць підписки безкоштовно, ціна підписки для&nbsp;вас не&nbsp;зросте, поки ви з&nbsp;нами. Натомість просимо відгук і&nbsp;дозвіл показати ваш результат.</div>
+    <div class="seats" id="seats">Вільно 10 з&nbsp;10</div>
   </div>
 
   <div class="plans">
     <article class="plan rv">
       <h3>Старт</h3>
-      <p class="who">Майстер, що працює сам</p>
-      <div class="price">950<small>грн за запуск</small></div>
-      <p class="was">для перших 10, далі <s>1 900 грн</s></p>
-      <p class="sub-p">+ 390 грн на місяць<span>перший місяць безкоштовно</span></p>
+      <p class="who">Майстер, що&nbsp;працює сам</p>
+      <div class="price">950<small>грн за&nbsp;запуск</small></div>
+      <p class="was">для&nbsp;перших 10, далі <s>1 900&nbsp;грн</s></p>
+      <p class="sub-p">+ 390&nbsp;грн на&nbsp;місяць<span>перший місяць безкоштовно</span></p>
       <ul class="ticks">
-        <li class="site-l"><b>Сторінка бізнесу</b> з записом: ваші логотип, кольори і прайс</li>
-        <li>Бот, застосунок у Telegram і сторінка запису</li>
-        <li>Нагадування і відгуки з переходом на Google Maps</li>
-        <li>Лист очікування на зайнятий час</li>
-        <li>Пульт власника і звіт щопонеділка</li>
+        <li class="site-l"><b>Сторінка бізнесу</b> з&nbsp;записом: ваші логотип, кольори і&nbsp;прайс</li>
+        <li>Бот, застосунок у&nbsp;Telegram і&nbsp;сторінка запису</li>
+        <li>Нагадування і&nbsp;відгуки з&nbsp;переходом на&nbsp;Google Maps</li>
+        <li>Лист очікування на&nbsp;зайнятий час</li>
+        <li>Пульт власника і&nbsp;звіт щопонеділка</li>
       </ul>
       <a class="btn btn-line" href="#zayavka" data-interest="Пакет Старт">Обрати Старт</a>
     </article>
     <article class="plan main av-ticket rv">
       <span class="pin">Найчастіше обирають студії</span>
       <h3>Бізнес</h3>
-      <p class="who">Студія або СТО до 6 майстрів</p>
-      <div class="price">2 950<small>грн за запуск</small></div>
-      <p class="was">для перших 10, далі <s>5 900 грн</s></p>
-      <p class="sub-p">+ 790 грн на місяць<span>перший місяць безкоштовно</span></p>
+      <p class="who">Студія або СТО до&nbsp;6 майстрів</p>
+      <div class="price">2 950<small>грн за&nbsp;запуск</small></div>
+      <p class="was">для&nbsp;перших 10, далі <s>5 900&nbsp;грн</s></p>
+      <p class="sub-p">+ 790&nbsp;грн на&nbsp;місяць<span>перший місяць безкоштовно</span></p>
       <hr class="cut">
       <ul class="ticks">
-        <li class="site-l"><b>Сайт-візитка</b> в одній з <a href="#concepts">28 концепцій</a>, з вашими фото і вашим доменом</li>
-        <li>Усе зі «Старту»</li>
-        <li>Кілька майстрів, у кожного свій розклад</li>
+        <li class="site-l"><b>Сайт-візитка</b> в&nbsp;одній з <a href="#concepts">28 концепцій</a>, з&nbsp;вашими фото і&nbsp;вашим доменом</li>
+        <li>Усе зі&nbsp;«Старту»</li>
+        <li>Кілька майстрів, у&nbsp;кожного свій розклад</li>
         <li>Передоплата одразу після запису</li>
         <li>Подарункові сертифікати онлайн</li>
         <li>Повторні візити: бот кличе сам</li>
-        <li>Google Maps під ключ у подарунок</li>
+        <li>Google Maps під&nbsp;ключ у&nbsp;подарунок</li>
       </ul>
       <a class="btn btn-acc" href="#zayavka" data-interest="Пакет Бізнес">Обрати Бізнес</a>
     </article>
     <article class="plan rv">
       <h3>Преміум</h3>
-      <p class="who">Салон з адміністратором або кілька точок</p>
-      <div class="price">6 450<small>грн за запуск</small></div>
-      <p class="was">для перших 10, далі <s>12 900 грн</s></p>
-      <p class="sub-p">+ 1 490 грн на місяць<span>перший місяць безкоштовно</span></p>
+      <p class="who">Салон з&nbsp;адміністратором або кілька точок</p>
+      <div class="price">6 450<small>грн за&nbsp;запуск</small></div>
+      <p class="was">для&nbsp;перших 10, далі <s>12 900&nbsp;грн</s></p>
+      <p class="sub-p">+ 1 490&nbsp;грн на&nbsp;місяць<span>перший місяць безкоштовно</span></p>
       <ul class="ticks">
-        <li class="site-l"><b>Брендовий сайт</b> з власною концепцією під вас: товари до візиту й оплата онлайн</li>
-        <li>Усе з «Бізнесу»</li>
+        <li class="site-l"><b>Брендовий сайт</b> з&nbsp;власною концепцією під&nbsp;вас: товари до&nbsp;візиту й&nbsp;оплата онлайн</li>
+        <li>Усе з&nbsp;«Бізнесу»</li>
         <li>Повернення старої бази клієнтів</li>
-        <li>Щомісяця одне покращення від нас</li>
-        <li>Зміни в той самий день</li>
+        <li>Щомісяця одне покращення від&nbsp;нас</li>
+        <li>Зміни в&nbsp;той самий день</li>
         <li class="pilot">AI-менеджер, коли завершиться пілот</li>
       </ul>
       <a class="btn btn-line" href="#zayavka" data-interest="Пакет Преміум">Обрати Преміум</a>
@@ -721,29 +718,29 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 
   <div class="alt rv">
     <b>Вже є сайт або тільки Instagram?</b>
-    <p>Сайт від нас не обов'язковий. Кнопку запису вбудуємо у ваш сайт, шапку Instagram, Google Maps і Viber. Розклад, нагадування і пульт працюють так само.</p>
+    <p>Сайт від&nbsp;нас не&nbsp;обов'язковий. Кнопку запису вбудуємо у&nbsp;ваш сайт, шапку Instagram, Google Maps і&nbsp;Viber. Розклад, нагадування і&nbsp;пульт працюють так само.</p>
   </div>
 
   <div class="terms rv">
-    <p><b>Гарантія.</b> Не підійде протягом 30 днів після запуску, повернемо гроші за запуск.</p>
-    <p><b>Переїзд безкоштовно</b> з Altegio, DIKIDI, Booksy, Excel чи блокнота.</p>
-    <p><b>Оплата за рік.</b> 12 місяців коштують як 10. Відмовитися від підписки можна будь-коли, базу клієнтів віддамо таблицею. Усі умови в <a href="oferta/">публічній оферті</a>.</p>
+    <p><b>Гарантія.</b> Не&nbsp;підійде протягом 30&nbsp;днів після запуску, повернемо гроші за&nbsp;запуск.</p>
+    <p><b>Переїзд безкоштовно</b> з&nbsp;Altegio, DIKIDI, Booksy, Excel чи блокнота.</p>
+    <p><b>Оплата за&nbsp;рік.</b> 12 місяців коштують як&nbsp;10. Відмовитися від&nbsp;підписки можна будь-коли, базу клієнтів віддамо таблицею. Усі умови в <a href="oferta/">публічній оферті</a>.</p>
   </div>
 
-  <h3 class="h2 rv" style="margin-top:var(--s-8);font-size:clamp(24px,4.4vw,40px)">Не готові до системи? Почніть з однієї задачі</h3>
-  <p class="sub" style="margin-bottom:0">Кожну послугу потім можна підключити до пакета, і перший місяць підписки буде безкоштовним.</p>
+  <h3 class="h2 rv" style="margin-top:var(--s-8);font-size:clamp(24px,4.4vw,40px)">Не&nbsp;готові до&nbsp;системи? Почніть з&nbsp;однієї задачі</h3>
+  <p class="sub" style="margin-bottom:0">Кожну послугу потім можна підключити до&nbsp;пакета, і&nbsp;перший місяць підписки буде безкоштовним.</p>
   <ul class="svcs" id="svcs">
-    <li data-svc="maps"><h3>Google Maps під ключ</h3><div class="cost">990 грн</div><p>Оформимо картку: фото, послуги, години роботи, кнопка запису. Покажемо, як було і як стало.</p><a class="btn btn-line btn-sm" href="#zayavka" data-interest="Google Maps">Замовити</a></li>
-    <li data-svc="certs"><h3>Сертифікати до свят</h3><div class="cost">1 490 грн<small>запуск до 20 грудня</small></div><p>Сторінка продажу сертифікатів у вашому стилі, оплата на вашу картку monobank, гасіння одним натиском.</p><a class="btn btn-line btn-sm" href="#zayavka" data-interest="Сертифікати">Замовити</a></li>
-    <li data-svc="base"><h3>Повернення старої бази</h3><div class="cost">1 990 грн<small>або 150 грн за клієнта, що повернувся</small></div><p>Беремо базу з Excel, DIKIDI чи блокнота і готуємо персональні запрошення тим, хто давно не приходив.</p><a class="btn btn-line btn-sm" href="#zayavka" data-interest="Повернення бази">Замовити</a></li>
-    <li data-svc="ai"><h3>AI-менеджер у Telegram</h3><div class="cost">1 990 грн<small>+ 790 грн на місяць</small></div><p>Пілот на трьох бізнесах з грудня. Відповідає тільки за вашим прайсом і графіком, решту передає вам.</p><a class="btn btn-line btn-sm" href="#zayavka" data-interest="AI-менеджер">У чергу на пілот</a></li>
+    <li data-svc="maps"><h3>Google Maps під&nbsp;ключ</h3><div class="cost">990&nbsp;грн</div><p>Оформимо картку: фото, послуги, години роботи, кнопка запису. Покажемо, як&nbsp;було і&nbsp;як&nbsp;стало.</p><a class="btn btn-line btn-sm" href="#zayavka" data-interest="Google Maps">Замовити</a></li>
+    <li data-svc="certs"><h3>Сертифікати до&nbsp;свят</h3><div class="cost">1 490&nbsp;грн<small>запуск до&nbsp;20 грудня</small></div><p>Сторінка продажу сертифікатів у&nbsp;вашому стилі, оплата на&nbsp;вашу картку monobank, гасіння одним натиском.</p><a class="btn btn-line btn-sm" href="#zayavka" data-interest="Сертифікати">Замовити</a></li>
+    <li data-svc="base"><h3>Повернення старої бази</h3><div class="cost">1 990&nbsp;грн<small>або 150&nbsp;грн за&nbsp;клієнта, що&nbsp;повернувся</small></div><p>Беремо базу з&nbsp;Excel, DIKIDI чи блокнота і&nbsp;готуємо персональні запрошення тим, хто давно не&nbsp;приходив.</p><a class="btn btn-line btn-sm" href="#zayavka" data-interest="Повернення бази">Замовити</a></li>
+    <li data-svc="ai"><h3>AI-менеджер у&nbsp;Telegram</h3><div class="cost">1 990&nbsp;грн<small>+ 790&nbsp;грн на&nbsp;місяць</small></div><p>Пілот на&nbsp;трьох бізнесах з&nbsp;грудня. Відповідає тільки за&nbsp;вашим прайсом і&nbsp;графіком, решту передає вам.</p><a class="btn btn-line btn-sm" href="#zayavka" data-interest="AI-менеджер">У&nbsp;чергу на&nbsp;пілот</a></li>
   </ul>
 
   <div class="own rv">
     <h3>Своя задача</h3>
-    <p>Потрібно те, чого немає в списку: розклад кабінетів, черга на переобування, запис на корти? Опишіть, оцінимо за 24 години і назвемо фіксовану ціну.</p>
+    <p>Потрібно те, чого немає в&nbsp;списку: розклад кабінетів, черга на&nbsp;переобування, запис на&nbsp;корти? Опишіть, оцінимо за&nbsp;24&nbsp;години і&nbsp;назвемо фіксовану ціну.</p>
     <div class="cta">
-      <a class="btn btn-acc" href="https://t.me/avenue_studio_ua" target="_blank" rel="noopener">Описати в Telegram</a>
+      <a class="btn btn-acc" href="https://t.me/avenue_studio_ua" target="_blank" rel="noopener">Описати в&nbsp;Telegram</a>
       <a class="btn btn-line" href="#zayavka" data-interest="Своя задача">Залишити контакт</a>
     </div>
   </div>
@@ -753,15 +750,14 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 <section id="partners">
   <div class="wrap pp rv">
     <div>
-      <span class="kicker">Партнерська програма</span>
-      <h2 class="h2">Знаєте майстрів чи салони? Отримуйте з кожного</h2>
-      <p class="sub">Порекомендуйте Avenue бізнесу, який вам довіряє. Ми проведемо розмову, налаштуємо і підтримуємо, а ви отримуєте відсоток весь перший рік.</p>
-      <ul class="pp-f"><li><b>30%</b> від запуску</li><li><b>20%</b> від підписки щомісяця</li><li><b>1 хв</b> на посилання, без договору</li></ul>
+      <h2 class="h2">Знаєте майстрів чи салони? Отримуйте з&nbsp;кожного</h2>
+      <p class="sub">Порекомендуйте Avenue бізнесу, який вам довіряє. Ми проведемо розмову, налаштуємо і&nbsp;підтримуємо, а&nbsp;ви отримуєте відсоток весь перший рік.</p>
+      <ul class="pp-f"><li><b>30%</b> від&nbsp;запуску</li><li><b>20%</b> від&nbsp;підписки щомісяця</li><li><b>1&nbsp;хв</b> на&nbsp;посилання, без&nbsp;договору</li></ul>
       <div class="cta"><a class="btn btn-acc" href="partners/">Отримати партнерське посилання</a><a class="btn btn-line" href="partners/#earn">Скільки можна заробити</a></div>
     </div>
     <div class="pp-calc rv" aria-live="polite">
       <div class="field">
-        <label for="pp-n">Скільки бізнесів порекомендуєте за рік <output id="pp-o">5</output></label>
+        <label for="pp-n">Скільки бізнесів порекомендуєте за&nbsp;рік <output id="pp-o">5</output></label>
         <input id="pp-n" type="range" min="1" max="30" step="1" value="5">
       </div>
       <div class="pp-packs" role="group" aria-label="Пакет, який обирають клієнти">
@@ -769,10 +765,10 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
         <button type="button" class="chip" data-pk="Бізнес" data-launch="2950" data-month="790" aria-pressed="true">Бізнес</button>
         <button type="button" class="chip" data-pk="Преміум" data-launch="6450" data-month="1490" aria-pressed="false">Преміум</button>
       </div>
-      <small>Ваш дохід за рік</small>
+      <small>Ваш дохід за&nbsp;рік</small>
       <div class="loss-n" id="pp-year">13 115 <span>грн</span></div>
-      <p id="pp-split">4 425 грн одразу після оплат і 790 грн щомісяця, поки клієнти з нами перший рік.</p>
-      <small>Перший місяць підписки клієнт не платить, тому рахуємо 11 місяців. Ціни засновника.</small>
+      <p id="pp-split">4 425&nbsp;грн одразу після оплат і&nbsp;790&nbsp;грн щомісяця, поки клієнти з&nbsp;нами перший рік.</p>
+      <small>Перший місяць підписки клієнт не&nbsp;платить, тому рахуємо 11 місяців. Ціни засновника.</small>
     </div>
   </div>
 </section>
@@ -780,14 +776,13 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 <section id="lab" class="dark">
   <div class="wrap">
     <div class="rv">
-      <span class="kicker">Лабораторія Avenue</span>
-      <h2 class="h2">Що ми будуємо далі</h2>
-      <p class="sub">Беремо болі, про які говорять власники барбершопів, салонів, СТО і грумінгу. Що набере п'ять голосів за місяць, запускаємо першим і пишемо тим, хто голосував.</p>
+      <h2 class="h2">Що&nbsp;ми будуємо далі</h2>
+      <p class="sub">Беремо болі, про які говорять власники барбершопів, салонів, СТО і&nbsp;грумінгу. Що&nbsp;набере п'ять голосів за&nbsp;місяць, запускаємо першим і&nbsp;пишемо тим, хто голосував.</p>
     </div>
     <div class="labf" role="group" aria-label="Сфера" id="labf">
       <button type="button" class="chip" data-f="all" aria-pressed="true">Усі</button>
-      <button type="button" class="chip" data-f="beauty" aria-pressed="false">Салони і барбершопи</button>
-      <button type="button" class="chip" data-f="auto" aria-pressed="false">СТО і шиномонтаж</button>
+      <button type="button" class="chip" data-f="beauty" aria-pressed="false">Салони і&nbsp;барбершопи</button>
+      <button type="button" class="chip" data-f="auto" aria-pressed="false">СТО і&nbsp;шиномонтаж</button>
       <button type="button" class="chip" data-f="pets" aria-pressed="false">Грумінг</button>
     </div>
     <div class="next" id="labgrid"></div>
@@ -797,44 +792,42 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 <section>
   <div class="wrap">
     <div class="rv">
-      <span class="kicker">Запуск</span>
-      <h2 class="h2">Від вас 15 хвилин. Решту робимо ми</h2>
+      <h2 class="h2">Від&nbsp;вас 15&nbsp;хвилин. Решту робимо ми</h2>
     </div>
     <ol class="steps" id="steps">
-      <li><small>День 1</small><h3>Ви надсилаєте прайс</h3><p>Послуги, ціни, графік і майстри. Можна просто фото.</p></li>
-      <li><small>День 1–2</small><h3>Ми налаштовуємо</h3><p>Бот, сторінку запису і Пульт з вашою назвою, логотипом і кольорами.</p></li>
-      <li><small>Далі</small><h3>Ви ставите посилання</h3><p>У шапку Instagram, на Google Maps і QR-код на рецепції. Записи йдуть самі.</p></li>
+      <li><small>День 1</small><h3>Ви надсилаєте прайс</h3><p>Послуги, ціни, графік і&nbsp;майстри. Можна просто фото.</p></li>
+      <li><small>День 1–2</small><h3>Ми налаштовуємо</h3><p>Бот, сторінку запису і&nbsp;Пульт з&nbsp;вашою назвою, логотипом і&nbsp;кольорами.</p></li>
+      <li><small>Далі</small><h3>Ви ставите посилання</h3><p>У&nbsp;шапку Instagram, на&nbsp;Google Maps і&nbsp;QR-код на&nbsp;рецепції. Записи йдуть самі.</p></li>
     </ol>
   </div>
 </section>
 
 <section id="faq" class="faq" style="padding-top:0">
   <div class="wrap">
-    <h2 class="h2 rv">Часті питання</h2>
-    <details><summary>Клієнтам потрібно щось встановлювати?</summary><p>Ні. Бот працює у звичайному Telegram. Хто ним не користується, записується через сторінку за посиланням у будь-якому браузері.</p></details>
-    <details><summary>А якщо вимкнуть світло?</summary><p>Бот працює на сервері, а не на вашому телефоні. Клієнти записуються і отримують нагадування, навіть коли у вас немає світла чи зв'язку.</p></details>
-    <details><summary>Клієнт записався по телефону чи в директ. Що робити?</summary><p>Додайте його в Пульті кнопкою «Запис вручну», це кілька секунд. Розклад лишається в одному місці, і бот не запише іншого на цей час.</p></details>
-    <details><summary>Чим це краще за DIKIDI чи Altegio?</summary><p>Це програми, які ви налаштовуєте і ведете самі. Ми сервіс: налаштовуємо, підтримуємо, а ціна одна за точку, скільки б майстрів у вас не було. Клієнтам не треба реєструватися в окремому застосунку. Переїзд з цих сервісів безкоштовний.</p></details>
-    <details><summary>Що буде після безкоштовного місяця?</summary><p>Підписка за ціною вашого пакета. Не хочете продовжувати, напишіть нам: вимкнемо бота і віддамо всі записи й контакти таблицею.</p></details>
-    <details><summary>Чия база клієнтів?</summary><p>Ваша. На запит вивантажимо її в будь-який момент.</p></details>
-    <details><summary>Можна змінити ціни чи графік?</summary><p>Так. Напишіть нам, оновимо протягом доби, а в «Преміумі» того ж дня.</p></details>
+    <h2 class="h2 rv">Питання і&nbsp;відповіді</h2>
+    <details><summary>Клієнтам потрібно щось встановлювати?</summary><p>Ні. Бот працює у&nbsp;звичайному Telegram. Хто ним не&nbsp;користується, записується через сторінку за&nbsp;посиланням у&nbsp;будь-якому браузері.</p></details>
+    <details><summary>А&nbsp;якщо вимкнуть світло?</summary><p>Бот працює на&nbsp;сервері, а&nbsp;не&nbsp;на&nbsp;вашому телефоні. Клієнти записуються і&nbsp;отримують нагадування, навіть коли у&nbsp;вас немає світла чи зв'язку.</p></details>
+    <details><summary>Клієнт записався по&nbsp;телефону чи в&nbsp;директ. Що&nbsp;робити?</summary><p>Додайте його в&nbsp;Пульті кнопкою «Запис вручну», це&nbsp;кілька секунд. Розклад лишається в&nbsp;одному місці, і&nbsp;бот не&nbsp;запише іншого на&nbsp;цей час.</p></details>
+    <details><summary>Чим це&nbsp;краще за&nbsp;DIKIDI чи Altegio?</summary><p>Це&nbsp;програми, які ви налаштовуєте і&nbsp;ведете самі. Ми сервіс: налаштовуємо, підтримуємо, а&nbsp;ціна одна за&nbsp;точку, скільки б майстрів у&nbsp;вас не&nbsp;було. Клієнтам не&nbsp;треба реєструватися в&nbsp;окремому застосунку. Переїзд з&nbsp;цих сервісів безкоштовний.</p></details>
+    <details><summary>Що&nbsp;буде після безкоштовного місяця?</summary><p>Підписка за&nbsp;ціною вашого пакета. Не&nbsp;хочете продовжувати, напишіть нам: вимкнемо бота і&nbsp;віддамо всі записи й&nbsp;контакти таблицею.</p></details>
+    <details><summary>Чия база клієнтів?</summary><p>Ваша. На&nbsp;запит вивантажимо її в&nbsp;будь-який момент.</p></details>
+    <details><summary>Можна змінити ціни чи графік?</summary><p>Так. Напишіть нам, оновимо протягом доби, а&nbsp;в&nbsp;«Преміумі» того ж дня.</p></details>
   </div>
 </section>
 
 <section id="zayavka" class="dark lead-sec">
   <div class="wrap">
     <div class="rv">
-      <span class="kicker">Заявка</span>
-      <h2 class="h2">Покажемо, як це виглядатиме у вас</h2>
-      <p class="sub">Залиште контакт. Протягом дня напишемо в Telegram або зателефонуємо і зберемо демо з вашою назвою і прайсом.</p>
+      <h2 class="h2">Покажемо, як&nbsp;це&nbsp;виглядатиме у&nbsp;вас</h2>
+      <p class="sub">Залиште контакт. Протягом дня напишемо в&nbsp;Telegram або зателефонуємо і&nbsp;зберемо демо з&nbsp;вашою назвою і&nbsp;прайсом.</p>
       <a class="btn btn-line" href="https://t.me/avenue_studio_ua" target="_blank" rel="noopener">Або напишіть @avenue_studio_ua</a>
     </div>
     <form id="lead" class="form rv" novalidate>
       <label>Телефон або Telegram *<input name="contact" required maxlength="80" autocomplete="tel" placeholder="+380… або @нік"></label>
       <label>Назва бізнесу<input name="business" maxlength="120" autocomplete="organization" placeholder="Барбершоп «Борода і Ко»"></label>
-      <label>Що цікавить
+      <label>Що&nbsp;цікавить
         <select name="interest" id="f-interest">
-          <option>Ще не знаю</option><option>Пакет Старт</option><option>Пакет Бізнес</option><option>Пакет Преміум</option>
+          <option>Ще не&nbsp;знаю</option><option>Пакет Старт</option><option>Пакет Бізнес</option><option>Пакет Преміум</option>
           <option>Google Maps</option><option>Сертифікати</option><option>Повернення бази</option><option>AI-менеджер</option><option>Своя задача</option>
         </select>
       </label>
@@ -850,7 +843,7 @@ footer{padding:var(--s-7) 0 var(--s-5);color:var(--mute);font-size:var(--t-sm);o
 <footer>
   <div class="wrap">
     <div class="foot">
-      <p>Avenue Digital, Дніпро. Записи, сертифікати і повернення клієнтів для малого бізнесу.</p>
+      <p>Avenue Digital, Дніпро. Записи, сертифікати і&nbsp;повернення клієнтів для&nbsp;малого бізнесу.</p>
       <nav aria-label="Посилання"><a href="https://t.me/avenue_studio_ua" target="_blank" rel="noopener">Telegram @avenue_studio_ua</a><a href="partners/">Партнерам</a><a href="https://t.me/zapysua_demo_bot" target="_blank" rel="noopener">Демо-бот</a><a href="oferta/">Публічна оферта</a></nav>
     </div>
     <a class="giant" href="#top" aria-label="Avenue, нагору" translate="no">avenue<b>.</b></a>
