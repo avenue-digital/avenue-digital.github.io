@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Концепції демо-сайтів · Avenue</title>
+<link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+/* Спільна база всіх архетипів. Кольори й шрифти кожен архетип задає у своєму .css через змінні. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg,#fff);color:var(--ink,#111);font:400 16px/1.5 var(--ft,system-ui,sans-serif);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc,#B8431A);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.live{transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+/* Вітрина концепцій без параметрів */
+.pick{max-width:1120px;margin:0 auto;padding:40px 16px 80px;font-family:"Golos Text",system-ui,sans-serif;background:#F5F0E6;color:#17140F}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:24px">Демо-сайт працює з JavaScript. <a href="../../book/">Сторінка запису</a></p></noscript>
+<script src="niches.js"></script>
+<script src="../demo.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>

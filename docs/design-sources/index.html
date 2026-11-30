@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Джерела дизайну · Avenue</title>
+<link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@700&display=swap">
+<style>
+:root{--bg:#F5F0E6;--card:#FFFDF8;--ink:#17140F;--mute:#6B6358;--acc:#B8431A;--line:rgba(23,20,15,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;padding:32px 16px 80px}
+main{max-width:1180px;margin:0 auto}
+h1{font:700 clamp(28px,5vw,48px)/1.05 Unbounded,sans-serif;letter-spacing:-.02em;margin-bottom:10px}
+h2{font:700 clamp(20px,3vw,28px)/1.15 Unbounded,sans-serif;margin:48px 0 6px}
+p.s{color:var(--mute);max-width:62ch;margin-bottom:16px}
+a{color:var(--acc)}
+.pair{display:grid;gap:12px;margin:16px 0 8px}
+figure{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure img{width:100%;height:420px;object-fit:cover;object-position:top;display:block}
+figcaption{padding:10px 14px;font-size:14px;color:var(--mute)}
+figcaption b{color:var(--ink)}
+ul.took{margin:8px 0 0 18px;font-size:15px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.grid a{display:block;text-decoration:none;color:var(--ink);font-size:13px}
+.grid img{width:100%;height:300px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);margin-bottom:6px;background:#fff}
+table{border-collapse:collapse;margin-top:12px;font-size:15px}
+td,th{text-align:left;padding:8px 16px 8px 0;border-bottom:1px solid var(--line)}
+@media (min-width:860px){.pair{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Що взято з бібліотек</h1>
+<p class="s">Редизайн 29.11.2026. Кожна пара: конкретна сторінка референсу ліворуч, наш результат праворуч. Повний звіт: <a href="2026-11-29-concepts.md">2026-11-29-concepts.md</a>. Живі сторінки: <a href="../../demo/c/">усі концепції</a>.</p>
+
+<h2>Газета ← Miranda</h2>
+<p class="s"><a href="https://styles.refero.design/style/3f6e3076-e77f-487e-b212-3b5946a34e87">Refero Styles · Miranda</a></p>
+<div class="pair"><figure><img src="img/ref/refero-miranda.jpg" alt="Miranda, референс"><figcaption><b>Референс.</b> Пергамент, банер на всю ширину, гігантський заголовок.</figcaption></figure><figure><img src="img/concepts/barber-gazeta-1440.jpg" alt="Газета, наш результат"><figcaption><b>Наше.</b> Номер випуску сьогодні, живий вільний час як головна новина, прайс-оголошення, купон.</figcaption></figure></div>
+
+<h2>Каталог ← teenage engineering</h2>
+<p class="s"><a href="https://styles.refero.design/style/aecf9dda-5cba-4dc7-9e73-59b65d895cdf">Refero Styles · teenage engineering</a></p>
+<div class="pair"><figure><img src="img/ref/refero-teenage-engineering.jpg" alt="teenage engineering, референс"><figcaption><b>Референс.</b> Лінії замість карток, радіус 0, тонкий шрифт, колір лише як стан.</figcaption></figure><figure><img src="img/concepts/barber-catalog-1440.jpg" alt="Каталог, наш результат"><figcaption><b>Наше.</b> Позиції з лінійкою тривалості, конфігуратор візиту зі специфікацією і живим часом.</figcaption></figure></div>
+
+<h2>Афіша ← Agence Foudre</h2>
+<p class="s"><a href="https://styles.refero.design/style/c1534c74-f7b8-44de-a913-586d0f78fb08">Refero Styles · Agence Foudre</a></p>
+<div class="pair"><figure><img src="img/ref/refero-agence-foudre.jpg" alt="Agence Foudre, референс"><figcaption><b>Референс.</b> Гучний колір і його шепіт, важкий дисплей, блок на весь екран.</figcaption></figure><figure><img src="img/concepts/barber-afisha-390.jpg" alt="Афіша, наш результат"><figcaption><b>Наше.</b> Програма послуг з ціною першою, відривний квиток з вільним часом, контраст від 4,5:1.</figcaption></figure></div>
+
+<h2>Усі 21 концепція рушія</h2>
+<p class="s">Плюс 7 авторських демо, разом 28 сайтів. Знімки 390 px, натисніть, щоб відкрити живу сторінку.</p>
+<div class="grid" id="grid"></div>
+
+<h2>Бібліотека → скільки блоків</h2>
+<table><tr><th>Бібліотека</th><th>Блоків</th></tr><tr><td>Refero Styles</td><td>4</td></tr><tr><td>Unsplash (фото)</td><td>21 сторінка</td></tr><tr><td>Своє, без джерела</td><td>3</td></tr></table>
+</main>
+<script>
+var N = { barber: "Борода і Ко", sto: "Шина Плюс", groom: "Хвостик", nails: "Мигдаль", massage: "Тиша", dental: "Посмішка", lash: "Погляд" }, A = { gazeta: "Газета", catalog: "Каталог", afisha: "Афіша" }, h = "";
+for (var n in N) for (var a in A) h += '<a href="../../demo/c/?n=' + n + '&a=' + a + '"><img loading="lazy" src="img/concepts/' + n + '-' + a + '-390.jpg" alt="' + N[n] + ', ' + A[a] + '">' + N[n] + ' · ' + A[a] + '</a>';
+document.getElementById("grid").innerHTML = h;
+</script>
+</body>
+</html>
