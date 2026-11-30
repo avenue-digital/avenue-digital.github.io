@@ -43,7 +43,7 @@ description: "Инженерная работа в проектах Zapys и Ave
 Вход из Telegram — внешние данные: разбор и проверка на границе, **principle-boundary-discipline**.
 Справочник Bot API: **telegram-bot-builder**.
 
-**Правка сайта.** Что изменится для посетителя → референсы из `docs/design-references.md` под
+**Правка сайта.** Что изменится для посетителя → контракт и структура по **service-site-director** → референсы из `docs/design-references.md` под
 задачу → правка → открыть страницу и посмотреть глазами → PR. Сайт продаёт продукт, поэтому решения по тексту и верстке — **principle-experience-first**,
 а чистка формулировок — скилл **unslop**. Конверсия: **page-cro**, формы: **form-cro**, вёрстка:
 **web-interface-check**, скриншоты 390 и 1440 px: **webapp-testing**.

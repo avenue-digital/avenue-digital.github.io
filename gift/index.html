@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Подарунковий сертифікат</title>
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Подарунковий сертифікат онлайн: оплата карткою, сертифікат приходить у Telegram.">
+<meta property="og:title" content="Подарунковий сертифікат">
+<meta property="og:description" content="Подарунковий сертифікат онлайн: оплата карткою, сертифікат приходить у Telegram.">
+<meta property="og:image" content="https://zapys-ua.github.io/og.png">
+<meta property="og:url" content="https://zapys-ua.github.io/gift/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
@@ -66,6 +74,7 @@ footer a{color:inherit}
 @media (prefers-reduced-motion:reduce){.gift .v.pop,.gift.reveal{animation:none}}
 @media print{body{background:#fff}.wrap>*:not(.gift){display:none}.gift:before,.gift:after{display:none}}
 </style>
+<script src="../assets/analytics.js" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"><p class="load">Завантаження…</p></div>
@@ -163,7 +172,7 @@ function render() {
       '<button class="main" data-a="buy"' + (S.busy || !S.amount ? ' disabled' : '') + '>' + (S.busy ? 'Створюємо…' : S.amount ? 'Створити сертифікат на ' + money(S.amount) : 'Оберіть суму') + '</button>' +
       (S.err ? '<p class="err">' + esc(S.err) + '</p>' : '') + '</div>';
   }
-  h += '<footer>Працює на <a target="_blank" rel="noopener" href="' + SITE + (S.p ? '?p=' + encodeURIComponent(S.p) : '') + '">Avenue</a>: сервіс для вашого бізнесу</footer>';
+  h += '<footer>Працює на <a target="_blank" rel="noopener" href="' + SITE + (S.p ? '?p=' + encodeURIComponent(S.p) : '') + '">Avenue</a>: сервіс для вашого бізнесу · <a href="../privacy/">Конфіденційність</a></footer>';
   app.innerHTML = h;
 }
 
