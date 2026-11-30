@@ -3,11 +3,31 @@
 // Читает docs/ROADMAP.md, ничего не меняет. Запуск: node scripts/roadmap.mjs [--next N]
 
 import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const text = readFileSync(join(root, "docs", "ROADMAP.md"), "utf8");
+
+// Готовая работа часто днями лежит в неслитых PR. Без этого каждая сессия видит её открытой.
+// Задача, отмеченная [x] в ROADMAP.md любой свежей ветки origin, считается «ждёт слияния».
+const inBranch = new Map(); // id задачи -> ветка
+const branchText = new Map(); // id открытой задачи -> её строка в самой свежей ветке (там пометки «осталось: ...»)
+try {
+  const git = (...args) =>
+    execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 20000 });
+  try { git("fetch", "--quiet", "--prune", "origin"); } catch {} // офлайн: берём то, что уже скачано
+  const since = Date.now() / 1000 - 21 * 86400;
+  for (const line of git("for-each-ref", "--sort=-committerdate", "--format=%(refname:short) %(committerdate:unix)", "refs/remotes/origin").split("\n")) {
+    const [ref, ts] = line.split(" ");
+    if (!ref || ref === "origin/main" || ref.endsWith("/HEAD") || Number(ts) < since) continue;
+    let md;
+    try { md = git("show", `${ref}:docs/ROADMAP.md`); } catch { continue; }
+    for (const m of md.matchAll(/^- \[x\] \*\*(\d+\.\d+)\*\*/gim)) if (!inBranch.has(m[1])) inBranch.set(m[1], ref.slice(7));
+    for (const m of md.matchAll(/^- \[ \] \*\*(\d+\.\d+)\*\* (.+)$/gm)) if (!branchText.has(m[1])) branchText.set(m[1], m[2].split(". Готово, когда")[0]);
+  }
+} catch {} // нет git: показываем только main
 
 const nextArg = process.argv.indexOf("--next");
 const nextCount = nextArg > -1 ? Number(process.argv[nextArg + 1]) || 3 : 3;
@@ -53,10 +73,16 @@ for (const s of stages) {
   console.log(`${mark} Этап ${s.n} ${bar(done, s.tasks.length)} ${done}/${s.tasks.length}  ${s.title}`);
 }
 
-const next = current.tasks.filter((t) => !t.done).slice(0, nextCount);
+const pending = allTasks.filter((t) => !t.done && inBranch.has(t.id));
+if (pending.length) {
+  console.log("\nСделано в ветке, ждёт слияния в main (не брать заново):");
+  for (const t of pending) console.log(`  ${t.id}  ${inBranch.get(t.id)}`);
+}
+
+const next = current.tasks.filter((t) => !t.done && !inBranch.has(t.id)).slice(0, nextCount);
 if (next.length) {
   console.log("\nДальше:");
-  for (const t of next) console.log(`  ${t.id}  ${t.text}`);
+  for (const t of next) console.log(`  ${t.id}  ${branchText.get(t.id) ?? t.text}`);
 }
 
 // Бэклог: строки «- [ ] **Б7** Текст. Источник: ... ICE 8/6/7», лучшие по произведению I×C×E.
