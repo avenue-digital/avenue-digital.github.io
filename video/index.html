@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=720">
+<title>Відео-демо</title>
+<!-- Сцена для ролика 9:16 на ліда: node scripts/lead-video.mjs --v barber --name "Razor" --city Дніпро.
+     Хронологія 25 с: назва → сайт → запис у 3 тапи → нагадування → фінал. Таймери йдуть у віртуальному часі запису. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Golos+Text:wght@500;600&display=block" rel="stylesheet">
+<style>
+  :root { --paper:#F5F0E6; --ink:#17140F; --terra:#B8431A; --terra-l:#E07A4F; --mute:#B9AFA2; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; width:720px; height:1280px; overflow:hidden; background:var(--ink); color:var(--paper); font-family:"Golos Text",sans-serif; }
+  .scene { position:absolute; inset:0; opacity:0; transition:opacity .5s ease; }
+  .on { opacity:1; }
+
+  /* 1. Назва */
+  #intro { display:grid; place-content:center; text-align:center; gap:28px; }
+  #intro svg { width:120px; height:120px; margin:0 auto; }
+  #intro .glyph { opacity:0; transform:translate(9.2px, 80px) scale(0.78); transition:opacity .6s, transform .8s cubic-bezier(.2,.8,.2,1); }
+  #intro.on .glyph { opacity:1; transform:translate(9.2px, 72.4px) scale(0.78); }
+  #intro .dot { transform-origin:81.7px 65.4px; transform:scale(0); transition:transform .4s .7s cubic-bezier(.3,1.6,.5,1); }
+  #intro.on .dot { transform:scale(1); }
+  .for { font-size:30px; color:var(--mute); }
+  .nm { font-family:"Unbounded",sans-serif; font-size:64px; line-height:1.05; letter-spacing:-.02em; padding:0 48px; }
+  .nm b { color:var(--terra-l); }
+
+  /* 2–4. Телефон */
+  #stage { opacity:0; transition:opacity .5s; }
+  #stage.on { opacity:1; }
+  .cap { position:absolute; top:70px; left:0; right:0; text-align:center; padding:0 40px; }
+  .cap .k { display:inline-block; font-size:24px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--terra-l); margin-bottom:12px; }
+  .cap .t { font-family:"Unbounded",sans-serif; font-size:40px; line-height:1.15; letter-spacing:-.01em; }
+  .cap > div { transition:opacity .35s, transform .35s; }
+  .cap .out { opacity:0; transform:translateY(-12px); }
+  .phone { position:absolute; left:50%; top:262px; width:422px; height:900px; margin-left:-211px; border-radius:58px; background:#000; padding:16px; box-shadow:0 0 0 2px #2b2620, 0 40px 80px rgba(0,0,0,.5); transform:translateY(60px); transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+  #stage.on .phone { transform:none; }
+  .screen { position:relative; width:390px; height:868px; border-radius:44px; overflow:hidden; background:var(--paper); }
+  .screen iframe { position:absolute; inset:0; width:390px; height:868px; border:0; background:var(--paper); transition:opacity .4s; }
+  .tap { position:absolute; width:56px; height:56px; margin:-28px 0 0 -28px; border-radius:50%; background:rgba(184,67,26,.35); border:3px solid var(--terra); transform:scale(.3); opacity:0; pointer-events:none; }
+  .tap.go { animation:tap .7s ease-out; }
+  @keyframes tap { 0% { transform:scale(.3); opacity:1; } 60% { transform:scale(1); opacity:.9; } 100% { transform:scale(1.4); opacity:0; } }
+
+  /* 4. Нагадування */
+  .tg { position:absolute; left:50%; top:330px; width:370px; margin-left:-185px; background:#fff; color:#111; border-radius:22px; padding:18px 20px; box-shadow:0 20px 50px rgba(0,0,0,.35); font-size:21px; line-height:1.4; transform:translateY(-30px) scale(.96); opacity:0; transition:all .5s cubic-bezier(.2,.8,.2,1); }
+  .tg.on { transform:none; opacity:1; }
+  .tg .h { display:flex; align-items:center; gap:10px; font-weight:600; font-size:18px; color:#2481cc; margin-bottom:6px; }
+  .tg .h i { width:28px; height:28px; border-radius:50%; background:var(--terra); display:inline-block; }
+  .tg small { display:block; color:#8a8a8a; font-size:15px; margin-top:6px; text-align:right; }
+
+  /* 5. Фінал */
+  #end { display:grid; place-content:center; text-align:center; gap:26px; }
+  #end .big { font-family:"Unbounded",sans-serif; font-size:54px; line-height:1.1; padding:0 50px; }
+  #end .big b { color:var(--terra-l); }
+  #end .lk { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:30px; }
+  #end .lk svg { width:64px; height:64px; }
+  #end .w { font-family:"Unbounded",sans-serif; font-size:44px; }
+  #end .w b { color:var(--terra); }
+  #end .s { font-weight:600; font-size:18px; letter-spacing:.42em; text-transform:uppercase; color:var(--mute); text-align:left; }
+</style>
+</head>
+<body>
+<!-- Знак «a.» з assets/brand/mark.svg, літера у кольорі паперу для темного тла. -->
+<template id="mk"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="glyph" transform="translate(9.2 72.4) scale(0.78)" fill="#F5F0E6" d="M80.10 0L56.30 0L53.60-20.40L56.40-28.60L53.60-36.70L56.30-57.30L80.10-57.30L76.30-28.70L80.10 0ZM61.40-28.60L61.40-28.60Q60.20-19.50 56.15-12.65Q52.10-5.80 45.75-2.05Q39.40 1.70 31.20 1.70L31.20 1.70Q22.90 1.70 16.50-2.10Q10.10-5.90 6.55-12.75Q3-19.60 3-28.60L3-28.60Q3-37.80 6.55-44.65Q10.10-51.50 16.50-55.25Q22.90-59 31.20-59L31.20-59Q39.40-59 45.75-55.30Q52.10-51.60 56.20-44.75Q60.30-37.90 61.40-28.60ZM26.10-28.60L26.10-28.60Q26.10-24.80 27.65-21.90Q29.20-19 32-17.30Q34.80-15.60 38.40-15.60L38.40-15.60Q42.10-15.60 45.50-17.30Q48.90-19 51.50-21.90Q54.10-24.80 55.30-28.60L55.30-28.60Q54.10-32.40 51.50-35.35Q48.90-38.30 45.50-40Q42.10-41.70 38.40-41.70L38.40-41.70Q34.80-41.70 32-40Q29.20-38.30 27.65-35.35Q26.10-32.40 26.10-28.60Z"/><circle class="dot" cx="81.7" cy="65.4" r="7" fill="#B8431A"/></svg></template>
+
+<section class="scene" id="intro"><span data-mk></span><div class="for">Сайт із записом для</div><div class="nm" id="nm"></div></section>
+
+<section class="scene" id="stage">
+  <div class="cap" id="cap"><div><span class="k" id="capk"></span><div class="t" id="capt"></div></div></div>
+  <div class="phone"><div class="screen" id="screen">
+    <iframe id="site" title="Сайт"></iframe>
+    <iframe id="book" title="Запис" style="opacity:0"></iframe>
+    <div class="tap" id="tap"></div>
+  </div></div>
+  <div class="tg" id="tg"><div class="h"><i></i><span id="tgname"></span></div><span id="tgtext"></span><small>зараз</small></div>
+</section>
+
+<section class="scene" id="end"><div class="big">Запуск <b>за 1 день</b>.<br>Оплата після запуску.</div><div class="lk"><div><div class="w">avenue<b>.</b></div><div class="s">digital</div></div></div></section>
+
+<script>
+(function () {
+  var mk = document.getElementById("mk");
+  document.querySelectorAll("[data-mk]").forEach(function (el) { el.appendChild(mk.content.cloneNode(true)); });
+  var p = new URLSearchParams(location.search);
+  var V = /^[a-z]+$/.test(p.get("v") || "") ? p.get("v") : "barber";
+  var NAME = (p.get("name") || "Ваш салон").trim().slice(0, 40), CITY = (p.get("city") || "").trim().slice(0, 30);
+  // Тільки textContent: назва з посилання не стає розміткою.
+  document.getElementById("nm").textContent = NAME;
+  document.getElementById("tgname").textContent = NAME;
+  var site = document.getElementById("site"), book = document.getElementById("book");
+  var q = "name=" + encodeURIComponent(NAME) + (CITY ? "&city=" + encodeURIComponent(CITY) : "") + "&l=video";
+  site.src = "../demo/" + V + "/?" + q;
+  book.src = "../book/?v=" + V + "&embed=1";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var at = function (s, fn) { setTimeout(fn, s * 1000); };
+  function cap(k, t) {
+    var c = $("cap").firstElementChild; c.classList.add("out");
+    setTimeout(function () { $("capk").textContent = k; $("capt").textContent = t; c.classList.remove("out"); }, 350);
+  }
+  function scroll(win, to, ms) {
+    var from = win.scrollY, t0 = performance.now();
+    (function f(now) { var k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      win.scrollTo(0, from + (to - from) * e); if (k < 1) requestAnimationFrame(f); })(t0);
+  }
+  // Тап: знаходимо першу кнопку в записі, показуємо коло і натискаємо.
+  function tap(sel) {
+    var d = book.contentDocument, el = d && d.querySelector(sel);
+    if (!el) return false;
+    el.scrollIntoView({ block: "center" });
+    var r = el.getBoundingClientRect(), t = $("tap");
+    t.style.left = (r.left + r.width / 2) + "px"; t.style.top = (r.top + r.height / 2) + "px";
+    t.classList.remove("go"); void t.offsetWidth; t.classList.add("go");
+    setTimeout(function () { el.click(); }, 250);
+    return true;
+  }
+  var picked = "";
+  function typeName(s) {
+    var d = book.contentDocument, el = d && d.getElementById("nm"); if (!el) return;
+    el.scrollIntoView({ block: "center" }); el.focus();
+    s.split("").forEach(function (ch, i) { setTimeout(function () { el.value += ch; el.dispatchEvent(new Event("input", { bubbles: true })); }, i * 110); });
+  }
+
+  // Хронологія стартує з record-video.mjs (window.__start) або сама, якщо сторінку відкрили в браузері.
+  var started = false;
+  window.__start = function () { if (started) return; started = true; run(); };
+  if (!p.has("rec")) setTimeout(window.__start, 1500);
+  function run() {
+  at(0.2, function () { $("intro").classList.add("on"); });
+  at(2.8, function () { $("intro").classList.remove("on"); $("stage").classList.add("on"); cap("Ваш сайт", "Послуги, ціни і роботи на одній сторінці"); });
+  at(3.6, function () { scroll(site.contentWindow, 900, 2600); });
+  at(6.6, function () { scroll(site.contentWindow, 2300, 2800); });
+  at(10, function () { site.style.opacity = 0; book.style.opacity = 1; cap("Крок 1", "Клієнт обирає послугу"); });
+  at(11, function () { tap('[data-a="svc"]'); });
+  at(12.6, function () { tap('[data-a="m"]'); });
+  at(13.6, function () { cap("Крок 2", "Бачить вільний час і бере його"); });
+  at(14.3, function () { tap('[data-a="near"]') || tap('[data-a="time"]'); });
+  at(15.6, function () { var d = book.contentDocument, el = d && d.querySelector('[data-a="time"]');
+    picked = el ? el.textContent.trim().slice(0, 5) : ""; tap('[data-a="time"]'); });
+  at(17, function () { cap("Крок 3", "Ім'я і телефон. Готово, без дзвінка"); typeName("Олена"); });
+  at(19.6, function () { cap("Сам", "За 2 години приходить нагадування");
+    $("tgtext").textContent = "Олено, нагадуємо: сьогодні" + (/^\d{1,2}:\d{2}$/.test(picked) ? " о " + picked : "") + " чекаємо вас. Змінити час можна тут.";
+    $("tg").classList.add("on"); });
+  at(22.6, function () { $("stage").classList.remove("on"); $("end").classList.add("on"); });
+  }
+})();
+</script>
+</body>
+</html>

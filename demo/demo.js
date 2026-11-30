@@ -114,8 +114,10 @@
     };
     document.title = swap(document.title);
     // Назва, розбита на частини («Борода <em>і Ко</em>»): такий елемент цілком отримує нову назву. Від глибших до зовнішніх.
+    // Порівнюємо без пробілів: у героях частини назви стоять у <span> без пробілу між ними («Бородаі Ко»).
+    var bare = cfg.name.replace(/\s+/g, "");
     if (name) [].slice.call(document.querySelectorAll("body *")).reverse().forEach(function (el) {
-      if (el.children.length && el.textContent.replace(/\s+/g, " ").trim() === cfg.name) el.textContent = name;
+      if (el.children.length && el.textContent.replace(/\s+/g, "") === bare) el.textContent = name;
     });
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) { var t = swap(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; }

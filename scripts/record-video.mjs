@@ -32,6 +32,8 @@ await sleep(4000);
 const FPS = 30, N = secs * FPS; let expired = null;
 ws.addEventListener("message", (e) => { const m = JSON.parse(e.data); if (m.method === "Emulation.virtualTimeBudgetExpired" && expired) { const r = expired; expired = null; r(); } });
 await send("Emulation.setVirtualTimePolicy", { policy: "pause" });
+// Сцена з хронологією (video/index.html) чекає цього виклику, щоб таймери йшли вже у віртуальному часі.
+await send("Runtime.evaluate", { expression: "window.__start && window.__start()" });
 const t0 = Date.now();
 for (let i = 0; i < N; i++) {
   if (sel && i === Math.round((+at || 5) * FPS)) await send("Runtime.evaluate", { expression: `document.querySelector(${JSON.stringify(sel)}).scrollIntoView({behavior:"smooth",block:"start"})` });
@@ -40,6 +42,14 @@ for (let i = 0; i < N; i++) {
   frames.push({ t: i / FPS, d: shot.data });
 }
 console.log("frames", frames.length, "captured in", (Date.now() - t0) / 1000, "s");
+
+// REC_FRAMES_DIR: кадри JPEG на диск для ffmpeg. MediaRecorder губить перші кадри, ffmpeg ні.
+if (process.env.REC_FRAMES_DIR) {
+  const dir = process.env.REC_FRAMES_DIR; fs.mkdirSync(dir, { recursive: true });
+  frames.forEach((f, i) => fs.writeFileSync(path.join(dir, String(i).padStart(5, "0") + ".jpg"), Buffer.from(f.d, "base64")));
+  console.log("frames written", frames.length, dir);
+  ws.close(); proc.kill(); process.exit(0);
+}
 
 // Чистый Chrome для кодирования: в первом остались виртуальные часы
 ws.close(); proc.kill(); await sleep(800);
