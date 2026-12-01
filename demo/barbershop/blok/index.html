@@ -9,13 +9,13 @@
 <meta property="og:description" content="Фейди, кропи, тейпери. Запис онлайн 24/7.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=1200&h=630&q=70">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ECEAE4">
+<meta name="theme-color" content="#E5E6E2">
 <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-:root{--bg:#ECEAE4;--ink:#111110;--o:#FF4A1C;--g2:#76736B;--line:#11111022;--d:"Dela Gothic One",Impact,sans-serif;--t:"Onest",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace;--g:clamp(14px,3.4vw,40px)}
+:root{--bg:#E5E6E2;--ink:#0F1010;--o:#C6F135;--g2:#6C6F6A;--line:#11111022;--d:"Dela Gothic One",Impact,sans-serif;--t:"Onest",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace;--g:clamp(14px,3.4vw,40px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--t);overflow-x:clip}
@@ -33,7 +33,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .tick-i b{color:var(--o)}
 @keyframes tk{to{transform:translateX(-100%)}}
 .bar{display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);gap:12px}
-.logo{font:400 22px/1 var(--d);letter-spacing:-.02em}.logo span{color:var(--o)}
+.logo{font:400 22px/1 var(--d);letter-spacing:-.02em}.logo span{color:var(--ink);background:var(--o);padding:0 .12em;margin-left:.08em}
 .bar nav{display:flex;gap:22px}.bar nav a{font:700 11px/1 var(--m);letter-spacing:.1em;text-transform:uppercase}
 .bar nav a:hover{color:var(--o)}
 @media (max-width:760px){.bar nav{display:none}}
@@ -41,7 +41,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .hero{position:relative;overflow:clip;padding:4vh var(--g) 0;min-height:calc(100svh - 38px - 56px)}
 .big{font:400 clamp(92px,23.5vw,400px)/.8 var(--d);letter-spacing:-.045em;text-transform:uppercase;position:relative;z-index:2;mix-blend-mode:multiply}
 .hb{font-size:clamp(70px,19vw,330px);white-space:nowrap;margin-top:6vh}
-.big .nine{color:var(--o);mix-blend-mode:normal}
+.big .nine{color:var(--o);-webkit-text-stroke:.035em var(--ink);paint-order:stroke fill;mix-blend-mode:normal}
 .stk{position:absolute;z-index:3;border:6px solid #fff;box-shadow:0 18px 40px -18px rgba(0,0,0,.5);background:#ddd;touch-action:none;user-select:none}
 .stk img{pointer-events:none}.stk{cursor:grab}.stk:active{cursor:grabbing}
 .s1{width:clamp(150px,22vw,330px);aspect-ratio:4/5;left:44%;top:9%;rotate:-6deg}
@@ -64,11 +64,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .fade{background:var(--ink);color:var(--bg);padding:clamp(70px,12vh,140px) var(--g)}
 .fade-g{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,80px);align-items:center;max-width:1400px;margin:0 auto}
 .fade h2,.sec h2{font:400 clamp(44px,7.4vw,120px)/.86 var(--d);letter-spacing:-.035em;text-transform:uppercase}
-.fade h2 em,.sec h2 em{font-style:normal;color:var(--o)}
+.fade h2 em{font-style:normal;color:var(--o)}.sec h2 em{font-style:normal;background:linear-gradient(transparent 58%,var(--o) 58%,var(--o) 92%,transparent 92%)}
 .fade .lead{color:#B9B5AC;margin:20px 0 28px;max-width:40ch}
 .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#222}
 .ph img{filter:grayscale(1) contrast(1.15)}
-.ph .zone{position:absolute;left:0;right:0;top:var(--y,60%);bottom:0;background:linear-gradient(180deg,rgba(255,74,28,.0),rgba(255,74,28,.35));border-top:2px solid var(--o);transition:top .45s cubic-bezier(.2,.8,.2,1)}
+.ph .zone{position:absolute;left:0;right:0;top:var(--y,60%);bottom:0;background:linear-gradient(180deg,rgba(198,241,53,0),rgba(198,241,53,.4));border-top:2px solid var(--o);transition:top .45s cubic-bezier(.2,.8,.2,1)}
 .ph .zone b{position:absolute;right:12px;top:-30px;font:700 12px/1 var(--m);letter-spacing:.08em;background:var(--o);color:var(--ink);padding:6px 8px;text-transform:uppercase}
 .lvl{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:22px}
 .lvl button{min-height:64px;border:1px solid #ffffff2a;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;transition:background .2s,color .2s}
@@ -230,7 +230,7 @@ document.getElementById("cards").innerHTML = CARDS.map(function (c) { return '<b
 var WALL = ["1622286342621-4bd786c2447c", "1657105052497-f996284ffff8", "1493256338651-d82f7acb2b38", "1599351431613-18ef1fdd27e1", "1629189784191-9afdcbcb0398", "1647140655214-e4a2d914971f"];
 document.getElementById("wall").innerHTML = WALL.map(function (p, i) { return '<figure class="w' + (i + 1) + '"><img loading="lazy" src="' + U(p, i ? 700 : 1200) + '" alt=""></figure>'; }).join("");
 
-AV.init({ v: "barber", name: "Блок 9", root: "../../../", bn: 1, ds: "blok", acc: "FF4A1C", font: "Onest" });
+AV.init({ v: "barber", name: "Блок 9", root: "../../../", bn: 1, ds: "blok", acc: "0F1010", font: "Onest" });
 // Найближче вікно і в бігучу стрічку.
 AV.nextFree("b_cut").then(function (x) { if (x) document.getElementById("tkl").textContent = "Вільно " + x.text; });
 AV.drag(document.getElementById("crewst"));
