@@ -1,0 +1,10 @@
+
+== http://localhost:8765/docs/design-sources/homepage-2-hero.html?theme=light
+  блоки: ●Клієнти записуються самі
+  WARN  около 12 блоков  1 секций
+  итог: 0 FAIL, 1 WARN
+
+== http://localhost:8765/docs/design-sources/homepage-2-hero.html?theme=dark
+  блоки: ●Клієнти записуються самі
+  WARN  около 12 блоков  1 секций
+  итог: 0 FAIL, 1 WARN
