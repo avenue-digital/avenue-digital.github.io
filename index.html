@@ -1143,6 +1143,8 @@ form.addEventListener("submit", function (e) {
   var btn = form.querySelector("button"); btn.disabled = true; msg.textContent = "Надсилаємо…";
   var body = { name: d.name, business: d.business, contact: d.contact, website: d.website,
     niche: (S[cur].short + " · " + d.interest).slice(0, 40), source: "site", partner: P };
+  // З якого дизайну демо прийшов лід («Хочу такий» на концепції барбершопу): рахуємо, який дизайн продає.
+  var DS = Q.get("ds"); if (DS && /^[a-z]{2,12}$/.test(DS)) body.details = "Демо-дизайн: " + DS;
   fetch(LEAD_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function () { if (window.avTrack) avTrack("lead_sent"); form.reset(); msg.className = "msg ok"; msg.innerHTML = 'Дякуємо, заявку отримали. Напишемо вам протягом дня. Поки чекаєте, <a href="https://t.me/zapysua_demo_bot?start=' + cur + '" target="_blank" rel="noopener">відкрийте демо</a>.'; })

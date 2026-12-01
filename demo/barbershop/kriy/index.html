@@ -173,6 +173,7 @@ footer a{text-decoration:underline}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script src="../fx.js"></script>
+<script src="../../../assets/analytics.js" defer></script>
 <script src="../../demo.js"></script>
 <script>
 var U = function (id, w) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + w + "&q=72"; };
@@ -211,7 +212,7 @@ face(0);
 var PR = [["b_cut", "Стрижка", "будь-який образ із лукбука", 450], ["b_combo", "Стрижка і борода", "один майстер, один образ", 700], ["b_beard", "Борода", "форма, контур, рушник", 300], ["b_kids", "Дитяча", "до 12 років", 350], ["b_dad", "Батько і син", "два крісла поруч", 800]];
 document.getElementById("pl").innerHTML = PR.map(function (p) { return '<button class="pi" data-book="' + p[0] + '" data-name="' + AV.esc(p[1]) + '"><span class="n">' + p[1] + '</span><span class="d">' + p[2] + '</span><span class="p">' + p[3] + ' ₴</span></button>'; }).join("");
 
-AV.init({ v: "barber", name: "Крій", root: "../../../", bn: 1, acc: "0A0A0A", font: "Manrope" });
+AV.init({ v: "barber", name: "Крій", root: "../../../", bn: 1, ds: "kriy", acc: "0A0A0A", font: "Manrope" });
 var dock = document.getElementById("dock");
 addEventListener("scroll", function () { dock.classList.toggle("on", scrollY > innerHeight * .6); }, { passive: true });
 

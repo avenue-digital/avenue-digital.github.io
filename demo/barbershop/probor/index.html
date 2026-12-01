@@ -44,6 +44,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .h1{font:800 clamp(56px,11.2vw,190px)/.86 var(--d);letter-spacing:-.065em;margin:clamp(20px,6vh,70px) 0 26px}
 @media (max-width:480px){.h1{font-size:46px;letter-spacing:-.055em}}
 .h1 .c{color:var(--c)}
+.h1 .tm{font-variant-numeric:tabular-nums;white-space:nowrap}.h1 .tm b{font-weight:inherit}
 .lead{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);align-items:end;border-top:1px solid var(--ink);padding-top:18px}
 .lead p{font:500 clamp(18px,1.6vw,24px)/1.3 var(--d);letter-spacing:-.01em;max-width:30ch}
 @media (max-width:760px){.lead{grid-template-columns:1fr}}
@@ -130,7 +131,7 @@ footer a{text-decoration:underline}
 <section class="sec" aria-label="Головне">
   <div class="side"><span class="mu">00 / Табло</span></div>
   <div class="main">
-    <h1 class="h1">Стрижка о&nbsp;13:00 означає <span class="c">о&nbsp;13:00.</span></h1>
+    <h1 class="h1">Стрижка о&nbsp;<span class="tm">13:00</span> означає <span class="c">о&nbsp;<span class="tm">13:00</span>.</span></h1>
     <div class="lead">
       <p>Барбершоп «Пробор». Бачите вільні крісла наживо, обираєте час, сідаєте без чекання.</p>
       <div><button class="btn btn-c" data-book="" data-title="Запис у «Пробор»">Обрати свій час →</button></div>
@@ -204,13 +205,14 @@ footer a{text-decoration:underline}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script src="../fx.js"></script>
+<script src="../../../assets/analytics.js" defer></script>
 <script src="../../demo.js"></script>
 <script>
 var API = "https://ykhvfjbolifnpstftpzk.supabase.co/functions/v1/zapys-api";
 var REG = [["b_cut", "Чоловіча стрижка", "Миття, стрижка, укладання", 450, 45], ["b_combo", "Стрижка і борода", "Повний догляд за один візит", 700, 75], ["b_beard", "Моделювання бороди", "Форма, контур, гарячий рушник", 300, 30], ["b_kids", "Дитяча стрижка", "До 12 років", 350, 30], ["b_dad", "Батько і син", "Два крісла поруч", 800, 90]];
 document.getElementById("reg").innerHTML = REG.map(function (r, i) { return '<button class="ri" data-book="' + r[0] + '" data-name="' + AV.esc(r[1]) + '"><span class="m num">0' + (i + 1) + '</span><span><span class="nm">' + r[1] + '</span><br><span class="g2">' + r[2] + '</span></span><span class="m dur">' + r[4] + ' хв</span><span class="pr">' + r[3] + ' ₴</span><span class="m ar">Записатися →</span></button>'; }).join("");
 
-AV.init({ v: "barber", name: "Пробор", root: "../../../", bn: 1, acc: "2340FF", font: "Inter Tight" });
+AV.init({ v: "barber", name: "Пробор", root: "../../../", bn: 1, ds: "probor", acc: "2340FF", font: "Inter Tight" });
 var dock = document.getElementById("dock");
 addEventListener("scroll", function () { dock.classList.toggle("on", scrollY > innerHeight * .8); }, { passive: true });
 
@@ -253,13 +255,15 @@ Promise.all(MS.map(slots)).then(function (all) {
     return '<tr><td class="t"><span class="fl" data-v="' + AV.fm(x.s) + '"></span></td><td><div class="who">' + x.m[1] + '</div><div class="svc">' + AV.esc(day) + ' · Чоловіча стрижка</div></td><td class="dur m">45 хв</td><td class="stc"><span class="stt' + (i === 0 ? " soon" : "") + '">' + (i === 0 ? "НАЙБЛИЖЧЕ" : "ВІЛЬНО") + '</span></td><td class="go"><button class="btn" data-book="b_cut" data-m="' + x.m[0] + '" data-title="' + AV.esc(day + " о " + AV.fm(x.s) + " · " + x.m[1]) + '">Сісти →</button></td></tr>';
   }).join("");
   [].forEach.call(rows.querySelectorAll(".fl"), function (el, i) { flap(el, el.dataset.v, i * 160); });
+  // Заголовок обіцяє найближчий справжній час, а не приклад.
+  if (list[0].d === AV.TODAY) [].forEach.call(document.querySelectorAll(".h1 .tm"), function (t) { flap(t, AV.fm(list[0].s), 300); t.classList.add("tmf"); });
   upd.textContent = "Оновлено о " + document.getElementById("clk").textContent.replace("Київ ", "");
 });
 
 if (FX.ok) {
   FX.fonts(function () {
-    var s = new SplitText(".h1", { type: "words,lines", mask: "lines" });
-    gsap.from(s.lines, { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: .1 });
+    // Без SplitText: він дублює вкладені .tm, а час у заголовку оновлюється наживо.
+    gsap.from(".h1", { y: 60, opacity: 0, duration: 1.1, ease: "expo.out" });
     gsap.from(".lead", { opacity: 0, y: 20, duration: .8, delay: .5 });
     gsap.from(".board", { y: 60, opacity: 0, duration: 1.1, ease: "expo.out", delay: .6 });
     var b = new SplitText(".big", { type: "words" });

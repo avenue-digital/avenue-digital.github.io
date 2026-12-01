@@ -35,6 +35,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .ch .k{font:700 clamp(26px,2.4vw,34px)/1 var(--h);color:var(--tom);transform:rotate(-3deg);display:inline-block;margin-bottom:14px}
 .ch h1{font:800 clamp(110px,15vw,250px)/.82 var(--d);letter-spacing:-.06em}
 .ch h1 span{color:var(--tom)}
+.hrow{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
+.pol{position:relative;width:clamp(110px,12vw,190px);aspect-ratio:1;flex:none}
+.pol figure{position:absolute;width:70%;aspect-ratio:4/5;background:#fff;padding:6px 6px 22px;box-shadow:0 14px 30px -14px rgba(35,28,21,.6);border-radius:3px}
+.pol figure:first-child{left:0;top:6%;rotate:-8deg}.pol figure:last-child{right:0;top:0;rotate:7deg}
+@media (max-width:520px){.ch h1{font-size:84px}.pol{width:100px}}
 .ch h2{font:800 clamp(46px,6vw,100px)/.9 var(--d);letter-spacing:-.05em}
 .ch h2 em{font-style:normal;color:var(--tom)}
 .ch p{font-size:clamp(17px,1.4vw,20px);max-width:36ch;margin-top:20px;color:#4A3F33}
@@ -109,7 +114,7 @@ footer a{text-decoration:underline}
   <div class="chs">
     <section class="ch" aria-label="Головне">
       <span class="k">барбершоп на Лівому березі</span>
-      <h1>Свої<span>.</span></h1>
+      <div class="hrow"><h1>Свої<span>.</span></h1><div class="pol" aria-hidden="true"><figure><img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?auto=format&fit=crop&w=320&h=380&q=70" alt=""></figure><figure><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=320&h=380&q=70" alt=""></figure></div></div>
       <p>Стрижемо тут одинадцять років. Половина клієнтів ходить ще зі школи, а тепер приводить синів.</p>
       <div class="row"><button class="btn" data-book="" data-title="Запис у «Свої»">Записатися</button><span data-free="b_cut" data-pre="Найближче: " style="color:var(--g2)">Запис онлайн 24/7</span></div>
     </section>
@@ -179,11 +184,12 @@ footer a{text-decoration:underline}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script src="../fx.js"></script>
+<script src="../../../assets/analytics.js" defer></script>
 <script src="../../demo.js"></script>
 <script>
 var PR = [["b_cut", "Чоловіча стрижка", 450], ["b_combo", "Стрижка і борода", 700], ["b_beard", "Борода", 300], ["b_kids", "Дитяча", 350], ["b_dad", "Батько і син", 800]];
 document.getElementById("kbp").innerHTML = PR.map(function (p) { return '<button data-book="' + p[0] + '" data-name="' + AV.esc(p[1]) + '">' + p[1] + '<span>' + p[2] + ' ₴</span></button>'; }).join("");
-AV.init({ v: "barber", name: "Свої", root: "../../../", bn: 1, acc: "E2472C", font: "Geologica" });
+AV.init({ v: "barber", name: "Свої", root: "../../../", bn: 1, ds: "svoi", acc: "E2472C", font: "Geologica" });
 var dock = document.getElementById("dock");
 addEventListener("scroll", function () { dock.classList.toggle("on", scrollY > innerHeight * .7); }, { passive: true });
 
@@ -214,6 +220,7 @@ if (FX.ok) {
     var s = new SplitText(".ch h1", { type: "chars", mask: "chars" });
     gsap.from(s.chars, { yPercent: 100, duration: 1.2, ease: "expo.out", stagger: .07 });
     gsap.from(".ch:first-child .k, .ch:first-child p, .ch:first-child .row", { opacity: 0, y: 20, duration: .8, stagger: .1, delay: .4 });
+    gsap.from(".pol figure", { y: 60, rotate: 0, opacity: 0, duration: 1, ease: "back.out(1.6)", stagger: .12, delay: .5 });
     gsap.from(".phone", { y: 80, opacity: 0, duration: 1.2, ease: "expo.out", delay: .3 });
     gsap.utils.toArray(".ch h2, .fin h2").forEach(function (h) { var sp = new SplitText(h, { type: "lines", mask: "lines" }); gsap.from(sp.lines, { yPercent: 105, duration: 1, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: h, start: "top 85%" } }); });
   });
