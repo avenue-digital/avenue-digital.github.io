@@ -1,0 +1,54 @@
+{
+ "id": "w1-niches",
+ "handle": "Avenue Digital",
+ "slides": [
+  {
+   "t": "cover",
+   "kicker": "Демо запису",
+   "title": "Одна система, свій вигляд для кожної ніші",
+   "foot": "Листайте →"
+  },
+  {
+   "t": "image",
+   "kicker": "Демо",
+   "title": "Барбершоп",
+   "src": "assets/sites/barber.jpg"
+  },
+  {
+   "t": "image",
+   "kicker": "Демо",
+   "title": "Манікюр",
+   "src": "assets/sites/nails.jpg"
+  },
+  {
+   "t": "image",
+   "kicker": "Демо",
+   "title": "Масаж",
+   "src": "assets/sites/massage.jpg"
+  },
+  {
+   "t": "image",
+   "kicker": "Демо",
+   "title": "СТО",
+   "src": "assets/sites/sto.jpg"
+  },
+  {
+   "t": "image",
+   "kicker": "Демо",
+   "title": "Грумінг",
+   "src": "assets/sites/groom.jpg"
+  },
+  {
+   "t": "image",
+   "kicker": "Демо",
+   "title": "Стоматологія",
+   "src": "assets/sites/dental.jpg"
+  },
+  {
+   "t": "cta",
+   "kicker": "Ваша ніша",
+   "title": "Вашої ніші немає в списку?",
+   "body": "Напишіть, яка у вас справа, і скажемо, що можемо зробити."
+  }
+ ]
+}
