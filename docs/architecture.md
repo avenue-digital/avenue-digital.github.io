@@ -10,7 +10,7 @@
     |
     +-- Telegram: @zapysua_demo_bot ------> zapys-bot ----+
     |                                                      |
-    +-- Сайт zapys-ua.github.io                            |
+    +-- Сайт avenue-digital.github.io                      |
           |  index.html      форма заявки --> zapys-lead --+--> PostgreSQL
           |  book/index.html страница записи -> zapys-api --+    (Supabase)
           |  partners/       партнёры --------> zapys-api --+
@@ -19,7 +19,7 @@
 ```
 
 Платные компоненты: только Supabase и Telegram, оба на бесплатных тарифах. Хостинг сайта —
-GitHub Pages, домен `zapys-ua.github.io` бесплатный. Платного домена сознательно нет.
+GitHub Pages, домен `avenue-digital.github.io` бесплатный. Платного домена сознательно нет.
 
 ## Слои
 
@@ -77,7 +77,7 @@ GitHub Pages, домен `zapys-ua.github.io` бесплатный. Платно
 
 ## Главный долг
 
-Закрыт 18 ноября 2026: код всех трёх функций лежит в приватном `zapys-ua/zapys-functions`
+Закрыт 18 ноября 2026: код всех трёх функций лежит в приватном `avenue-digital/zapys-functions`
 (bot v3, lead v2, api v1). Риск остаётся в одном месте: правка из интерфейса Supabase в обход
 репозитория снова разведёт git и production. Порядок — `adr/0001-kod-bota-vne-git.md`.
 
