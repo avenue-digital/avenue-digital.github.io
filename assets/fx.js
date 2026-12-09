@@ -118,43 +118,57 @@
     }, { passive: true });
   };
 
-  /* Спотлайт-блиск на картках (.spot-card) */
+  /* Спотлайт-блиск на картках (.spot-card) — делеговано, працює й на динамічних картках */
   FX.spotlight = function (sel) {
     if (!FX.fine) return;
-    [].forEach.call(document.querySelectorAll(sel || '.spot-card'), function (card) {
-      card.addEventListener('pointermove', function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
-      }, { passive: true });
-    });
+    var query = sel || '.spot-card';
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(query) : null;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+    }, { passive: true });
   };
 
-  /* Анімація появи SVG-графіків при появі в кадрі */
+  /* Анімація SVG-графіка при появі в кадрі або оновленні даних */
+  FX.animateChart = function (svg, immediate) {
+    if (!svg || !FX.ok) return;
+    var trig = immediate ? undefined : { trigger: svg, start: 'top 88%', once: true };
+    var areas = svg.querySelectorAll('[data-area]');
+    var paths = svg.querySelectorAll('path[data-draw]');
+    var bars = svg.querySelectorAll('[data-bar]');
+    if (areas.length) {
+      gsap.fromTo(areas,
+        { opacity: 0 },
+        { opacity: 1, duration: immediate ? 0.45 : 0.9, ease: 'power2.out', scrollTrigger: trig, clearProps: 'opacity' }
+      );
+    }
+    if (paths.length) {
+      [].forEach.call(paths, function (p) {
+        var len = p.getTotalLength ? p.getTotalLength() : 0;
+        if (!len) return;
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = len;
+        gsap.to(p, {
+          strokeDashoffset: 0, duration: immediate ? 0.65 : 1.05, ease: 'power3.out',
+          scrollTrigger: trig
+        });
+      });
+    }
+    if (bars.length) {
+      gsap.fromTo(bars,
+        { scaleY: 0, transformOrigin: 'bottom center' },
+        { scaleY: 1, duration: immediate ? 0.35 : 0.7, stagger: immediate ? 0.02 : 0.04, ease: 'power3.out',
+          scrollTrigger: trig,
+          clearProps: 'transform' }
+      );
+    }
+  };
+
   FX.drawCharts = function () {
     [].forEach.call(document.querySelectorAll('[data-chart-draw]'), function (svg) {
-      var paths = svg.querySelectorAll('path[data-draw]');
-      var bars = svg.querySelectorAll('[data-bar]');
-      if (paths.length) {
-        [].forEach.call(paths, function (p) {
-          var len = p.getTotalLength ? p.getTotalLength() : 0;
-          if (!len) return;
-          p.style.strokeDasharray = len;
-          p.style.strokeDashoffset = len;
-          gsap.to(p, {
-            strokeDashoffset: 0, duration: 1.1, ease: 'power3.out',
-            scrollTrigger: { trigger: svg, start: 'top 88%', once: true }
-          });
-        });
-      }
-      if (bars.length) {
-        gsap.fromTo(bars,
-          { scaleY: 0, transformOrigin: 'bottom center' },
-          { scaleY: 1, duration: 0.7, stagger: 0.04, ease: 'power3.out',
-            scrollTrigger: { trigger: svg, start: 'top 88%', once: true },
-            clearProps: 'transform' }
-        );
-      }
+      FX.animateChart(svg, false);
     });
   };
 })();
