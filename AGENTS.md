@@ -108,7 +108,7 @@ Zapys — сервис онлайн-записи для малого бизне�
 | `.claude/skills/` | Профиль скиллов, единственный источник |
 
 Кода бота в этом публичном репозитории нет и не будет. Источник истины — приватный
-`zapys-ua/zapys-functions` (локально `Documents\Projects\zapys-functions`), Supabase только
+`avenue-digital/zapys-functions` (локально `Documents\Projects\zapys-functions`), Supabase только
 исполняет. Правка бота: ветка и PR там, деплой делает Олег. См. `docs/adr/0001-kod-bota-vne-git.md`.
 
 ## Проверка

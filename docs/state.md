@@ -3,7 +3,7 @@
 Задача 0.1 из `docs/ROADMAP.md`. Дата прогона: 2026-11-17.
 
 Проверялись развёрнутые версии: `zapys-bot` v3, `zapys-lead` v2, `zapys-api` v1
-(совпадают с `docs/architecture.md`). Сайт: `zapys-ua.github.io`, ветка `main` на коммите `b177281`.
+(совпадают с `docs/architecture.md`). Сайт: `avenue-digital.github.io`, ветка `main` на коммите `b177281`.
 
 ## Уровни доказательства
 
