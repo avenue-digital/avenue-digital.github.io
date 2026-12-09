@@ -95,3 +95,18 @@
   - `node scripts/check-prices.mjs` → код 0 (`Старт 950/1900/390`, `Бізнес 2950/5900/790`, `Преміум 6450/12900/1490`).
   - `check-landing` (системний Chrome, `?theme=light` і `?theme=dark`) → **0 FAIL, 0 WARN** (у H1 додано `24/7`, прибрані всі крапки, тире та довгі підзаголовки).
   - Метрики `1440px` / `390px`: шрифти `['Literata', 'Onest']`, `h1Lines1440 = 2`, `overflow1440 = 0`, `overflow390 = 0`, `31/31` внутрішніх і `demo/c/` маршрутів HTTP `200`, E2E 1–9 пройдені, `0` помилок консолі/сторінки/мережі.
+
+## 7. Етап А: сторінка партнерів і уніфікація підсторінок (09.12)
+
+Усі підсторінки переведені на Бренд 2.0 `v4 Atelier` (`Literata` + `Onest`, світла та темна теми `#EEF2EF` / `#060D0A`, inline SVG словознак `avenue.`, смарагдові ховери й тіні карток `--shadow-card`):
+
+- **`assets/brand-init.js`:** оновлена `applyTheme()` під палітру `#060D0A` / `#EEF2EF`, додані `setTheme()`, `wordmarkSVG()` і `mountWordmarks()` з автозапуском через `data-av-theme-auto` та `[data-wm]`.
+- **`partners/index.html`:** перебудовано на 6-секційний лендинг і кабінет реферала `v4 Atelier` (інтерактивний 12-місячний сплайн-графік `#ptHeroChart`, точна таблиця виплат 30% запуску + 20% щомісяця згідно з `check-prices.mjs`, форма генерації `?p=` коду `#pf`/`#res`, 4-рольовий Pitch Kit, 2-колонковий FAQ).
+- **`oferta/index.html` та `privacy/index.html`:** підключені `Literata` + `Onest`, `brand-init.js`, `[data-wm]` логотип і перемикач `#themeBtn`; прибрано старі теракотові ховери на користь `#0E452B` / `#2D915E` та успадкований шрифт коду.
+- **`book/index.html` та `gift/index.html`:** оновлені шрифти (`Literata` + `Onest`), підключена синхронізація теми через `AVBrand.applyTheme()`, у `gift/` код сертифіката переведений на `var(--font-text)` `tabular-nums`.
+- **Скріншоти Етапу А (`docs/design-sources/img/2026-12-09/`):** `stage-a-partners-light-1440.png`, `stage-a-partners-dark-1440.png`, `stage-a-partners-1440-full.jpg`, `stage-a-partners-390-full.jpg`, `stage-a-oferta-light-1440.png`, `stage-a-oferta-dark-1440.png`, `stage-a-book-dark-1440.png`, `stage-a-gift-light-1440.png`.
+- **Перевірки після фінальної правки Етапу А:**
+  - `python -X utf8 scripts/nbsp.py partners/index.html oferta/index.html privacy/index.html` → `0` замін (чисто).
+  - `node scripts/check-prices.mjs` → код `0` (`Старт 950/1900/390`, `Бізнес 2950/5900/790`, `Преміум 6450/12900/1490`).
+  - `check-landing` (`partners/?theme=light` і `partners/?theme=dark`) → **0 FAIL, 0 WARN**.
+  - Метрики `1440px` / `390px`: `partners/`, `oferta/`, `privacy/` (light і dark) + `gift/?v=barber` (light) → `['Literata', 'Onest']`, `book/?v=barber` (dark) → `['Onest']`, усюди `ov1440=0`, `ov390=0`, `0` помилок консолі/сторінки/локальної мережі; E2E `partners/` пройдений із моком `supabase.co` і `telegram.org` (живий POST у продакшн не надсилався).

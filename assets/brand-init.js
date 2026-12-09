@@ -13,7 +13,21 @@
   function applyTheme(t) {
     h.dataset.theme = t;
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = t === 'dark' ? '#0C1410' : '#E8EEEA';
+    if (m) m.content = t === 'dark' ? '#060D0A' : '#EEF2EF';
+    [].forEach.call(document.querySelectorAll('[data-theme-set]'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.themeSet === t);
+    });
+  }
+
+  function setTheme(t) {
+    applyTheme(t);
+    try { localStorage.setItem('av-theme', t); } catch (e) {}
+  }
+
+  function mountWordmarks() {
+    [].forEach.call(document.querySelectorAll('[data-wm]'), function (el) {
+      el.innerHTML = WORDMARK_SVG;
+    });
   }
 
   /* Векторний словесний знак «avenue.»: точні геометричні пропорції без шрифту Unbounded */
@@ -32,6 +46,15 @@
   window.AVBrand = {
     getTheme: getTheme,
     applyTheme: applyTheme,
+    setTheme: setTheme,
+    mountWordmarks: mountWordmarks,
     wordmarkSVG: WORDMARK_SVG
   };
+
+  if (h.hasAttribute('data-av-theme-auto')) applyTheme(getTheme());
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountWordmarks);
+  } else {
+    mountWordmarks();
+  }
 })();
