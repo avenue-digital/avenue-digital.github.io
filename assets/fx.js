@@ -1,5 +1,5 @@
 /* Спільний рушій руху Avenue Digital: Lenis 1.3.4 + GSAP 3.13.0 ScrollTrigger.
-   Лише transform та opacity. Повне вимкнення при prefers-reduced-motion або ?static=1. */
+   Лише transform, opacity, stroke-dashoffset. Вимикається при prefers-reduced-motion або ?static=1. */
 (function () {
   var html = document.documentElement;
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches || html.classList.contains('static') || /[?&]static=1/.test(location.search);
@@ -26,21 +26,19 @@
   html.classList.add('fx');
   gsap.registerPlugin(ScrollTrigger);
 
-  /* Тонка смуга прогресу читання зверху (тільки transform: scaleX) */
+  /* Тонка смуга прогресу читання зверху */
   var bar = document.createElement('div');
   bar.className = 'fx-prog';
   bar.setAttribute('aria-hidden', 'true');
-  bar.style.cssText = 'position:fixed;left:0;top:0;height:2px;width:100%;z-index:70;background:var(--acc-ink,#1C5537);transform-origin:left;transform:scaleX(0);pointer-events:none';
+  bar.style.cssText = 'position:fixed;left:0;top:0;height:2px;width:100%;z-index:70;background:var(--acc-ink,#155939);transform-origin:left;transform:scaleX(0);pointer-events:none';
   document.body.appendChild(bar);
   ScrollTrigger.create({
     start: 0,
     end: 'max',
-    onUpdate: function (s) {
-      bar.style.transform = 'scaleX(' + s.progress.toFixed(4) + ')';
-    }
+    onUpdate: function (s) { bar.style.transform = 'scaleX(' + s.progress.toFixed(4) + ')'; }
   });
 
-  /* Плавний скрол Lenis, синхронізований із ScrollTrigger */
+  /* Плавний скрол Lenis */
   if (window.Lenis) {
     var l = FX.lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95 });
     l.on('scroll', ScrollTrigger.update);
@@ -52,11 +50,11 @@
       var t = document.querySelector(a.getAttribute('href'));
       if (!t) return;
       e.preventDefault();
-      l.scrollTo(t, { offset: -8, duration: 1.15 });
+      l.scrollTo(t, { offset: -8, duration: 1.1 });
     });
   }
 
-  /* Поява блоків під час скролу (batch / ScrollTrigger, без тремтіння) */
+  /* Поява блоків під час скролу */
   FX.reveals = function () {
     var els = [].slice.call(document.querySelectorAll('.rv, [data-rv]'));
     if (!els.length) return;
@@ -73,10 +71,10 @@
     });
   };
 
-  /* Магнітні CTA-кнопки на десктопі */
+  /* Магнітні CTA-кнопки */
   FX.magnetic = function (sel, k) {
     if (!FX.fine) return;
-    k = k || 0.24;
+    k = k || 0.22;
     [].forEach.call(document.querySelectorAll(sel), function (b) {
       var x = gsap.quickTo(b, 'x', { duration: 0.45, ease: 'power3.out' });
       var y = gsap.quickTo(b, 'y', { duration: 0.45, ease: 'power3.out' });
@@ -89,26 +87,19 @@
     });
   };
 
-  /* Промальовка лінії етапів запуску по скролу */
+  /* Промальовка лінії етапів запуску */
   FX.scrubPath = function (el) {
     if (!el) return;
     var state = { p: 0 };
     gsap.to(state, {
       p: 1,
       ease: 'none',
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 82%',
-        end: 'bottom 58%',
-        scrub: 0.4
-      },
-      onUpdate: function () {
-        el.style.setProperty('--p', state.p.toFixed(3));
-      }
+      scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 58%', scrub: 0.4 },
+      onUpdate: function () { el.style.setProperty('--p', state.p.toFixed(3)); }
     });
   };
 
-  /* М'який 3D-нахил телефона за курсором у Hero */
+  /* 3D-нахил телефона за курсором */
   FX.tilt = function (el) {
     if (!el || !FX.fine) return;
     var rx = gsap.quickTo(el, '--rx', { duration: 0.55, ease: 'power3.out', unit: 'deg' });
@@ -125,5 +116,45 @@
       ry(((e.clientX / innerWidth - 0.5) * 12).toFixed(2));
       rx((-(e.clientY / innerHeight - 0.5) * 8).toFixed(2));
     }, { passive: true });
+  };
+
+  /* Спотлайт-блиск на картках (.spot-card) */
+  FX.spotlight = function (sel) {
+    if (!FX.fine) return;
+    [].forEach.call(document.querySelectorAll(sel || '.spot-card'), function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+      }, { passive: true });
+    });
+  };
+
+  /* Анімація появи SVG-графіків при появі в кадрі */
+  FX.drawCharts = function () {
+    [].forEach.call(document.querySelectorAll('[data-chart-draw]'), function (svg) {
+      var paths = svg.querySelectorAll('path[data-draw]');
+      var bars = svg.querySelectorAll('[data-bar]');
+      if (paths.length) {
+        [].forEach.call(paths, function (p) {
+          var len = p.getTotalLength ? p.getTotalLength() : 0;
+          if (!len) return;
+          p.style.strokeDasharray = len;
+          p.style.strokeDashoffset = len;
+          gsap.to(p, {
+            strokeDashoffset: 0, duration: 1.1, ease: 'power3.out',
+            scrollTrigger: { trigger: svg, start: 'top 88%', once: true }
+          });
+        });
+      }
+      if (bars.length) {
+        gsap.fromTo(bars,
+          { scaleY: 0, transformOrigin: 'bottom center' },
+          { scaleY: 1, duration: 0.7, stagger: 0.04, ease: 'power3.out',
+            scrollTrigger: { trigger: svg, start: 'top 88%', once: true },
+            clearProps: 'transform' }
+        );
+      }
+    });
   };
 })();
