@@ -10,9 +10,12 @@
   var FONTS = {
     gazeta: "Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400",
     catalog: "Inter+Tight:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500",
-    afisha: "Dela+Gothic+One&family=Onest:wght@400;500;600"
+    afisha: "Dela+Gothic+One&family=Onest:wght@400;500;600",
+    brass: "Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&family=Onest:wght@400;500;600;700",
+    dialog: "Onest:wght@400;500;600;700",
+    ritual: "Literata:ital,opsz,wght@0,7..72,500;0,7..72,600&family=Onest:wght@400;500;600;700"
   };
-  var BRAND = { gazeta: "Old Standard TT", catalog: "Inter Tight", afisha: "Onest" };
+  var BRAND = { gazeta: "Old Standard TT", catalog: "Inter Tight", afisha: "Onest", brass: "Literata", dialog: "Onest", ritual: "Literata" };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   // Нерозривний пробіл після коротких слів і між числом та одиницею: «до&nbsp;запису», «45&nbsp;хв».
@@ -177,14 +180,104 @@
       fab() + '</div>';
   }
 
+  // ───────────── Темна латунь: обсидіан, латунні медальйони, спокійний ритм ─────────────
+  function brass() {
+    var s = D.s, first = s[0];
+    var cards = s.map(function (x, i) {
+      return '<article class="br-card rv"><div class="br-card-top"><span>' + String(i + 1).padStart(2, "0") + '</span><span>' + hm(x.min) + '</span></div>' +
+        '<div><h3>' + t(x.name) + '</h3></div>' +
+        '<div class="br-card-row"><b>' + grn(x.price) + '</b><a ' + book(x.id, null, x.name) + '>Обрати час ' + ARROW + '</a></div></article>';
+    }).join("");
+    app.innerHTML =
+      '<div class="br">' +
+      '<header class="br-top"><a class="br-brand" href="#"><b>' + esc(P.name) + '</b><small>' + esc(P.kind) + '</small></a>' +
+      '<nav aria-label="Розділи"><a href="#br-svc">Послуги</a><a href="#time">Вільний час</a><a href="#br-addr">Контакти</a></nav>' +
+      '<a class="br-top-cta" ' + book("", null) + '>Записатися</a></header>' +
+      '<main>' +
+      '<section class="br-hero"><div><p class="br-k">' + esc(P.kind) + ' · Дніпро · ' + esc(D.h) + '</p>' +
+      '<h1>' + t(C.offer) + '</h1><p class="br-sub">' + t(C.sub) + '</p>' +
+      cta("Записатися", "", null, "без дзвінків", first.id) +
+      '<ul class="br-facts">' + P.facts.map(function (f) { return '<li><b>' + esc(f[0]) + '</b><span>' + t(f[1]) + '</span></li>'; }).join("") + '</ul></div>' +
+      '<figure class="br-photo"><img src="' + img(P.ph[0][0], 1100) + '" srcset="' + srcset(P.ph[0][0]) + '" sizes="(min-width:760px) 44vw, 100vw" alt="' + esc(P.ph[0][1]) + '" fetchpriority="high"><figcaption>' + t(P.ph[0][1]) + '</figcaption></figure></section>' +
+      gallery() +
+      '<section class="br-sec" id="br-svc"><h2>' + t("Від " + minPrice() + " грн, фіксована ціна до візиту") + '</h2><div class="br-cards">' + cards + '</div></section>' +
+      capture() + tail() +
+      '<section class="br-end" id="br-addr"><div class="br-end-box"><h2>' + t("Чекаємо на вас у зручний час") + '</h2><p class="br-sub" style="margin-bottom:0">' + t(D.h + ". Запис займає 30 секунд, нагадування прийде у Telegram.") + '</p>' + cta("Записатися", "", null, "без передоплати") + '</div>' + map() + '</section>' +
+      '</main><footer class="br-foot">' + demoNote() + '</footer>' + fab() + '</div>';
+  }
+
+  // ───────────── Сайт-діалог: месенджер із цінами й записом прямо в стрічці ─────────────
+  function dialog() {
+    var s = D.s, first = s[0];
+    var msgs = s.map(function (x, i) {
+      var kind = x.min <= 45 ? "fast" : "top";
+      return '<article class="dl-msg rv" data-kind="' + kind + '"><small>Послуга № ' + (i + 1) + ' · ' + hm(x.min) + '</small>' +
+        '<h3>' + t(x.name) + '</h3><p>' + t(D.mn && x.m.length ? x.m.map(function (id) { return D.mn[id] || id; }).join(", ") : "вільні вікна видно одразу") + '</p>' +
+        '<div class="dl-msg-act"><b>' + grn(x.price) + '</b><a ' + book(x.id, null, x.name) + '>Записатися</a></div></article>';
+    }).join("");
+    app.innerHTML =
+      '<div class="dl">' +
+      '<header class="dl-top"><div class="dl-id"><span class="dl-av">' + esc(P.name.charAt(0)) + '</span><div><b>' + esc(P.name) + '</b><small><i></i>вільні вікна наживо · ' + esc(P.kind) + '</small></div></div>' +
+      '<a class="dl-top-a" ' + book("", null) + '>Запис 24/7</a></header>' +
+      '<main>' +
+      '<section class="dl-hero"><div class="dl-chat-card">' +
+      '<p class="dl-q">' + t("Підкажіть, скільки коштує візит і коли найближче вікно?") + '</p>' +
+      '<div class="dl-a"><h1>' + t(C.offer) + '</h1><p class="dl-sub">' + t(C.sub) + '</p>' +
+      cta("Обрати час", "", null, "без очікування", first.id) +
+      '<ul class="dl-facts">' + P.facts.map(function (f) { return '<li><b>' + esc(f[0]) + '</b> ' + t(f[1]) + '</li>'; }).join("") + '</ul></div></div></section>' +
+      '<section class="dl-thread"><div class="dl-head"><h2>' + t("Послуги і ціни від " + minPrice() + " грн") + '</h2>' +
+      '<div class="dl-chips" role="group" aria-label="Фільтр послуг">' +
+      '<button type="button" data-df="all" aria-pressed="true">Усі послуги</button>' +
+      '<button type="button" data-df="fast" aria-pressed="false">Швидко до 45 хв</button>' +
+      '<button type="button" data-df="top" aria-pressed="false">Повний візит</button></div></div>' +
+      '<div class="dl-msgs">' + msgs + '</div></section>' +
+      gallery() + capture() + tail() +
+      '<section class="dl-end"><div><h2>' + t(P.name + ": " + D.h) + '</h2><p class="dl-sub" style="margin-top:8px">' + t("Натисніть «Записатися», і нагадування прийде у Telegram.") + '</p><div style="margin-top:16px">' + cta("Записатися", "", null, "без дзвінків") + '</div></div>' + map() + '</section>' +
+      '</main><footer class="dl-foot">' + demoNote() + '</footer>' + fab() + '</div>';
+  }
+
+  // ───────────── Сценарій візиту: похвилинний маршрут і ресторанне меню послуг ─────────────
+  function ritual() {
+    var s = D.s, first = s[0];
+    var rail = [
+      ["00 хв", "Зустріч без черги", "Час закріплений за вами, без очікування біля входу."],
+      ["05 хв", "Узгодження і фінальна ціна", "Спеціаліст уточнює запит і називає точну суму до старту."],
+      [hm(first.min), "Спокійний візит", first.name + " без поспіху і зайвих нав'язувань."],
+      ["Після", "Нагадування у циклі", "Бот підкаже дату наступного візиту у зручний для вас день."]
+    ];
+    var menu = s.map(function (x) {
+      return '<li class="rv"><h3>' + t(x.name) + '</h3><small>' + hm(x.min) + '</small><div class="rt-menu-r"><b>' + grn(x.price) + '</b><a ' + book(x.id, null, x.name) + '>Записатися</a></div></li>';
+    }).join("");
+    app.innerHTML =
+      '<div class="rt">' +
+      '<header class="rt-top"><a class="rt-logo" href="#">' + esc(P.name) + '</a>' +
+      '<nav aria-label="Розділи"><a href="#rt-rail">Як проходить</a><a href="#rt-menu">Меню</a><a href="#time">Вільний час</a></nav>' +
+      '<a class="rt-btn" ' + book("", null) + '>Записатися</a></header>' +
+      '<main>' +
+      '<section class="rt-hero"><div><p class="rt-k">' + esc(P.kind) + ' · ' + esc(D.h) + '</p>' +
+      '<h1>' + t(C.offer) + '</h1><p class="rt-sub">' + t(C.sub) + '</p>' +
+      cta("Записатися", "", null, "за 30 секунд", first.id) + '</div>' +
+      '<figure class="rt-ph"><img src="' + img(P.ph[0][0], 1100) + '" srcset="' + srcset(P.ph[0][0]) + '" sizes="(min-width:860px) 44vw, 100vw" alt="' + esc(P.ph[0][1]) + '" fetchpriority="high"><figcaption>' + t(P.ph[0][1]) + '</figcaption></figure></section>' +
+      '<section class="rt-rail-sec" id="rt-rail"><h2>' + t("Як проходить візит від дверей до результату") + '</h2><ol class="rt-rail">' +
+      rail.map(function (r) { return '<li><time>' + esc(r[0]) + '</time><b>' + t(r[1]) + '</b><span>' + t(r[2]) + '</span></li>'; }).join("") +
+      '</ol></section>' +
+      '<section class="rt-menu-sec" id="rt-menu"><h2>' + t("Послуги і ціни від " + minPrice() + " грн") + '</h2><ul class="rt-menu">' + menu + '</ul></section>' +
+      gallery() + capture() + tail() +
+      '<section class="rt-end"><div><h2>' + t("Чекаємо на вас " + D.h) + '</h2><p class="rt-sub" style="margin:8px 0 18px">' + t("Без передоплати: фінальна вартість зрозуміла ще до початку візиту.") + '</p>' + cta("Записатися", "", null, "без дзвінків") + '</div>' + map() + '</section>' +
+      '</main><footer class="rt-foot">' + demoNote() + '</footer>' + fab() + '</div>';
+  }
+
   function picker() {
     var A = Object.keys(ARCHETYPES);
-    document.title = "Концепції демо-сайтів · Avenue";
-    app.innerHTML = '<div class="pick"><h1 style="font:700 clamp(28px,5vw,44px)/1.1 Unbounded,Golos Text,sans-serif">Чотири концепції на кожну нішу</h1><p style="max-width:60ch;margin:12px 0 32px;color:#6B6358">Один бізнес, одна запис, різні ідеї сайту. Ручна концепція плюс три архетипи з рушія.</p>' +
+    var av = document.createElement("link"); av.rel = "stylesheet"; av.href = "../../assets/avenue.css"; document.head.appendChild(av);
+    var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=" + FONTS.brass + "&display=swap"; document.head.appendChild(fl);
+    if (window.AVBrand && AVBrand.applyTheme) AVBrand.applyTheme(AVBrand.getTheme());
+    document.title = "Сім концепцій демо-сайтів · Avenue Digital";
+    app.innerHTML = '<div class="pick"><h1 style="font:600 clamp(28px,5vw,44px)/1.1 Literata,Georgia,serif">7 концепцій дизайну на кожну нішу</h1><p style="max-width:60ch;margin:12px 0 28px;color:var(--mute,#485850)">Обирайте будь-яку архітектуру і перевіряйте живий запис клієнта. Для барбершопу відкрита також <a href="../barbershop/" style="color:var(--acc-ink,#125435)">окрема галерея 7 авторських сайтів →</a></p>' +
       Object.keys(NICHES).map(function (k) {
         var N = NICHES[k];
-        return '<section style="border-top:1px solid rgba(23,20,15,.12);padding:20px 0;display:grid;gap:10px"><h2 style="font:600 20px/1.2 Golos Text,sans-serif">' + esc(N.name) + ' · ' + esc(N.kind) + '</h2><p style="display:flex;flex-wrap:wrap;gap:8px"><a style="padding:10px 16px;border:1px solid #17140F;border-radius:999px;text-decoration:none" href="../' + k + '/">Авторська</a>' +
-          A.map(function (x) { return '<a style="padding:10px 16px;border:1px solid #17140F;border-radius:999px;text-decoration:none" href="?n=' + k + '&a=' + x + '">' + ARCHETYPES[x].title + '</a>'; }).join("") + '</p></section>';
+        return '<section style="border-top:1px solid var(--line,rgba(10,20,15,.12));padding:20px 0;display:grid;gap:10px"><h2 style="font:600 20px/1.2 Literata,Georgia,serif">' + esc(N.name) + ' · ' + esc(N.kind) + '</h2><p style="display:flex;flex-wrap:wrap;gap:8px"><a class="pick-pill" href="../' + k + '/">Флагман ніші</a>' +
+          A.map(function (x) { return '<a class="pick-pill" href="?n=' + k + '&a=' + x + '">' + ARCHETYPES[x].title + '</a>'; }).join("") + '</p></section>';
       }).join("") + '</div>';
   }
 
@@ -202,6 +295,12 @@
       if (b) { var gl = el(".gal"); gl.scrollBy({ left: +b.dataset.g * gl.clientWidth * 0.8, behavior: AV.RM ? "auto" : "smooth" }); }
       var f = e.target.closest(".fab-b");
       if (f) { var open = f.getAttribute("aria-expanded") !== "true"; f.setAttribute("aria-expanded", String(open)); el("#fab-menu").hidden = !open; }
+      var df = e.target.closest("[data-df]");
+      if (df) {
+        var mode = df.dataset.df;
+        [].forEach.call(app.querySelectorAll("[data-df]"), function (c) { c.setAttribute("aria-pressed", String(c === df)); });
+        [].forEach.call(app.querySelectorAll(".dl-msg"), function (m) { m.hidden = mode !== "all" && m.dataset.kind !== mode; });
+      }
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { var f = el(".fab-b"); if (f && f.getAttribute("aria-expanded") === "true") { f.click(); f.focus(); } } });
   }
@@ -215,9 +314,9 @@
   var lf = document.createElement("link"); lf.rel = "stylesheet"; lf.href = "https://fonts.googleapis.com/css2?family=" + FONTS[a] + "&display=swap"; document.head.appendChild(lf);
   ["blocks.css", a + ".css"].forEach(function (h) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l); });
   document.title = P.name + " · " + P.kind + " · концепція «" + ARCHETYPES[a].title + "»";
-  var R = { gazeta: gazeta, catalog: catalog, afisha: afisha }[a];
+  var R = { gazeta: gazeta, catalog: catalog, afisha: afisha, brass: brass, dialog: dialog, ritual: ritual }[a];
   R(); wire();
-  var bg = { gazeta: "E9E4DC", catalog: "F6F8F7", afisha: "FFF8F6" }[a];
+  var bg = { gazeta: "E9E4DC", catalog: "F6F8F7", afisha: "FFF8F6", brass: "090E0C", dialog: "E6ECE8", ritual: "EAEFE9" }[a];
   AV.init({ v: n, name: P.name, acc: P.pal.acc.slice(1), font: BRAND[a], bg: bg }); ready = true; fillPills();
   // Живий конфіг демо-бізнесу: якщо ціни чи послуги змінились, сторінка перемальовується.
   fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ a: "cfg", b: "demo", v: n, tg: "" }) })

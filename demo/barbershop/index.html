@@ -1,56 +1,120 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-av-theme-auto>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Барбершоп: 7 сайтів · Avenue</title>
-<meta name="description" content="П'ять різних сайтів для барбершопу з онлайн-записом: від класичного гоління до сімейного барбершопу на районі.">
-<meta property="og:title" content="Барбершоп: 7 сайтів · Avenue">
-<meta property="og:description" content="П'ять різних сайтів для барбершопу з онлайн-записом.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Барбершоп: 7&nbsp;сайтів · Avenue Digital</title>
+<meta name="description" content="Сім різних сайтів для барбершопу з онлайн-записом і Telegram-ботом: від класичного гоління до сімейного барбершопу на районі.">
+<meta property="og:title" content="Барбершоп: 7 сайтів · Avenue Digital">
+<meta property="og:description" content="Сім різних сайтів для барбершопу з онлайн-записом і Telegram-ботом.">
 <meta property="og:image" content="https://avenue-digital.github.io/demo/barbershop/img/stal.jpg">
+<meta name="theme-color" content="#EEF2EF">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/avenue.css">
+<script src="../../assets/brand-init.js"></script>
+<script src="../../assets/analytics.js" defer></script>
 <style>
-:root{--bg:#0F0E0C;--fg:#F2EEE6;--g2:#9C968B;--ln:#ffffff1c;--g:clamp(16px,3.6vw,48px)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--fg);font:400 16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
-header{padding:28px var(--g) 0;display:flex;justify-content:space-between;align-items:center}
-header a{font:600 14px/1 "Golos Text";opacity:.8}
-h1{font:800 clamp(40px,7vw,104px)/.92 "Unbounded",sans-serif;letter-spacing:-.04em;padding:clamp(50px,10vh,110px) var(--g) 18px;max-width:14ch}
-.lead{padding:0 var(--g);max-width:60ch;color:var(--g2);font-size:clamp(16px,1.4vw,19px)}
-.list{padding:clamp(40px,8vh,80px) var(--g);display:grid;gap:clamp(40px,7vh,80px)}
-.it{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;border-top:1px solid var(--ln);padding-top:clamp(20px,4vh,40px)}
-.it:nth-child(even){grid-template-columns:1fr 1.4fr}.it:nth-child(even) .shot{order:2}
-.shot{aspect-ratio:16/10;overflow:hidden;border-radius:10px;background:#222}
-.shot img{object-position:top;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+:root{--f-d:var(--font-display);--f-t:var(--font-text);--w:1220px}
+body{font:400 16px/1.55 var(--f-t);background:var(--bg);color:var(--text);overflow-x:clip;transition:background-color .3s}
+h1,h2{font-family:var(--f-d);text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
+@media (min-width:760px){.wrap{padding:0 40px}}
+
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{display:inline-flex;align-items:center;text-decoration:none;height:24px;width:124px;flex:none}
+.logo svg{display:block;width:100%;height:100%}
+.top-acts{display:flex;align-items:center;gap:8px;margin-left:auto}
+.top-bot{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border-radius:999px;background:var(--acc-wash);color:var(--acc-ink);font:600 13.5px/1 var(--f-t);text-decoration:none;white-space:nowrap}
+.top-bot:hover{background:var(--acc);color:#fff}
+.top-cta{display:none;min-height:40px;padding:0 16px;border-radius:12px;background:var(--acc);color:#fff;font:600 13.5px/1 var(--f-t);text-decoration:none;white-space:nowrap;align-items:center}
+.top-cta:hover{background:#0E452B}
+[data-theme="dark"] .top-cta:hover{background:#2D915E}
+@media (min-width:680px){.top-cta{display:inline-flex}}
+.theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none}
+.theme:hover{background:var(--soft)}
+.theme svg{width:18px;height:18px}
+.theme .moon,[data-theme="dark"] .theme .sun{display:none}[data-theme="dark"] .theme .moon{display:block}
+
+.hero{padding:clamp(40px,8vh,78px) 0 28px}
+.eyeline{font:600 12.5px/1.2 var(--f-t);color:var(--av-brass);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+h1{font:600 clamp(34px,6vw,68px)/1.04 var(--f-d);letter-spacing:-.028em;max-width:15ch}
+h1 em{font-style:italic;font-weight:500;color:var(--acc-ink)}
+.lead{margin-top:16px;max-width:56ch;color:var(--mute);font-size:clamp(16px,1.3vw,18.5px)}
+
+.list{padding:20px 0 72px;display:grid;gap:28px}
+.it{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding:22px;border-radius:24px;background:var(--card);box-shadow:var(--shadow-card);text-decoration:none;transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s}
+.it:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--acc-ink),var(--shadow)}
+.it:nth-child(even){grid-template-columns:1fr 1.25fr}.it:nth-child(even) .shot{order:2}
+.shot{aspect-ratio:16/10;overflow:hidden;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.shot img{object-position:top;transition:transform .85s cubic-bezier(.2,.8,.2,1)}
 .it:hover .shot img{transform:scale(1.03)}
-.n{font:600 13px/1 "Unbounded";color:var(--g2)}
-.it h2{font:800 clamp(34px,4vw,60px)/1 "Unbounded",sans-serif;letter-spacing:-.04em;margin:12px 0 14px}
+.n{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:var(--acc-wash);color:var(--acc-ink);font:600 12.5px/1 var(--f-t)}
+.it h2{font:600 clamp(28px,3.6vw,46px)/1.06 var(--f-d);letter-spacing:-.025em;margin:12px 0 16px}
 .it dl{display:grid;gap:12px;margin-bottom:22px}
-.it dt{font:600 12px/1 "Golos Text";letter-spacing:.1em;text-transform:uppercase;color:var(--g2)}
-.it dd{margin-top:4px}
-.go{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:600}
-@media (max-width:820px){.it,.it:nth-child(even){grid-template-columns:1fr}.it:nth-child(even) .shot{order:0}}
-footer{padding:30px var(--g) 50px;color:var(--g2);font-size:14px;border-top:1px solid var(--ln)}
-footer a{text-decoration:underline}
+.it dt{font:600 12px/1 var(--f-t);letter-spacing:.08em;text-transform:uppercase;color:var(--av-brass)}
+.it dd{margin-top:4px;color:var(--mute);font-size:15px}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:12px;background:var(--acc);color:#fff;font:600 14.5px/1 var(--f-t)}
+.it:hover .go{background:#0E452B}
+[data-theme="dark"] .it:hover .go{background:#2D915E}
+@media (max-width:820px){
+  .it,.it:nth-child(even){grid-template-columns:1fr;padding:16px}
+  .it:nth-child(even) .shot{order:0}
+}
+footer{padding:30px 0 54px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
+footer a{color:var(--acc-ink);text-underline-offset:3px}
 </style>
 </head>
 <body>
-<header><a href="../../" translate="no">Avenue</a><a href="../../#lead">Хочу такий сайт</a></header>
-<h1>Барбершоп: сім різних сайтів</h1>
-<p class="lead">Не один шаблон у&nbsp;різних кольорах, а&nbsp;сім характерів барбершопу. У&nbsp;кожного своя головна фішка і&nbsp;справжній онлайн-запис: натисніть «Записатися» і&nbsp;пройдіть його до кінця.</p>
-<main class="list">
-  <a class="it" href="../barber/"><div class="shot"><img src="../../assets/sites/barber.jpg" alt="Сайт «Борода і Ко», основне демо" loading="lazy"></div><div><span class="n">00 · основне демо</span><h2>Ритуал</h2><dl><div><dt>Для кого</dt><dd>Будь-який барбершоп, з якого ми починаємо показ.</dd></div><div><dt>Фішка</dt><dd>Візит 45 хвилин по кроках, прайс як меню, вільний час майстрів наживо.</dd></div></dl><span class="go">Відкрити →</span></div></a>
-  <a class="it" href="stal/"><div class="shot"><img src="img/stal.jpg" alt="Сайт «Сталь і Пара»" loading="lazy"></div><div><span class="n">01</span><h2>Сталь і&nbsp;Пара</h2><dl><div><dt>Для кого</dt><dd>Преміальний барбершоп, гоління бритвою, чек від 700&nbsp;грн.</dd></div><div><dt>Фішка</dt><dd>Королівське гоління крок за кроком: сцена закріплюється, хвилини біжать, фото змінюються шторкою.</dd></div></dl><span class="go">Відкрити →</span></div></a>
-  <a class="it" href="blok/"><div class="shot"><img src="img/blok.jpg" alt="Сайт «Блок 9»" loading="lazy"></div><div><span class="n">02</span><h2>Блок 9</h2><dl><div><dt>Для кого</dt><dd>Барбершоп на районі, молоді клієнти, фейди і кропи.</dd></div><div><dt>Фішка</dt><dd>Шкала фейду: клієнт показує на фото, де почати перехід, і записується з цим. Наліпки можна тягати.</dd></div></dl><span class="go">Відкрити →</span></div></a>
-  <a class="it" href="probor/"><div class="shot"><img src="img/probor.jpg" alt="Сайт «Пробор»" loading="lazy"></div><div><span class="n">03</span><h2>Пробор</h2><dl><div><dt>Для кого</dt><dd>Мережа або великий зал, де важлива пунктуальність.</dd></div><div><dt>Фішка</dt><dd>Табло вільних крісел наживо, як на вокзалі. Час береться з розкладу майстрів у цю хвилину.</dd></div></dl><span class="go">Відкрити →</span></div></a>
-  <a class="it" href="kriy/"><div class="shot"><img src="img/kriy.jpg" alt="Сайт «Крій»" loading="lazy"></div><div><span class="n">04</span><h2>Крій</h2><dl><div><dt>Для кого</dt><dd>Модний барбершоп, клієнт обирає образ, а не послугу.</dd></div><div><dt>Фішка</dt><dd>Лукбук стрижок, що гортається вбік, і підбір стрижки під форму обличчя.</dd></div></dl><span class="go">Відкрити →</span></div></a>
-  <a class="it" href="svoi/"><div class="shot"><img src="img/svoi.jpg" alt="Сайт «Свої»" loading="lazy"></div><div><span class="n">05</span><h2>Свої</h2><dl><div><dt>Для кого</dt><dd>Сімейний барбершоп: батьки, діти, постійні клієнти.</dd></div><div><dt>Фішка</dt><dd>Сайт як переписка: повідомлення з'являються, поки ви гортаєте, ціни і вільний час прямо в чаті.</dd></div></dl><span class="go">Відкрити →</span></div></a>
-  <a class="it" href="cyrulnia/"><div class="shot"><img src="img/cyrulnia.jpg" alt="Сайт «Цирульня»" loading="lazy"></div><div><span class="n">06 · показовий</span><h2>Цирульня</h2><dl><div><dt>Для кого</dt><dd>Класичний барбершоп, якому потрібен просто дуже добрий сайт.</dd></div><div><dt>Фішка</dt><dd>Зібраний за методом воронки: ціна до крісла, вільний час майстра просто на сторінці, «що буде після запису», страх «підстрижуть не так» закритий фактами.</dd></div></dl><span class="go">Відкрити →</span></div></a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="Avenue Digital, на головну" translate="no" data-wm></a>
+    <div class="top-acts">
+      <a class="top-bot" href="https://t.me/zapysua_demo_bot?start=barber" target="_blank" rel="noopener">Демо-бот ↗</a>
+      <button class="theme" type="button" id="themeBtn" aria-label="Змінити тему">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4-1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="top-cta" href="../../#zayavka">Хочу такий сайт</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyeline">Барбершоп · Галерея концепцій</p>
+    <h1>Сім різних <em>сайтів</em> для&nbsp;барбершопу</h1>
+    <p class="lead">Не&nbsp;один шаблон у&nbsp;різних кольорах, а&nbsp;сім характерів барбершопу. У&nbsp;кожного своя архітектура і&nbsp;справжній онлайн-запис: натисніть «Записатися» і&nbsp;пройдіть шлях клієнта до&nbsp;кінця.</p>
+  </section>
+
+  <div class="list">
+    <a class="it" href="../barber/"><div class="shot"><img src="../../assets/sites/barber.jpg" alt="Сайт «Ритуал», основне демо" loading="lazy"></div><div><span class="n">00 · основне демо</span><h2>Ритуал</h2><dl><div><dt>Для&nbsp;кого</dt><dd>Будь-який барбершоп, з&nbsp;якого ми починаємо показ.</dd></div><div><dt>Фішка</dt><dd>Візит 45&nbsp;хвилин по&nbsp;кроках, прайс як&nbsp;меню, вільний час майстрів наживо.</dd></div></dl><span class="go">Відкрити →</span></div></a>
+    <a class="it" href="stal/"><div class="shot"><img src="img/stal.jpg" alt="Сайт «Сталь і Пара»" loading="lazy"></div><div><span class="n">01 · Темна латунь</span><h2>Сталь і&nbsp;Пара</h2><dl><div><dt>Для&nbsp;кого</dt><dd>Чоловічий клуб, королівське гоління бритвою, чек від&nbsp;700&nbsp;грн.</dd></div><div><dt>Фішка</dt><dd>Гоління крок за&nbsp;кроком: сцена закріплюється, хвилини біжать, фото змінюються шторкою.</dd></div></dl><span class="go">Відкрити →</span></div></a>
+    <a class="it" href="blok/"><div class="shot"><img src="img/blok.jpg" alt="Сайт «Блок 9»" loading="lazy"></div><div><span class="n">02 · Вуличний постер</span><h2>Блок 9</h2><dl><div><dt>Для&nbsp;кого</dt><dd>Барбершоп на&nbsp;районі, молоді клієнти, фейди й&nbsp;кропи.</dd></div><div><dt>Фішка</dt><dd>Шкала фейду: клієнт показує на&nbsp;фото, де почати перехід, і&nbsp;записується з&nbsp;цим. Наліпки можна тягати.</dd></div></dl><span class="go">Відкрити →</span></div></a>
+    <a class="it" href="probor/"><div class="shot"><img src="img/probor.jpg" alt="Сайт «Пробор»" loading="lazy"></div><div><span class="n">03 · Живе табло</span><h2>Пробор</h2><dl><div><dt>Для&nbsp;кого</dt><dd>Мережа або&nbsp;великий зал, де важлива пунктуальність.</dd></div><div><dt>Фішка</dt><dd>Табло вільних крісел наживо, як&nbsp;на&nbsp;вокзалі. Час береться з&nbsp;розкладу майстрів у&nbsp;цю хвилину.</dd></div></dl><span class="go">Відкрити →</span></div></a>
+    <a class="it" href="kriy/"><div class="shot"><img src="img/kriy.jpg" alt="Сайт «Крій»" loading="lazy"></div><div><span class="n">04 · Лукбук</span><h2>Крій</h2><dl><div><dt>Для&nbsp;кого</dt><dd>Стильний барбершоп, клієнт обирає образ, а&nbsp;не&nbsp;послугу.</dd></div><div><dt>Фішка</dt><dd>Лукбук стрижок, що&nbsp;гортається вбік, і&nbsp;підбір стрижки під&nbsp;форму обличчя.</dd></div></dl><span class="go">Відкрити →</span></div></a>
+    <a class="it" href="svoi/"><div class="shot"><img src="img/svoi.jpg" alt="Сайт «Свої»" loading="lazy"></div><div><span class="n">05 · Сайт-діалог</span><h2>Свої</h2><dl><div><dt>Для&nbsp;кого</dt><dd>Сімейний барбершоп: батьки, діти, постійні клієнти.</dd></div><div><dt>Фішка</dt><dd>Сайт як&nbsp;переписка: повідомлення з'являються, поки ви гортаєте, ціни й&nbsp;вільний час прямо в&nbsp;чаті.</dd></div></dl><span class="go">Відкрити →</span></div></a>
+    <a class="it" href="cyrulnia/"><div class="shot"><img src="img/cyrulnia.jpg" alt="Сайт «Цирульня»" loading="lazy"></div><div><span class="n">06 · Класична воронка</span><h2>Цирульня</h2><dl><div><dt>Для&nbsp;кого</dt><dd>Класичний барбершоп, якому потрібен продуманий сайт без&nbsp;зайвого.</dd></div><div><dt>Фішка</dt><dd>Ціна до&nbsp;крісла, вільний час майстра прямо на&nbsp;сторінці, «що&nbsp;буде після запису» і&nbsp;відповідь на&nbsp;сумніви фактами.</dd></div></dl><span class="go">Відкрити →</span></div></a>
+  </div>
 </main>
-<footer>Демо-бізнеси: назви, адреси і&nbsp;фото для прикладу, фото з&nbsp;Unsplash. Запис працює на&nbsp;тестовому барбершопі. Сайт і&nbsp;запис: <a href="../../" translate="no">Avenue</a>.</footer>
+
+<footer>
+  <div class="wrap">
+    <span>Демо-бізнеси: назви, адреси й&nbsp;фото для&nbsp;прикладу. Запис працює на&nbsp;тестовому барбершопі.</span>
+    <span><a href="../../" translate="no">Avenue Digital</a> · <a href="https://t.me/zapysua_demo_bot?start=barber" target="_blank" rel="noopener">Демо-бот у&nbsp;Telegram</a></span>
+  </div>
+</footer>
+<script>
+document.getElementById('themeBtn').onclick = function () {
+  if (window.AVBrand) AVBrand.setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+};
+</script>
 </body>
 </html>

@@ -1,0 +1,58 @@
+/* Архетип «Темна латунь». Обсидіан, теплі латунні лінії, антиква Literata + Onest. */
+:root{
+  --bg:#090E0C;--ink:#F2EEE6;--mute:#A29D92;--brass:#CFA65B;--brass-soft:rgba(207,166,91,.14);
+  --fd:"Literata",Georgia,serif;--ft:"Onest",system-ui,sans-serif;
+  --hw:600;--r:14px;--line:rgba(242,238,230,.14);
+  --dark:#121A16;--on-dark:#F2EEE6;--cta:#CFA65B;--on-cta:#090E0C;--pill:#1C5537;--on-pill:#F2EEE6;--pr:-2deg
+}
+.br{max-width:1240px;margin:0 auto;padding:0 16px 96px}
+.br-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.br-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.br-brand b{font:600 18px/1 var(--fd);letter-spacing:-.01em}
+.br-brand small{font:500 12px/1 var(--ft);color:var(--brass);letter-spacing:.08em;text-transform:uppercase}
+.br-top nav{display:none;gap:22px;font:500 13.5px/1 var(--ft);color:var(--mute)}
+.br-top nav a{text-decoration:none}.br-top nav a:hover{color:var(--ink)}
+.br-top-cta{min-height:40px;padding:0 16px;border-radius:999px;background:var(--brass-soft);border:1px solid rgba(207,166,91,.42);color:var(--brass);font:600 13.5px/1 var(--ft);text-decoration:none;display:inline-flex;align-items:center}
+.br-top-cta:hover{background:var(--brass);color:#090E0C}
+
+.br-hero{display:grid;gap:24px;padding:28px 0 36px;border-bottom:1px solid var(--line);align-items:center}
+.br-k{font:600 12px/1.2 var(--ft);letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:12px}
+.br-hero h1{font:600 clamp(32px,6.8vw,60px)/1.04 var(--fd);letter-spacing:-.025em;margin-bottom:14px}
+.br-sub{font-size:16px;line-height:1.55;color:var(--mute);max-width:44ch;margin-bottom:24px}
+.br-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);list-style:none}
+.br-facts b{display:block;font:600 clamp(20px,3vw,28px)/1.05 var(--fd);color:var(--brass)}
+.br-facts span{display:block;margin-top:4px;font-size:12.5px;line-height:1.35;color:var(--mute)}
+.br-photo{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(207,166,91,.28);background:var(--dark)}
+.br-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.br-photo figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:9px 12px;border-radius:10px;background:rgba(9,14,12,.82);backdrop-filter:blur(8px);font-size:12.5px;color:var(--ink);border:1px solid rgba(207,166,91,.24)}
+
+.br-sec{padding:48px 0 32px}
+.br-sec h2{font:600 clamp(28px,4.5vw,48px)/1.06 var(--fd);letter-spacing:-.02em;max-width:20ch;margin-bottom:24px}
+.br-cards{display:grid;gap:14px}
+.br-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:22px;border-radius:18px;background:linear-gradient(165deg,#141E1A,#0D1411);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(207,166,91,.16)}
+.br-card-top{display:flex;align-items:center;justify-content:space-between;font:600 12px/1 var(--ft);color:var(--brass);letter-spacing:.08em}
+.br-card h3{font:600 22px/1.15 var(--fd);margin-top:6px}
+.br-card-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.br-card-row b{font:600 24px/1 var(--fd);color:var(--brass)}
+.br-card-row a{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid rgba(207,166,91,.45);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--ft);white-space:nowrap}
+.br-card-row a:hover{background:var(--brass);color:#090E0C;border-color:var(--brass)}
+
+.br-end{display:grid;gap:24px;padding:48px 0 12px;border-top:1px solid var(--line)}
+.br-end-box{padding:28px;border-radius:20px;background:linear-gradient(155deg,#15231C,#0B120F);border:1px solid rgba(207,166,91,.35);display:grid;gap:16px;justify-items:start}
+.br-end-box h2{font:600 clamp(26px,4vw,40px)/1.08 var(--fd)}
+.br-foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px}
+
+/* Перевизначення спільних блоків під темну тему */
+.b-gal .gal-nav button:hover{background:var(--brass);color:#090E0C;border-color:var(--brass)}
+.b-cap{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.b-steps li{border-top:1px solid var(--line)}.b-steps li::before{color:var(--brass)}
+.b-fear{background:linear-gradient(180deg,rgba(207,166,91,.09),rgba(207,166,91,.03));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.b-faq>div,.b-faq details{border-color:var(--line)}
+@media (max-width:420px){.cta{font-size:15.5px;padding:0 22px;min-height:52px}}
+@media (min-width:760px){
+  .br{padding:0 40px 96px}
+  .br-top nav{display:flex}
+  .br-hero{grid-template-columns:1.1fr .9fr;gap:48px;padding:44px 0 56px}
+  .br-cards{grid-template-columns:repeat(2,1fr)}
+  .br-end{grid-template-columns:1.4fr 1fr;align-items:stretch}
+}

@@ -110,3 +110,22 @@
   - `node scripts/check-prices.mjs` → код `0` (`Старт 950/1900/390`, `Бізнес 2950/5900/790`, `Преміум 6450/12900/1490`).
   - `check-landing` (`partners/?theme=light` і `partners/?theme=dark`) → **0 FAIL, 0 WARN**.
   - Метрики `1440px` / `390px`: `partners/`, `oferta/`, `privacy/` (light і dark) + `gift/?v=barber` (light) → `['Literata', 'Onest']`, `book/?v=barber` (dark) → `['Onest']`, усюди `ov1440=0`, `ov390=0`, `0` помилок консолі/сторінки/локальної мережі; E2E `partners/` пройдений із моком `supabase.co` і `telegram.org` (живий POST у продакшн не надсилався).
+
+## 8. Мобільні правки (5 пунктів), 49/49 живих демо 7×7 і Етап B (09.12)
+
+За зворотним зв'язком Олега після тестів на телефоні виправлено 5 UX-вузьких місць, відкрито всі 49 живих демо в `7×7` та переведено `demo/barbershop/` на Бренд 2.0 `v4 Atelier`:
+
+- **Пункт 1 (прямий зв'язок у формах):** у формі `#lead` на головній (`#zayavka`) і на `partners/` поруч із кнопкою відправки додана кнопка `Написати в Telegram` (`https://t.me/avenue_studio_ua`), у шторці `#lead2` додано `.sx-direct`, а після відправки показуються миттєві посилання в Telegram і демо-бота.
+- **Пункт 2 (масштаб живого показу `#spotlight`):** `#spLiveWrap` + `fitLiveFrame()` масштабує `390px` мобільний сайт пропорційно до ширини контейнера на вузьких екранах (без обрізання країв, зафіксовано на `demo/sto/`). Також уточнена типографіка `demo/sto/` (`clamp` заголовків).
+- **Пункт 3 (ознаки прокрутки і компактні меню):** додані лічильник `01 / 07`, кнопки-стрілки `#fsPrev` / `#fsNext`, крапки `#fsRail` і видимий правий зріз 3-ї картки у `#filmstrip7` на мобільному; чіпи ніш `#chips` у Hero розгорнуті без прихованого скролу; мобільна таблиця `<details class="inside">` працює без горизонтального скролу.
+- **Пункт 4 (компактне порівняння `#risk .cmp`):** на ширині `<760px` таблиця перетворюється на компактну сітку карток `Avenue Digital` + `Каталоги / CRM` + `Direct вручну` без горизонтальної прокрутки.
+- **Пункт 5 (Telegram-бот `@zapysua_demo_bot` на старті):** додана мобільна кнопка `Демо-бот ↗` у верхній шапці, пункт `Демо-бот` у навігації, помітний бейдж у Hero `.hero-bot` одразу під кнопками, рядок у `.proof-bar`, посилання в `#spotlight` і в шторці меню (`av:niche` оновлює `?start=<ніша>` динамічно).
+- **Етап B (49/49 живих демо і зачистка):** створені 3 нові архетипи в `demo/c/` (`brass.css`, `dialog.css`, `ritual.css`), оновлені `demo/c/engine.js`, `demo/c/niches.js`, `demo/c/index.html` і `data/niches.json` (усі 7 ніш × 7 стилів = 49 живих сайтів); `demo/barbershop/` переведений на `Literata` + `Onest`, `#themeBtn`, `[data-wm]` і без стоп-слів; прибрані стоп-слова/тире в `demo/dental/` і `demo/barbershop/svoi/`.
+- **Скріншоти (`docs/design-sources/img/2026-12-09/`):** `m-fix1-zayavka-390.png`, `m-fix2-spotlight-sto-390.png`, `m-fix3-filmstrip-390.png`, `m-fix4-cmp-compact-390.png`, `m-fix5-hero-bot-390.png`, `m-fix5-hero-bot-1440.png`, `stage-b-barbershop-1440.png`, `stage-b-archetypes-390.png`.
+- **Перевірки після фінальних правок:**
+  - `python -X utf8 scripts/nbsp.py index.html partners/index.html demo/barbershop/index.html` → `0` правок.
+  - `node scripts/check-prices.mjs` → код `0`.
+  - `check-landing` (`index.html` light+dark, `partners/` light+dark, `demo/c/` `brass`+`dialog`+`ritual`) → **0 FAIL, 0 WARN**.
+  - Маршрути HTTP `200`: `51/51` (усі 49 концепцій з `data/niches.json` + `demo/barbershop/` + `demo/c/`).
+  - Переповнення: `0px` на `360px`, `375px`, `390px`, `1440px` (включно з відкритою таблицею `.inside`).
+  - Консоль/сторінка/локальна мережа: `0` помилок (`supabase.co` та `telegram.org` замокані у Playwright).

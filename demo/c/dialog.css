@@ -1,0 +1,53 @@
+/* Архетип «Сайт-діалог». Стрічка месенджера з бульбашками, фільтрами та картками послуг у чаті. */
+:root{
+  --bg:#E6ECE8;--ink:#0E1B15;--mute:#4E6056;--card:#FFFFFF;--bubble:#F3F7F4;
+  --fd:"Onest",system-ui,sans-serif;--ft:"Onest",system-ui,sans-serif;
+  --hw:700;--r:18px;--line:rgba(14,27,21,.12);
+  --dark:#0D1C15;--on-dark:#ECF3EE;--cta:#125435;--on-cta:#FFFFFF;--pill:#0E1B15;--on-pill:#FFFFFF;--pr:2deg
+}
+.dl{max-width:1160px;margin:0 auto;padding:0 16px 96px}
+.dl-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.dl-id{display:flex;align-items:center;gap:10px}
+.dl-av{width:38px;height:38px;border-radius:12px;background:var(--cta);color:#fff;display:grid;place-items:center;font:700 16px/1 var(--fd)}
+.dl-id b{display:block;font:700 15.5px/1.15 var(--fd)}
+.dl-id small{display:flex;align-items:center;gap:6px;font:500 12.5px/1.2 var(--ft);color:var(--cta)}
+.dl-id small i{width:7px;height:7px;border-radius:50%;background:#1C8C54;display:inline-block}
+.dl-top-a{min-height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font:600 13.5px/1 var(--ft);text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;flex:none}
+.dl-id{min-width:0}.dl-id > div{min-width:0}
+
+.dl-hero{display:grid;gap:20px;padding:24px 0 32px}
+.dl-chat-card{padding:20px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -26px rgba(14,27,21,.22);display:grid;gap:14px}
+.dl-q{justify-self:end;max-width:86%;padding:11px 15px;border-radius:16px 16px 4px 16px;background:var(--cta);color:#fff;font:500 14.5px/1.4 var(--ft)}
+.dl-a{justify-self:start;padding:16px;border-radius:4px 18px 18px 18px;background:var(--bubble);border:1px solid var(--line);display:grid;gap:12px;justify-items:start}
+.dl-a h1{font:700 clamp(27px,6.5vw,46px)/1.06 var(--fd);letter-spacing:-.025em}
+.dl-sub{font-size:15.5px;line-height:1.5;color:var(--mute);max-width:44ch}
+.dl-facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.dl-facts li{padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.dl-facts b{color:var(--ink);font-weight:700}
+
+.dl-thread{padding:36px 0 24px;display:grid;gap:16px}
+.dl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.dl-head h2{font:700 clamp(26px,4vw,40px)/1.08 var(--fd);letter-spacing:-.02em}
+.dl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dl-chips button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px/1 var(--ft)}
+.dl-chips button[aria-pressed="true"]{background:var(--cta);border-color:var(--cta);color:#fff}
+
+.dl-msgs{display:grid;gap:12px}
+.dl-msg{padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center}
+.dl-msg[hidden]{display:none}
+.dl-msg small{font:600 12px/1 var(--ft);color:var(--cta)}
+.dl-msg h3{grid-column:1;font:700 20px/1.2 var(--fd)}
+.dl-msg p{grid-column:1;font-size:14.5px;color:var(--mute)}
+.dl-msg-act{grid-row:1/4;grid-column:2;text-align:right;display:grid;gap:8px;justify-items:end}
+.dl-msg-act b{font:700 20px/1 var(--fd);white-space:nowrap}
+.dl-msg-act a{min-height:42px;padding:0 15px;border-radius:12px;background:var(--bubble);border:1px solid var(--line);text-decoration:none;display:inline-flex;align-items:center;font:600 13.5px/1 var(--ft);white-space:nowrap}
+.dl-msg-act a:hover{background:var(--cta);color:#fff;border-color:var(--cta)}
+
+.dl-end{margin-top:24px;padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:grid;gap:16px}
+.dl-foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media (max-width:420px){.cta{font-size:15.5px;padding:0 22px;min-height:52px}}
+@media (min-width:860px){
+  .dl{padding:0 40px 96px}
+  .dl-msgs{grid-template-columns:1fr 1fr}
+  .dl-end{grid-template-columns:1.3fr 1fr;align-items:center}
+}
