@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-av-theme-auto>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,8 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&family=Onest:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/avenue.css">
+<script src="../assets/brand-init.js"></script>
 <style>
 body{background:var(--bg);color:var(--text)}
 .wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
@@ -54,7 +55,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 .gift .msg{margin-top:6px;font-size:14px;opacity:.9;font-style:italic}
 .gift .cut{border-top:2px dashed currentColor;opacity:.35;margin:18px 0 12px}
 .gift .code{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
-.gift .code b{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;letter-spacing:.06em}
+.gift .code b{font-family:var(--font-text);font-variant-numeric:tabular-nums;font-size:20px;letter-spacing:.08em}
 .status{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .status .dot{flex:0 0 10px;height:10px;border-radius:50%;margin-top:5px;background:#e0a100}
 .status.paid .dot{background:#1f9d55}.status.used .dot{background:#8a94a3}
@@ -121,7 +122,7 @@ function header() {
 // The certificate is shown live while the buyer fills the form (draft), then revealed with its code.
 function giftCard(x, cls) {
   return '<div class="gift' + (cls ? ' ' + cls : '') + '"><p class="k">Подарунковий сертифікат</p><p class="t">' + esc(S.c.title) + '</p>' +
-    '<p class="v' + (S.pop ? ' pop' : '') + '">' + (x.amount ? money(x.amount) : '— ' + esc(S.c.currency)) + '</p>' +
+    '<p class="v' + (S.pop ? ' pop' : '') + '">' + (x.amount ? money(x.amount) : '··· ' + esc(S.c.currency)) + '</p>' +
     '<p class="for"' + (x.recipient ? '' : ' hidden') + '>Для: <b>' + esc(x.recipient) + '</b></p>' +
     '<p class="msg"' + (x.message ? '' : ' hidden') + '>«' + esc(x.message) + '»</p>' +
     '<div class="cut"></div><div class="code"><span>Код сертифіката</span><b>' + esc(x.code || 'ZP-••••••') + '</b></div></div>';

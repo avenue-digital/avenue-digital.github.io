@@ -16,8 +16,9 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&family=Onest:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/avenue.css">
+<script src="../assets/brand-init.js"></script>
 <style>
 :root{--bg:var(--tg-theme-secondary-bg-color,var(--av-paper));--card:var(--tg-theme-bg-color,var(--av-card));--text:var(--tg-theme-text-color,var(--av-ink));--mute:var(--tg-theme-hint-color,var(--av-mute));--acc:var(--tg-theme-button-color,var(--av-terra));--acct:var(--tg-theme-button-text-color,#fff);--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.64,1);--soft:color-mix(in srgb,var(--acc) 8%,transparent)}
 body{background:var(--bg);color:var(--text)}
@@ -210,6 +211,7 @@ footer a{color:inherit}
 var API = 'https://ykhvfjbolifnpstftpzk.supabase.co/functions/v1/zapys-api', SITE = 'https://avenue-digital.github.io/';
 var q = new URLSearchParams(location.search), app = document.getElementById('app'), side = document.getElementById('side'), bar = document.getElementById('bar');
 var T = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+if (!T && window.AVBrand) AVBrand.applyTheme(AVBrand.getTheme());
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) {} return ''; }
 // ?d=<key> opens a personalised preview; ?b=<business>&v=<variant> opens a regular page
 var S = { b: q.get('d') ? 'leads' : (q.get('b') || 'demo'), v: q.get('d') || q.get('v') || '', p: q.get('p') || ls('zp_p'),
@@ -565,6 +567,8 @@ function load() {
     // Демо-сайт передає свій колір і шрифт, щоб запис виглядав частиною сайту.
     if (c.demo && /^[0-9a-fA-F]{6}$/.test(q.get('acc') || '')) b = { color: '#' + q.get('acc'), ink: '#FFFFFF', font: q.get('font') || (b && b.font), bg: /^[0-9a-fA-F]{6}$/.test(q.get('bg') || '') ? '#' + q.get('bg') : (b && b.bg) };
     brand(b);
+    // Концепції одного демо-бізнесу мають різні назви: сайт передає свою, щоб квиток візиту не казав чужу.
+    if (c.demo && q.get('bn')) c.title = 'Барбершоп «' + q.get('bn').slice(0, 40) + '»';
     if (c.me) { S.name = S.name || c.me.name; S.phone = S.phone || c.me.phone; }
     document.title = 'Онлайн-запис · ' + c.title;
     var deep = DEEP && !S.svc ? c.services.filter(function (s) { return s.id === DEEP; })[0] : null;
