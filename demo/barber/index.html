@@ -205,6 +205,13 @@ footer{padding:80px 0 120px;border-top:1px solid var(--line)}
   .team .ms:nth-child(2){margin-top:120px}
 }
 @media (max-width:999px){.clock{position:relative;top:0}.clock .n,.clock .bar{display:none}.step{opacity:1}}
+/* Фото: темна підкладка, плавна поява, без підпису alt поверх макета при повільній мережі (W49) */
+img{color:transparent;font-size:0}
+.fx .hero,.fx .ms,.fx .works figure div,.fx .place .ph{background-color:var(--coal)}
+.fx img[loading],.fx .hero img{opacity:0;transition:opacity .7s var(--ease),transform 1.4s var(--ease)}
+.fx .hero img{transition:opacity .9s var(--ease),transform 2.8s var(--ease)}
+.fx img.ld{opacity:1}
+@media (prefers-reduced-motion:reduce){.fx img[loading],.fx .hero img{transition:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero img,.hero h1 .l>span,.js .up,.js .rv{transform:none!important;opacity:1!important;transition:none!important}
@@ -357,6 +364,13 @@ var top_ = document.getElementById("top"), dock = document.getElementById("dock"
 var hi = document.querySelector(".hero img");
 function onScroll() { var y = scrollY, h = innerHeight * .7; top_.classList.toggle("solid", y > 40); dock.classList.toggle("on", y > h); if (!AV.RM && y > 0 && y < innerHeight) hi.style.transition = "none", hi.style.transform = "translateY(" + (y * .25).toFixed(1) + "px) scale(1.02)"; }
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
+</script>
+<script>
+(function(){var d=document.documentElement;d.classList.add("fx");
+function ok(i){i.classList.add("ld")}
+[].forEach.call(document.images,function(i){if(i.closest(".dock,.logo"))return;
+ if(i.complete&&i.naturalWidth)ok(i);else{i.addEventListener("load",function(){ok(i)});i.addEventListener("error",function(){ok(i)})}});
+setTimeout(function(){[].forEach.call(document.images,ok)},4000)})();
 </script>
 </body>
 </html>

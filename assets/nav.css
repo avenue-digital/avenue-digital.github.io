@@ -15,11 +15,10 @@
 .avn-it:focus-visible{outline:2px solid var(--nav-fg);outline-offset:-2px}
 /* «Крапля»: підсвітка активного пункту перетікає між пунктами */
 .avn-drop{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:19px;background:var(--nav-drop);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),width .5s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
-.avn-cta{position:relative;z-index:2;flex:0 0 auto;align-self:center;display:flex;align-items:center;justify-content:center;min-width:104px;height:50px;margin:0 3px;padding:0 14px;border-radius:17px;
+.avn-cta{position:relative;z-index:2;flex:0 0 auto;align-self:center;display:flex;align-items:center;justify-content:center;min-width:104px;height:50px;margin:0 3px;padding:0 16px;border-radius:17px;
   background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 55%),var(--nav-acc);color:var(--nav-acct);font:600 14px/1 var(--f-t,system-ui,sans-serif);text-decoration:none;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 22px -10px var(--nav-acc);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .18s}
 .avn-cta:active{transform:scale(.96)}
-.avn-cta em{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font:600 10px/1 var(--f-t,system-ui,sans-serif);font-style:normal;padding:4px 7px;border-radius:999px;background:var(--nav-fg);color:var(--nav-bg);white-space:nowrap}
 @media (min-width:900px){.avn-dock{display:none}}
 @media (max-width:899px){body.avn-on{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 

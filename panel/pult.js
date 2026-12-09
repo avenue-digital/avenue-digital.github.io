@@ -73,8 +73,18 @@
     var qd = /^\d{4}-\d{2}-\d{2}$/.test(Q.get('date') || '') ? new Date(Q.get('date') + 'T12:00:00') : null, now = qd && !isNaN(qd) ? qd : new Date(); TODAY = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
     var diff = Math.round((TODAY - Date.parse(D.meta.anchor + 'T00:00:00Z')) / DAY);
     T0 = ((diff % 7) + 7) % 7;
+    if (!qd && !STATE) {
+      var hasActive = function (d) { return D.visits.some(function (v) { return v[0] === d && v[5] !== 2; }); };
+      if (dowOf(T0) === 0 || !hasActive(T0)) {
+        for (var off = 1; off <= 6; off++) {
+          var cand = (T0 + off) % 7;
+          if (dowOf(cand) !== 0 && hasActive(cand)) { TODAY += off * DAY; T0 = cand; break; }
+        }
+      }
+    }
     var qn = /^(\d{1,2}):(\d{2})$/.exec(Q.get('now') || '');
-    NOW = qn ? +qn[1] * 60 + +qn[2] : qd ? 12 * 60 : now.getHours() * 60 + now.getMinutes();
+    var rawNow = now.getHours() * 60 + now.getMinutes();
+    NOW = qn ? +qn[1] * 60 + +qn[2] : qd ? 12 * 60 : (rawNow < 10 * 60 + 30 || rawNow >= 20 * 60 ? 14 * 60 + 30 : rawNow);
     ui.schD = T0;
     if (STATE === 'empty') { D.visits = []; D.clients = []; D.campaigns = []; D.waitlist = []; D.certificates = []; D.meta.title = 'Ваш барбершоп'; }
     if (STATE === 'long') {
@@ -646,7 +656,7 @@
       case 'book': toast('Тут відкриється запис з вибором часу. ' + DEMO); break;
       case 'msg': toast('Тут відкриється чат з клієнтом у Telegram. ' + DEMO); break;
       case 'certs': openSheet('Сертифікати', plural(D.certificates.length, 'сертифікат', 'сертифікати', 'сертифікатів'), '<div class="card"><ul class="list">' + D.certificates.map(function (k) { return clientRow(k[2], '<span class="chip-s ' + (k[4] === 'used' ? '' : 'acc') + '">' + k[0] + ' · ' + money(k[1]) + '</span>'); }).join('') + '</ul></div>'); break;
-      case 'copylink': var url = 'https://zapys-ua.github.io/book/?b=' + D.meta.slug; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { toast('Посилання скопійовано'); }, function () { toast(url); }); break;
+      case 'copylink': var url = 'https://avenue-digital.github.io/book/?b=' + D.meta.slug; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { toast('Посилання скопійовано'); }, function () { toast(url); }); break;
       case 'scroll': var s = $(p[1]); if (s) s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); break;
       case 'lost': D.settings.lostDays = +p[1]; render(); toast('Втраченим вважаємо клієнта через ' + p[1] + ' днів без візиту. Сегменти перераховано'); break;
       case 'theme': try { if (p[1] === 'auto') localStorage.removeItem('pult-theme'); else localStorage.setItem('pult-theme', p[1]); } catch (e) {} html.dataset.theme = p[1] === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : p[1]; render(); break;

@@ -18,7 +18,7 @@
         : '<a class="avn-it" href="' + esc(x.href) + '" data-i="' + i + '">' + svg(x.icon) + esc(x.label) + "</a>";
     };
     var left = o.items.slice(0, half).map(item).join(""), right = o.items.slice(half).map(function (x, i) { return item(x, i + half); }).join("");
-    var cta = o.cta ? '<a class="avn-cta" data-cta href="' + esc(o.cta.href) + '">' + esc(o.cta.label) + (o.cta.pill ? "<em>" + esc(o.cta.pill) + "</em>" : "") + "</a>" : "";
+    var cta = o.cta ? '<a class="avn-cta" data-cta href="' + esc(o.cta.href) + '">' + esc(o.cta.label) + "</a>" : "";
     wrap.innerHTML = '<nav class="avn-dock" aria-label="Швидка навігація"><span class="avn-drop" aria-hidden="true"></span>' + left + cta + right + "</nav>" +
       '<div class="avn-scrim" hidden></div>' +
       '<section class="avn-sheet" role="dialog" aria-modal="true" aria-label="' + esc(o.sheet.title || "Меню") + '" hidden><div class="avn-grab"><b>' + esc(o.sheet.title || "Меню") + '</b><button class="avn-x" type="button" aria-label="Закрити меню">' + X + "</button></div>" +

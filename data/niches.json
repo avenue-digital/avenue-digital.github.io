@@ -4,13 +4,13 @@
     {
       "id": "barber", "name": "Барбершоп", "all": "demo/barbershop/",
       "concepts": [
-        { "name": "Ритуал", "url": "demo/barber/", "img": "assets/phone/barber-ritual.jpg", "ds": "ritual", "who": "Будь-який барбершоп", "hook": "Візит 45 хвилин по кроках, прайс як меню" },
-        { "name": "Сталь і Пара", "url": "demo/barbershop/stal/", "img": "assets/phone/barber-stal.jpg", "ds": "stal", "who": "Преміум, гоління бритвою", "hook": "Королівське гоління крок за кроком" },
-        { "name": "Блок 9", "url": "demo/barbershop/blok/", "img": "assets/phone/barber-blok.jpg", "ds": "blok", "who": "Барбершоп на районі", "hook": "Шкала фейду прямо на фото" },
+        { "name": "Сталь і Пара", "url": "demo/barbershop/stal/", "img": "assets/phone/barber-stal.jpg", "ds": "stal", "who": "Чоловічий салон, гоління бритвою", "hook": "Королівське гоління крок за кроком" },
+        { "name": "Крій", "url": "demo/barbershop/kriy/", "img": "assets/phone/barber-kriy.jpg", "ds": "kriy", "who": "Стильний барбершоп", "hook": "Лукбук і підбір стрижки під обличчя" },
         { "name": "Пробор", "url": "demo/barbershop/probor/", "img": "assets/phone/barber-probor.jpg", "ds": "probor", "who": "Мережа або великий зал", "hook": "Табло вільних крісел, як на вокзалі" },
-        { "name": "Крій", "url": "demo/barbershop/kriy/", "img": "assets/phone/barber-kriy.jpg", "ds": "kriy", "who": "Модний барбершоп", "hook": "Лукбук і підбір стрижки під обличчя" },
+        { "name": "Блок 9", "url": "demo/barbershop/blok/", "img": "assets/phone/barber-blok.jpg", "ds": "blok", "who": "Барбершоп на районі", "hook": "Шкала фейду прямо на фото" },
         { "name": "Свої", "url": "demo/barbershop/svoi/", "img": "assets/phone/barber-svoi.jpg", "ds": "svoi", "who": "Сімейний барбершоп", "hook": "Сайт як переписка з цінами в чаті" },
-        { "name": "Цирульня", "url": "demo/barbershop/cyrulnia/", "img": "assets/phone/barber-cyrulnia.jpg", "ds": "cyrulnia", "who": "Класичний барбершоп", "hook": "Ціна й вільний час майстра до крісла" }
+        { "name": "Цирульня", "url": "demo/barbershop/cyrulnia/", "img": "assets/phone/barber-cyrulnia.jpg", "ds": "cyrulnia", "who": "Класичний барбершоп", "hook": "Ціна й вільний час майстра до крісла" },
+        { "name": "Ритуал", "url": "demo/barber/", "img": "assets/phone/barber-ritual.jpg", "ds": "ritual", "who": "Будь-який барбершоп", "hook": "Візит 45 хвилин по кроках, прайс як меню" }
       ],
       "soon": 0
     },

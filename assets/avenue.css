@@ -1,48 +1,45 @@
-/* Avenue: токены бренда и общая база для всех страниц сайта.
-   Описание и правила: docs/brand.md. Страницы бизнесов (запис, сертифікати) меняют только
-   --acc, --acct, --bg и --font-display через config.brand, шкалы остаются общими. */
-
-/* Шрифти Golos Text і Unbounded підключає кожна сторінка тегом <link> у <head>: так вони вантажаться паралельно, а не ланцюжком через @import. */
+/* Avenue: токены бренда 2.0 «Пляшка» и общая база для всех страниц сайта.
+   Описание и правила: DESIGN.md и docs/brand.md. Страницы бизнесов (запис, сертифікати)
+   могут переопределять --acc, --acct, --bg и --font-display через config.brand. */
 
 :root {
-  /* Палитра Avenue 2.0 «Пляшка» (решение Олега 02.12): шавлия и бутылочное стекло.
-     Имена --av-* исторические (paper, terra), страницы на них ссылаются; значения новые. */
-  --av-paper: #E8EEEA;   /* холст: шавлия. Текст на нём 15,3:1 */
+  /* Палитра Avenue 2.0 «Пляшка»: шалфей и бутылочное стекло. */
+  --av-paper: #E8EEEA;   /* холст: шалфей. Текст на нём 15,3:1 */
   --av-card: #F7FAF8;    /* поверхность карточек */
   --av-ink: #0E1913;     /* основной текст, кнопки второго уровня */
   --av-mute: #52605A;    /* вторичный текст. 5,6:1 на холсте */
-  --av-terra: #1C5537;   /* единственный акцент: бутылочный зелёный. Белый на нём 8,7:1 */
-  --av-ok: #1C5537;      /* успех */
-  --av-warn: #8A5A0F;    /* внимание */
-  --av-danger: #B42318;  /* ошибка */
+  --av-terra: #1C5537;   /* единственный акцент: бутылочное стекло. Белый на нём 8,7:1 */
+  --av-ok: #1C5537;
+  --av-warn: #8A5A0F;
+  --av-danger: #B42318;
 
-  /* Семантика: эти имена используют страницы */
+  /* Семантика */
   --bg: var(--av-paper);
   --card: var(--av-card);
-  --card2: #EEF3EF;        /* вложенная плитка внутри карточки */
-  --soft: #DCE5DF;         /* подложка меток и наведения */
+  --card2: #EEF3EF;
+  --soft: #DCE5DF;
   --text: var(--av-ink);
   --mute: var(--av-mute);
   --acc: var(--av-terra);
   --acct: #FFFFFF;
-  --acc-ink: var(--acc);   /* акцент як колір тексту; для світлих акцентів (жовтий) задається окремо */
-  --acc-hi: #9CD8B3;      /* акцент на темному тлі */
+  --acc-ink: var(--acc);
+  --acc-hi: #9CD8B3;
   --acc-wash: rgba(28, 85, 55, .1);
   --line: rgba(14, 25, 19, .12);
-  --band: #0E1913;         /* тёмная полоса на светлой странице */
+  --band: #0E1913;
   --band-ink: #E7EEE9;
-  --shadow: 0 30px 60px -30px rgba(8, 30, 18, .45), 0 12px 24px -16px rgba(8, 30, 18, .25);
+  --shadow: 0 30px 60px -30px rgba(8, 30, 18, .42), 0 12px 24px -16px rgba(8, 30, 18, .22);
   --ok: var(--av-ok);
   --warn: var(--av-warn);
   --err: var(--av-danger);
 
-  /* Шрифты: акцидентный для заголовков, текстовый с родной кириллицей */
-  --font-display: "Unbounded", "Golos Text", system-ui, sans-serif;
-  --font-text: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Ровно 2 семейства шрифтов: Literata (заголовки/числа) + Onest (UI и текст) */
+  --font-display: "Literata", Georgia, serif;
+  --font-text: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  /* Шкала текста (px при 16 базовых): 12 14 16 18 22 28 36 48 */
-  --t-xs: .75rem; --t-sm: .875rem; --t-md: 1rem; --t-lg: 1.125rem;
+  /* Шкала текста */
+  --t-xs: .8125rem; --t-sm: .875rem; --t-md: 1rem; --t-lg: 1.125rem;
   --t-xl: 1.375rem; --t-2xl: 1.75rem; --t-3xl: 2.25rem; --t-4xl: 3rem;
 
   /* Отступы по сетке 4 px */
@@ -51,27 +48,33 @@
   /* Радиусы */
   --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-pill: 999px;
 
-  /* Движение: короткое, по делу */
+  /* Движение */
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-spring: cubic-bezier(.2, .9, .3, 1.35);
   --d-quick: 160ms; --d-base: 280ms; --d-slow: 450ms;
 
-  --w-page: 1120px;
-  --w-flow: 560px; /* страницы записи и сертификатов */
+  --w-page: 1240px;
+  --w-flow: 560px;
 }
 
-/* Тёмная тема: отдельное решение, а не инверсия. Включается атрибутом data-theme="dark" на <html>,
-   который ставит скрипт в <head> до отрисовки (главная). Страницы без скрипта остаются светлыми. */
+/* Тёмная тема: отдельное решение с выверенным контрастом */
 [data-theme="dark"] {
-  --av-paper: #0C1410; --av-card: #142019; --av-ink: #E7EEE9; --av-mute: #97A69D;
-  --av-terra: #2C7A50;     /* кнопка; белый на ней 5,2:1 */
+  --av-paper: #0C1410;
+  --av-card: #142019;
+  --av-ink: #E7EEE9;
+  --av-mute: #97A69D;
+  --av-terra: #2C7A50;
   --av-ok: #9CD8B3;
-  --card2: #18261E; --soft: #1B2A21;
-  --acc-ink: #9CD8B3;      /* акцент-текст на тёмном фоне */
+  --av-warn: #E0A100;
+  --av-danger: #FF8A80;
+  --card2: #18261E;
+  --soft: #1B2A21;
+  --acc-ink: #9CD8B3;
   --acc-wash: rgba(156, 216, 179, .12);
-  --line: rgba(231, 238, 233, .12);
-  --band: #142019; --band-ink: #E7EEE9;
-  --shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(231, 238, 233, .06);
+  --line: rgba(231, 238, 233, .13);
+  --band: #142019;
+  --band-ink: #E7EEE9;
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, .82), 0 0 0 1px rgba(231, 238, 233, .07);
 }
 
 /* База */
@@ -81,16 +84,20 @@ body {
   font-family: var(--font-text); font-size: var(--t-md); line-height: 1.5;
   background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; line-height: 1.12; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--acc-ink); outline-offset: 3px; }
+button:disabled, .btn[aria-disabled="true"] {
+  background: var(--soft) !important; color: var(--mute) !important;
+  box-shadow: inset 0 0 0 1px var(--line) !important; cursor: not-allowed;
+}
 
-/* Фирменная форма «квиток»: карточка с вырезами по бокам. Запись и сертификат — билет на визит.
-   Вырезы окрашиваются цветом фона страницы, поэтому работает на любом бренде. */
+/* Фирменная форма «квиток»: карточка с вырезами по бокам */
 .av-ticket { position: relative; overflow: hidden; border-radius: var(--r-lg); }
 .av-ticket::before, .av-ticket::after {
   content: ""; position: absolute; top: 50%; width: 26px; height: 26px; border-radius: 50%;
-  background: var(--bg); transform: translateY(-50%);
+  background: var(--bg); transform: translateY(-50%); z-index: 2;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .av-ticket::before { left: -13px; }
 .av-ticket::after { right: -13px; }
