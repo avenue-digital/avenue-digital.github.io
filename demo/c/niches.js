@@ -54,7 +54,7 @@ window.NICHES = {
     facts: [["300", "грн коштує перший огляд"], ["2", "лікарі, обидва терапевти"], ["0", "сюрпризів у рахунку: план до лікування"]],
     word: "Без болю.", ph: [["photo-1629909613654-28e377c37b09", "Світлий кабінет стоматології"], ["photo-1606265752439-1f18756aa5fc", "Лікарка Ірина"], ["photo-1629909613654-28e377c37b09", "Крісло і лампа в кабінеті"]],
     pal: { acc: "#0E6E78", loud: "#19A7B5", whisper: "#DDF3F5", deep: "#08343A" },
-    s: [["d_cons", "Консультація та огляд", 300, 30, ["d_iryna", "d_serhii"]], ["d_clean", "Професійна гігієна", 1500, 60, ["d_iryna", "d_serhii"]], ["d_caries", "Лікування карієсу", 1800, 60, ["d_iryna", "d_serhii"]], ["d_white", "Відбілювання", 4000, 90, ["d_iryna", "d_serhii"]]],
+    s: [["d_cons", "Консультація та огляд", 300, 30, ["d_iryna", "d_serhii"]], ["d_clean", "Гігієнічна чистка AirFlow", 1500, 60, ["d_iryna", "d_serhii"]], ["d_caries", "Лікування карієсу", 1800, 60, ["d_iryna", "d_serhii"]], ["d_white", "Відбілювання", 4000, 90, ["d_iryna", "d_serhii"]]],
     m: [["d_iryna", "лікарка Ірина"], ["d_serhii", "лікар Сергій"]], h: "Пн–Сб, 09:00–19:00"
   },
   lash: {
@@ -96,7 +96,10 @@ window.COPY = {
 // Контраст: deep на loud від 4,5:1 у кожній ніші (перевірено 29.11, мінімум 4,6 стоматологія).
 // Архетипи: структура сторінки, а не колір. Джерело стилю кожного в docs/design-sources/2026-11-29-concepts.md.
 window.ARCHETYPES = {
-  gazeta: { title: "Газета", src: "Refero Styles · Miranda (old-world broadsheet)" },
+  gazeta:  { title: "Газета", src: "Refero Styles · Miranda (old-world broadsheet)" },
   catalog: { title: "Каталог", src: "Refero Styles · teenage engineering (industrial catalogue)" },
-  afisha: { title: "Афіша", src: "Refero Styles · Agence Foudre (magazine splash)" }
+  afisha:  { title: "Афіша", src: "Refero Styles · Agence Foudre (magazine splash)" },
+  brass:   { title: "Темна латунь", src: "Obsidian & Brass Atelier" },
+  dialog:  { title: "Сайт-діалог", src: "Conversational Messenger Stream" },
+  ritual:  { title: "Сценарій візиту", src: "Minute-by-Minute Visit Scenario" }
 };

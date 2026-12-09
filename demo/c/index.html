@@ -31,8 +31,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .live{transition:opacity .3s}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
 /* Вітрина концепцій без параметрів */
-.pick{max-width:1120px;margin:0 auto;padding:40px 16px 80px;font-family:"Golos Text",system-ui,sans-serif;background:#F5F0E6;color:#17140F}
+.pick{max-width:1120px;margin:0 auto;padding:40px 16px 80px;font-family:"Onest",system-ui,sans-serif;background:var(--bg,#EEF2EF);color:var(--text,#0A140F)}
+.pick h1{font-family:"Literata",Georgia,serif}
+.pick-pill{padding:10px 16px;border:1px solid var(--line,rgba(10,20,15,.16));border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;background:var(--card,#fff);color:var(--text,#0A140F);transition:border-color .2s,background-color .2s}
+.pick-pill:hover{border-color:var(--acc,#125435);background:var(--acc-wash,rgba(18,84,53,.09))}
 </style>
+<script src="../../assets/brand-init.js"></script>
 <script src="../../assets/analytics.js" defer></script>
 </head>
 <body>

@@ -1,0 +1,58 @@
+/* Архетип «Сценарій візиту». Спокійний покроковий ритм, меню послуг як карта візиту. */
+:root{
+  --bg:#EAEFE9;--ink:#15221C;--mute:#4E6056;--card:#F5F8F4;
+  --fd:"Literata",Georgia,serif;--ft:"Onest",system-ui,sans-serif;
+  --hw:600;--r:12px;--line:rgba(21,34,28,.15);
+  --dark:#12201A;--on-dark:#EEF3F0;--cta:#164F34;--on-cta:#F5F8F6;--pill:#15221C;--on-pill:#F5F8F6;--pr:0deg
+}
+.rt{max-width:1200px;margin:0 auto;padding:0 16px 96px}
+.rt-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rt-logo{font:600 20px/1 var(--fd);text-decoration:none}
+.rt-top nav{display:none;gap:22px;font:500 14px/1 var(--ft);color:var(--mute)}
+.rt-top nav a{text-decoration:none}.rt-top nav a:hover{color:var(--ink)}
+.rt-btn{min-height:40px;padding:0 16px;border-radius:10px;background:var(--cta);color:var(--on-cta);font:600 13.5px/1 var(--ft);text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;flex:none}
+
+.rt-hero{display:grid;gap:24px;padding:28px 0 36px;border-bottom:1px solid var(--line);align-items:center}
+.rt-hero > *{min-width:0}
+.rt-k{font:600 12.5px/1.2 var(--ft);color:var(--cta);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.rt-hero h1{font:600 clamp(31px,6.6vw,56px)/1.05 var(--fd);letter-spacing:-.025em;margin-bottom:12px}
+.rt-sub{font-size:16px;line-height:1.55;color:var(--mute);max-width:44ch;margin-bottom:22px}
+.rt-ph{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.rt-ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.rt-ph figcaption{padding:10px 14px;background:var(--card);font-size:13px;color:var(--mute)}
+
+.rt-rail-sec{padding:44px 0 28px}
+.rt-rail-sec h2,.rt-menu-sec h2{font:600 clamp(27px,4.4vw,44px)/1.08 var(--fd);letter-spacing:-.02em;max-width:22ch;margin-bottom:24px}
+.rt-rail{list-style:none;display:grid;gap:12px}
+.rt-rail li{display:grid;grid-template-columns:68px 1fr;gap:4px 14px;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line);align-items:center}
+.rt-rail time{grid-row:span 2;font:600 16px/1.1 var(--fd);color:var(--cta)}
+.rt-rail b{font:600 17px/1.25 var(--ft)}
+.rt-rail span{font-size:14px;color:var(--mute)}
+
+.rt-menu-sec{padding:28px 0 40px}
+.rt-menu{list-style:none;border-top:2px solid var(--ink)}
+.rt-menu li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.rt-menu h3{font:600 21px/1.2 var(--fd)}
+.rt-menu small{grid-column:1;font-size:14px;color:var(--mute)}
+.rt-menu-r{grid-row:1/3;grid-column:2;display:flex;align-items:center;gap:12px}
+.rt-menu-r b{font:600 20px/1 var(--fd);white-space:nowrap}
+.rt-menu-r a{min-height:42px;padding:0 15px;border-radius:10px;border:1px solid var(--ink);text-decoration:none;display:inline-flex;align-items:center;font:600 14px/1 var(--ft);white-space:nowrap}
+.rt-menu-r a:hover{background:var(--cta);border-color:var(--cta);color:#fff}
+
+.rt-end{display:grid;gap:20px;padding-top:40px;border-top:2px solid var(--ink)}
+.rt-end > *{min-width:0}
+.rt-foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media (max-width:520px){
+  .rt-menu li{grid-template-columns:1fr}
+  .rt-menu-r{grid-row:auto;grid-column:1;justify-content:space-between;margin-top:8px}
+}
+@media (max-width:420px){.cta{font-size:15.5px;padding:0 22px;min-height:52px}}
+@media (min-width:860px){
+  .rt{padding:0 40px 96px}
+  .rt-top nav{display:flex}
+  .rt-hero{grid-template-columns:1.1fr .9fr;gap:44px;padding:44px 0 56px}
+  .rt-rail{grid-template-columns:repeat(4,1fr)}
+  .rt-rail li{grid-template-columns:1fr;align-items:start}
+  .rt-rail time{grid-row:auto;margin-bottom:8px}
+  .rt-end{grid-template-columns:1.3fr 1fr;align-items:center}
+}
