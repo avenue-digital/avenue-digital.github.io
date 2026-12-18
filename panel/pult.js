@@ -735,7 +735,7 @@
       return r.json();
     }).then(function (data) { prep(data); render(); }).catch(function () {
       stamp('не оновлено');
-      view.innerHTML = '<h1>Сьогодні</h1>' + '<div class="empty err"><span class="ic">' + I.warn + '</span><b>Не вдалося завантажити цифри</b><p>Записи й бот працюють як завжди, не вантажиться лише Пульт. Перевірте інтернет і спробуйте ще раз. Не минає 10 хвилин: напишіть @avenue_studio_ua.</p><button class="btn btn-acc" type="button" id="retry">Спробувати ще раз</button></div>';
+      view.innerHTML = '<h1>Сьогодні</h1>' + '<div class="empty err"><span class="ic">' + I.warn + '</span><b>Не вдалося завантажити цифри</b><p>Записи й бот працюють як завжди, не вантажиться лише Пульт. Перевірте інтернет і спробуйте ще раз. Не минає 10 хвилин: напишіть @avenue_digital.</p><button class="btn btn-acc" type="button" id="retry">Спробувати ще раз</button></div>';
       $('retry').onclick = function () { hap('light'); load(); };
     });
   }
