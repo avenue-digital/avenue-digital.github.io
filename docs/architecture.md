@@ -15,7 +15,7 @@
           |  book/index.html страница записи -> zapys-api --+    (Supabase)
           |  partners/       партнёры --------> zapys-api --+
           |
-          +-- t.me/avenue_studio_ua  (переписка, Олег вручную)
+          +-- t.me/avenue_digital  (переписка, Олег вручную)
 ```
 
 Платные компоненты: только Supabase и Telegram, оба на бесплатных тарифах. Хостинг сайта —

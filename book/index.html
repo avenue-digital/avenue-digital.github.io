@@ -451,7 +451,7 @@ function render() {
     var st = c.niche || (S.b === 'demo' ? c.variant : '');
     h += card('st-cta', '<b>Хочете такий запис і сайт для свого бізнесу?</b><p>Сайт у вашому стилі, запис з оплатою і продажем товарів, бот, який повертає клієнтів. Налаштуємо за 1 день.</p><div class="row">' +
       '<a class="btn fill" data-a="ext" target="_blank" rel="noopener" href="' + site + '#zayavka">Залишити заявку</a>' +
-      '<a class="btn" data-a="tgl" target="_blank" rel="noopener" href="https://t.me/avenue_studio_ua">Написати нам у Telegram</a>' + (c.bot ? '<a class="btn" data-a="tgl" target="_blank" rel="noopener" href="https://t.me/' + esc(c.bot) + (st ? '?start=' + encodeURIComponent(st) : '') + '">Спробувати бота в Telegram</a>' : '') + '</div>', 'cta');
+      '<a class="btn" data-a="tgl" target="_blank" rel="noopener" href="https://t.me/avenue_digital">Написати нам у Telegram</a>' + (c.bot ? '<a class="btn" data-a="tgl" target="_blank" rel="noopener" href="https://t.me/' + esc(c.bot) + (st ? '?start=' + encodeURIComponent(st) : '') + '">Спробувати бота в Telegram</a>' : '') + '</div>', 'cta');
   }
   h += '<footer>Працює на <a data-a="ext" target="_blank" rel="noopener" href="' + site + '" translate="no">Avenue</a> · <a href="../privacy/">Конфіденційність</a></footer>';
   app.innerHTML = h;
