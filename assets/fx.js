@@ -184,10 +184,14 @@
       });
     }
     if (bars.length) {
+      var fastBars = bars.length > 12;
       gsap.killTweensOf(bars);
       gsap.fromTo(bars,
         { scaleY: 0, transformOrigin: 'bottom center' },
-        { scaleY: 1, duration: immediate ? 0.35 : 0.7, stagger: immediate ? 0.02 : 0.04, ease: 'power3.out',
+        { scaleY: 1,
+          duration: immediate ? 0.35 : (fastBars ? 0.42 : 0.7),
+          stagger: fastBars ? 0.015 : (immediate ? 0.02 : 0.04),
+          ease: 'power3.out',
           scrollTrigger: trig, overwrite: 'auto',
           clearProps: 'transform' }
       );
