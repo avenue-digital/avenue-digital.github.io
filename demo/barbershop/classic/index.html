@@ -56,7 +56,7 @@
   --dark-line-strong: rgba(244, 242, 236, 0.30);
   --dark-grid: rgba(244, 242, 236, 0.08);
   --dark-dot: rgba(244, 242, 236, 0.14);
-  --hdr-bg: rgba(246, 245, 240, 0.99);
+  --hdr-bg: #F6F5F0;
   --btn-bg: #111111;
   --btn-ink: #F6F5F0;
   --btn-fill: #963E22;
@@ -68,7 +68,7 @@
   --pill-bg: #111111;
   --pill-ink: #F6F5F0;
   --pill-track: rgba(17, 17, 17, 0.07);
-  --wordmark: rgba(203, 177, 149, 0.22);
+  --wordmark: rgba(203, 177, 149, 0.28);
   --f-display: "Playfair Display", Georgia, serif;
   --f-text: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --hdr-h: 64px;
@@ -76,7 +76,7 @@
   --max: 1440px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --mark-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='M8 6v12M16 6l-6 6 6 6' fill='none' stroke='black' stroke-width='1.9'/%3E%3C/svg%3E");
+  --mark-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.5' y='2.5' width='19' height='19' fill='none' stroke='black' stroke-width='1.4'/%3E%3Cpath d='M8.5 6.5v11M15.8 6.5l-5.8 5.5 5.8 5.5' fill='none' stroke='black' stroke-width='1.45'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 
@@ -104,7 +104,7 @@
   --dark-line-strong: rgba(244, 242, 236, 0.32);
   --dark-grid: rgba(244, 242, 236, 0.085);
   --dark-dot: rgba(244, 242, 236, 0.15);
-  --hdr-bg: rgba(17, 17, 17, 0.99);
+  --hdr-bg: #111111;
   --btn-bg: #F4F2EC;
   --btn-ink: #111111;
   --btn-fill: #CBB195;
@@ -116,7 +116,7 @@
   --pill-bg: #CBB195;
   --pill-ink: #111111;
   --pill-track: rgba(244, 242, 236, 0.09);
-  --wordmark: rgba(203, 177, 149, 0.24);
+  --wordmark: rgba(203, 177, 149, 0.30);
   color-scheme: dark;
 }
 
@@ -226,6 +226,8 @@ a:focus:not(:focus-visible),
   justify-content: space-between;
 }
 
+section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -233,8 +235,8 @@ a:focus:not(:focus-visible),
   padding-inline: var(--pad);
   min-height: 44px;
   text-decoration: none;
-  font: 600 18px/1 var(--f-display);
-  letter-spacing: 0.08em;
+  font: 600 19px/1 var(--f-display);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
   flex-shrink: 0;
@@ -479,8 +481,8 @@ a:focus:not(:focus-visible),
 .hero-shell {
   display: grid;
   grid-template-rows: 1fr auto;
-  min-height: calc(100svh - var(--hdr-h));
-  max-height: 836px;
+  min-height: min(740px, calc(100svh - var(--hdr-h) - 56px));
+  max-height: 756px;
 }
 
 .hero-top {
@@ -491,16 +493,16 @@ a:focus:not(:focus-visible),
 }
 
 .hero-copy {
-  padding: clamp(28px, 4.6vw, 56px) var(--pad) clamp(24px, 3vw, 40px);
+  padding: clamp(32px, 5vw, 68px) var(--pad) clamp(24px, 3vw, 40px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
 }
 
 .hero-h1 {
   margin: 0;
-  font: 500 clamp(40px, 5.5vw, 76px)/0.97 var(--f-display);
+  font: 500 clamp(42px, 5.7vw, 82px)/0.97 var(--f-display);
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
@@ -667,8 +669,8 @@ a:focus:not(:focus-visible),
 .slot-btn:active { transform: scale(0.97); }
 
 .hb-cta-cell {
-  align-items: flex-end;
-  padding-block: 10px;
+  align-items: center;
+  padding-block: 12px;
 }
 
 @media (max-width: 1120px) {
@@ -848,13 +850,14 @@ a:focus:not(:focus-visible),
   gap: 24px;
 }
 
-.sec-head-copy { max-width: 620px; }
+.sec-head-copy { max-width: 740px; }
 
 .works-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0;
   border-top: 1px solid var(--line);
+  contain: layout style;
 }
 
 .work-item {
@@ -1020,11 +1023,13 @@ a:focus:not(:focus-visible),
 .svc-list {
   position: relative;
   border-top: 1px solid var(--dark-line);
+  contain: layout style;
 }
 
 .svc-row {
   border-bottom: 1px solid var(--dark-line);
-  transition: opacity 240ms var(--ease-out), background-color 220ms var(--ease-out);
+  contain: layout style;
+  transition: opacity 220ms var(--ease-out), background-color 200ms var(--ease-out);
 }
 
 .svc-list.is-hovering:not(.has-hover-open) .svc-row:not(.is-hover) {
@@ -2237,14 +2242,14 @@ a:focus:not(:focus-visible),
 .wordmark-wrap {
   width: 100%;
   overflow: hidden;
-  padding: 14px 0 92px;
+  padding: 12px 0 92px;
   margin-bottom: -0.08em;
 }
 
 .footer-wordmark {
   display: block;
   text-align: center;
-  font: 600 clamp(72px, 19vw, 280px)/0.82 var(--f-display);
+  font: 600 clamp(84px, 21.5vw, 310px)/0.82 var(--f-display);
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--wordmark);
@@ -2358,7 +2363,7 @@ a:focus:not(:focus-visible),
   gap: 24px;
 }
 
-/* Custom 2-row listbox (21st.dev Select Text Slots, zero native <select>) */
+/* Custom 2-row listbox (21st.dev Select Text Slots, zero native select) */
 .cselect {
   position: relative;
 }
@@ -2784,7 +2789,7 @@ a:focus:not(:focus-visible),
 
         <article class="work-item" data-cat="beard">
           <div class="work-photo">
-            <img src="https://images.unsplash.com/photo-1629189784191-9afdcbcb0398?auto=format&fit=crop&w=800&q=75" width="800" height="1000" loading="lazy" alt="Моделювання бороди">
+            <img src="https://images.unsplash.com/photo-1536520002442-39764a41e987?auto=format&fit=crop&w=800&q=75" width="800" height="1000" loading="lazy" alt="Моделювання бороди">
           </div>
           <div class="work-meta">
             <div class="work-top">
@@ -3029,8 +3034,8 @@ a:focus:not(:focus-visible),
         </div>
         <div class="spring-tabs" id="clubTabs" role="tablist" aria-label="Подарунок або абонемент">
           <span class="tab-pill" aria-hidden="true"></span>
-          <button role="tab" type="button" aria-selected="true" data-mode="gift">Подарунковий сертифікат</button>
-          <button role="tab" type="button" aria-selected="false" data-mode="pass">Абонемент: 5 за ціною 4</button>
+          <button role="tab" type="button" aria-selected="true" data-mode="gift">Сертифікат</button>
+          <button role="tab" type="button" aria-selected="false" data-mode="pass">Абонемент: 5 за 4</button>
         </div>
       </div>
 
@@ -3201,9 +3206,7 @@ a:focus:not(:focus-visible),
       <a href="../../../?s=barber">Сайт і запис: Avenue</a>
     </div>
 
-    <div class="wordmark-wrap" aria-hidden="true">
-      <span class="footer-wordmark">Канон</span>
-    </div>
+    <div class="wordmark-wrap footer-wordmark" aria-hidden="true">Канон</div>
   </div>
 </footer>
 
@@ -3320,7 +3323,7 @@ a:focus:not(:focus-visible),
       hint: "Гарячий рушник у ціні",
       hintMuted: true,
       desc: "Точна геометрія бороди, чистий контур щік та шиї, гарячий рушник та заспокійливий бальзам після роботи.",
-      img: "https://images.unsplash.com/photo-1629189784191-9afdcbcb0398?auto=format&fit=crop&w=700&q=75",
+      img: "https://images.unsplash.com/photo-1536520002442-39764a41e987?auto=format&fit=crop&w=700&q=75",
       save: 0,
       camoAllowed: true
     },
@@ -3701,7 +3704,7 @@ a:focus:not(:focus-visible),
 
       var ticker = createTicker(panel.querySelector('[data-ticker="' + svc.id + '"]'), svc.price);
       tickerRefs[svc.id] = ticker;
-      rowRefs[svc.id] = { row: row, trigger: trigger, panel: panel, anim: null, progress: svc.id === builderState.openId ? 1 : 0, vel: 0 };
+      rowRefs[svc.id] = { row: row, trigger: trigger, panel: panel, anim: null, progress: svc.id === builderState.openId ? 1 : 0, vel: 0, lastPrice: svc.price, lastMeta: "", lastMaster: "" };
 
       trigger.addEventListener("click", function () {
         toggleServiceRow(svc.id);
@@ -3747,23 +3750,22 @@ a:focus:not(:focus-visible),
       });
     });
 
-    /* Spring height animation S(0, 240, 21) */
+    /* Spring height animation S(0, 240, 21), deferred read inside rAF to avoid click reflow */
     function animateRow(ref, target) {
       if (ref.anim) { cancelAnimationFrame(ref.anim); ref.anim = 0; }
+      ref.trigger.setAttribute("aria-expanded", target === 1 ? "true" : "false");
       if (RM) {
         ref.progress = target; ref.vel = 0;
         ref.row.classList.toggle("is-open", target === 1);
-        ref.trigger.setAttribute("aria-expanded", target === 1 ? "true" : "false");
         ref.panel.style.height = target === 1 ? "auto" : "0px";
         ref.panel.style.opacity = String(target);
         return;
       }
-      var content = ref.panel.firstElementChild;
-      var fullH = content.offsetHeight;
-      var lastT = 0;
-      ref.trigger.setAttribute("aria-expanded", target === 1 ? "true" : "false");
       if (target === 1) ref.row.classList.add("is-open");
+      var fullH = 0;
+      var lastT = 0;
       function step(now) {
+        if (!fullH) fullH = ref.panel.firstElementChild.offsetHeight || 280;
         if (!lastT) lastT = now;
         var dt = Math.min(0.032, (now - lastT) / 1000);
         lastT = now;
@@ -3806,27 +3808,39 @@ a:focus:not(:focus-visible),
     }
 
     function syncBuilderUI() {
+      var mObj = getMaster(builderState.master);
       SERVICES.forEach(function (svc) {
         var ref = rowRefs[svc.id];
-        ref.panel.querySelectorAll("[data-master-btn]").forEach(function (mb) {
-          mb.setAttribute("aria-pressed", mb.dataset.masterBtn === builderState.master ? "true" : "false");
-        });
+        if (ref.lastMaster !== builderState.master) {
+          ref.lastMaster = builderState.master;
+          ref.panel.querySelectorAll("[data-master-btn]").forEach(function (mb) {
+            mb.setAttribute("aria-pressed", mb.dataset.masterBtn === builderState.master ? "true" : "false");
+          });
+        }
         var cb = ref.panel.querySelector("[data-camo-btn]");
         var useCamo = builderState.camo && svc.camoAllowed;
         if (cb) {
-          cb.setAttribute("aria-pressed", useCamo ? "true" : "false");
-          var svg = cb.querySelector("svg");
-          if (svg) svg.style.opacity = useCamo ? "1" : "0";
+          var prevCamo = cb.getAttribute("aria-pressed") === "true";
+          if (prevCamo !== useCamo) {
+            cb.setAttribute("aria-pressed", useCamo ? "true" : "false");
+            var svg = cb.querySelector("svg");
+            if (svg) svg.style.opacity = useCamo ? "1" : "0";
+          }
         }
         var shownPrice = svc.price + (useCamo ? 250 : 0);
-        tickerRefs[svc.id].set(shownPrice);
-        var meta = ref.panel.querySelector('[data-meta="' + svc.id + '"]');
+        if (ref.lastPrice !== shownPrice) {
+          ref.lastPrice = shownPrice;
+          tickerRefs[svc.id].set(shownPrice);
+        }
         var parts = [svc.dur + (useCamo ? " + 15" : "") + " хв"];
         if (svc.save) parts.push('<span class="svc-sum-save">Економія ' + svc.save + ' грн</span>');
         if (useCamo) parts.push('орієнтовно · у записі ' + svc.price + ' грн');
-        meta.innerHTML = parts.join(" · ");
+        var nextMeta = parts.join(" · ");
+        if (ref.lastMeta !== nextMeta) {
+          ref.lastMeta = nextMeta;
+          ref.panel.querySelector('[data-meta="' + svc.id + '"]').innerHTML = nextMeta;
+        }
         var bBtn = ref.panel.querySelector('[data-book-svc="' + svc.id + '"]');
-        var mObj = getMaster(builderState.master);
         bBtn.dataset.m = builderState.master;
         bBtn.dataset.title = svc.name + (mObj.id ? " · " + mObj.name : "");
       });
