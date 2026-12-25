@@ -30,7 +30,7 @@
     // Перехід за якорем: Lenis, якщо сторінка його має, інакше нативна прокрутка.
     function go(href) {
       var t = href.charAt(0) === "#" && document.querySelector(href); if (!t) return false;
-      if (window.FX && FX.lenis) FX.lenis.scrollTo(t, { offset: -8, duration: 1.2 }); else t.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+      if (window.FX && FX.lenis) FX.lenis.scrollTo(t, { offset: innerWidth >= 1020 ? -96 : -72, duration: 1.0 }); else t.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
       return true;
     }
     dock.addEventListener("click", function (e) {

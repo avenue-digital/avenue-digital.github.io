@@ -118,3 +118,10 @@
 | `Telegram Brand Guidelines` | 1 (аутентичный SVG-знак Telegram `#2AABEE → #26A5E4` в lock-screen сцене) |
 | `TeleMetry` (бенчмарк Днепр) | 1 (идея живой пробы бота прямо на главной) |
 | Своё, без источника | 2 (честная матрица 3×7 флагманов + таблица сравнения без рисков) |
+
+## Реализация `s3b-v5-200k-upgrade` (2026-12-25)
+
+В ветке `site/v5-200k-upgrade` воплощены все подобранные паттерны из дополнения `s3a`:
+- **Kokonut UI `notification-stack` + Telegram Brand Guidelines:** в блоке `#retention` (внутри `#simulator`) собран тёмный iOS lock-screen со стопкой из 3 Telegram-уведомлений (inline SVG `#2AABEE → #229ED9`, без эмодзи), переключением режима (`2 год` / `15 хв · Запізнююсь` / `24 год за запитом`), реакцией владельца и авто-возвратом под все 7 ниш.
+- **Emil Kowalski (`interrupt-ui`):** удалён `void conn.offsetWidth` (заменён на прерываемый WAAPI `conn.animate`), шаги `#simulator` переведены на плавный `grid-area: 1/1` переход `transform` + `opacity` (`220ms cubic-bezier(.23,1,.32,1)`), клики в `#sites` сохраняют `:focus-visible`.
+- **Godly / Transitions.dev:** добавлена адаптивная тёмно-стеклянная шапка `.top.over-dark` над обсидиановым Hero в светлой теме (плавное переключение на светлое стекло при прокрутке), визуальные мини-артефакты во всех 4 шагах `#launch`, контейнер `1360px` на `1920px`.

@@ -205,7 +205,8 @@
     targetPerNiche: 3,
     niches: [
       {
-        id: 'barber', name: 'Барбершоп', phrase: 'вашого барбершопу', biz: 'Сталь і Пара', city: 'Барбершоп · Дніпро',
+        id: 'barber', name: 'Барбершоп', phrase: 'вашого барбершопу', biz: 'Сталь і Пара', city: 'Барбершоп · Дніпро', handle: '@stal.i.para',
+        retention: { cycleLabel: '21 день', remTime: '13:00', remText: 'Стрижка і борода · Андрій', retText: 'Минув 21 день після останньої стрижки. Є зручні вікна на цьому тижні.', revText: 'Як вам візит до Андрія? Оцініть у 1 тап: 4-5 ведемо на Google Maps, 1-3 тихо власнику.', ownerOk: 'Андрій бачить: клієнт буде вчасно о 13:00', ownerLate: 'Андрій бачить: запізнення +10 хв, кінець візиту зсунуто' },
         check: 550, slotsCount: 18, demoKey: 'barber', extraUrl: 'demo/barbershop/', extraLabel: 'Ще 4 живих барбершопи',
         previewNeutralTone: '#0F1C16', examples: ['Борода і Ко', 'Крій Дніпро', 'Бритва на Соборній'],
         nicheLine: 'Для барбершопу: «Батько і син» одним записом, цикл стрижки 3 тижні, абонемент на 5 стрижок.',
@@ -229,7 +230,8 @@
         ]
       },
       {
-        id: 'sto', name: 'СТО', phrase: 'вашого СТО', biz: 'Шина Плюс', city: 'Шиномонтаж · Дніпро',
+        id: 'sto', name: 'СТО', phrase: 'вашого СТО', biz: 'Шина Плюс', city: 'Шиномонтаж · Дніпро', handle: '@shyna.plus',
+        retention: { cycleLabel: 'сезон +7 °C', remTime: '11:00', remText: 'Заміна оливи й фільтрів · Бокс 1', retText: 'Вночі +7 °C. Пора на сезонне переобування: записатись у свій бокс за 2 тапи.', revText: 'Як пройшов сервіс у Боксі 1? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо власнику.', ownerOk: 'Бокс 1 бачить: авто заїде вчасно об 11:00', ownerLate: 'Бокс 1 бачить: запізнення +10 хв, чергу зсунуто' },
         check: 1100, slotsCount: 16, demoKey: 'sto', extraUrl: '', extraLabel: '',
         previewNeutralTone: '#111A22', examples: ['Шина Плюс', 'Гараж №7', 'Ходова Центр'],
         nicheLine: 'Для СТО: бокси як ресурс, нагадування про переобування за правилом +7 °C, держномер у картці.',
@@ -248,12 +250,13 @@
         },
         flagships: [
           { slot: 1, status: 'live', slug: 'sto-tablo', name: 'Табло', style: 'Живе табло боксів', url: 'demo/sto/', img: 'assets/phone/sto.jpg', hook: 'Вільні бокси та запис авто без живої черги', eta: '' },
-          { slot: 2, status: 'queued', slug: 'sto-service', name: 'Бокс і кошторис', style: 'Флагман у черзі', url: '', img: '', hook: 'Інтерактивний підбір робіт під пробіг і марку', eta: 'В розробці' },
-          { slot: 3, status: 'queued', slug: 'sto-detail', name: 'Детейлінг-ательє', style: 'Флагман у черзі', url: '', img: '', hook: 'Портфоліо до і після та онлайн-розрахунок', eta: 'В розробці' }
+          { slot: 2, status: 'queued', slug: 'sto-service', name: 'Бокс і кошторис', style: 'Під замовлення', url: '', img: '', hook: 'Інтерактивний підбір робіт під пробіг і марку', eta: 'Збираємо' },
+          { slot: 3, status: 'queued', slug: 'sto-detail', name: 'Детейлінг-ательє', style: 'Під замовлення', url: '', img: '', hook: 'Портфоліо до і після та онлайн-розрахунок', eta: 'Збираємо' }
         ]
       },
       {
-        id: 'nails', name: 'Манікюр', phrase: 'вашої нейл-студії', biz: 'Мигдаль', city: 'Нейл-студія · Дніпро',
+        id: 'nails', name: 'Манікюр', phrase: 'вашої нейл-студії', biz: 'Мигдаль', city: 'Нейл-студія · Дніпро', handle: '@myhdal.studio',
+        retention: { cycleLabel: '21 день', remTime: '12:30', remText: 'Манікюр + гель-лак · Олена', retText: 'Минув 21 день після покриття. Пора на корекцію: вільні вікна вже відкриті.', revText: 'Як тримається манікюр від Олени? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо власниці.', ownerOk: 'Олена бачить: клієнтка буде вчасно о 12:30', ownerLate: 'Олена бачить: запізнення +10 хв, кінець візиту зсунуто' },
         check: 650, slotsCount: 12, demoKey: 'nails', extraUrl: '', extraLabel: '',
         previewNeutralTone: '#1B1418', examples: ['Мигдаль Studio', 'Ательє Нігтів', 'Френч Бар'],
         nicheLine: 'Для манікюру: корекція за циклом 3 тижні, підбір відтінку до запису, картка роботи.',
@@ -272,12 +275,13 @@
         },
         flagships: [
           { slot: 1, status: 'live', slug: 'nails-palitra', name: 'Палітра', style: 'Примірка відтінку', url: 'demo/nails/', img: 'assets/phone/nails.jpg', hook: 'Вибір відтінку та форми нігтів одразу до візиту', eta: '' },
-          { slot: 2, status: 'queued', slug: 'nails-atelier', name: 'Майстерня тону', style: 'Флагман у черзі', url: '', img: '', hook: 'Каталог дизайнів по тривалості та ціні', eta: 'В розробці' },
-          { slot: 3, status: 'queued', slug: 'nails-club', name: 'Абонемент-студія', style: 'Флагман у черзі', url: '', img: '', hook: 'Цикл корекції 21 день і картка постійного гостя', eta: 'В розробці' }
+          { slot: 2, status: 'queued', slug: 'nails-atelier', name: 'Майстерня тону', style: 'Під замовлення', url: '', img: '', hook: 'Каталог дизайнів по тривалості та ціні', eta: 'Збираємо' },
+          { slot: 3, status: 'queued', slug: 'nails-club', name: 'Абонемент-студія', style: 'Під замовлення', url: '', img: '', hook: 'Цикл корекції 21 день і картка постійного гостя', eta: 'Збираємо' }
         ]
       },
       {
-        id: 'dental', name: 'Стоматологія', phrase: 'вашої стоматології', biz: 'Посмішка', city: 'Стоматологія · Дніпро',
+        id: 'dental', name: 'Стоматологія', phrase: 'вашої стоматології', biz: 'Посмішка', city: 'Стоматологія · Дніпро', handle: '@posmishka.clinic',
+        retention: { cycleLabel: '6 місяців', remTime: '11:30', remText: 'Чистка AirFlow · Сергій', retText: 'Минуло 6 місяців після гігієни. Пора на плановий огляд і чистку без черги.', revText: 'Як пройшов прийом у лікаря Сергія? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо керівнику.', ownerOk: 'Лікар бачить: пацієнт буде вчасно об 11:30', ownerLate: 'Лікар бачить: запізнення +10 хв, адміністратор попереджений' },
         check: 1500, slotsCount: 14, demoKey: 'dental', extraUrl: '', extraLabel: '',
         previewNeutralTone: '#0E1A1C', examples: ['Посмішка Клінік', 'Біла Емаль', 'Дента Центр'],
         nicheLine: 'Для стоматології: анкета до візиту, прозорий план лікування і нагадування про чистку.',
@@ -296,12 +300,13 @@
         },
         flagships: [
           { slot: 1, status: 'live', slug: 'dental-koshtorys', name: 'Прозорий кошторис', style: 'Ціна до візиту', url: 'demo/dental/', img: 'assets/phone/dental.jpg', hook: 'Чесна вилка цін лікування та запис до конкретного лікаря', eta: '' },
-          { slot: 2, status: 'queued', slug: 'dental-family', name: 'Сімейна клініка', style: 'Флагман у черзі', url: '', img: '', hook: 'Окремі профілі для дорослих і дітей, анкета до прийому', eta: 'В розробці' },
-          { slot: 3, status: 'queued', slug: 'dental-hygiene', name: 'Календар чисток', style: 'Флагман у черзі', url: '', img: '', hook: 'Нагадування про профогляд кожні 6 місяців у Telegram', eta: 'В розробці' }
+          { slot: 2, status: 'queued', slug: 'dental-family', name: 'Сімейна клініка', style: 'Під замовлення', url: '', img: '', hook: 'Окремі профілі для дорослих і дітей, анкета до прийому', eta: 'Збираємо' },
+          { slot: 3, status: 'queued', slug: 'dental-hygiene', name: 'Календар чисток', style: 'Під замовлення', url: '', img: '', hook: 'Нагадування про профогляд кожні 6 місяців у Telegram', eta: 'Збираємо' }
         ]
       },
       {
-        id: 'lash', name: 'Вії та брови', phrase: 'вашої студії брів і вій', biz: 'Погляд', city: 'Студія вій · Дніпро',
+        id: 'lash', name: 'Вії та брови', phrase: 'вашої студії брів і вій', biz: 'Погляд', city: 'Студія вій · Дніпро', handle: '@pohliad.buro',
+        retention: { cycleLabel: '21 день', remTime: '12:30', remText: 'Нарощення вій 2D · Аліна', retText: 'Минув 21 день після нарощення. Пора на корекцію, поки є вечірні вікна.', revText: 'Як вам ефект від Аліни? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо власниці.', ownerOk: 'Аліна бачить: гостя буде вчасно о 12:30', ownerLate: 'Аліна бачить: запізнення +10 хв, графік оновлено' },
         check: 750, slotsCount: 10, demoKey: 'lash', extraUrl: '', extraLabel: '',
         previewNeutralTone: '#19151B', examples: ['Погляд Бюро', 'Лінія Брів', 'Вії Центр'],
         nicheLine: 'Для брів і вій: вибір ефекту до візиту, нагадування на корекцію за 3 тижні.',
@@ -320,12 +325,13 @@
         },
         flagships: [
           { slot: 1, status: 'live', slug: 'lash-prymirka', name: 'Примірка', style: 'Ефект до запису', url: 'demo/lash/', img: 'assets/phone/lash.jpg', hook: "Вибір вигину й об'єму вій на прикладах перед бронюванням", eta: '' },
-          { slot: 2, status: 'queued', slug: 'lash-browbar', name: 'Броу-бар', style: 'Флагман у черзі', url: '', img: '', hook: 'Експрес-вікна на корекцію й фарбування за 30 хвилин', eta: 'В розробці' },
-          { slot: 3, status: 'queued', slug: 'lash-portfolio', name: 'Галерея погляду', style: 'Флагман у черзі', url: '', img: '', hook: 'Крупні кадри робіт і запис на корекцію за 3 тижні', eta: 'В розробці' }
+          { slot: 2, status: 'queued', slug: 'lash-browbar', name: 'Броу-бар', style: 'Під замовлення', url: '', img: '', hook: 'Експрес-вікна на корекцію й фарбування за 30 хвилин', eta: 'Збираємо' },
+          { slot: 3, status: 'queued', slug: 'lash-portfolio', name: 'Галерея погляду', style: 'Під замовлення', url: '', img: '', hook: 'Крупні кадри робіт і запис на корекцію за 3 тижні', eta: 'Збираємо' }
         ]
       },
       {
-        id: 'groom', name: 'Грумінг', phrase: 'вашого грумінг-салону', biz: 'Хвостик', city: 'Грумінг · Дніпро',
+        id: 'groom', name: 'Грумінг', phrase: 'вашого грумінг-салону', biz: 'Хвостик', city: 'Грумінг · Дніпро', handle: '@hvostyk.groom',
+        retention: { cycleLabel: '6 тижнів', remTime: '13:00', remText: 'Комплекс для шпіца · Ірина', retText: 'Минуло 6 тижнів після грумінгу Бакса. Запишіть улюбленця на комплекс у 2 тапи.', revText: 'Як Бакс почувається після комплексу? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо власниці.', ownerOk: 'Ірина бачить: Бакс буде вчасно о 13:00', ownerLate: 'Ірина бачить: запізнення +10 хв, стіл чекає' },
         check: 800, slotsCount: 8, demoKey: 'groom', extraUrl: '', extraLabel: '',
         previewNeutralTone: '#141A15', examples: ['Хвостик', 'Пудель Клуб', 'Лапка Грум'],
         nicheLine: 'Для грумінгу: картка улюбленця, порода й вага одразу в записі, нагадування за 6 тижнів.',
@@ -344,12 +350,13 @@
         },
         flagships: [
           { slot: 1, status: 'live', slug: 'groom-kartka', name: 'Картка улюбленця', style: 'Порода і вага в записі', url: 'demo/groom/', img: 'assets/phone/groom.jpg', hook: 'Порода, вага й особливості характеру одразу приходять майстру', eta: '' },
-          { slot: 2, status: 'queued', slug: 'groom-club', name: 'Клуб хвостів', style: 'Флагман у черзі', url: '', img: '', hook: 'Історія стрижок і нагадування на комплекс за 6 тижнів', eta: 'В розробці' },
-          { slot: 3, status: 'queued', slug: 'groom-spa', name: 'Спа для порід', style: 'Флагман у черзі', url: '', img: '', hook: 'Підбір догляду за типом шерсті та розміром тварини', eta: 'В розробці' }
+          { slot: 2, status: 'queued', slug: 'groom-club', name: 'Клуб хвостів', style: 'Під замовлення', url: '', img: '', hook: 'Історія стрижок і нагадування на комплекс за 6 тижнів', eta: 'Збираємо' },
+          { slot: 3, status: 'queued', slug: 'groom-spa', name: 'Спа для порід', style: 'Під замовлення', url: '', img: '', hook: 'Підбір догляду за типом шерсті та розміром тварини', eta: 'Збираємо' }
         ]
       },
       {
-        id: 'massage', name: 'Масаж', phrase: 'вашого масажного кабінету', biz: 'Тиша', city: 'Масаж · Дніпро',
+        id: 'massage', name: 'Масаж', phrase: 'вашого масажного кабінету', biz: 'Тиша', city: 'Масаж · Дніпро', handle: '@tysha.space',
+        retention: { cycleLabel: '14 днів', remTime: '13:30', remText: 'Масаж спини · Марина', retText: 'Минуло 14 днів після останнього сеансу. Зручний час для продовження курсу є завтра.', revText: 'Як самопочуття після сеансу у Марини? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо власнику.', ownerOk: 'Марина бачить: клієнт буде вчасно о 13:30', ownerLate: 'Марина бачить: запізнення +10 хв, сеанс зсунуто' },
         check: 800, slotsCount: 7, demoKey: 'massage', extraUrl: '', extraLabel: '',
         previewNeutralTone: '#121A17', examples: ['Тиша Простір', 'Студія Спина', 'Релакс 60'],
         nicheLine: 'Для масажу: анкета до візиту, абонемент і нагадування про наступний сеанс курсу.',
@@ -368,8 +375,8 @@
         },
         flagships: [
           { slot: 1, status: 'live', slug: 'massage-dykhannia', name: 'Дихання', style: 'Спокійний ритм курсу', url: 'demo/massage/', img: 'assets/phone/massage.jpg', hook: 'Подача без шуму: зони, тривалість і запис на курс сеансів', eta: '' },
-          { slot: 2, status: 'queued', slug: 'massage-course', name: 'Курс 10 сеансів', style: 'Флагман у черзі', url: '', img: '', hook: 'Облік залишку абонемента й тихий запис на наступний візит', eta: 'В розробці' },
-          { slot: 3, status: 'queued', slug: 'massage-recovery', name: 'Спорт і відновлення', style: 'Флагман у черзі', url: '', img: '', hook: 'Коротка анкета навантаження та швидкий вибір часу ввечері', eta: 'В розробці' }
+          { slot: 2, status: 'queued', slug: 'massage-course', name: 'Курс 10 сеансів', style: 'Під замовлення', url: '', img: '', hook: 'Облік залишку абонемента й тихий запис на наступний візит', eta: 'Збираємо' },
+          { slot: 3, status: 'queued', slug: 'massage-recovery', name: 'Спорт і відновлення', style: 'Під замовлення', url: '', img: '', hook: 'Коротка анкета навантаження та швидкий вибір часу ввечері', eta: 'Збираємо' }
         ]
       }
     ]
@@ -381,11 +388,19 @@
   var NICHES = initialSource.niches;
   var cur = NICHES[0];
   var curSlot = 0;
+  var renderedNicheId = '';
   var viewMode = 'preview';
   var userInteracted = false;
   var phraseTimer = 0;
   var phoneImgTimer = 0;
   var simPulseTimer = 0;
+  var simConnAnim = null;
+  var simRefs = null;
+  var simLastChatKey = '';
+  var simLastRowsKey = '';
+  var simLastStep = '';
+  var simLastRenderNiche = '';
+  var retState = { expanded: false, remMode: '15m', reply: '', rebooked: {}, count: 14 };
 
   var SYNTH_NAMES = {
     barber: ['Дмитро', 'Олександр', 'Максим', 'Іван'],
@@ -458,24 +473,31 @@
   }
   addEventListener('resize', layoutLink);
 
-  /* ===== 2. Чесна вітрина 3x7 з data/flagships.json ===== */
+  /* ===== 2. Чесна вітрина 3x7 з data/flagships.json (без зриву :focus-visible) ===== */
   function renderFlagships() {
     var grid = $('flagshipGrid');
     if (!grid) return;
     var fs = cur.flagships || [];
-    grid.innerHTML = fs.map(function (f, i) {
-      var liveUrl = safeUrl(f.url);
-      var liveImg = safeUrl(f.img);
-      var isLive = f.status === 'live' && !!liveUrl;
-      var art = isLive && liveImg
-        ? '<img src="' + esc(liveImg) + '" alt="' + esc(cur.name + ': ' + f.name) + '" width="390" height="844" loading="lazy">'
-        : '<div class="fs-queued-art">' + queuedWireframe(f.slug, cur.id) + '<span class="fs-queued-eta">' + esc(f.eta || 'В розробці') + '</span></div>';
-      return '<button type="button" class="fs-card spot-card" data-fi="' + i + '" aria-pressed="' + (i === curSlot) + '">' +
-        '<span class="fs-art">' + art + '</span>' +
-        '<span class="fs-meta"><span class="fs-style">' + esc(f.style) + '</span><span class="tag ' + (isLive ? 'ok' : '') + '">' + (isLive ? 'Наживо' : 'Черга') + '</span></span>' +
-        '<span class="fs-body"><span class="fs-name">' + esc(f.name) + '</span><span class="fs-hook">' + esc(f.hook) + '</span></span>' +
-        '</button>';
-    }).join('');
+    if (renderedNicheId !== cur.id || grid.children.length !== fs.length) {
+      grid.innerHTML = fs.map(function (f, i) {
+        var liveUrl = safeUrl(f.url);
+        var liveImg = safeUrl(f.img);
+        var isLive = f.status === 'live' && !!liveUrl;
+        var art = isLive && liveImg
+          ? '<img src="' + esc(liveImg) + '" alt="' + esc(cur.name + ': ' + f.name) + '" width="390" height="844" loading="lazy">'
+          : '<div class="fs-queued-art">' + queuedWireframe(f.slug, cur.id) + '</div>';
+        return '<button type="button" class="fs-card spot-card" data-fi="' + i + '" aria-pressed="' + (i === curSlot) + '">' +
+          '<span class="fs-art">' + art + '</span>' +
+          '<span class="fs-meta"><span class="fs-style">' + esc(f.style) + '</span><span class="tag ' + (isLive ? 'ok' : '') + '">' + (isLive ? 'Наживо' : esc(f.eta || 'Збираємо')) + '</span></span>' +
+          '<span class="fs-body"><span class="fs-name">' + esc(f.name) + '</span><span class="fs-hook">' + esc(f.hook) + '</span></span>' +
+          '</button>';
+      }).join('');
+      renderedNicheId = cur.id;
+    } else {
+      [].forEach.call(grid.children, function (btn, idx) {
+        btn.setAttribute('aria-pressed', String(idx === curSlot));
+      });
+    }
 
     var extra = $('sitesExtraLink');
     if (extra) {
@@ -507,10 +529,10 @@
     if ($('spDesc')) {
       $('spDesc').textContent = live
         ? sel.hook + '. Прайс, фото, світла й\u00a0темна тема та\u00a0онлайн-запис у\u00a0єдиному стилі.'
-        : sel.hook + '. Слот ще\u00a0в\u00a0розробці: залиште заявку, і\u00a0ми\u00a0зберемо його під\u00a0ваш бізнес першочергово.';
+        : sel.hook + '. Зробимо під\u00a0вас першочергово: залиште заявку, і\u00a0покажемо концепт із\u00a0вашою назвою.';
     }
     if ($('spMeta')) {
-      $('spMeta').innerHTML = '<span>Ніша: ' + esc(cur.name) + '</span><span>Середній чек ' + fmt(cur.check) + ' грн</span><span>' + (live ? 'Запуск за 1 день' : 'В розробці') + '</span>';
+      $('spMeta').innerHTML = '<span>Ніша: ' + esc(cur.name) + '</span><span>Середній чек ' + fmt(cur.check) + ' грн</span><span>' + (live ? 'Запуск за 1 день' : 'Зробимо під вас') + '</span>';
     }
 
     var spStatus = $('spStatus'), spCta = $('spCta'), spTry = $('spTry');
@@ -527,7 +549,7 @@
         spTry.dataset.interest = 'Примірка: ' + cur.name + ' · ' + sel.name;
       }
     } else {
-      if (spStatus) { spStatus.className = 'tag'; spStatus.textContent = 'В розробці / черга'; }
+      if (spStatus) { spStatus.className = 'tag'; spStatus.textContent = 'Збираємо'; }
       if (spCta) {
         spCta.href = '#zayavka';
         spCta.dataset.interest = 'Слот: ' + cur.name + ' · ' + sel.name;
@@ -558,7 +580,7 @@
       if (scr) {
         scr.innerHTML = live && selImg
           ? '<img src="' + esc(selImg) + '" alt="' + esc(cur.name + ': ' + sel.name) + '" width="390" height="844" loading="lazy">'
-          : '<div class="fs-queued-art is-portrait">' + queuedWireframe(sel.slug, cur.id) + '<div class="fs-queued-caption"><small>Флагман у черзі</small><b>' + esc(sel.name) + '</b></div></div>';
+          : '<div class="fs-queued-art is-portrait">' + queuedWireframe(sel.slug, cur.id) + '<div class="fs-queued-caption"><small>Зробимо під вас першочергово</small><b>' + esc(sel.name) + '</b></div></div>';
       }
     }
   }
@@ -631,16 +653,26 @@
   }
 
   function triggerConnectorPulse() {
-    var conn = document.querySelector('[data-sim-connector]');
-    if (!conn) return;
+    var conn = simRefs && simRefs.conn;
+    if (!conn || isReduced()) return;
+    if (conn.animate) {
+      if (simConnAnim) simConnAnim.cancel();
+      simConnAnim = conn.animate(
+        [
+          { opacity: 0.65, transform: 'translateX(0)' },
+          { opacity: 1, transform: 'translateX(5px)' },
+          { opacity: 0.65, transform: 'translateX(0)' }
+        ],
+        { duration: 360, easing: 'cubic-bezier(.23,1,.32,1)' }
+      );
+      return;
+    }
     clearTimeout(simPulseTimer);
     conn.classList.remove('is-pulsing');
-    if (isReduced()) return;
-    void conn.offsetWidth;
-    conn.classList.add('is-pulsing');
-    simPulseTimer = setTimeout(function () {
-      conn.classList.remove('is-pulsing');
-    }, 360);
+    requestAnimationFrame(function () {
+      conn.classList.add('is-pulsing');
+      simPulseTimer = setTimeout(function () { conn.classList.remove('is-pulsing'); }, 360);
+    });
   }
 
   function simAnnounce(text) {
@@ -820,7 +852,7 @@
         simState.lastEvent = { id: cRow.id, type: 'confirmed', ts: Date.now() };
         simState.messages.push({
           who: 'bot',
-          text: 'Власник підтвердив ваш запис: ' + cRow.service + ' (' + cRow.master + ', ' + cRow.time + '). Нагадаємо за\u00a0день у\u00a0Telegram.'
+          text: 'Власник підтвердив ваш запис: ' + cRow.service + ' (' + cRow.master + ', ' + cRow.time + '). Нагадаємо за\u00a02\u00a0год і\u00a0за\u00a015\u00a0хв у\u00a0Telegram.'
         });
         triggerConnectorPulse();
         simAnnounce('Запис підтверджено: ' + cRow.service + ' на ' + cRow.time + '. Виручка оновлена.');
@@ -879,86 +911,139 @@
     }
   }
 
-  function renderSimulator() {
+  function ensureSimRefs() {
+    if (simRefs) return simRefs;
     var root = $('simulator');
-    if (!root) return;
+    if (!root) return null;
+    simRefs = {
+      root: root,
+      conn: root.querySelector('[data-sim-connector]'),
+      tabs: [].slice.call(root.querySelectorAll('[data-sim-pane]')),
+      badge: root.querySelector('[data-sim-badge]'),
+      botPane: $('simBotPane'),
+      pultPane: $('simPultPane'),
+      av: root.querySelector('[data-sim-av]'),
+      biz: root.querySelector('[data-sim-biz]'),
+      nLbl: root.querySelector('[data-sim-niche-label]'),
+      chat: root.querySelector('[data-sim-chat]'),
+      stepService: root.querySelector('[data-sim-step="service"]'),
+      stepSlot: root.querySelector('[data-sim-step="slot"]'),
+      stepConfirm: root.querySelector('[data-sim-step="confirm"]'),
+      stepSent: root.querySelector('[data-sim-step="sent"]'),
+      priceHint: root.querySelector('[data-sim-price-hint]'),
+      svcsEl: root.querySelector('[data-sim-services]'),
+      slotTitle: root.querySelector('[data-sim-slot-title]'),
+      slotHint: root.querySelector('[data-sim-slot-hint]'),
+      mastersEl: root.querySelector('[data-sim-masters]'),
+      timesEl: root.querySelector('[data-sim-times]'),
+      confirmPrice: root.querySelector('[data-sim-confirm-price]'),
+      confirmBox: root.querySelector('[data-sim-confirm-box]'),
+      sentBox: root.querySelector('[data-sim-sent-box]'),
+      backBtn: root.querySelector('[data-sim-back]'),
+      submitBtn: root.querySelector('[data-sim-submit]'),
+      jumpBtn: root.querySelector('[data-sim-jump-pult]'),
+      resetBtn: root.querySelector('[data-sim-reset]'),
+      countEl: root.querySelector('[data-sim-count]'),
+      revEl: root.querySelector('[data-sim-rev]'),
+      pendEl: root.querySelector('[data-sim-pending]'),
+      rowsEl: root.querySelector('[data-sim-rows]')
+    };
+    return simRefs;
+  }
+
+  function setStepActive(el, active) {
+    if (!el) return;
+    el.classList.toggle('is-active', active);
+    el.setAttribute('aria-hidden', String(!active));
+    if ('inert' in el) el.inert = !active;
+  }
+
+  function renderSimulator() {
+    var R = ensureSimRefs();
+    if (!R) return;
     var niche = getSimNiche();
     var sim = niche.sim || { svcs: [], masters: [], times: [], baseRows: [] };
 
     /* 1. Мобільні вкладки + бейдж */
-    var tabs = root.querySelectorAll('[data-sim-pane]');
-    [].forEach.call(tabs, function (t) {
+    R.tabs.forEach(function (t) {
       var on = t.dataset.simPane === simState.mobilePane;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
     });
-    var badge = root.querySelector('[data-sim-badge]');
-    if (badge) {
-      badge.textContent = String(simState.unseenCount);
-      badge.hidden = simState.unseenCount <= 0;
+    if (R.badge) {
+      R.badge.textContent = String(simState.unseenCount);
+      R.badge.hidden = simState.unseenCount <= 0;
     }
-    if ($('simBotPane')) $('simBotPane').classList.toggle('is-hidden', simState.mobilePane !== 'bot');
-    if ($('simPultPane')) $('simPultPane').classList.toggle('is-hidden', simState.mobilePane !== 'pult');
+    if (R.botPane) R.botPane.classList.toggle('is-hidden', simState.mobilePane !== 'bot');
+    if (R.pultPane) R.pultPane.classList.toggle('is-hidden', simState.mobilePane !== 'pult');
 
     /* 2. Заголовки панелей */
-    var av = root.querySelector('[data-sim-av]');
-    var biz = root.querySelector('[data-sim-biz]');
-    var nLbl = root.querySelector('[data-sim-niche-label]');
-    if (av) av.textContent = niche.biz ? niche.biz.charAt(0) : 'А';
-    if (biz) biz.textContent = niche.biz;
-    if (nLbl) nLbl.textContent = niche.city || niche.name;
-
-    /* 3. Чат бота */
-    var chat = root.querySelector('[data-sim-chat]');
-    if (chat) {
-      chat.innerHTML = simState.messages.map(function (m) {
-        return '<div class="sim-bubble ' + (m.who === 'user' ? 'is-user' : 'is-bot') + '">' + esc(m.text) + '</div>';
-      }).join('');
-      chat.scrollTop = chat.scrollHeight;
+    var nicheChanged = simLastRenderNiche !== niche.id;
+    if (nicheChanged) {
+      if (R.av) R.av.textContent = niche.biz ? niche.biz.charAt(0) : 'А';
+      if (R.biz) R.biz.textContent = niche.biz;
+      if (R.nLbl) R.nLbl.textContent = niche.city || niche.name;
     }
 
-    /* 4. Кроки контролів бота */
-    var stepService = root.querySelector('[data-sim-step="service"]');
-    var stepSlot = root.querySelector('[data-sim-step="slot"]');
-    var stepConfirm = root.querySelector('[data-sim-step="confirm"]');
-    var stepSent = root.querySelector('[data-sim-step="sent"]');
+    /* 3. Чат бота (інкрементальне оновлення + fade-маска лише коли є скрол) */
+    if (R.chat) {
+      var chatKey = niche.id + '|' + simState.messages.length + '|' + (simState.messages[simState.messages.length - 1] ? simState.messages[simState.messages.length - 1].text : '');
+      if (chatKey !== simLastChatKey) {
+        R.chat.innerHTML = simState.messages.map(function (m) {
+          return '<div class="sim-bubble ' + (m.who === 'user' ? 'is-user' : 'is-bot') + '">' + esc(m.text) + '</div>';
+        }).join('');
+        simLastChatKey = chatKey;
+        requestAnimationFrame(function () {
+          var ov = R.chat.scrollHeight > R.chat.clientHeight + 4;
+          R.chat.classList.toggle('has-overflow', ov);
+          if (ov) R.chat.scrollTop = R.chat.scrollHeight;
+        });
+      }
+    }
 
-    if (stepService) stepService.hidden = simState.botStep !== 'service';
-    if (stepSlot) stepSlot.hidden = simState.botStep !== 'slot';
-    if (stepConfirm) stepConfirm.hidden = simState.botStep !== 'confirm';
-    if (stepSent) stepSent.hidden = simState.botStep !== 'sent';
+    /* 4. Кроки контролів бота (плавний преривний перехід transform+opacity без display:none) */
+    setStepActive(R.stepService, simState.botStep === 'service');
+    setStepActive(R.stepSlot, simState.botStep === 'slot');
+    setStepActive(R.stepConfirm, simState.botStep === 'confirm');
+    setStepActive(R.stepSent, simState.botStep === 'sent');
 
     var curSvc = sim.svcs[simState.selectedServiceIdx] || sim.svcs[0] || { name: '', dur: '', price: 0 };
     var curMaster = sim.masters[simState.selectedMasterIdx] || sim.masters[0] || '';
     var curTime = sim.times[simState.selectedTimeIdx] || '';
 
-    var priceHint = root.querySelector('[data-sim-price-hint]');
-    if (priceHint) priceHint.textContent = fmt(curSvc.price) + ' грн';
+    if (R.priceHint) R.priceHint.textContent = fmt(curSvc.price) + ' грн';
 
-    var svcsEl = root.querySelector('[data-sim-services]');
-    if (svcsEl) {
-      svcsEl.innerHTML = (sim.svcs || []).map(function (s, idx) {
-        return '<button type="button" class="sim-opt" data-sim-service="' + idx + '" aria-pressed="' + (idx === simState.selectedServiceIdx && simState.botStep !== 'service') + '">' +
-          '<span>' + esc(s.name) + '<small>' + esc(s.dur) + '</small></span>' +
-          '<b>' + fmt(s.price) + ' грн</b></button>';
-      }).join('');
+    if (R.svcsEl) {
+      if (nicheChanged || R.svcsEl.children.length !== (sim.svcs || []).length) {
+        R.svcsEl.innerHTML = (sim.svcs || []).map(function (s, idx) {
+          return '<button type="button" class="sim-opt" data-sim-service="' + idx + '" aria-pressed="' + (idx === simState.selectedServiceIdx && simState.botStep !== 'service') + '">' +
+            '<span>' + esc(s.name) + '<small>' + esc(s.dur) + '</small></span>' +
+            '<b>' + fmt(s.price) + ' грн</b></button>';
+        }).join('');
+      } else {
+        [].forEach.call(R.svcsEl.children, function (b, idx) {
+          b.setAttribute('aria-pressed', String(idx === simState.selectedServiceIdx && simState.botStep !== 'service'));
+        });
+      }
     }
 
-    var slotTitle = root.querySelector('[data-sim-slot-title]');
-    if (slotTitle) slotTitle.textContent = niche.id === 'sto' ? 'Крок 2 з 3 · Бокс і час' : 'Крок 2 з 3 · Майстер і час';
-    var slotHint = root.querySelector('[data-sim-slot-hint]');
-    if (slotHint) slotHint.textContent = curTime ? (curMaster + ' · ' + curTime) : curMaster;
+    if (R.slotTitle) R.slotTitle.textContent = niche.id === 'sto' ? 'Крок 2 з 3 · Бокс і час' : 'Крок 2 з 3 · Майстер і час';
+    if (R.slotHint) R.slotHint.textContent = curTime ? (curMaster + ' · ' + curTime) : curMaster;
 
-    var mastersEl = root.querySelector('[data-sim-masters]');
-    if (mastersEl) {
-      mastersEl.innerHTML = (sim.masters || []).map(function (m, idx) {
-        return '<button type="button" class="sim-slot" data-sim-master="' + idx + '" aria-pressed="' + (idx === simState.selectedMasterIdx) + '">' + esc(m) + '</button>';
-      }).join('');
+    if (R.mastersEl) {
+      if (nicheChanged || R.mastersEl.children.length !== (sim.masters || []).length) {
+        R.mastersEl.innerHTML = (sim.masters || []).map(function (m, idx) {
+          return '<button type="button" class="sim-slot" data-sim-master="' + idx + '" aria-pressed="' + (idx === simState.selectedMasterIdx) + '">' + esc(m) + '</button>';
+        }).join('');
+      } else {
+        [].forEach.call(R.mastersEl.children, function (b, idx) {
+          b.setAttribute('aria-pressed', String(idx === simState.selectedMasterIdx));
+        });
+      }
     }
 
-    var timesEl = root.querySelector('[data-sim-times]');
-    if (timesEl) {
-      timesEl.innerHTML = (sim.times || []).map(function (t, idx) {
+    if (R.timesEl) {
+      R.timesEl.innerHTML = (sim.times || []).map(function (t, idx) {
         var taken = isSlotOccupied(curMaster, t);
         var pressed = !taken && idx === simState.selectedTimeIdx;
         return '<button type="button" class="sim-slot" data-sim-time="' + idx + '" aria-pressed="' + pressed + '"' + (taken ? ' disabled title="Час зайнято"' : '') + '>' +
@@ -966,65 +1051,60 @@
       }).join('');
     }
 
-    var confirmPrice = root.querySelector('[data-sim-confirm-price]');
-    if (confirmPrice) confirmPrice.textContent = fmt(curSvc.price) + ' грн';
-    var confirmBox = root.querySelector('[data-sim-confirm-box]');
-    if (confirmBox) {
-      confirmBox.innerHTML =
+    if (R.confirmPrice) R.confirmPrice.textContent = fmt(curSvc.price) + ' грн';
+    if (R.confirmBox && (simState.botStep === 'confirm' || nicheChanged || simLastStep !== simState.botStep)) {
+      R.confirmBox.innerHTML =
         '<div><span>Послуга</span><b>' + esc(curSvc.name) + ' (' + esc(curSvc.dur) + ')</b></div>' +
         '<div><span>' + (niche.id === 'sto' ? 'Бокс' : 'Майстер') + '</span><b>' + esc(curMaster) + '</b></div>' +
         '<div><span>Час і\u00a0вартість</span><b>' + esc(curTime) + ' · ' + fmt(curSvc.price) + ' грн</b></div>';
     }
 
-    var sentBox = root.querySelector('[data-sim-sent-box]');
-    if (sentBox) {
+    if (R.sentBox && simState.botStep === 'sent') {
       var latest = simState.pultRows[0];
       var isConf = latest && latest.status === 'confirmed';
       var isCanc = latest && latest.status === 'cancelled';
       var sentTitle = isConf ? 'Запис підтверджено власником' : isCanc ? 'Запис скасовано власником' : 'Заявка вже у\u00a0Пульті власника';
-      sentBox.innerHTML = '<div class="sim-sent-row">' + CHECK_SVG + '<span><b>' + esc(sentTitle) + '</b><small>' + esc(curSvc.name) + ' · ' + esc(curMaster) + ' · ' + esc(curTime) + '</small></span></div>';
+      R.sentBox.innerHTML = '<div class="sim-sent-row">' + CHECK_SVG + '<span><b>' + esc(sentTitle) + '</b><small>' + esc(curSvc.name) + ' · ' + esc(curMaster) + ' · ' + esc(curTime) + '</small></span></div>';
     }
 
-    var backBtn = root.querySelector('[data-sim-back]');
-    var submitBtn = root.querySelector('[data-sim-submit]');
-    var jumpBtn = root.querySelector('[data-sim-jump-pult]');
-    var resetBtn = root.querySelector('[data-sim-reset]');
-    if (backBtn) backBtn.hidden = !(simState.botStep === 'slot' || simState.botStep === 'confirm');
-    if (submitBtn) submitBtn.hidden = simState.botStep !== 'confirm';
-    if (jumpBtn) jumpBtn.hidden = simState.botStep !== 'sent';
-    if (resetBtn) resetBtn.hidden = simState.botStep !== 'sent';
+    if (R.backBtn) R.backBtn.hidden = !(simState.botStep === 'slot' || simState.botStep === 'confirm');
+    if (R.submitBtn) R.submitBtn.hidden = simState.botStep !== 'confirm';
+    if (R.jumpBtn) R.jumpBtn.hidden = simState.botStep !== 'sent';
+    if (R.resetBtn) R.resetBtn.hidden = simState.botStep !== 'sent';
 
     /* 5. Пульт власника: KPI та рядки */
     var totals = simTotals();
-    var countEl = root.querySelector('[data-sim-count]');
-    var revEl = root.querySelector('[data-sim-rev]');
-    var pendEl = root.querySelector('[data-sim-pending]');
-    if (countEl) countEl.textContent = String(totals.activeCount);
-    if (revEl) revEl.textContent = fmt(totals.confirmedRev) + '\u00a0грн';
-    if (pendEl) pendEl.textContent = fmt(totals.pendingRev) + '\u00a0грн';
+    if (R.countEl) R.countEl.textContent = String(totals.activeCount);
+    if (R.revEl) R.revEl.textContent = fmt(totals.confirmedRev) + '\u00a0грн';
+    if (R.pendEl) R.pendEl.textContent = fmt(totals.pendingRev) + '\u00a0грн';
 
-    var rowsEl = root.querySelector('[data-sim-rows]');
-    if (rowsEl) {
-      rowsEl.innerHTML = simState.pultRows.map(function (r) {
-        var stClass = r.status === 'pending' ? 'pend' : r.status === 'cancelled' ? 'canc' : 'ok';
-        var stLabel = r.status === 'pending' ? 'Очікує' : r.status === 'cancelled' ? 'Скасовано' : fmt(r.price) + ' грн';
-        var actsHtml = r.status === 'pending'
-          ? '<div class="sim-row-acts">' +
-              '<button type="button" class="sim-act confirm" data-sim-action="confirm" data-row-id="' + esc(r.id) + '">Підтвердити</button>' +
-              '<button type="button" class="sim-act cancel" data-sim-action="cancel" data-row-id="' + esc(r.id) + '">Скасувати</button>' +
-            '</div>'
-          : '';
-        return '<li class="sim-row' + (r.isFresh ? ' is-fresh' : '') + '">' +
-          '<div class="sim-row-top">' +
-            '<time>' + esc(r.time) + '</time>' +
-            '<b>' + esc(r.client) + '</b>' +
-            '<span class="sim-sub"><span>' + esc(r.service) + '</span><span>· ' + esc(r.master) + '</span></span>' +
-            '<em class="' + stClass + '">' + esc(stLabel) + '</em>' +
-          '</div>' +
-          actsHtml +
-        '</li>';
-      }).join('');
+    if (R.rowsEl) {
+      var rowsKey = niche.id + '|' + totals.activeCount + '|' + totals.confirmedRev + '|' + totals.pendingRev + '|' + simState.pultRows.map(function (r) { return r.id + ':' + r.status + ':' + (r.isFresh ? 1 : 0); }).join(',');
+      if (rowsKey !== simLastRowsKey) {
+        R.rowsEl.innerHTML = simState.pultRows.map(function (r) {
+          var stClass = r.status === 'pending' ? 'pend' : r.status === 'cancelled' ? 'canc' : 'ok';
+          var stLabel = r.status === 'pending' ? 'Очікує' : r.status === 'cancelled' ? 'Скасовано' : fmt(r.price) + ' грн';
+          var actsHtml = r.status === 'pending'
+            ? '<div class="sim-row-acts">' +
+                '<button type="button" class="sim-act confirm" data-sim-action="confirm" data-row-id="' + esc(r.id) + '">Підтвердити</button>' +
+                '<button type="button" class="sim-act cancel" data-sim-action="cancel" data-row-id="' + esc(r.id) + '">Скасувати</button>' +
+              '</div>'
+            : '';
+          return '<li class="sim-row' + (r.isFresh ? ' is-fresh' : '') + '">' +
+            '<div class="sim-row-top">' +
+              '<time>' + esc(r.time) + '</time>' +
+              '<b>' + esc(r.client) + '</b>' +
+              '<span class="sim-sub"><span>' + esc(r.service) + '</span><span>· ' + esc(r.master) + '</span></span>' +
+              '<em class="' + stClass + '">' + esc(stLabel) + '</em>' +
+            '</div>' +
+            actsHtml +
+          '</li>';
+        }).join('');
+        simLastRowsKey = rowsKey;
+      }
     }
+    simLastStep = simState.botStep;
+    simLastRenderNiche = niche.id;
   }
 
   function bindSimulator() {
@@ -1108,6 +1188,111 @@
         }
       });
     }
+  }
+
+  /* ===== 3b. Сцена утримання: iOS lock-screen + стек Telegram-сповіщень ===== */
+  function renderRetention(niche) {
+    var box = $('retention');
+    if (!box) return;
+    var r = (niche && niche.retention) || FALLBACK_DATA.niches[0].retention;
+    var biz = niche.biz || 'Сталь і Пара';
+    var timeLabel = retState.remMode === '24h' ? 'завтра · за 24 год' : retState.remMode === '2h' ? 'за 2 год' : 'за 15 хв';
+    var remBody = retState.remMode === '24h'
+      ? 'Нагадуємо про візит завтра о ' + r.remTime + '. ' + r.remText + '.'
+      : retState.remMode === '2h'
+        ? 'За 2 години о ' + r.remTime + ': ' + r.remText + '. Можна перенести в боті.'
+        : 'За 15 хв о ' + r.remTime + ': ' + r.remText + '. Встигаєте?';
+
+    var bEl = $('retBiz1'); if (bEl) bEl.textContent = biz;
+    bEl = $('retBiz2'); if (bEl) bEl.textContent = biz;
+    bEl = $('retBiz3'); if (bEl) bEl.textContent = biz;
+    var tEl = $('retTime1'); if (tEl) tEl.textContent = timeLabel;
+    tEl = $('retTime2'); if (tEl) tEl.textContent = r.cycleLabel;
+    var txtEl = $('retText1'); if (txtEl) txtEl.textContent = remBody;
+    txtEl = $('retText2'); if (txtEl) txtEl.textContent = r.retText;
+    txtEl = $('retText3'); if (txtEl) txtEl.textContent = r.revText;
+
+    var statusEl = $('retOwnerStatus');
+    if (statusEl) {
+      if (retState.reply === 'ok') statusEl.textContent = r.ownerOk;
+      else if (retState.reply === 'late') statusEl.textContent = r.ownerLate;
+      else statusEl.textContent = 'Натисніть кнопку на сповіщенні справа';
+    }
+    var okBtn = $('retBtnOk'), lateBtn = $('retBtnLate');
+    if (okBtn) okBtn.setAttribute('aria-pressed', String(retState.reply === 'ok'));
+    if (lateBtn) lateBtn.setAttribute('aria-pressed', String(retState.reply === 'late'));
+
+    var rebookBtn = $('retBtnBook');
+    var booked = !!retState.rebooked[niche.id];
+    if (rebookBtn) {
+      rebookBtn.textContent = booked ? 'Запис підтверджено' : 'Записатись у\u00a02\u00a0тапи';
+      rebookBtn.classList.toggle('is-done', booked);
+    }
+    var cntEl = $('retCount');
+    if (cntEl) cntEl.textContent = String(retState.count);
+
+    var stack = $('iosStack');
+    if (stack) stack.classList.toggle('is-expanded', retState.expanded);
+    var expBtn = $('retExpandBtn');
+    if (expBtn) {
+      expBtn.setAttribute('aria-pressed', String(retState.expanded));
+      expBtn.textContent = retState.expanded ? 'Згорнути відгук' : 'Показати всі 3';
+    }
+    [].forEach.call(box.querySelectorAll('[data-ret-mode]'), function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.retMode === retState.remMode));
+    });
+  }
+
+  function bindRetention() {
+    var box = $('retention');
+    if (!box) return;
+    box.addEventListener('click', function (e) {
+      var modeBtn = e.target.closest('[data-ret-mode]');
+      if (modeBtn) {
+        userInteracted = true;
+        retState.remMode = modeBtn.dataset.retMode;
+        retState.reply = '';
+        renderRetention(cur);
+        track('ret_mode_' + retState.remMode);
+        return;
+      }
+      if (e.target.closest('#retBtnOk')) {
+        userInteracted = true;
+        retState.reply = 'ok';
+        renderRetention(cur);
+        track('ret_reply_ok', cur.id);
+        return;
+      }
+      if (e.target.closest('#retBtnLate')) {
+        userInteracted = true;
+        retState.reply = 'late';
+        renderRetention(cur);
+        track('ret_reply_late', cur.id);
+        return;
+      }
+      if (e.target.closest('#retBtnBook')) {
+        userInteracted = true;
+        if (!retState.rebooked[cur.id]) {
+          retState.rebooked[cur.id] = true;
+          retState.count += 1;
+        }
+        renderRetention(cur);
+        track('ret_rebook', cur.id);
+        return;
+      }
+      if (e.target.closest('#retExpandBtn')) {
+        userInteracted = true;
+        retState.expanded = !retState.expanded;
+        renderRetention(cur);
+        track('ret_stack_toggle', retState.expanded ? 'open' : 'stack');
+        return;
+      }
+      var rearCard = e.target.closest('.ios-notif');
+      if (rearCard && !retState.expanded && !e.target.closest('button')) {
+        retState.expanded = true;
+        renderRetention(cur);
+      }
+    });
   }
 
   /* ===== 5. Інтерактивний трекер «Запуск за 1 день» (#launch) ===== */
@@ -1223,9 +1408,23 @@
     if ($('sheet')) $('sheet').classList.remove('on');
 
     renderHeroRows();
-    renderFlagships();
-    simDispatch({ type: 'SELECT_NICHE', niche: x });
-    document.dispatchEvent(new CustomEvent('av:niche', { detail: x }));
+    if (quiet) {
+      renderFlagships();
+      retState.reply = '';
+      renderRetention(x);
+      simDispatch({ type: 'SELECT_NICHE', niche: x });
+      document.dispatchEvent(new CustomEvent('av:niche', { detail: x }));
+    } else {
+      requestAnimationFrame(function () {
+        setTimeout(function () {
+          renderFlagships();
+          retState.reply = '';
+          renderRetention(x);
+          simDispatch({ type: 'SELECT_NICHE', niche: x });
+          document.dispatchEvent(new CustomEvent('av:niche', { detail: x }));
+        }, 0);
+      });
+    }
   }
 
   function bindGlobal() {
@@ -1300,6 +1499,7 @@
   /* Первинна синхронна ініціалізація на FALLBACK_DATA (0 CLS), далі точне оновлення з data/flagships.json. */
   bindGlobal();
   bindSimulator();
+  bindRetention();
   bindLaunchTracker();
   bootstrap(null);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutLink);
