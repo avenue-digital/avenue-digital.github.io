@@ -62,7 +62,7 @@
       var t = document.querySelector(a.getAttribute('href'));
       if (!t) return;
       e.preventDefault();
-      l.scrollTo(t, { offset: -8, duration: 1.1 });
+      l.scrollTo(t, { offset: innerWidth >= 1020 ? -96 : -72, duration: 1.0 });
     });
   }
 
