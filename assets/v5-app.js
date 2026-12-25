@@ -16,6 +16,10 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   };
+  var safeUrl = function (u) {
+    var s = String(u == null ? '' : u).trim();
+    return (!s || /^\s*(javascript|data|vbscript):/i.test(s)) ? '' : s;
+  };
   var nbsp = function (s) {
     return String(s == null ? '' : s).replace(/(^|[\s(])(в|у|з|із|зі|до|за|на|по|від|о|об|і|й|та|а|не|що|як|для|без|під|над) (?=\S)/gi, '$1$2\u00a0');
   };
@@ -295,9 +299,11 @@
     if (!grid) return;
     var fs = cur.flagships || [];
     grid.innerHTML = fs.map(function (f, i) {
-      var isLive = f.status === 'live' && !!f.url;
-      var art = isLive && f.img
-        ? '<img src="' + esc(f.img) + '" alt="' + esc(cur.name + ': ' + f.name) + '" width="390" height="844" loading="lazy">'
+      var liveUrl = safeUrl(f.url);
+      var liveImg = safeUrl(f.img);
+      var isLive = f.status === 'live' && !!liveUrl;
+      var art = isLive && liveImg
+        ? '<img src="' + esc(liveImg) + '" alt="' + esc(cur.name + ': ' + f.name) + '" width="390" height="844" loading="lazy">'
         : '<div class="fs-queued-art">' + QUEUED_SVG + '<span>' + esc(f.eta || 'В розробці') + '</span></div>';
       return '<button type="button" class="fs-card spot-card" data-fi="' + i + '" aria-pressed="' + (i === curSlot) + '">' +
         '<span class="fs-art">' + art + '</span>' +
@@ -308,9 +314,10 @@
 
     var extra = $('sitesExtraLink');
     if (extra) {
-      if (cur.extraUrl && cur.extraLabel) {
+      var extraHref = safeUrl(cur.extraUrl);
+      if (extraHref && cur.extraLabel) {
         extra.hidden = false;
-        extra.href = cur.extraUrl;
+        extra.href = extraHref;
         extra.innerHTML = esc(cur.extraLabel) + ' <span aria-hidden="true">→</span>';
       } else {
         extra.hidden = true;
@@ -319,7 +326,9 @@
 
     var sel = fs[curSlot] || fs[0];
     if (!sel) return;
-    var live = sel.status === 'live' && !!sel.url;
+    var selUrl = safeUrl(sel.url);
+    var selImg = safeUrl(sel.img);
+    var live = sel.status === 'live' && !!selUrl;
     if (!live && viewMode === 'live') viewMode = 'preview';
     var viewModeEl = $('spViewMode');
     if (viewModeEl) {
@@ -343,7 +352,7 @@
     if (live) {
       if (spStatus) { spStatus.className = 'tag ok'; spStatus.textContent = 'Живе демо працює'; }
       if (spCta) {
-        spCta.href = sel.url;
+        spCta.href = selUrl;
         spCta.removeAttribute('data-interest');
         spCta.innerHTML = 'Відкрити живий сайт <span class="arr" aria-hidden="true">→</span>';
       }
@@ -371,7 +380,7 @@
       if (box) box.hidden = true;
       if (frame) {
         frame.hidden = false;
-        if (frame.getAttribute('src') !== sel.url) frame.src = sel.url;
+        if (frame.getAttribute('src') !== selUrl) frame.src = selUrl;
       }
       if (srBody) srBody.style.padding = '0';
     } else {
@@ -382,8 +391,8 @@
       }
       if (srBody) srBody.style.padding = '';
       if (scr) {
-        scr.innerHTML = live && sel.img
-          ? '<img src="' + esc(sel.img) + '" alt="' + esc(cur.name + ': ' + sel.name) + '" width="390" height="844" loading="lazy">'
+        scr.innerHTML = live && selImg
+          ? '<img src="' + esc(selImg) + '" alt="' + esc(cur.name + ': ' + sel.name) + '" width="390" height="844" loading="lazy">'
           : '<div class="fs-queued-art" style="padding:28px 18px">' + QUEUED_SVG + '<span>Флагман у черзі<br>' + esc(sel.name) + '</span></div>';
       }
     }
@@ -1019,22 +1028,24 @@
     }
 
     var leadDemo = primaryLive(x);
-    if ($('ctaDemo')) $('ctaDemo').href = leadDemo.url;
-    if ($('phone')) $('phone').href = leadDemo.url;
+    var demoUrl = safeUrl(leadDemo.url) || '#sites';
+    var demoImg = safeUrl(leadDemo.img);
+    if ($('ctaDemo')) $('ctaDemo').href = demoUrl;
+    if ($('phone')) $('phone').href = demoUrl;
     if ($('pBiz')) $('pBiz').textContent = x.biz;
     if ($('pAv')) $('pAv').textContent = x.biz.charAt(0);
 
     var scr = $('scr');
-    if (scr && leadDemo.img) {
+    if (scr && demoImg) {
       clearTimeout(phoneImgTimer);
       var imgs = scr.querySelectorAll('img');
       var lastImg = imgs[imgs.length - 1];
-      if (lastImg && lastImg.getAttribute('src') !== leadDemo.img) {
+      if (lastImg && lastImg.getAttribute('src') !== demoImg) {
         var img = new Image();
         img.alt = 'Демо-сайт «' + x.biz + '» на телефоні';
         img.width = 390;
         img.height = 844;
-        img.src = leadDemo.img;
+        img.src = demoImg;
         if (!isReduced() && !quiet) img.className = 'wipe';
         scr.insertBefore(img, $('sheet'));
         phoneImgTimer = setTimeout(function () {
