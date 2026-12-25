@@ -50,7 +50,7 @@
   --btn-bg: #181614;
   --btn-ink: #F8F5F0;
   --btn-hover: #2C2723;
-  --hdr-bg: rgba(244, 241, 236, 0.96);
+  --hdr-bg: rgba(244, 241, 236, 0.99);
   --line: rgba(24, 22, 20, 0.12);
   --line-soft: rgba(24, 22, 20, 0.08);
   --ring: 0 0 0 1px rgba(24, 22, 20, 0.08);
@@ -84,7 +84,7 @@
   --btn-bg: #CFA464;
   --btn-ink: #171412;
   --btn-hover: #DAB47B;
-  --hdr-bg: rgba(23, 20, 18, 0.96);
+  --hdr-bg: rgba(23, 20, 18, 0.99);
   --line: rgba(240, 234, 224, 0.14);
   --line-soft: rgba(240, 234, 224, 0.09);
   --ring: 0 0 0 1px rgba(240, 234, 224, 0.09);
@@ -233,11 +233,14 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   white-space: nowrap;
 }
 
-.brand-mark {
+.brand::before {
+  content: "";
   width: 24px;
   height: 24px;
-  color: var(--brass-ink);
   flex: none;
+  background: var(--brass-ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 3v18M6.5 6.5h11M8 17.5h8' stroke='%23000' stroke-width='1.75' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='2.2' stroke='%23000' stroke-width='1.75'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 3v18M6.5 6.5h11M8 17.5h8' stroke='%23000' stroke-width='1.75' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='2.2' stroke='%23000' stroke-width='1.75'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .nav {
@@ -291,7 +294,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 @media (max-width: 759px) {
   :root { --hdr-h: 58px; }
   .brand { font-size: 21px; gap: 7px; }
-  .brand-mark { width: 20px; height: 20px; }
+  .brand::before { width: 20px; height: 20px; }
   .hdr-act .btn-sm { padding: 0 14px; font-size: 14px; }
 }
 
@@ -330,7 +333,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .hero-lead {
   font: 400 17px/1.5 var(--f-text);
   color: var(--ink-2);
-  max-width: 46ch;
+  max-width: 52ch;
 }
 
 .hero-facts {
@@ -368,8 +371,8 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 38%;
-  background: linear-gradient(180deg, rgba(24, 22, 20, 0) 0%, rgba(24, 22, 20, 0.72) 100%);
+  height: 46%;
+  background: linear-gradient(180deg, rgba(24, 22, 20, 0) 0%, rgba(24, 22, 20, 0.82) 100%);
   pointer-events: none;
 }
 
@@ -434,6 +437,10 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 }
 
 .qsel:hover { box-shadow: inset 0 0 0 1px var(--brass-ink); }
+
+[data-theme="dark"] .qsel {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23CFA464' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
 
 .qslots-wrap {
   display: flex;
@@ -586,14 +593,14 @@ fieldset { border: 0; padding: 0; min-width: 0; }
     border-radius: 14px;
   }
   .qbook-row {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
     gap: 8px;
   }
   .qlabel { display: none; }
   .qsel {
     min-height: 44px;
-    padding: 0 28px 0 11px;
-    background-position: right 8px center;
+    padding: 0 22px 0 9px;
+    background-position: right 5px center;
     text-overflow: ellipsis;
   }
   .qslots-wrap { gap: 6px; }
@@ -621,7 +628,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 
 /* Общие секции */
 .sec {
-  padding-block: clamp(56px, 8vw, 96px);
+  padding-block: clamp(48px, 6.2vw, 76px);
 }
 
 .sec-soft {
@@ -739,13 +746,6 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   user-select: none;
 }
 
-@media (min-width: 1200px) {
-  .gallery-rail {
-    margin-inline: 0;
-    padding-inline: 0;
-  }
-}
-
 .work-card {
   flex: 0 0 min(296px, 78vw);
   scroll-snap-align: start;
@@ -753,6 +753,16 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   flex-direction: column;
   gap: 12px;
   transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+}
+
+@media (min-width: 1200px) {
+  .gallery-rail {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  .work-card {
+    flex: 0 0 calc((100% - 80px) / 4.32);
+  }
 }
 
 .work-card.is-entering {
@@ -1092,20 +1102,20 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 /* Правая квитанция */
 .receipt {
   position: sticky;
-  top: 90px;
+  top: 86px;
   background: var(--anchor-surface);
   border-radius: 16px;
   box-shadow: 0 0 0 1px var(--anchor-line);
-  padding: 20px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  min-height: 510px;
+  gap: 14px;
+  min-height: 468px;
 }
 
 .rec-media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   border-radius: 10px;
   overflow: hidden;
   background: #171412;
@@ -1254,7 +1264,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 }
 
 .master-fig {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 4.35;
   border-radius: 14px;
   overflow: hidden;
   background: #26211C;
@@ -2090,13 +2100,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 
 <header class="hdr" id="topHdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="#top" aria-label="Канон, на початок">
-      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 3v18M6.5 6.5h11M8 17.5h8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
-        <circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.75"/>
-      </svg>
-      <span>Канон</span>
-    </a>
+    <a class="brand" href="#top" aria-label="Канон, на початок">Канон</a>
     <nav class="nav" aria-label="Розділи">
       <a href="#works">Роботи</a>
       <a href="#builder">Конструктор</a>
@@ -2126,7 +2130,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
         <div class="hero-copy">
           <span class="eyebrow">Чоловічий клуб · Дніпро</span>
           <h1>Чоловіча стрижка точно на <em>ваш час</em></h1>
-          <p class="hero-lead">Вільні вікна Андрія та Максима на сьогодні. Фіксована ціна до крісла, 0% передоплати, перенесення за 1 тап у Telegram.</p>
+          <p class="hero-lead">Вільні вікна Андрія та Максима на сьогодні.<br>Фіксована ціна, 0% передоплати, перенесення у Telegram.</p>
           <div class="hero-facts">
             <span>від 450 грн</span>
             <span class="sep" aria-hidden="true"></span>
@@ -2160,11 +2164,11 @@ fieldset { border: 0; padding: 0; min-width: 0; }
           <div class="qfield">
             <label class="qlabel" for="qbSvc">Послуга</label>
             <select class="qsel" id="qbSvc" aria-label="Оберіть послугу">
-              <option value="b_cut" selected>Чоловіча стрижка · 450 грн</option>
-              <option value="b_combo">Стрижка і борода · 700 грн</option>
-              <option value="b_beard">Моделювання бороди · 300 грн</option>
-              <option value="b_kids">Дитяча стрижка · 350 грн</option>
-              <option value="b_dad">Батько і син · 800 грн</option>
+              <option value="b_cut" selected>Стрижка 450 грн</option>
+              <option value="b_combo">Комбо 700 грн</option>
+              <option value="b_beard">Борода 300 грн</option>
+              <option value="b_kids">Дитяча 350 грн</option>
+              <option value="b_dad">Батько і син 800</option>
             </select>
           </div>
           <div class="qfield">
@@ -2520,7 +2524,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
       <div class="sec-head">
         <div class="sec-title-col">
           <span class="eyebrow">Майстри</span>
-          <h2>Знайомі обличчя, <em>до яких повертаються</em></h2>
+          <h2>Знайомі обличчя,<br><em>до яких повертаються</em></h2>
         </div>
       </div>
 
@@ -2751,7 +2755,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 
         <div class="pass-col">
           <span class="pass-badge">У демо · облік залишку у розробці</span>
-          <h3 class="pass-title">Абонемент: 5 візитів за ціною 4</h3>
+          <h3 class="pass-title">Абонемент: 5 візитів<br>за ціною&nbsp;4</h3>
           <p class="sec-sub">Оплата одразу за чотири візити, п'ятий іде безкоштовно. Зручно, якщо стрижетесь кожні три тижні.</p>
 
           <div class="pass-toggle" id="passToggle" role="group" aria-label="Послуга для абонемента">
@@ -2790,7 +2794,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
           </div>
           <div class="addr-item">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.75"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-            <span>Щодня з 10:00 до 21:00 · паркомісця вздовж проспекту за 50 м від входу</span>
+            <span>Щодня з 10:00 до 21:00 · парковка за 50 м від входу</span>
           </div>
           <div class="addr-item">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3131,8 +3135,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
       c.hidden = !show;
       if (show && !RM && !STATIC) {
         c.classList.remove("is-entering");
-        void c.offsetHeight;
-        c.classList.add("is-entering");
+        requestAnimationFrame(function () { c.classList.add("is-entering"); });
       }
     });
     workRail.scrollLeft = 0;
