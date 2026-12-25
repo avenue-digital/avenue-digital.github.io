@@ -87,3 +87,34 @@
 | `Footer.design` + `CTA.gallery` | 1 (финальный CTA + монументальный футер `avenue.`) |
 | `TeleMetry` (бенчмарк Днепр) | 1 (идея живой пробы бота прямо на главной -> улучшена до zero-exit split-screen) |
 | Своё, без источника | 2 (честная матрица 3×7 флагманов + таблица сравнения без рисков) |
+
+---
+
+## Дополнение `s3a-v5-200k-audit` (2026-12-25): референсы и анимации до планки 175 000–200 000+ грн
+
+Под провалы, найденные на отрендеренных скриншотах 6 вьюпортов × 2 темах (`docs/verify/2026-12-25-homepage-v5-200k-audit.md`), подобраны конкретные приёмы, проверенные поиском на 2026-12-25 (без платных шаблонов и без React/Tailwind в рантайме — всё адаптируется под чистый HTML/CSS/vanilla JS + `assets/fx.js`):
+
+| Провал из аудита `s3a` | Библиотека / Источник | Проверенный URL | Что конкретно берём и как улучшаем под Avenue v5 |
+|---|---|---|---|
+| Нет живой сцены «напоминание 24ч на lock-screen + возврат через 21 день «Пора знову»» | **Kokonut UI / 21st.dev** (`Notification Stack`) | `https://kokonutui.com/docs/components/notification-stack`, `https://github.com/kokonut-labs/kokonutui` | **Берём идею** стопки уведомлений: передняя карточка в фокусе, 1–2 карточки слегка проглядывают сзади (`scale(0.95)`, `translateY`), при клике/тапе стек плавно раскрывается. Переносим на vanilla JS + CSS без React, с `prefers-reduced-motion` |
+| Аутентичная иконка и бренд-код уведомлений Telegram на lock-screen | **Telegram Brand Guidelines** (через Brandfetch) | `https://telegram.org` (цвета `#2AABEE` → `#26A5E4`, белый бумажный самолётик) | В сцене lock-screen используем чистый inline SVG логотипа Telegram в круге с точным градиентом `#2AABEE → #26A5E4` и нейтральной геометрией iOS-уведомления (без сырых эмодзи) |
+| Резкий `display: none` в `#simulator`, reflow `offsetWidth`, жёсткие `@keyframes` при смене состояний | **Emil Kowalski** (`7 Practical Animation Tips` + `interrupt-ui`) | `https://emilkowal.ski/ui/7-practical-animation-tips` (дополнительно `https://animations.dev`) | **Берём 4 правила:** (1) `scale(0.97)` нажатия на кнопки за `160ms ease-out`; (2) появление карточек/уведомлений с `scale(0.95)` вместо `scale(0)`; (3) `ease-out` до `250ms` без задержки при повторных кликах; (4) прерываемые CSS-переходы вместо `void el.offsetWidth` и `@keyframes` |
+| Адаптивные переходы вкладок/степперов и микросмена чисел (`tabular-nums`) | **DesignBookmark Motion** + **Transitions.dev** | `https://designbookmark.com/motion`, `https://transitions.dev/` | **Берём** паттерн плавного rolling/fade-обновления шагов в `#launch` и `#simulator` (строго `transform` + `opacity`, без `filter: blur()`), плюс визуальный мини-артефакт в каждом шаге `#launch` |
+| Контраст светлой/тёмной шапки, монументальный финальный CTA, плотность на `1920px` | **Godly** + **CTA.gallery** + **Motionsites.ai** | `https://godly.design/`, `https://cta.gallery/`, `https://motionsites.ai/` | **Берём** принцип единого тона шапки над обсидиановыми секциями (прозрачно-тёмная шапка на Hero и `.dark`, светлое стекло на светлых секциях), уравновешенный масштаб секций на `1920px` |
+| Настроение dark editorial + lock-screen (референсы без логина) | **Pinterest** (поиск ограничен антиботом) | `https://www.pinterest.com/` (архивный пин в репо: `pin/536891047215882350`; запросы для ручного просмотра: `"iOS lock screen notification mockup dark mode"`, `"dark mode reservation app interface iOS"`) | В `s3a` прямой скрапинг Pinterest не обходился (антибот/логин); для `s3b` сохраняем проверенную палитру «Пляшка Atelier» и добавляем стеклянный тёмный контейнер уведомлений на обсидиане |
+
+### Обновлённая сводная таблица библиотек (`v5` + `s3a`)
+
+| Источник | Блоков / паттернов в плане `v5` + `s3b` |
+|---|---|
+| `Pinterest` (архив репо + запросы) | 1 (палитра и редакционная пара «Пляшка Atelier») |
+| `21st.dev` + `Kokonut UI` (`kokonutui.com`) | 4 (split-screen симулятор, интерактивный трекер, тарифы, **стек уведомлений lock-screen «24ч + 21 день»**) |
+| `Emil Kowalski` (`emilkowal.ski`) | 1 сквозной слой физики (`ease-out`, `scale(0.95→1)`, interruptible transitions, без reflow) |
+| `Open UI (21ar/open-ui)` | 2 (паттерны переключения табов и пошагового booking-потока) |
+| `Refero Styles / OpenDesign` | 2 (`shadow-as-border`, дисциплина `tabular-nums` и трекинга) |
+| `DesignBookmark Motion` + `Transitions.dev` | 2 (sliding pill-индикатор, переходы состояний `transform/opacity` + артефакты шагов `#launch`) |
+| `Motionsites.ai` + `Originkit` | 2 (ритм витрины, прогресс-рельс этапов запуска) |
+| `Godly` + `CTA.gallery` + `Footer.design` | 2 (адаптивная шапка на обсидиане, финальный CTA + монументальный футер `avenue.`) |
+| `Telegram Brand Guidelines` | 1 (аутентичный SVG-знак Telegram `#2AABEE → #26A5E4` в lock-screen сцене) |
+| `TeleMetry` (бенчмарк Днепр) | 1 (идея живой пробы бота прямо на главной) |
+| Своё, без источника | 2 (честная матрица 3×7 флагманов + таблица сравнения без рисков) |
