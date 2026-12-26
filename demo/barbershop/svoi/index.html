@@ -629,181 +629,301 @@ html.fx .mag{transition:background-color .2s var(--ease),border-color .2s var(--
 .hm-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
 .hm-i{display:inline-block;will-change:transform}
 
-/* Сцена: Скролл-маніфест */
-.manifest-sec{padding:clamp(54px,9vw,118px) 0 clamp(44px,7vw,92px);position:relative}
-.manifest-tag{margin-bottom:clamp(14px,2.2vw,24px)}
-.manifest-txt{
-  font:600 clamp(22px,4.1vw,54px)/1.18 var(--d);
-  letter-spacing:-.03em;color:var(--ink);max-width:24ch;
+/* ===== СЦЕНА 1B: ЖИВИЙ ПЕРЕМИКАЧ РИТМУ ДНЯ (#dayRhythm) ===== */
+.dr-sec{padding:clamp(34px,6vw,78px) 0}
+.dr-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:14px 24px;
+  flex-wrap:wrap;margin-bottom:clamp(14px,2.4vw,24px);
+}
+.dr-head h2{
+  font:700 clamp(24px,3.6vw,44px)/1.06 var(--d);
+  letter-spacing:-.035em;max-width:18ch;
+}
+.dr-head p{color:var(--mute);max-width:42ch;font-size:15px;line-height:1.48}
+.dr-tabs{
+  position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  padding:5px;border-radius:18px;background:var(--card2);border:1px solid var(--line);
+  margin-bottom:clamp(14px,2.4vw,24px);width:100%;max-width:780px;
+}
+.dr-ind{
+  position:absolute;top:5px;bottom:5px;left:5px;
+  width:calc((100% - 18px) / 3);border-radius:13px;
+  background:var(--cta);pointer-events:none;
+  transition:transform .42s var(--spring);
+  will-change:transform;
+}
+.dr-tab{
+  position:relative;z-index:1;min-height:52px;padding:8px 10px;border-radius:13px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--mute);font:700 13px/1.15 var(--t);text-align:center;
+  transition:color .22s var(--ease);
+}
+.dr-tab small{font:600 11.5px/1.1 var(--t);opacity:.84}
+.dr-tab[aria-selected="true"]{color:var(--cta-ink)}
+.dr-tab:active{transform:scale(.98)}
+.dr-lbl-short{display:none}
+.dr-stage{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(16px,3.2vw,42px);align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:clamp(12px,2vw,22px);
+}
+.dr-stage > *{min-width:0}
+.dr-media{
+  position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;
+  background:var(--card2);will-change:transform,opacity;
+}
+.dr-media img{object-position:center 22%;will-change:transform}
+.dr-badge{
+  position:absolute;left:12px;bottom:12px;
+  padding:8px 12px;border-radius:10px;
+  background:rgba(15,24,19,.88);color:#F7F5EF;
+  font:700 12px/1 var(--t);letter-spacing:.01em;
+}
+.dr-copy{
+  display:flex;flex-direction:column;gap:clamp(10px,1.5vw,16px);
+  padding:clamp(4px,1vw,12px) clamp(2px,1vw,14px);
+}
+.dr-slot-line{
+  display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+  font:700 12.5px/1.2 var(--t);color:var(--ok);
+}
+.dr-slot-line .ic{width:16px;height:16px;color:var(--ok)}
+.dr-copy h3{
+  font:700 clamp(21px,2.8vw,34px)/1.1 var(--d);
+  letter-spacing:-.03em;color:var(--ink);
   text-wrap:balance;
 }
-.manifest-txt em{font-style:normal}
-.manifest-txt .mw{display:inline-block;will-change:opacity}
-.manifest-txt .mw-acc{color:var(--acc-ink)}
-.manifest-meta{
-  display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:clamp(22px,3.6vw,40px);
-  padding-top:clamp(14px,2vw,20px);border-top:1px solid var(--line);
-  font:700 12px/1.3 var(--t);letter-spacing:.03em;text-transform:uppercase;color:var(--mute);
+.dr-copy p{
+  font:500 clamp(14.5px,1.25vw,16.5px)/1.5 var(--t);
+  color:var(--mute);max-width:44ch;
 }
-.manifest-meta span + span::before{content:"·";margin-right:14px;opacity:.5}
+.dr-price-row{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px;
+  padding-top:6px;border-top:1px solid var(--line);
+}
+.dr-price-now{
+  font:700 clamp(24px,2.6vw,30px)/1 var(--d);letter-spacing:-.035em;color:var(--ink);
+}
+.dr-price-old{
+  font:600 15px/1 var(--t);color:var(--mute);text-decoration:line-through;opacity:.75;
+}
+.dr-price-tag{
+  font:700 12.5px/1 var(--t);color:var(--acc-ink);
+}
+.dr-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:2px}
+.dr-act .btn{min-height:50px}
+@media (max-width:900px){
+  .dr-stage{grid-template-columns:minmax(0,1fr);gap:14px}
+  .dr-media{aspect-ratio:16/10}
+}
 @media (max-width:759px){
-  .manifest-sec{padding:54px 0 64px}
-  .manifest-txt{font-size:clamp(22px,6.2vw,28px);line-height:1.26;max-width:none;text-wrap:pretty}
-  .manifest-meta{gap:6px 8px;font-size:10.5px;margin-top:22px;letter-spacing:.02em}
-  .manifest-meta span + span::before{margin-right:8px}
+  .dr-sec{padding:18px 0 30px}
+  .dr-head{gap:4px;margin-bottom:10px}
+  .dr-head .sec-tag{margin-bottom:4px;font-size:11px}
+  .dr-head h2{font-size:22px;line-height:1.08}
+  .dr-head p{font-size:13px;line-height:1.36}
+  .dr-tabs{margin-bottom:10px;padding:4px;border-radius:15px}
+  .dr-ind{top:4px;bottom:4px;left:4px;width:calc((100% - 16px) / 3);border-radius:11px}
+  .dr-tab{min-height:48px;padding:5px 4px;font-size:11.5px;gap:2px}
+  .dr-tab small{font-size:10.5px}
+  .dr-lbl-full{display:none}
+  .dr-lbl-short{display:inline}
+  .dr-stage{padding:12px;gap:10px;border-radius:20px}
+  .dr-media{aspect-ratio:16/9;border-radius:14px}
+  .dr-badge{left:10px;bottom:10px;font-size:11px;padding:6px 10px}
+  .dr-copy{gap:7px;padding:0 2px 2px}
+  .dr-slot-line{font-size:12px}
+  .dr-copy h3{font-size:19px;line-height:1.12}
+  .dr-copy p{font-size:13px;line-height:1.38}
+  .dr-price-now{font-size:21px}
+  .dr-price-old{font-size:13.5px}
+  .dr-price-tag{font-size:12px}
+  .dr-act .btn{width:100%;min-height:46px;font-size:14px}
 }
 
-/* Сцена: Закріплена історія «Субота у Своїх · 60 хв · 2 крісла поруч» (#duoPin) */
-.dp-sec{position:relative;overflow-x:clip}
-.dp-stage{width:100%;position:relative}
-.dp-inner{
-  max-width:var(--max);margin:0 auto;padding:clamp(36px,6vw,72px) var(--g);
-  display:grid;gap:28px;
+/* ===== СЦЕНА 1C: STICKY STACKING CARDS (#svoiDeck) ===== */
+.deck-sec{padding:clamp(40px,7vw,88px) 0 clamp(44px,7vw,92px);position:relative}
+.deck-list{
+  position:relative;display:flex;flex-direction:column;
+  gap:clamp(44px,10vh,110px);
+  padding-bottom:clamp(18px,4vh,36px);
 }
-.dp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.dp-head h2{font:700 clamp(26px,3.8vw,46px)/1.05 var(--d);letter-spacing:-.035em;max-width:16ch}
-.dp-head p{color:var(--mute);font-size:15px;max-width:38ch}
-.dp-fallback-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.dp-beat-card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;
-  display:flex;flex-direction:column;
+.deck-card{
+  position:sticky;
+  top:calc(74px + var(--i) * 14px);
+  z-index:calc(1 + var(--i));
+  isolation:isolate;
+  border-radius:24px;
+  border:1px solid var(--line-s);
+  background:var(--card);
+  color:var(--ink);
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  gap:clamp(16px,3.2vw,40px);align-items:center;
+  padding:clamp(18px,3vw,34px);
+  box-shadow:0 24px 52px -24px rgba(10,18,14,.30);
+  transform-origin:center top;
+  will-change:transform,opacity;
 }
-.dp-beat-card figure{aspect-ratio:4/3;overflow:hidden;background:var(--card2)}
-.dp-beat-card figure img{object-position:center 20%}
-.dp-beat-copy{padding:14px 16px;display:grid;gap:5px}
-.dp-beat-copy span{font:700 11.5px/1 var(--t);color:var(--acc-ink);letter-spacing:.04em;text-transform:uppercase}
-.dp-beat-copy h3{font:700 17px/1.2 var(--d);letter-spacing:-.025em}
-.dp-beat-copy p{font:400 14px/1.45 var(--t);color:var(--mute)}
-.dp-live-ui,.dp-frames{display:none}
-.dp-fallback-cta{display:flex;justify-content:flex-start}
-@media (max-width:680px){.dp-fallback-grid{grid-template-columns:1fr}}
+.deck-card[data-deck-card="0"]{z-index:1}
+.deck-card[data-deck-card="1"]{z-index:2}
+.deck-card[data-deck-card="2"]{z-index:3}
+.deck-card[data-deck-card="3"]{z-index:4}
+html[data-theme="forest"] .deck-card,
+html[data-theme="walnut"] .deck-card,
+html[data-theme="slate"] .deck-card{
+  box-shadow:0 26px 58px -22px rgba(0,0,0,.64);
+}
+.deck-card.is-tone-alt{background:var(--card2)}
+.deck-card.is-tone-deep{
+  background:linear-gradient(150deg,color-mix(in srgb,var(--bar-dark) 88%,var(--acc) 12%) 0%,var(--bar-dark) 100%);
+  color:var(--bar-dark-ink);
+  border-color:var(--acc-border);
+}
+.deck-card > *{min-width:0}
+.deck-copy{display:flex;flex-direction:column;gap:clamp(10px,1.5vw,16px);align-items:flex-start}
+.deck-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:30px;padding:0 12px;border-radius:999px;
+  background:var(--acc-soft);color:var(--acc-ink);
+  font:700 12px/1 var(--t);letter-spacing:.01em;
+}
+.deck-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.deck-card.is-tone-deep .deck-pill{background:rgba(243,196,98,.16);color:#F3C462}
+.deck-card.is-tone-deep .deck-pill::before{background:#F3C462}
+.deck-copy h3{
+  font:700 clamp(22px,3vw,36px)/1.08 var(--d);
+  letter-spacing:-.035em;max-width:16ch;
+  text-wrap:balance;
+}
+.deck-copy p{
+  font:500 clamp(14.5px,1.25vw,16.5px)/1.5 var(--t);
+  color:var(--mute);max-width:40ch;
+}
+.deck-card.is-tone-deep .deck-copy p{color:rgba(245,242,235,.82)}
+.deck-card.is-tone-deep .deck-btn{background:#F4F1EA;color:#131E18}
+.deck-card.is-tone-deep .deck-btn:hover{background:#FFFFFF}
+.deck-media{
+  aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--card2);
+}
+.deck-media img{object-position:center 20%}
+.deck-mini-style{
+  border-radius:18px;padding:clamp(16px,2.4vw,24px);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+  display:grid;gap:12px;
+}
+.dms-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dms-head b{font:700 16px/1.1 var(--d);letter-spacing:-.025em;color:#F5F2EB}
+.dms-head span{font:700 11.5px/1 var(--t);color:#F3C462}
+.dms-row{
+  display:grid;gap:4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.13);
+}
+.dms-row small{font:700 11px/1 var(--t);color:#F3C462;letter-spacing:.03em;text-transform:uppercase}
+.dms-row span{font:600 14px/1.35 var(--t);color:#F5F2EB}
+.dms-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding-top:10px;border-top:1px solid rgba(255,255,255,.13);
+  font:600 12px/1.2 var(--t);color:rgba(245,242,235,.78);
+}
+@media (max-width:860px){
+  .deck-card{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px}
+  .deck-media{aspect-ratio:16/10;order:-1}
+  .deck-mini-style{order:-1}
+  .deck-copy{gap:9px}
+  .deck-copy h3{font-size:21px;max-width:none}
+  .deck-copy p{font-size:13.5px;line-height:1.42}
+  .deck-btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .deck-card{position:static;transform:none!important;opacity:1!important}
+  .deck-list{gap:18px}
+}
 
-/* Режим ScrollTrigger (.fx) для #duoPin */
-html.fx .dp-head,
-html.fx .dp-fallback-grid,
-html.fx .dp-fallback-cta{display:none}
-html.fx .dp-stage{height:100svh;min-height:560px;overflow:clip}
-html.fx .dp-inner{
-  height:100%;padding:82px var(--g) clamp(22px,3.6vh,40px);
-  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
-  gap:clamp(22px,4vw,56px);align-items:center;
+/* ===== СЦЕНА 3B: ТАКТИЛЬНА СВАЙП-ГАЛЕРЕЯ ІСТОРІЙ СУСІДІВ (#neighborStories) ===== */
+.stories-sec{
+  padding:clamp(38px,6vw,76px) 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  overflow-x:clip;
 }
-html.fx .dp-live-ui{
-  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
-  height:100%;max-height:660px;min-width:0;
+.stories-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:14px 20px;
+  flex-wrap:wrap;margin-bottom:clamp(14px,2.4vw,24px);
 }
-html.fx .dp-top{display:grid;gap:10px}
-html.fx .dp-eyebrow{
-  display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;
-  font:700 12px/1.15 var(--t);letter-spacing:.04em;text-transform:uppercase;color:var(--acc-ink);
+.stories-head h2{
+  font:700 clamp(24px,3.6vw,44px)/1.06 var(--d);
+  letter-spacing:-.035em;max-width:19ch;
 }
-html.fx .dp-clock-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-html.fx .dp-clock{
-  font:700 clamp(60px,10.2vw,138px)/.88 var(--d);letter-spacing:-.05em;
-  color:var(--ink);display:flex;align-items:baseline;gap:10px;
+.stories-head-r{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.stories-head-r p{font:500 13.5px/1.4 var(--t);color:var(--mute);max-width:30ch}
+.stories-arrows{display:flex;align-items:center;gap:8px}
+.st-arr{
+  width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line-s);background:var(--card);color:var(--ink);
+  display:grid;place-items:center;flex:none;
+  transition:border-color .18s var(--ease),background-color .18s var(--ease),transform .16s var(--ease),opacity .18s;
 }
-html.fx .dp-clock small{font:700 clamp(14px,1.5vw,20px)/1 var(--t);letter-spacing:.06em;color:var(--acc-ink);text-transform:uppercase}
-html.fx .dp-dots{display:flex;align-items:center;gap:6px}
-html.fx .dp-dot{
-  width:28px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;
+.st-arr:hover{border-color:var(--acc-ink);color:var(--acc-ink)}
+.st-arr:active{transform:scale(.94)}
+.st-arr:disabled{opacity:.38;cursor:default}
+.stories-rail{
+  display:flex;gap:clamp(12px,1.8vw,20px);
+  overflow-x:auto;overflow-y:visible;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  scroll-padding-inline:var(--g);
+  padding:14px var(--g) 22px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
 }
-html.fx .dp-dot i{
-  display:block;width:100%;height:3px;border-radius:99px;background:var(--line-s);
+.stories-rail::-webkit-scrollbar{display:none}
+.story-card{
+  flex:0 0 clamp(276px,78vw,356px);
+  scroll-snap-align:start;
+  background:var(--card);border:1px solid var(--line-s);border-radius:22px;
+  padding:20px;display:flex;flex-direction:column;gap:14px;
+  transform-origin:center bottom;
+  will-change:transform;
+  transition:transform .42s var(--spring),border-color .2s var(--ease);
+}
+.story-card:hover{border-color:var(--acc-border)}
+.story-top{display:flex;align-items:center;gap:12px}
+.story-ava{
+  width:44px;height:44px;border-radius:14px;flex:none;
+  background:var(--acc-soft);color:var(--acc-ink);
+  border:1px solid var(--acc-border);
+  display:grid;place-items:center;font:700 14px/1 var(--d);letter-spacing:-.02em;
+}
+.story-who{min-width:0;display:flex;flex-direction:column;gap:3px}
+.story-who b{font:700 15px/1.2 var(--t);color:var(--ink)}
+.story-who span{font:500 12.5px/1.2 var(--t);color:var(--mute)}
+.story-quote{
+  font:500 15px/1.52 var(--t);color:var(--ink);flex:1;
+}
+.story-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-top:12px;border-top:1px solid var(--line);
+  font:600 12px/1.2 var(--t);color:var(--mute);
+}
+.story-foot strong{color:var(--ok);font-weight:700}
+.stories-dots-wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:4px;
+}
+.stories-dots{display:flex;align-items:center;gap:4px}
+.st-dot{
+  width:36px;height:44px;display:grid;place-items:center;padding:0;
+}
+.st-dot i{
+  display:block;width:100%;height:4px;border-radius:99px;background:var(--line-s);
   transition:background-color .22s var(--ease),transform .22s var(--ease);
 }
-html.fx .dp-dot.is-on i{background:var(--acc-fill)}
-html.fx .dp-bars{display:grid;gap:10px;margin-top:4px}
-html.fx .dp-bar-item{display:grid;gap:5px}
-html.fx .dp-bar-lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 12.5px/1.1 var(--t);color:var(--ink)}
-html.fx .dp-bar-lbl span{color:var(--mute);font-weight:600}
-html.fx .dp-bar-lbl b{color:var(--acc-ink)}
-html.fx .dp-bar-lbl b.is-son{color:var(--ok)}
-html.fx .dp-track{height:6px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
-html.fx .dp-fill{
-  position:absolute;inset:0;border-radius:99px;background:var(--acc-fill);
-  transform-origin:left;transform:scaleX(0.03);will-change:transform;
-}
-html.fx .dp-fill.is-son{background:var(--ok)}
-html.fx .dp-beat-box{display:grid;gap:8px;min-width:0}
-html.fx .dp-step-no{font:700 12px/1 var(--t);letter-spacing:.05em;text-transform:uppercase;color:var(--acc-ink)}
-html.fx .dp-beat-box h3{font:700 clamp(22px,2.8vw,36px)/1.1 var(--d);letter-spacing:-.03em;color:var(--ink)}
-html.fx .dp-beat-box p{font:500 clamp(14.5px,1.25vw,17px)/1.48 var(--t);color:var(--mute);max-width:42ch}
-html.fx .dp-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-html.fx .dp-frames{
-  display:block;position:relative;width:100%;height:100%;max-height:660px;min-height:240px;
-  border-radius:var(--r-lg);overflow:hidden;background:var(--card2);border:1px solid var(--line);
-}
-html.fx .dp-frame{position:absolute;inset:0;overflow:hidden;will-change:clip-path;clip-path:inset(100% 0% 0% 0%)}
-html.fx .dp-frame[data-wipe="x"]{clip-path:inset(0% 0% 0% 100%)}
-html.fx .dp-frame:first-child{clip-path:inset(0% 0% 0% 0%)}
-html.fx .dp-frame img{width:100%;height:100%;object-fit:cover;object-position:center 20%;will-change:transform}
-html.fx .dp-frame-cap{
-  position:absolute;left:14px;bottom:14px;z-index:2;
-  padding:7px 11px;border-radius:10px;
-  background:rgba(15,24,19,.86);color:#F7F5EF;font:700 12px/1 var(--t);
-}
+.st-dot.is-on i{background:var(--acc-fill)}
+.stories-cnt{font:700 12.5px/1 var(--t);color:var(--mute)}
 @media (max-width:759px){
-  html.fx .dp-stage{height:100svh;min-height:540px}
-  html.fx .dp-inner{
-    padding:68px 16px calc(68px + env(safe-area-inset-bottom));
-    grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto minmax(180px,1fr) auto;
-    gap:10px;max-height:none;align-items:stretch;
-  }
-  html.fx .dp-live-ui{display:contents}
-  html.fx .dp-top{order:1;gap:6px}
-  html.fx .dp-frames{order:2;max-height:none;min-height:180px;border-radius:18px}
-  html.fx .dp-bottom{order:3;display:grid;gap:8px}
-  html.fx .dp-eyebrow{font-size:11px}
-  html.fx .dp-clock{font-size:clamp(46px,13.5vw,60px)}
-  html.fx .dp-clock small{font-size:13px}
-  html.fx .dp-dot{width:26px;height:44px}
-  html.fx .dp-bars{grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:0}
-  html.fx .dp-bar-lbl{font-size:11px}
-  html.fx .dp-bar-lbl span{display:none}
-  html.fx .dp-beat-box{gap:4px}
-  html.fx .dp-step-no{font-size:11px}
-  html.fx .dp-beat-box h3{font-size:clamp(18px,5.2vw,22px);line-height:1.14}
-  html.fx .dp-beat-box p{font-size:13.5px;line-height:1.38;max-width:none}
-  html.fx .dp-act .btn{width:100%;min-height:46px;font-size:13.5px}
-  html.fx .dp-frame-cap{left:10px;bottom:10px;font-size:11px;padding:6px 9px}
+  .stories-arrows{display:none}
+  .story-card{flex-basis:min(306px,82vw);padding:18px}
 }
-@media (max-width:759px) and (max-height:690px){
-  html.fx .dp-inner{padding:66px 14px calc(66px + env(safe-area-inset-bottom));gap:7px}
-  html.fx .dp-clock{font-size:44px}
-  html.fx .dp-beat-box p{font-size:12.5px;line-height:1.3}
-  html.fx .dp-act .btn{min-height:44px}
-}
-html.fx .dp-bottom{display:grid;gap:14px}
-
-/* Сцена: Зустрічна кінетична стрічка атмосфери (.svoi-reel) */
-.svoi-reel{
-  overflow:clip;padding:clamp(26px,5vw,56px) 0;
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  margin:clamp(12px,2vw,24px) 0;
-}
-.reel-row{
-  display:flex;align-items:center;gap:clamp(12px,1.8vw,20px);
-  width:max-content;will-change:transform;
-}
-.reel-row + .reel-row{margin-top:clamp(12px,1.8vw,20px)}
-.reel-fig{
-  width:clamp(170px,22vw,290px);aspect-ratio:16/10;border-radius:16px;
-  overflow:hidden;flex:none;background:var(--card2);border:1px solid var(--line);
-}
-.reel-fig img{object-position:center 22%}
-.reel-pill{
-  flex:none;display:inline-flex;align-items:center;gap:12px;
-  padding:clamp(12px,1.8vw,18px) clamp(18px,2.8vw,30px);
-  border-radius:999px;border:1px solid var(--line-s);background:var(--card);
-  font:700 clamp(14px,1.9vw,22px)/1 var(--d);letter-spacing:-.025em;color:var(--ink);
-  white-space:nowrap;
-}
-.reel-pill i{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
-.reel-pill.is-acc{background:var(--acc-soft);border-color:var(--acc-border);color:var(--acc-ink)}
-@media (max-width:759px){
-  .reel-fig{width:162px;border-radius:12px}
-  .reel-pill{padding:11px 16px;font-size:13.5px}
+@media (prefers-reduced-motion:reduce){
+  .story-card{transform:none!important;transition:none}
 }
 
 /* ===== СЦЕНА 4: КОМАНДА ===== */
@@ -1328,116 +1448,150 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
     </div>
   </section>
 
-  <!-- СКРОЛЛ-МАНІФЕСТ З ПОСЛОВНИМ «ЗАГОРАННЯМ» -->
-  <section class="manifest-sec" id="manifestSec" aria-label="Філософія Своїх">
+  <!-- СЦЕНА 1B: ЖИВИЙ ПЕРЕМИКАЧ РИТМУ ДНЯ (#dayRhythm) -->
+  <section class="dr-sec" id="dayRhythm" aria-label="Ритм дня у Своїх">
     <div class="wrap">
-      <span class="sec-tag manifest-tag">Філософія району</span>
-      <p class="manifest-txt" id="svoiManifest"><em>Свої</em> це місце на районі, де майстер <em>пам'ятає</em> вашу форму без пояснень, а по суботах батьки й сини виходять зі свіжими стрижками <em>разом</em>.</p>
-      <div class="manifest-meta num" aria-hidden="true">
-        <span>2 крісла поруч</span>
-        <span>Ранок −10%</span>
-        <span>0% передоплати</span>
+      <div class="dr-head rv">
+        <div>
+          <span class="sec-tag">Ритм дня у Своїх</span>
+          <h2>Коли вам зручно зайти?</h2>
+        </div>
+        <p>Три живі сценарії району: перемикайте, щоб побачити атмосферу, точну ціну й закріпити вікно в один натиск.</p>
+      </div>
+
+      <div class="dr-tabs rv" role="tablist" aria-label="Сценарії ритму дня" id="drTabs">
+        <span class="dr-ind" id="drInd" aria-hidden="true"></span>
+        <button type="button" class="dr-tab" role="tab" id="drTabMorning" data-dr="morning" aria-selected="true" aria-controls="drStage">
+          <span class="dr-lbl-full">Ранок з кавою · −10%</span>
+          <span class="dr-lbl-short">Ранок · −10%</span>
+          <small class="num">10:00 та 11:30</small>
+        </button>
+        <button type="button" class="dr-tab" role="tab" id="drTabWeekend" data-dr="weekend" aria-selected="false" aria-controls="drStage">
+          <span class="dr-lbl-full">Субота з сином · 2 крісла</span>
+          <span class="dr-lbl-short">З сином · 2 кр.</span>
+          <small class="num">60 хв · 950 грн</small>
+        </button>
+        <button type="button" class="dr-tab" role="tab" id="drTabEvening" data-dr="evening" aria-selected="false" aria-controls="drStage">
+          <span class="dr-lbl-full">Вечір після роботи</span>
+          <span class="dr-lbl-short">Вечір</span>
+          <small class="num">18:00 до 20:30</small>
+        </button>
+      </div>
+
+      <div class="dr-stage rv" id="drStage" role="tabpanel" aria-labelledby="drTabMorning">
+        <div class="dr-media" id="drMedia">
+          <img id="drImg" src="../../../assets/hero/barber-svoi-800.webp" alt="Світлий тихий зал барбершопу Свої зранку" width="800" height="533" loading="eager">
+          <span class="dr-badge num" id="drBadge">10:00 та 11:30 · тихий зал</span>
+        </div>
+        <div class="dr-copy" id="drCopy">
+          <div class="dr-slot-line num">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span id="drSlot">Вільний слот: завтра о 10:00</span>
+          </div>
+          <h3 id="drTitle">Тихий ранок, фільтр-кава і −10%</h3>
+          <p id="drDesc">Спокійний зал з 10:00 до 11:30 без черг і шуму. Свіжа фільтр-кава вже чекає, а стрижка обійдеться дешевше на 10%.</p>
+          <div class="dr-price-row num">
+            <strong class="dr-price-now" id="drPrice">540 грн</strong>
+            <span class="dr-price-old" id="drOldPrice">600 грн</span>
+            <span class="dr-price-tag" id="drPriceTag">економія 60 грн</span>
+          </div>
+          <div class="dr-act">
+            <button type="button" class="btn btn-acc mag" id="drBookBtn">
+              <span id="drBookLbl">Записатись на ранок · 540 грн</span>
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ГОЛОВНИЙ ВАУ-ШОУ-ПРИЙОМ: ЗАКРІПЛЕНА СЦЕНА «СУБОТА У СВОЇХ · 60 ХВ» -->
-  <section class="dp-sec" id="duoPin" aria-label="Субота у Своїх: 60 хвилин у 2 крісла поруч">
-    <div class="dp-stage" id="duoPinStage">
-      <div class="dp-inner">
-        <div class="dp-head">
-          <div>
-            <span class="sec-tag">Субота у Своїх · 60 хв</span>
-            <h2>Два крісла поруч, хвилину за хвилиною</h2>
+  <!-- СЦЕНА 1C: ГОЛОВНИЙ ВАУ-ПРИЙОМ «СВОЇ» · STICKY STACKING CARDS (#svoiDeck) -->
+  <section class="deck-sec" id="svoiDeck" aria-label="Чому на Лівому березі обирають Своїх">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <span class="sec-tag">Чому обирають Своїх</span>
+          <h2>Чотири причини повертатись на Лівий берег</h2>
+        </div>
+        <p>Гортайте вниз: картки складаються одна на одну, як колода у кишені, і одразу ведуть до дії.</p>
+      </div>
+
+      <div class="deck-list" id="deckList">
+        <article class="deck-card" style="--i:0" data-deck-card="0">
+          <div class="deck-copy">
+            <span class="deck-pill">Два крісла поруч</span>
+            <h3>Тато і син стрижуться одночасно</h3>
+            <p>Тарас та Ілля працюють синхронно за 60 хв: 950 грн замість 1 050. Ніякого очікування по півтори години в залі.</p>
+            <button type="button" class="btn btn-acc deck-btn mag" id="deckBtnDuo">
+              <span>Закріпити 2 крісла</span>
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
           </div>
-          <p>Не потрібно чекати один одного по півтори години. Усе відбувається синхронно.</p>
-        </div>
-
-        <div class="dp-fallback-grid">
-          <article class="dp-beat-card">
-            <figure><img src="../../../assets/hero/barber-svoi-800.webp" alt="Світлий зал барбершопу Свої перед початком візиту" width="800" height="533" loading="lazy"></figure>
-            <div class="dp-beat-copy"><span class="num">00 ХВ · Зустріч</span><h3>Кава й какао вже чекають</h3><p>Фільтр-кава татові, какао сину: обидва крісла вже готові поруч.</p></div>
-          </article>
-          <article class="dp-beat-card">
-            <figure><img src="../../../assets/hero/barber-grey-640.webp" alt="Тарас звіряє форму стрижки тата за Карткою стилю" width="640" height="800" loading="lazy"></figure>
-            <div class="dp-beat-copy"><span class="num">15 ХВ · Дві формули</span><h3>Знаємо форму без пояснень</h3><p>Тарас відкриває Картку стилю тата, Ілля спокійно знайомиться з сином.</p></div>
-          </article>
-          <article class="dp-beat-card">
-            <figure><img src="../../../assets/hero/barber-kids-640.webp" alt="Ілля спокійно стриже сина одночасно з майстром тата" width="640" height="800" loading="lazy"></figure>
-            <div class="dp-beat-copy"><span class="num">40 ХВ · Синхронно</span><h3>Два майстри в одному ритмі</h3><p>Два майстри працюють одночасно: ніхто не чекає по півтори години.</p></div>
-          </article>
-          <article class="dp-beat-card">
-            <figure><img src="../../../assets/hero/barber-dad-son-640.webp" alt="Щасливі батько і син разом після стрижки у двох кріслах поруч" width="640" height="800" loading="lazy"></figure>
-            <div class="dp-beat-copy"><span class="num">60 ХВ · Разом у вихідні</span><h3>Попереду весь ваш день</h3><p>Обидва готові одночасно за 950 грн замість 1 050, і попереду весь день.</p></div>
-          </article>
-        </div>
-        <div class="dp-fallback-cta">
-          <button type="button" class="btn btn-acc" id="duoPinFallbackBtn">
-            <span>Закріпити 2 крісла поруч</span>
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-
-        <div class="dp-live-ui">
-          <div class="dp-top">
-            <div class="dp-eyebrow">
-              <span>Субота у Своїх · 2 крісла поруч</span>
-              <span class="num">950 грн замість 1 050</span>
-            </div>
-            <div class="dp-clock-row">
-              <div class="dp-clock num" aria-live="off"><span id="dpMin">00</span><small>ХВ</small></div>
-              <div class="dp-dots" role="group" aria-label="Етапи візиту">
-                <button type="button" class="dp-dot is-on" data-dp-dot="0" aria-label="00 хвилин, зустріч"><i></i></button>
-                <button type="button" class="dp-dot" data-dp-dot="1" aria-label="15 хвилин, дві формули"><i></i></button>
-                <button type="button" class="dp-dot" data-dp-dot="2" aria-label="40 хвилин, синхронно"><i></i></button>
-                <button type="button" class="dp-dot" data-dp-dot="3" aria-label="60 хвилин, разом у вихідні"><i></i></button>
-              </div>
-            </div>
-            <div class="dp-bars">
-              <div class="dp-bar-item">
-                <div class="dp-bar-lbl"><div>Крісло 1 · Тарас <span>(тато)</span></div><b class="num" id="dpPctDad">0%</b></div>
-                <div class="dp-track"><div class="dp-fill" id="dpBarDad"></div></div>
-              </div>
-              <div class="dp-bar-item">
-                <div class="dp-bar-lbl"><div>Крісло 2 · Ілля <span>(син)</span></div><b class="num is-son" id="dpPctSon">0%</b></div>
-                <div class="dp-track"><div class="dp-fill is-son" id="dpBarSon"></div></div>
-              </div>
-            </div>
+          <div class="deck-media">
+            <img src="../../../assets/hero/barber-dad-son-640.webp" alt="Батько і син стрижуться поруч у двох сусідніх кріслах" width="640" height="800" loading="lazy">
           </div>
+        </article>
 
-          <div class="dp-bottom">
-            <div class="dp-beat-box" id="dpBeatBox">
-              <span class="dp-step-no num" id="dpStepNo">00 ХВ · Зустріч</span>
-              <h3 id="dpStepTitle">Кава й какао вже чекають</h3>
-              <p id="dpStepText">Фільтр-кава татові, какао сину: обидва крісла вже готові поруч.</p>
+        <article class="deck-card is-tone-alt" style="--i:1" data-deck-card="1">
+          <div class="deck-copy">
+            <span class="deck-pill">Тихий ранок −10%</span>
+            <h3>Спокійний зал о 10:00 і 11:30 за нижчою ціною</h3>
+            <p>Світлі вікна, фільтр-кава та мінус 10% на будь-яку послугу. Чоловіча стрижка коштує 540 грн замість 600.</p>
+            <button type="button" class="btn btn-cta deck-btn mag" id="deckBtnMorning">
+              <span>Обрати ранок −10%</span>
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="deck-media">
+            <img src="../../../assets/hero/barber-svoi-800.webp" alt="Світлий сонячний зал Своїх у ранкові години" width="800" height="533" loading="lazy">
+          </div>
+        </article>
+
+        <article class="deck-card is-tone-deep" style="--i:2" data-deck-card="2">
+          <div class="deck-copy">
+            <span class="deck-pill">Картка стилю 9:16</span>
+            <h3>Пам'ятаємо вашу форму і формулу сина</h3>
+            <p>Зберігаємо перехід, текстуру верху, улюблений напій та нотатку для двох крісел. Забирайте карткою PNG без номера телефону.</p>
+            <button type="button" class="btn deck-btn mag" id="deckBtnStyle">
+              <span>Відкрити «Мій візит»</span>
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="deck-mini-style" aria-label="Міні-прев'ю формули стилю">
+            <div class="dms-head">
+              <b>СВОЇ.</b>
+              <span class="num">1080×1920 PNG</span>
             </div>
-            <div class="dp-act">
-              <button type="button" class="btn btn-acc mag" id="duoPinBookBtn">
-                <span>Закріпити 2 крісла поруч</span>
-                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </button>
+            <div class="dms-row">
+              <small>Тато</small>
+              <span>Фейд 1.0 мм · кроп ножицями, коротка борода</span>
+            </div>
+            <div class="dms-row">
+              <small>Син · 2 крісла поруч</small>
+              <span>Боки 3 мм · верх ножицями, чубчик набік</span>
+            </div>
+            <div class="dms-foot num">
+              <span>Тарас + Ілля</span>
+              <span>Без телефону</span>
             </div>
           </div>
-        </div>
+        </article>
 
-        <div class="dp-frames" aria-hidden="true">
-          <figure class="dp-frame" data-wipe="none">
-            <img src="../../../assets/hero/barber-svoi-800.webp" alt="" width="800" height="533" loading="eager">
-            <figcaption class="dp-frame-cap num">00 ХВ · Зал готовий</figcaption>
-          </figure>
-          <figure class="dp-frame" data-wipe="y">
-            <img src="../../../assets/hero/barber-grey-640.webp" alt="" width="640" height="800" loading="eager">
-            <figcaption class="dp-frame-cap num">15 ХВ · Картка стилю тата</figcaption>
-          </figure>
-          <figure class="dp-frame" data-wipe="x">
-            <img src="../../../assets/hero/barber-kids-640.webp" alt="" width="640" height="800" loading="eager">
-            <figcaption class="dp-frame-cap num">40 ХВ · Крісло сина поруч</figcaption>
-          </figure>
-          <figure class="dp-frame" data-wipe="y">
-            <img src="../../../assets/hero/barber-dad-son-640.webp" alt="" width="640" height="800" loading="eager">
-            <figcaption class="dp-frame-cap num">60 ХВ · Разом у вихідні</figcaption>
-          </figure>
-        </div>
+        <article class="deck-card" style="--i:3" data-deck-card="3">
+          <div class="deck-copy">
+            <span class="deck-pill">Свої майстри</span>
+            <h3>Тарас, Ілля та Денис працюють з дітьми від 4 років</h3>
+            <p>Спокійний контакт із дітьми, чітка рука для дорослих і жодної випадковості. Обирайте майстра під свій темп.</p>
+            <button type="button" class="btn btn-line deck-btn mag" id="deckBtnTeam">
+              <span>Дивитись команду</span>
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div class="deck-media">
+            <img src="../../../assets/hero/svoi-master-illia-640.webp" alt="Майстер Ілля у світлому залі Своїх" width="640" height="640" loading="lazy">
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1536,27 +1690,100 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
     </div>
   </section>
 
-  <!-- ЗУСТРІЧНА КІНЕТИЧНА СТРІЧКА АТМОСФЕРИ -->
-  <section class="svoi-reel" aria-label="Атмосфера Своїх">
-    <div class="reel-row" id="svoiReel1">
-      <figure class="reel-fig"><img src="../../../assets/hero/barber-svoi-800.webp" alt="Світлий зал барбершопу Свої" width="800" height="533" loading="lazy"></figure>
-      <span class="reel-pill is-acc"><i></i><span>2 крісла поруч</span></span>
-      <figure class="reel-fig"><img src="../../../assets/hero/barber-dad-son-640.webp" alt="Батько і син у сусідніх кріслах" width="640" height="800" loading="lazy"></figure>
-      <span class="reel-pill"><i></i><span>Тихі ранки −10%</span></span>
-      <figure class="reel-fig"><img src="../../../assets/hero/barber-kids-640.webp" alt="Дитяча стрижка у спокійному темпі" width="640" height="800" loading="lazy"></figure>
-      <span class="reel-pill is-acc"><i></i><span>Картка стилю 9:16</span></span>
-      <figure class="reel-fig"><img src="../../../assets/hero/barber-svoi-800.webp" alt="Сонячні вікна та дерево" width="800" height="533" loading="lazy"></figure>
-      <span class="reel-pill"><i></i><span>0% передоплати</span></span>
+  <!-- СЦЕНА 3B: ТАКТИЛЬНА СВАЙП-ГАЛЕРЕЯ «ІСТОРІЇ СУСІДІВ З ЛІВОГО БЕРЕГА» -->
+  <section class="stories-sec" id="neighborStories" aria-label="Історії сусідів з Лівого берега">
+    <div class="wrap">
+      <div class="stories-head rv">
+        <div>
+          <span class="sec-tag">Демо-відгуки сусідів</span>
+          <h2>Історії сусідів з Лівого берега</h2>
+        </div>
+        <div class="stories-head-r">
+          <p>Сценарії, заради яких до нас приходять родинами. Приклади для ознайомлення з демо.</p>
+          <div class="stories-arrows" aria-label="Гортати історії">
+            <button type="button" class="st-arr" id="storiesPrevBtn" aria-label="Попередня історія" disabled>
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="st-arr" id="storiesNextBtn" aria-label="Наступна історія">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="reel-row" id="svoiReel2">
-      <span class="reel-pill"><i></i><span>0% передоплати</span></span>
-      <figure class="reel-fig"><img src="../../../assets/hero/barber-grey-640.webp" alt="Точна форма і догляд" width="640" height="800" loading="lazy"></figure>
-      <span class="reel-pill is-acc"><i></i><span>Фільтр-кава і какао</span></span>
-      <figure class="reel-fig"><img src="../../../assets/hero/barber-classic-800.webp" alt="Класична робота ножицями" width="800" height="533" loading="lazy"></figure>
-      <span class="reel-pill"><i></i><span>Знаємо по імені</span></span>
-      <figure class="reel-fig"><img src="../../../assets/hero/barber-dad-son-640.webp" alt="Сімейна субота у Своїх" width="640" height="800" loading="lazy"></figure>
-      <span class="reel-pill is-acc"><i></i><span>60 хв замість 90</span></span>
-      <figure class="reel-fig"><img src="../../../assets/hero/barber-wax-640.webp" alt="Швидкий догляд та комфорт" width="640" height="800" loading="lazy"></figure>
+
+    <div class="stories-rail" id="storiesRail" role="region" aria-label="Галерея історій клієнтів, гортайте горизонтально" tabindex="0">
+      <article class="story-card" data-story="0">
+        <div class="story-top">
+          <span class="story-ava" aria-hidden="true">АМ</span>
+          <div class="story-who">
+            <b>Андрій і син Марк (6 р.)</b>
+            <span>ЖМ Калинівський · 2 крісла</span>
+          </div>
+        </div>
+        <p class="story-quote">Раніше ходили по черзі і витрачали півсуботи. Тут сіли поруч до Тараса та Іллі: кава, какао, і за годину обидва готові.</p>
+        <div class="story-foot num">
+          <span>Демо-відгук</span>
+          <strong>Субота · 10:00</strong>
+        </div>
+      </article>
+
+      <article class="story-card" data-story="1">
+        <div class="story-top">
+          <span class="story-ava" aria-hidden="true">С</span>
+          <div class="story-who">
+            <b>Сергій</b>
+            <span>пр. Слобожанський · Ранок −10%</span>
+          </div>
+        </div>
+        <p class="story-quote">Беру тихий ранок о 10:00 перед роботою. Спокійний зал, майстер не перепитує форму, бо все вже збережено у картці стилю.</p>
+        <div class="story-foot num">
+          <span>Демо-відгук</span>
+          <strong>Стрижка · 540 грн</strong>
+        </div>
+      </article>
+
+      <article class="story-card" data-story="2">
+        <div class="story-top">
+          <span class="story-ava" aria-hidden="true">В</span>
+          <div class="story-who">
+            <b>Віктор</b>
+            <span>біля ТЦ «Наша Правда» · Вечір</span>
+          </div>
+        </div>
+        <p class="story-quote">Після офісу не хочеться чекати в живій черзі. О 18:30 сів до Дениса, о 19:15 уже з чітким кропом і без зайвих дзвінків.</p>
+        <div class="story-foot num">
+          <span>Демо-відгук</span>
+          <strong>Вечір · 18:30</strong>
+        </div>
+      </article>
+
+      <article class="story-card" data-story="3">
+        <div class="story-top">
+          <span class="story-ava" aria-hidden="true">ОД</span>
+          <div class="story-who">
+            <b>Олена (мама Данила, 5 р.)</b>
+            <span>Лівий берег · Перший візит</span>
+          </div>
+        </div>
+        <p class="story-quote">Син боявся машинки, але Ілля нікуди не поспішав і дав усе роздивитися. Перша стрижка пройшла спокійно і з усмішкою.</p>
+        <div class="story-foot num">
+          <span>Демо-відгук</span>
+          <strong>Дитяча · 45 хв</strong>
+        </div>
+      </article>
+    </div>
+
+    <div class="wrap">
+      <div class="stories-dots-wrap">
+        <div class="stories-dots" id="storiesDots" role="group" aria-label="Номер історії">
+          <button type="button" class="st-dot is-on" data-st-dot="0" aria-label="Історія 1 з 4"><i></i></button>
+          <button type="button" class="st-dot" data-st-dot="1" aria-label="Історія 2 з 4"><i></i></button>
+          <button type="button" class="st-dot" data-st-dot="2" aria-label="Історія 3 з 4"><i></i></button>
+          <button type="button" class="st-dot" data-st-dot="3" aria-label="Історія 4 з 4"><i></i></button>
+        </div>
+        <span class="stories-cnt num" id="storiesCnt">1 / 4</span>
+      </div>
     </div>
   </section>
 
@@ -2098,7 +2325,7 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
     var thObj = THEMES.filter(function (x) { return x.id === getActiveTheme(); })[0] || THEMES[0];
     siteHdr.classList.toggle("is-scrolled", window.scrollY > 40);
     // Окремо для верху (.hdr) і низу (.mob-nav)
-    var topOverHero = hr.bottom > 56;
+    var topOverHero = hr.bottom > 68;
     siteHdr.classList.toggle("is-on-dark", thObj.dark || (window.scrollY > 40 && topOverHero));
     var botOverHero = hr.bottom > (window.innerHeight - 52);
     mobNav.classList.toggle("is-on-dark", thObj.dark || botOverHero);
@@ -3252,14 +3479,214 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
     syncMvDock();
   });
 
-  /* ===== КІНЕТИЧНА ХОРЕОГРАФІЯ «СВОЇ» (GSAP ScrollTrigger, 60fps, reduced-motion safe) ===== */
-  var duoPinBookBtn = document.getElementById("duoPinBookBtn");
-  var duoPinFallbackBtn = document.getElementById("duoPinFallbackBtn");
-  function openDuoPinBooking() {
-    openQb({ svcId: "b_dad", day: addDays(BASE_TODAY, 1), time: "10:00", masterId: "b_andr" });
+  /* ===== АВТОРСЬКА ХОРЕОГРАФІЯ «СВОЇ» (Ритм дня + Sticky Deck + Свайп-історії) ===== */
+  var RM_PREF = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 1. Живий перемикач ритму дня (#dayRhythm) */
+  var DR_KEYS = ["morning", "weekend", "evening"];
+  var DR_SCENES = {
+    morning: {
+      tabId: "drTabMorning",
+      img: "../../../assets/hero/barber-svoi-800.webp",
+      alt: "Світлий тихий зал барбершопу Свої зранку",
+      badge: "10:00 та 11:30 · тихий зал",
+      slot: "Вільний слот: завтра о 10:00",
+      title: "Тихий ранок, фільтр-кава і −10%",
+      desc: "Спокійний зал з 10:00 до 11:30 без черг і шуму. Свіжа фільтр-кава вже чекає, а стрижка обійдеться дешевше на 10%.",
+      price: "540 грн",
+      oldPrice: "600 грн",
+      priceTag: "економія 60 грн",
+      cta: "Записатись на ранок · 540 грн",
+      book: { svcId: "b_cut", dayOffset: 1, time: "10:00", masterId: "b_andr" }
+    },
+    weekend: {
+      tabId: "drTabWeekend",
+      img: "../../../assets/hero/barber-dad-son-640.webp",
+      alt: "Батько і син синхронно у двох сусідніх кріслах",
+      badge: "2 крісла поруч · 60 хв",
+      slot: "Тарас + Ілля: вільні завтра о 10:00",
+      title: "Разом із сином за одну годину",
+      desc: "Тарас та Ілля працюють синхронно у двох сусідніх кріслах за 60 хв. Замість півтори години очікування: весь вихідний попереду.",
+      price: "950 грн",
+      oldPrice: "1 050 грн",
+      priceTag: "−100 грн у парі",
+      cta: "Закріпити 2 крісла · 950 грн",
+      book: { svcId: "b_dad", dayOffset: 1, time: "10:00", masterId: "b_andr" }
+    },
+    evening: {
+      tabId: "drTabEvening",
+      img: "../../../assets/hero/svoi-master-denys-640.webp",
+      alt: "Майстер Денис у вечірню зміну барбершопу Свої",
+      badge: "18:00 до 20:30 · без черг",
+      slot: "Денис вільний: сьогодні о 18:30",
+      title: "Швидкий перезапуск після роботи",
+      desc: "З 18:00 до 20:30 без дзвінків і живих черг. Денис робить чіткий фейд або кроп за 45 хвилин: зайшли, відпочили, пішли додому.",
+      price: "600 грн",
+      oldPrice: "",
+      priceTag: "45 хв · Денис",
+      cta: "Обрати вечір 18:30 · 600 грн",
+      book: { svcId: "b_cut", dayOffset: 0, time: "18:30", masterId: "b_dmyt" }
+    }
+  };
+  var drActive = "morning";
+  var drInd = document.getElementById("drInd");
+  var drStageEl = document.getElementById("drStage");
+  var drMediaEl = document.getElementById("drMedia");
+  var drImgEl = document.getElementById("drImg");
+  var drCopyEl = document.getElementById("drCopy");
+  var drOldPriceEl = document.getElementById("drOldPrice");
+
+  function setDayRhythm(key, animate) {
+    if (!DR_SCENES[key]) return;
+    drActive = key;
+    var sc = DR_SCENES[key];
+    var idx = DR_KEYS.indexOf(key);
+    [].forEach.call(document.querySelectorAll("[data-dr]"), function (btn) {
+      btn.setAttribute("aria-selected", btn.dataset.dr === key ? "true" : "false");
+    });
+    if (drInd) {
+      var gapPx = window.innerWidth <= 759 ? 4 : 4;
+      drInd.style.transform = "translateX(calc(" + (idx * 100) + "% + " + (idx * gapPx) + "px))";
+    }
+    if (drStageEl) drStageEl.setAttribute("aria-labelledby", sc.tabId);
+    document.getElementById("drBadge").textContent = sc.badge;
+    document.getElementById("drSlot").textContent = sc.slot;
+    document.getElementById("drTitle").textContent = sc.title;
+    document.getElementById("drDesc").textContent = sc.desc;
+    document.getElementById("drPrice").textContent = sc.price;
+    if (drOldPriceEl) {
+      drOldPriceEl.textContent = sc.oldPrice;
+      drOldPriceEl.hidden = !sc.oldPrice;
+    }
+    document.getElementById("drPriceTag").textContent = sc.priceTag;
+    document.getElementById("drBookLbl").textContent = sc.cta;
+    if (drImgEl && drImgEl.getAttribute("src") !== sc.img) {
+      drImgEl.src = sc.img;
+      drImgEl.alt = sc.alt;
+    }
+    if (animate && !RM_PREF && window.gsap) {
+      gsap.fromTo(drMediaEl,
+        { opacity: 0.42, scale: 0.985 },
+        { opacity: 1, scale: 1, duration: 0.46, ease: "power3.out", overwrite: "auto" }
+      );
+      if (drImgEl) {
+        gsap.fromTo(drImgEl,
+          { scale: 1.07 },
+          { scale: 1, duration: 0.58, ease: "expo.out", overwrite: "auto" }
+        );
+      }
+      gsap.fromTo(drCopyEl.children,
+        { y: 14, opacity: 0.2 },
+        { y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.25)", stagger: 0.04, overwrite: "auto", clearProps: "transform,opacity" }
+      );
+    }
   }
-  if (duoPinBookBtn) duoPinBookBtn.addEventListener("click", openDuoPinBooking);
-  if (duoPinFallbackBtn) duoPinFallbackBtn.addEventListener("click", openDuoPinBooking);
+  var drTabsEl = document.getElementById("drTabs");
+  if (drTabsEl) {
+    drTabsEl.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-dr]");
+      if (!b || b.dataset.dr === drActive) return;
+      setDayRhythm(b.dataset.dr, true);
+    });
+  }
+  var drBookBtn = document.getElementById("drBookBtn");
+  if (drBookBtn) {
+    drBookBtn.addEventListener("click", function () {
+      var bk = (DR_SCENES[drActive] || DR_SCENES.morning).book;
+      openQb({ svcId: bk.svcId, day: addDays(BASE_TODAY, bk.dayOffset), time: bk.time, masterId: bk.masterId });
+    });
+  }
+  setDayRhythm("morning", false);
+
+  /* 2. Дії на 4 картках Sticky Stacking Deck (#svoiDeck) */
+  var deckBtnDuo = document.getElementById("deckBtnDuo");
+  var deckBtnMorning = document.getElementById("deckBtnMorning");
+  var deckBtnStyle = document.getElementById("deckBtnStyle");
+  var deckBtnTeam = document.getElementById("deckBtnTeam");
+  if (deckBtnDuo) deckBtnDuo.addEventListener("click", function () {
+    openQb({ svcId: "b_dad", day: addDays(BASE_TODAY, 1), time: "10:00", masterId: "b_andr" });
+  });
+  if (deckBtnMorning) deckBtnMorning.addEventListener("click", function () {
+    openQb({ svcId: "b_cut", day: addDays(BASE_TODAY, 1), time: "10:00", masterId: "b_andr" });
+  });
+  if (deckBtnStyle) deckBtnStyle.addEventListener("click", function () {
+    openMv("style");
+  });
+  if (deckBtnTeam) deckBtnTeam.addEventListener("click", function () {
+    var tm = document.getElementById("team");
+    if (tm) tm.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* 3. Тактильна свайп-галерея «Історії сусідів» (#neighborStories) */
+  var storiesRail = document.getElementById("storiesRail");
+  var storiesPrevBtn = document.getElementById("storiesPrevBtn");
+  var storiesNextBtn = document.getElementById("storiesNextBtn");
+  var storiesCnt = document.getElementById("storiesCnt");
+  var storyCards = storiesRail ? [].slice.call(storiesRail.querySelectorAll(".story-card")) : [];
+  var storyDots = [].slice.call(document.querySelectorAll("[data-st-dot]"));
+  var stLastLeft = 0, stTiltTimer = 0, stRaf = 0;
+
+  function getStoryStep() {
+    if (!storyCards.length) return 320;
+    var r0 = storyCards[0].getBoundingClientRect();
+    var gap = storyCards[1] ? (storyCards[1].offsetLeft - storyCards[0].offsetLeft) : (r0.width + 16);
+    return Math.max(200, gap);
+  }
+  function updateStoriesUI() {
+    if (!storiesRail || !storyCards.length) return;
+    var maxScroll = Math.max(0, storiesRail.scrollWidth - storiesRail.clientWidth);
+    var cur = storiesRail.scrollLeft;
+    var step = getStoryStep();
+    var idx = Math.max(0, Math.min(storyCards.length - 1, Math.round(cur / step)));
+    if (cur >= maxScroll - 8 && maxScroll > 0) idx = storyCards.length - 1;
+    storyDots.forEach(function (d, k) { d.classList.toggle("is-on", k === idx); });
+    if (storiesCnt) storiesCnt.textContent = (idx + 1) + " / " + storyCards.length;
+    if (storiesPrevBtn) storiesPrevBtn.disabled = cur <= 8;
+    if (storiesNextBtn) storiesNextBtn.disabled = cur >= maxScroll - 8;
+  }
+  if (storiesRail && storyCards.length) {
+    storiesRail.addEventListener("scroll", function () {
+      if (stRaf) return;
+      stRaf = requestAnimationFrame(function () {
+        stRaf = 0;
+        var cur = storiesRail.scrollLeft;
+        var dx = cur - stLastLeft;
+        stLastLeft = cur;
+        updateStoriesUI();
+        if (!RM_PREF && Math.abs(dx) > 0.5) {
+          var deg = Math.max(-4.2, Math.min(4.2, -dx * 0.14));
+          storyCards.forEach(function (c) {
+            c.style.transition = "transform .08s linear";
+            c.style.transform = "rotate(" + deg.toFixed(2) + "deg)";
+          });
+          if (stTiltTimer) clearTimeout(stTiltTimer);
+          stTiltTimer = setTimeout(function () {
+            storyCards.forEach(function (c) {
+              c.style.transition = "transform .46s cubic-bezier(.34,1.35,.64,1)";
+              c.style.transform = "rotate(0deg)";
+            });
+          }, 105);
+        }
+      });
+    }, { passive: true });
+    if (storiesPrevBtn) storiesPrevBtn.addEventListener("click", function () {
+      storiesRail.scrollBy({ left: -getStoryStep(), behavior: RM_PREF ? "auto" : "smooth" });
+    });
+    if (storiesNextBtn) storiesNextBtn.addEventListener("click", function () {
+      storiesRail.scrollBy({ left: getStoryStep(), behavior: RM_PREF ? "auto" : "smooth" });
+    });
+    storyDots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        var k = Number(dot.dataset.stDot) || 0;
+        var target = storyCards[k];
+        if (!target) return;
+        var pad = parseFloat(getComputedStyle(storiesRail).paddingLeft) || 16;
+        storiesRail.scrollTo({ left: Math.max(0, target.offsetLeft - pad), behavior: RM_PREF ? "auto" : "smooth" });
+      });
+    });
+    addEventListener("resize", updateStoriesUI, { passive: true });
+    updateStoriesUI();
+  }
 
   function splitWordsInto(el, wordClass, innerClass) {
     if (!el) return [];
@@ -3317,112 +3744,30 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
       scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true }
     });
 
-    // 2. Скролл-маніфест: пословне «загорання» з теплим теракотово-янтарним акцентом
-    var manifestWords = splitWordsInto(document.getElementById("svoiManifest"), "mw", "");
-    if (manifestWords.length) {
-      gsap.fromTo(manifestWords,
-        { opacity: 0.18 },
+    // 2. Sticky Stacking Cards (#svoiDeck): попередня картка м'яко йде в глибину (0 blur!)
+    var deckCards = gsap.utils.toArray("#svoiDeck .deck-card");
+    deckCards.forEach(function (card, idx) {
+      var next = deckCards[idx + 1];
+      if (!next) return;
+      gsap.fromTo(card,
+        { scale: 1, opacity: 1 },
         {
-          opacity: 1, stagger: 0.08, ease: "none",
-          scrollTrigger: { trigger: "#svoiManifest", start: "top 82%", end: "bottom 42%", scrub: 0.5 }
-        }
-      );
-    }
-
-    // 3. Закріплена сцена «Субота у Своїх · 60 хв · 2 крісла поруч»
-    var dpStage = document.getElementById("duoPinStage");
-    var dpMinEl = document.getElementById("dpMin");
-    var dpBarDad = document.getElementById("dpBarDad");
-    var dpBarSon = document.getElementById("dpBarSon");
-    var dpPctDad = document.getElementById("dpPctDad");
-    var dpPctSon = document.getElementById("dpPctSon");
-    var dpStepNo = document.getElementById("dpStepNo");
-    var dpStepTitle = document.getElementById("dpStepTitle");
-    var dpStepText = document.getElementById("dpStepText");
-    var dpBeatBox = document.getElementById("dpBeatBox");
-    var dpDots = [].slice.call(document.querySelectorAll("[data-dp-dot]"));
-    var dpFrames = gsap.utils.toArray(".dp-frame");
-    var dpBeats = [
-      { no: "00 ХВ · Зустріч", title: "Кава й какао вже чекають", text: "Фільтр-кава татові, какао сину: обидва крісла вже готові поруч." },
-      { no: "15 ХВ · Дві формули", title: "Знаємо форму без пояснень", text: "Тарас відкриває Картку стилю тата, Ілля спокійно знайомиться з сином." },
-      { no: "40 ХВ · Синхронно", title: "Два майстри в одному ритмі", text: "Два майстри працюють одночасно: ніхто не чекає по півтори години." },
-      { no: "60 ХВ · Разом у вихідні", title: "Попереду весь ваш день", text: "Обидва готові одночасно за 950 грн замість 1 050, і попереду весь день." }
-    ];
-    var activeBeat = -1;
-    function setBeat(idx) {
-      if (idx === activeBeat || !dpBeats[idx]) return;
-      var animate = activeBeat !== -1;
-      activeBeat = idx;
-      dpStepNo.textContent = dpBeats[idx].no;
-      dpStepTitle.textContent = dpBeats[idx].title;
-      dpStepText.textContent = dpBeats[idx].text;
-      dpDots.forEach(function (d, k) { d.classList.toggle("is-on", k <= idx); });
-      if (animate) {
-        gsap.fromTo(dpBeatBox.children,
-          { y: 12, opacity: 0.35 },
-          { y: 0, opacity: 1, duration: 0.32, ease: "power3.out", stagger: 0.04, overwrite: "auto" }
-        );
-      }
-    }
-    setBeat(0);
-
-    var dpST = null;
-    if (dpStage && dpFrames.length === 4) {
-      var dpTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: dpStage,
-          start: "top top",
-          end: function () { return window.innerWidth < 760 ? "+=220%" : "+=260%"; },
-          pin: true,
-          scrub: 0.5,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: function (self) {
-            var p = Math.max(0, Math.min(1, self.progress));
-            var mins = Math.round(p * 60);
-            var pct = Math.round(p * 100);
-            dpMinEl.textContent = ("0" + mins).slice(-2);
-            var sc = (0.02 + p * 0.98).toFixed(4);
-            dpBarDad.style.transform = "scaleX(" + sc + ")";
-            dpBarSon.style.transform = "scaleX(" + sc + ")";
-            dpPctDad.textContent = pct + "%";
-            dpPctSon.textContent = pct + "%";
-            var bIdx = Math.min(3, Math.floor(p * 3.999));
-            setBeat(bIdx);
+          scale: 0.94,
+          opacity: 0.72,
+          ease: "none",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: next,
+            start: "top 74%",
+            end: function () { return "top " + (74 + (idx + 1) * 14) + "px"; },
+            scrub: true,
+            invalidateOnRefresh: true
           }
         }
-      });
-      dpST = dpTl.scrollTrigger;
-      dpTl.to({}, { duration: 1.0 }, 0)
-        .fromTo(dpFrames[1], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.24, ease: "power2.inOut" }, 0.14)
-        .fromTo(dpFrames[1].querySelector("img"), { scale: 1.14 }, { scale: 1.0, duration: 0.26, ease: "power2.out" }, 0.14)
-        .fromTo(dpFrames[2], { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.24, ease: "power2.inOut" }, 0.42)
-        .fromTo(dpFrames[2].querySelector("img"), { scale: 1.14 }, { scale: 1.0, duration: 0.26, ease: "power2.out" }, 0.42)
-        .fromTo(dpFrames[3], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.24, ease: "power2.inOut" }, 0.72)
-        .fromTo(dpFrames[3].querySelector("img"), { scale: 1.14 }, { scale: 1.0, duration: 0.26, ease: "power2.out" }, 0.72);
-
-      dpDots.forEach(function (dot) {
-        dot.addEventListener("click", function () {
-          if (!dpST) return;
-          var idx = Number(dot.dataset.dpDot) || 0;
-          var targets = [0.02, 0.39, 0.67, 0.98];
-          var y = dpST.start + (dpST.end - dpST.start) * (targets[idx] || 0);
-          window.scrollTo({ top: y, behavior: "smooth" });
-        });
-      });
-    }
-
-    // 4. Зустрічна кінетична стрічка атмосфери (.svoi-reel)
-    gsap.fromTo("#svoiReel1", { xPercent: 0 }, {
-      xPercent: -22, ease: "none",
-      scrollTrigger: { trigger: ".svoi-reel", start: "top bottom", end: "bottom top", scrub: true }
-    });
-    gsap.fromTo("#svoiReel2", { xPercent: -22 }, {
-      xPercent: 0, ease: "none",
-      scrollTrigger: { trigger: ".svoi-reel", start: "top bottom", end: "bottom top", scrub: true }
+      );
     });
 
-    // 5. Плавне clip-path розкриття карток майстрів + магнітні CTA на десктопі
+    // 3. Плавне clip-path розкриття карток майстрів + магнітні CTA на десктопі
     gsap.utils.toArray(".m-photo").forEach(function (fig) {
       gsap.fromTo(fig,
         { clipPath: "inset(12% 0% 0% 0%)" },
