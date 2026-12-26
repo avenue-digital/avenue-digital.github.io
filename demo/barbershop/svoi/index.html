@@ -815,7 +815,7 @@ html.fx .dp-bottom{display:grid;gap:14px}
 }
 .m-card:hover{transform:translateY(-3px);border-color:var(--acc-border)}
 .m-photo{aspect-ratio:4/3;background:var(--card2);overflow:hidden;will-change:clip-path}
-.m-photo img{object-position:center 18%;will-change:transform}
+.m-photo img{object-position:center 20%;will-change:transform}
 .m-body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .m-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .m-head h3{font:700 20px/1.15 var(--d);letter-spacing:-.025em}
@@ -1037,7 +1037,7 @@ footer{
 
 /* ===== PWA БАНЕР (з 2-го візиту) ===== */
 .pwa-banner{
-  position:fixed;left:14px;right:14px;bottom:72px;z-index:44;
+  position:fixed;left:14px;right:14px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:44;
   max-width:440px;margin:0 auto;
   background:var(--card);color:var(--ink);border:1px solid var(--line-s);border-radius:16px;
   padding:12px 14px;display:flex;align-items:center;gap:12px;
@@ -1953,9 +1953,9 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
   ];
 
   var MASTERS = [
-    { id: "b_andr", name: "Тарас", gen: "Тараса", role: "Класика й борода", exp: "9 років", desc: "Пам'ятає форму стрижки й не перепитує двічі. Працює в парі для «Батько і син».", slot: "Завтра, 10:00", img: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=72" },
-    { id: "b_max", name: "Ілля", gen: "Іллі", role: "Працює з дітьми від 4 років", exp: "6 років", desc: "Спокійно знаходить контакт із дітьми, стриже ножицями без сліз і поспіху. Крісло 2 до 17:00.", slot: "Завтра, 10:00", img: "../../../assets/hero/barber-kids-640.webp" },
-    { id: "b_dmyt", name: "Денис", gen: "Дениса", role: "Фейд і кроп", exp: "5 років", desc: "Чіткі переходи, жива текстура, охайний контур за 45 хвилин. Крісло 2 з 17:00.", slot: "Сьогодні, 18:30", img: "https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=800&q=72" }
+    { id: "b_andr", name: "Тарас", gen: "Тараса", role: "Класика й борода", exp: "9 років", desc: "Пам'ятає форму стрижки й не перепитує двічі. Працює в парі для «Батько і син».", slot: "Завтра, 10:00", img: "../../../assets/hero/svoi-master-taras-640.webp" },
+    { id: "b_max", name: "Ілля", gen: "Іллі", role: "Працює з дітьми від 4 років", exp: "6 років", desc: "Спокійно знаходить контакт із дітьми, стриже ножицями без сліз і поспіху. Крісло 2 до 17:00.", slot: "Завтра, 10:00", img: "../../../assets/hero/svoi-master-illia-640.webp" },
+    { id: "b_dmyt", name: "Денис", gen: "Дениса", role: "Фейд і кроп", exp: "5 років", desc: "Чіткі переходи, жива текстура, охайний контур за 45 хвилин. Крісло 2 з 17:00.", slot: "Сьогодні, 18:30", img: "../../../assets/hero/svoi-master-denys-640.webp" }
   ];
 
   var SLOTS = [
@@ -2294,7 +2294,7 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
     /* ===== СЦЕНА 4: КОМАНДА ===== */
   document.getElementById("teamGrid").innerHTML = MASTERS.map(function (m) {
     return '<article class="m-card">' +
-      '<div class="m-photo"><img src="' + esc(m.img) + '" alt="Майстер ' + esc(m.name) + '" loading="lazy" width="640" height="480"></div>' +
+      '<div class="m-photo"><img src="' + esc(m.img) + '" alt="Майстер ' + esc(m.name) + '" loading="lazy" width="640" height="640"></div>' +
       '<div class="m-body">' +
         '<div class="m-head"><h3>' + esc(m.name) + '</h3><span class="m-exp num">' + esc(m.exp) + '</span></div>' +
         '<div class="m-role">' + esc(m.role) + '</div>' +
