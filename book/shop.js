@@ -7,15 +7,15 @@ window.SHOP = {
   bundle: 10, // % на набір
   barber: {
     items: [
-      { id: "clay", name: "Матова глина для укладання", note: "85 г, тримає до вечора", price: 420, art: "jar", c: "#2E2A24", for: ["b_cut", "b_combo", "b_dad"] },
+      { id: "clay", name: "Матова глина для укладання", note: "85 г, тримає до вечора", price: 420, art: "jar", c: "#2E2A24", for: ["b_cut", "b_combo", "b_dad", "b_grey"] },
       { id: "shamp", name: "Шампунь для щоденного миття", note: "250 мл, для чоловічої шкіри", price: 360, art: "bottle", c: "#1F4D3A", for: "*" },
-      { id: "oil", name: "Олія для бороди", note: "30 мл, кедр і бергамот", price: 390, art: "drop", c: "#8A5A2B", for: ["b_beard", "b_combo"] },
-      { id: "balm", name: "Бальзам для бороди", note: "60 мл, без блиску", price: 340, art: "tube", c: "#C9A56B", for: ["b_beard", "b_combo"] },
+      { id: "oil", name: "Олія для бороди", note: "30 мл, кедр і бергамот", price: 390, art: "drop", c: "#8A5A2B", for: ["b_beard", "b_combo", "b_shave", "b_grey"] },
+      { id: "balm", name: "Бальзам для бороди", note: "60 мл, без блиску", price: 340, art: "tube", c: "#C9A56B", for: ["b_beard", "b_combo", "b_shave", "b_wax"] },
       { id: "kids", name: "Дитячий шампунь без сліз", note: "200 мл", price: 280, art: "bottle", c: "#5B8DEF", for: ["b_kids", "b_dad"] }
     ],
     sets: [
-      { id: "set_cut", name: "Набір під вашу стрижку", note: "Глина і шампунь: укладання вдома як у кріслі", items: ["clay", "shamp"], for: ["b_cut", "b_combo", "b_dad"] },
-      { id: "set_beard", name: "Набір для бороди", note: "Олія і бальзам: м'яка борода між візитами", items: ["oil", "balm"], for: ["b_beard", "b_combo"] }
+      { id: "set_cut", name: "Набір під вашу стрижку", note: "Глина і шампунь: укладання вдома як у кріслі", items: ["clay", "shamp"], for: ["b_cut", "b_combo", "b_machine", "b_dad", "b_grey"] },
+      { id: "set_beard", name: "Набір для бороди", note: "Олія і бальзам: м'яка борода між візитами", items: ["oil", "balm"], for: ["b_beard", "b_combo", "b_shave"] }
     ]
   },
   sto: {

@@ -41,23 +41,48 @@
   // Вікно запису: сторінка запису Avenue в режимі embed. На телефоні виїжджає знизу на весь екран.
   function dialog() {
     var d = document.createElement("dialog");
-    d.className = "av-dlg"; d.setAttribute("aria-label", "Онлайн-запис");
-    d.innerHTML = '<div class="av-dlg-h"><span class="av-dlg-t">Онлайн-запис</span><button class="av-dlg-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><iframe title="Онлайн-запис"></iframe>';
+    d.className = "av-dlg"; d.setAttribute("aria-label", "Онлайн-запис"); d.setAttribute("tabindex", "-1");
+    d.innerHTML = '<div class="av-dlg-h"><span class="av-dlg-t" tabindex="-1">Онлайн-запис</span><button class="av-dlg-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><iframe title="Онлайн-запис"></iframe>';
     document.body.appendChild(d);
-    var fr = d.querySelector("iframe"), t = d.querySelector(".av-dlg-t");
-    function close() { d.classList.remove("on"); setTimeout(function () { d.close(); fr.src = "about:blank"; }, RM ? 0 : 280); }
+    var fr = d.querySelector("iframe"), t = d.querySelector(".av-dlg-t"), readyTimer = 0;
+    fr.addEventListener("load", function () {
+      if (fr.getAttribute("src") && fr.getAttribute("src") !== "about:blank") {
+        if (readyTimer) { clearTimeout(readyTimer); readyTimer = 0; }
+        fr.classList.add("is-ready");
+      }
+    });
+    function activeTheme() {
+      if (!cfg.theme) return "";
+      var val = typeof cfg.theme === "function" ? cfg.theme() : cfg.theme;
+      if (val === "silk") val = "sapphire";
+      return /^(light|dark|cognac|cedar|sapphire)$/.test(val || "") ? val : "";
+    }
+    function close() {
+      if (readyTimer) { clearTimeout(readyTimer); readyTimer = 0; }
+      d.classList.remove("on");
+      setTimeout(function () {
+        d.close();
+        fr.classList.remove("is-ready");
+        fr.setAttribute("src", "about:blank");
+      }, RM ? 0 : 280);
+    }
     d.querySelector(".av-dlg-x").addEventListener("click", close);
     d.addEventListener("click", function (e) { if (e.target === d) close(); });
     d.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
     document.addEventListener("click", function (e) {
       var b = e.target.closest("[data-book]"); if (!b) return;
       e.preventDefault();
-      var svc = b.dataset.book, m = b.dataset.m;
-      var src = (cfg.root || "../../") + "book/?v=" + cfg.v + "&embed=1" + (svc ? "&svc=" + encodeURIComponent(svc) : "") + (m ? "&m=" + encodeURIComponent(m) : "") + (cfg.acc ? "&acc=" + cfg.acc + "&font=" + encodeURIComponent(cfg.font || "") + (cfg.bg ? "&bg=" + cfg.bg : "") : "") + (cfg.bn ? "&bn=" + encodeURIComponent(cfg.name) : "") + (cfg.ds ? "&ds=" + cfg.ds : "");
+      var svc = b.dataset.book, m = b.dataset.m, th = activeTheme();
+      var src = (cfg.root || "../../") + "book/?v=" + cfg.v + "&embed=1" + (svc ? "&svc=" + encodeURIComponent(svc) : "") + (m ? "&m=" + encodeURIComponent(m) : "") + (th ? "&theme=" + encodeURIComponent(th) : "") + (!th && cfg.acc ? "&acc=" + cfg.acc + "&font=" + encodeURIComponent(cfg.font || "") + (cfg.bg ? "&bg=" + cfg.bg : "") : (th && cfg.font ? "&font=" + encodeURIComponent(cfg.font) : "")) + (cfg.bn ? "&bn=" + encodeURIComponent(cfg.name) : "") + (cfg.ds ? "&ds=" + cfg.ds : "");
       if (!d.showModal) { location.href = src.replace("&embed=1", ""); return; }
+      if (th) d.setAttribute("data-theme", th); else d.removeAttribute("data-theme");
+      fr.classList.remove("is-ready");
+      if (readyTimer) clearTimeout(readyTimer);
+      readyTimer = setTimeout(function () { fr.classList.add("is-ready"); }, 500);
       fr.src = src;
       t.textContent = b.dataset.title || (svc && b.dataset.name) || "Запис · " + cfg.name;
       d.showModal();
+      t.focus({ preventScroll: true });
       requestAnimationFrame(function () { d.classList.add("on"); });
     });
   }
@@ -136,20 +161,32 @@
     }
   }
 
-  var CSS =".av-dlg{border:0;padding:0;margin:auto;width:min(500px,100vw);max-width:100vw;height:min(840px,100dvh);max-height:100dvh;border-radius:24px;background:#fff;color:#14120E;overflow:hidden;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .28s cubic-bezier(.2,.8,.2,1),transform .34s cubic-bezier(.2,.8,.2,1)}" +
+  var CSS = ".av-dlg{--av-dlg-bg:#fff;--av-dlg-hdr:#fff;--av-dlg-ink:#14120E;--av-dlg-line:rgba(20,18,14,.1);--av-dlg-btn:#fff;--av-dlg-btn-line:rgba(20,18,14,.16);--av-dlg-acc:#14120E;--av-dlg-r:24px;--av-dlg-btn-r:50%;--av-dlg-font:'Golos Text',system-ui,sans-serif;--av-dlg-scrim:rgba(10,9,7,.68);border:0;padding:0;margin:auto;width:min(520px,100vw);max-width:100vw;height:min(860px,100dvh);max-height:100dvh;border-radius:var(--av-dlg-r);background:var(--av-dlg-bg);color:var(--av-dlg-ink);overflow:hidden;opacity:0;transform:translateY(20px) scale(.985);transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1);box-shadow:0 28px 80px -20px rgba(0,0,0,.45)}" +
+    ".av-dlg[data-theme]{--av-dlg-r:6px;--av-dlg-btn-r:4px;--av-dlg-font:'Playfair Display',Georgia,serif;border:1px solid var(--av-dlg-line)}" +
+    ".av-dlg[data-theme='light']{--av-dlg-bg:#DED5C7;--av-dlg-hdr:#DED5C7;--av-dlg-ink:#1A1815;--av-dlg-line:rgba(26,24,21,.16);--av-dlg-btn:#E6DFD4;--av-dlg-btn-line:rgba(26,24,21,.22);--av-dlg-acc:#7A5E42;--av-dlg-scrim:rgba(18,15,12,.68)}" +
+    ".av-dlg[data-theme='dark']{--av-dlg-bg:#111111;--av-dlg-hdr:#111111;--av-dlg-ink:#EFE8DC;--av-dlg-line:rgba(239,232,220,.14);--av-dlg-btn:#21201D;--av-dlg-btn-line:rgba(239,232,220,.22);--av-dlg-acc:#CBB195;--av-dlg-scrim:rgba(6,5,4,.78)}" +
+    ".av-dlg[data-theme='cognac']{--av-dlg-bg:#1E1611;--av-dlg-hdr:#1A130E;--av-dlg-ink:#F2E9DC;--av-dlg-line:rgba(218,185,145,.2);--av-dlg-btn:#2C2018;--av-dlg-btn-line:rgba(218,185,145,.28);--av-dlg-acc:#DAB991;--av-dlg-scrim:rgba(10,7,5,.8)}" +
+    ".av-dlg[data-theme='cedar']{--av-dlg-bg:#0D1814;--av-dlg-hdr:#0E1915;--av-dlg-ink:#EDF1EC;--av-dlg-line:rgba(212,190,152,.2);--av-dlg-btn:#192D26;--av-dlg-btn-line:rgba(212,190,152,.28);--av-dlg-acc:#D4BE98;--av-dlg-scrim:rgba(4,10,8,.8)}" +
+    ".av-dlg[data-theme='sapphire']{--av-dlg-bg:#0B1220;--av-dlg-hdr:#0C1320;--av-dlg-ink:#EDF2F8;--av-dlg-line:rgba(198,213,230,.2);--av-dlg-btn:#1A2B45;--av-dlg-btn-line:rgba(198,213,230,.28);--av-dlg-acc:#C6D5E6;--av-dlg-scrim:rgba(4,8,16,.82)}" +
     ".av-dlg[open]{display:flex;flex-direction:column}.av-dlg.on{opacity:1;transform:none}" +
-    ".av-dlg::backdrop{background:rgba(10,9,7,.62);backdrop-filter:blur(3px)}" +
-    ".av-dlg-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid rgba(20,18,14,.1);font:600 15px/1.2 'Golos Text',system-ui,sans-serif}" +
-    ".av-dlg-x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(20,18,14,.14);background:#fff;color:#14120E;display:grid;place-items:center;cursor:pointer;flex:none}" +
-    ".av-dlg iframe{flex:1;width:100%;border:0;display:block}" +
-    "@media (max-width:539px){.av-dlg{width:100vw;height:100dvh;border-radius:0;transform:translateY(40px)}}" +
+    ".av-dlg:focus,.av-dlg-t:focus,.av-dlg-x:focus:not(:focus-visible){outline:none}" +
+    ".av-dlg-x:focus-visible{outline:2px solid var(--av-dlg-acc);outline-offset:2px}" +
+    ".av-dlg::backdrop{background:var(--av-dlg-scrim,rgba(10,9,7,.72))}" +
+    ".av-dlg-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:8px 12px 8px 18px;background:var(--av-dlg-hdr);color:var(--av-dlg-ink);border-bottom:1px solid var(--av-dlg-line);flex:none}" +
+    ".av-dlg-t{font:600 16px/1.2 var(--av-dlg-font);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".av-dlg[data-theme] .av-dlg-t{font-weight:500;font-size:19px;letter-spacing:-.01em}" +
+    ".av-dlg-x{width:44px;height:44px;border-radius:var(--av-dlg-btn-r);border:1px solid var(--av-dlg-btn-line);background:var(--av-dlg-btn);color:var(--av-dlg-ink);display:grid;place-items:center;cursor:pointer;flex:none;transition:opacity .16s ease,transform .16s ease}" +
+    ".av-dlg-x:hover{opacity:.82}.av-dlg-x:active{transform:scale(.95)}" +
+    ".av-dlg iframe{flex:1;width:100%;border:0;display:block;background:var(--av-dlg-bg);opacity:0;transition:opacity .2s cubic-bezier(.22,1,.36,1)}" +
+    ".av-dlg iframe.is-ready{opacity:1}" +
+    "@media (max-width:539px){.av-dlg{width:100vw;height:100dvh;border-radius:0;border:0;transform:translateY(28px)}}" +
     ".av-credit{position:fixed;right:12px;bottom:12px;z-index:40;display:flex;align-items:center;background:rgba(14,13,11,.86);color:#F3EEE4;border-radius:999px;font:500 12px/1 'Golos Text',system-ui,sans-serif;backdrop-filter:blur(8px);box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}" +
     ".av-credit a{display:flex;align-items:center;gap:8px;padding:9px 4px 9px 14px;color:inherit;text-decoration:none}.av-credit b{font-weight:700;letter-spacing:.02em}.av-credit span{opacity:.75}" +
     ".av-credit button{width:32px;height:32px;border:0;background:none;color:inherit;opacity:.6;font-size:16px;cursor:pointer}" +
     // На телефоні знизу кнопка запису, тому підпис студії лишається тільки в підвалі сайту.
     "@media (max-width:759px){.av-credit{display:none}}" +
     ".is-live{animation:avlive .6s cubic-bezier(.2,.8,.2,1)}@keyframes avlive{from{opacity:0;transform:translateY(6px)}}" +
-    "@media (prefers-reduced-motion:reduce){.av-dlg{transition:none}.is-live{animation:none}}";
+    "@media (prefers-reduced-motion:reduce){.av-dlg,.av-dlg iframe{transition:none}.is-live{animation:none}}";
 
   window.AV = {
     esc: esc, fm: fm, when: when, nextFree: nextFree, fillFree: fillFree, drag: drag, RM: RM, TODAY: TODAY,
