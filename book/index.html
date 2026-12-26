@@ -338,6 +338,7 @@ html.is-kanon .n{
 html.is-kanon .n.done{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
 html.is-kanon .card.folded{padding:8px 12px 8px 16px}
 html.is-kanon .card.folded h2{margin:0;min-height:44px;flex-wrap:nowrap;gap:8px}
+html.is-kanon .card.folded .pick .pick-off{color:var(--ok);font-weight:600;font-variant-numeric:tabular-nums lining-nums}
 html.is-kanon .card.folded .pick{
   margin-left:auto;font:500 14px/1.2 var(--font-text);color:var(--text);
   min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
@@ -501,6 +502,82 @@ html.is-kanon .times button.is-quiet.on .tm-off{color:var(--cta-ink);opacity:.9}
   font:500 12.5px/1.35 var(--font-text);color:var(--ok);
 }
 .quiet-note svg{width:14px;height:14px;flex:none}
+html.is-kanon .qh-card{
+  margin:12px 0 8px;padding:12px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+html.is-kanon .qh-card.is-inline{
+  margin:10px 0 0;padding:12px 0 6px;
+  border-bottom:0;
+}
+html.is-kanon .qh-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;
+}
+html.is-kanon .qh-title{font:600 12.5px/1.2 var(--font-text);color:var(--text);white-space:nowrap}
+html.is-kanon .qh-legend{
+  display:inline-flex;align-items:center;gap:5px;
+  font:600 11.5px/1.2 var(--font-text);color:var(--ok);
+  font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;
+}
+html.is-kanon .qh-swatch{width:7px;height:7px;border-radius:1px;background:var(--ok);flex:none}
+html.is-kanon .qh-zones{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:0;margin-bottom:4px}
+html.is-kanon .qh-z-quiet{
+  grid-column:1/3;margin:0 2px;font:600 10px/1.2 var(--font-text);color:var(--ok);
+  text-align:center;padding-bottom:2px;border-bottom:1.5px solid var(--ok);
+  font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;
+}
+html.is-kanon .qh-z-peak{
+  grid-column:8/12;margin:0 2px;font:500 10px/1.2 var(--font-text);color:var(--mute);
+  text-align:center;padding-bottom:2px;border-bottom:1px solid var(--line-strong);white-space:nowrap;
+}
+html.is-kanon .qh-bars{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:0;align-items:end}
+html.is-kanon .qh-col{
+  appearance:none;border:0;padding:2px 0 3px;margin:0;min-height:44px;min-width:0;
+  background:transparent;color:var(--mute);
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  border-radius:3px;cursor:pointer;
+}
+html.is-kanon .qh-col:active{transform:scale(.97)}
+html.is-kanon .qh-col.is-active{background:var(--soft)}
+html.is-kanon .qh-col.is-quiet.is-active{background:var(--ok-soft)}
+html.is-kanon .qh-bar-track{
+  width:100%;height:48px;display:flex;align-items:flex-end;justify-content:center;
+  border-bottom:1px solid var(--line-strong);padding:6px 3px 0;box-sizing:border-box;
+}
+html.is-kanon .qh-bar{display:block;width:100%;max-width:18px;border-radius:2px 2px 0 0;position:relative}
+html.is-kanon .qh-col.is-quiet .qh-bar{background:var(--ok);opacity:.56}
+html.is-kanon .qh-col.is-day .qh-bar{background:var(--mute);opacity:.38}
+html.is-kanon .qh-col.is-peak .qh-bar{background:var(--text);opacity:.54}
+html.is-kanon .qh-col.is-active .qh-bar{opacity:1}
+html.is-kanon .qh-col.is-day.is-active .qh-bar,
+html.is-kanon .qh-col.is-peak.is-active .qh-bar{background:var(--cta-bg)}
+html.is-kanon .qh-col.is-active .qh-bar::before{
+  content:"";position:absolute;left:0;right:0;top:-5px;height:2px;border-radius:1px;background:var(--cta-bg);
+}
+html.is-kanon .qh-col.is-quiet.is-active .qh-bar::before{background:var(--ok)}
+html.is-kanon .qh-hr{
+  font:500 10.5px/1 var(--font-text);color:var(--mute);letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums lining-nums;position:relative;padding-bottom:3px;
+}
+html.is-kanon .qh-col.is-quiet .qh-hr{color:var(--ok);font-weight:600}
+html.is-kanon .qh-col.is-active .qh-hr{color:var(--text);font-weight:700}
+html.is-kanon .qh-col.is-quiet.is-active .qh-hr{color:var(--ok)}
+html.is-kanon .qh-col.is-active .qh-hr::after{
+  content:"";position:absolute;left:50%;bottom:0;width:12px;height:2px;margin-left:-6px;border-radius:1px;background:var(--cta-bg);
+}
+html.is-kanon .qh-col.is-quiet.is-active .qh-hr::after{background:var(--ok)}
+html.is-kanon .qh-explain{margin:10px 0 0;font:400 12.5px/1.42 var(--font-text);color:var(--mute)}
+html.is-kanon .qh-explain strong{color:var(--text);font-weight:600}
+html.is-kanon .qh-explain.is-quiet strong{color:var(--ok)}
+html.is-kanon .qh-save{color:var(--ok);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+html.is-kanon .qh-action-row{margin-top:8px}
+html.is-kanon .qh-pick-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;
+  border:1px solid var(--ok);border-radius:4px;background:var(--ok-soft);color:var(--ok);
+  font:600 13px/1 var(--font-text);font-variant-numeric:tabular-nums lining-nums;
+}
+html.is-kanon .qh-pick-btn svg{width:14px;height:14px;flex:none}
+html.is-kanon .qh-foot{margin:8px 0 0;font:400 11.5px/1.3 var(--font-text);color:var(--mute)}
 .wl-wrap{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .wl-toggle{
   width:100%;min-height:44px;padding:9px 12px;justify-content:flex-start;text-align:left;
@@ -698,6 +775,19 @@ var BARBER_ADDONS = [
 ];
 var BARBER_DRINKS = ['Еспресо', 'Фільтр', 'Вода', 'Без напою'];
 var QUIET_SLOTS = [600, 690]; // 10:00, 11:30
+var HOUR_LOAD = [
+  { h: 10, pct: 24, zone: 'quiet' },
+  { h: 11, pct: 32, zone: 'quiet' },
+  { h: 12, pct: 54, zone: 'day' },
+  { h: 13, pct: 64, zone: 'day' },
+  { h: 14, pct: 58, zone: 'day' },
+  { h: 15, pct: 62, zone: 'day' },
+  { h: 16, pct: 72, zone: 'day' },
+  { h: 17, pct: 88, zone: 'peak' },
+  { h: 18, pct: 98, zone: 'peak' },
+  { h: 19, pct: 94, zone: 'peak' },
+  { h: 20, pct: 76, zone: 'peak' }
+];
 var WAITLIST_KEY = 'kanon-waitlist-v1';
 function isDemoBarber() { return !!(S.b === 'demo' && S.c && S.c.demo && (S.c.variant || S.v) === 'barber'); }
 function isKanonBarber() { return !!(isDemoBarber() && (q.get('v') === 'barber' || q.get('ds') === 'classic' || !!KANON_THEME)); }
@@ -746,7 +836,7 @@ var S = { b: q.get('d') ? 'leads' : (q.get('b') || 'demo'), v: q.get('d') || q.g
   name: ls('zp_name'), phone: ls('zp_phone'), f: {}, cart: {}, pay: 'place', busy: false, err: '', done: null,
   addons: parseInitAddons(), quietChair: false, drink: 'Без напою',
   photoDataUrl: '', photoKb: 0, photoErr: '',
-  wlOpen: false, wlContact: ls('zp_phone') || '', wlSaved: '', wlErr: '' };
+  wlOpen: false, wlContact: ls('zp_phone') || '', wlSaved: '', wlErr: '', chartHour: null };
 // ?embed=1: сторінка у вікні на сайті бізнесу. ?svc=<id>: одразу вибір часу для послуги. ?m=<id>: і для майстра.
 // ?acc=RRGGBB&font=<назва>: колір і шрифт сайту бізнесу (лише для демо, справжній бізнес бере їх з config.brand).
 var EMBED = q.get('embed') === '1', DEEP = q.get('svc') || '', DEEPM = q.get('m') || '';
@@ -968,6 +1058,80 @@ function shelfHtml(after) {
   return h + '<p class="hint" style="margin-bottom:0">' + (after ? 'Відкладемо до вашого візиту, оплата на місці.' : 'За бажанням. Відкладемо до візиту, заберете після послуги.') + '</p>';
 }
 
+function hourFromMins(m) {
+  return Math.max(10, Math.min(20, Math.floor(Number(m) / 60)));
+}
+function findQuietSlotMins(list, preferHour) {
+  if (!Array.isArray(list)) return null;
+  if (preferHour === 10 && list.indexOf(600) > -1) return 600;
+  if (preferHour === 11 && list.indexOf(690) > -1) return 690;
+  for (var i = 0; i < list.length; i++) if (QUIET_SLOTS.indexOf(Number(list[i])) > -1) return Number(list[i]);
+  return null;
+}
+function findOtherQuietDayObj(preferHour) {
+  if (!Array.isArray(S.days)) return null;
+  for (var i = 0; i < S.days.length; i++) {
+    var d = S.days[i];
+    if (!d || d.d === S.day) continue;
+    var qm = findQuietSlotMins(d.s, preferHour);
+    if (qm != null) return { d: d.d, s: qm };
+  }
+  return null;
+}
+function quietLoadHtml(sl, isInline) {
+  if (!isKanonBarber()) return '';
+  var sv = S.svc ? svc() : null;
+  var ads = selectedAddons();
+  var svcSum = (sv ? sv.price : 0) + ads.reduce(function (a, x) { return a + x.price; }, 0);
+  var savedAmt = svcSum - Math.round(svcSum * 0.9);
+  var activeHour = S.chartHour != null ? S.chartHour : (S.start != null ? hourFromMins(S.start) : (sl && sl.length ? hourFromMins(sl[0]) : 14));
+  var activeMeta = HOUR_LOAD.filter(function (x) { return x.h === activeHour; })[0] || HOUR_LOAD[4];
+  var slotQuiet = S.start != null && isQuietSlot(S.start);
+  var isQuietZone = S.chartHour != null ? activeMeta.zone === 'quiet' : (slotQuiet || activeMeta.zone === 'quiet');
+  var zoneKey = isQuietZone ? 'quiet' : activeMeta.zone;
+  var qLocal = findQuietSlotMins(sl, null);
+  var qOther = qLocal == null ? findOtherQuietDayObj(null) : null;
+
+  var bars = HOUR_LOAD.map(function (b) {
+    var on = b.h === activeHour;
+    var zLabel = b.zone === 'quiet' ? 'тихий час, знижка −10%' : (b.zone === 'peak' ? 'пікові години' : 'денні години');
+    return '<button type="button" class="qh-col is-' + b.zone + (on ? ' is-active' : '') + '" data-a="qbar" data-v="' + b.h + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + b.h + ':00, ' + zLabel + ', завантаження приблизно ' + b.pct + '%">' +
+      '<span class="qh-bar-track" aria-hidden="true"><span class="qh-bar" style="height:' + b.pct + '%"></span></span>' +
+      '<span class="qh-hr">' + b.h + '</span>' +
+    '</button>';
+  }).join('');
+
+  var explain = '';
+  var act = '';
+  if (slotQuiet && S.chartHour == null) {
+    explain = '<p class="qh-explain is-quiet" aria-live="polite"><strong>Тихий час (−10%):</strong> зранку у залі найменше гостей, майстер працює без поспіху, а ціна на 10% нижча.' + (savedAmt > 0 ? ' Економія на цьому візиті: <span class="qh-save">' + money(savedAmt) + '</span>.' : '') + '</p>';
+  } else if (zoneKey === 'quiet') {
+    explain = '<p class="qh-explain is-quiet" aria-live="polite"><strong>Тихий час (−10%):</strong> зранку у залі найменше гостей, майстер працює без поспіху, а ціна на 10% нижча.' + (qLocal != null && savedAmt > 0 ? ' Економія на цьому візиті: <span class="qh-save">' + money(savedAmt) + '</span>.' : (qLocal == null ? ' На цей день ранкові вікна вже зайняті.' : '')) + '</p>';
+  } else if (zoneKey === 'peak') {
+    explain = '<p class="qh-explain" aria-live="polite"><strong>Пік після роботи:</strong> найбільший попит у залі, стандартна ціна. ' + (qLocal != null ? 'Хочете тихіше й вигідніше на 10%? Є ранкові вікна.' : 'На цей день ранкові вікна (10:00, 11:30) вже зайняті.') + '</p>';
+  } else {
+    explain = '<p class="qh-explain" aria-live="polite"><strong>Спокійні денні години:</strong> стандартна ціна. ' + (qLocal != null ? 'Якщо підійде ранок (10:00 або 11:30), діятиме знижка −10% за тихий час.' : 'На цей день ранкові вікна (10:00, 11:30) вже зайняті.') + '</p>';
+  }
+
+  if (!slotQuiet || S.chartHour != null) {
+    if (qLocal != null) {
+      act = '<div class="qh-action-row"><button type="button" class="qh-pick-btn" data-a="pickquiet" data-v="' + qLocal + '" aria-label="Обрати ' + fm(qLocal) + ', знижка −10%">' + ic('tag', 1.6) + '<span>Обрати ранок −10%</span></button></div>';
+    } else if (qOther) {
+      var r = rel(qOther.d);
+      var dLbl = r ? (r.charAt(0).toUpperCase() + r.slice(1)) : (dp(qOther.d).w + ', ' + dp(qOther.d).d + ' ' + dp(qOther.d).m);
+      act = '<div class="qh-action-row"><button type="button" class="qh-pick-btn" data-a="pickquietday" data-v="' + esc(qOther.d) + '|' + qOther.s + '" aria-label="Переглянути ' + esc(dLbl.toLowerCase()) + ', ' + fm(qOther.s) + ', знижка −10%">' + ic('tag', 1.6) + '<span>' + esc(dLbl) + ' о ' + fm(qOther.s) + ' (−10%)</span></button></div>';
+    }
+  }
+
+  return '<div class="qh-card' + (isInline ? ' is-inline' : '') + '" role="region" aria-label="Завантаженість залу по годинах">' +
+    '<div class="qh-head"><span class="qh-title">Завантаженість залу</span><span class="qh-legend"><i class="qh-swatch" aria-hidden="true"></i>10:00..11:30 · −10%</span></div>' +
+    '<div class="qh-zones" aria-hidden="true"><span class="qh-z-quiet">−10%</span><span class="qh-z-peak">Пік</span></div>' +
+    '<div class="qh-bars" role="group" aria-label="Години роботи барбершопу">' + bars + '</div>' +
+    explain + act +
+    '<p class="qh-foot">Типова статистика залу по годинах (демо)</p>' +
+  '</div>';
+}
+
 function waitlistHtml() {
   if (!isKanonBarber()) return '';
   var h = '<div class="wl-wrap"><button class="wl-toggle" type="button" data-a="wltog" aria-expanded="' + (S.wlOpen ? 'true' : 'false') + '">' +
@@ -1074,8 +1238,17 @@ function render() {
     }
     // 3. Час
     if (sv && !S.needM) {
-      if (S.start != null) h += card('st-d', '<h2><span class="n done">' + ic('check', 3) + '</span>Час<span class="pick">' + whenS(S.day, S.start) + (isQuietSlot(S.start) ? ' · −10%' : '') + '</span><button class="edit" data-a="untime">Змінити</button></h2>', 'folded');
-      else {
+      var curDay = S.days && S.days.length ? S.days.filter(function (x) { return x.d === S.day; })[0] : null;
+      var curSl = curDay ? curDay.s : [];
+      if (S.start != null) {
+        var rDay = rel(S.day), pDay = dp(S.day), qFlag = isQuietSlot(S.start);
+        var kanonPick = (rDay ? (rDay.charAt(0).toUpperCase() + rDay.slice(1)) : (pDay.w + ' ' + pDay.d + '.' + S.day.slice(5, 7))) + ', ' + fm(S.start);
+        var pickHtml = isKanonBarber()
+          ? esc(kanonPick) + (qFlag ? '<span class="pick-off"> · −10%</span>' : '')
+          : whenS(S.day, S.start) + (qFlag ? ' · −10%' : '');
+        var foldedHead = '<h2><span class="n done">' + ic('check', 3) + '</span>Час<span class="pick">' + pickHtml + '</span><button class="edit" data-a="untime">Змінити</button></h2>';
+        h += card('st-d', foldedHead + (isKanonBarber() ? quietLoadHtml(curSl, true) : ''), 'folded');
+      } else {
         var dh = '<h2><span class="n">' + n + '</span>Оберіть день і час</h2>';
         if (S.loading) dh += '<div class="skel"></div><div class="skel" style="margin-top:10px"></div>';
         else if (!S.days || !S.days.length) dh += '<p class="hint">Найближчим часом вільних вікон немає. Спробуйте іншу послугу.</p>';
@@ -1084,12 +1257,10 @@ function render() {
           dh += '<button class="near" data-a="near">' + ic('bolt') + '<span>Найближчий вільний час: <b>' + whenS(f0.d, f0.s[0]) + '</b></span></button>';
           dh += '<p class="month">' + dp(S.day || f0.d).mn + '</p><div class="days">' + S.days.map(function (x) { var p = dp(x.d), r = rel(x.d);
             return '<button class="day' + (x.d === S.day ? ' on' : '') + '" data-a="day" data-v="' + x.d + '"><small>' + (r || p.w) + '</small><b>' + p.d + '</b><i>' + wk(x.s.length) + '</i></button>'; }).join('') + '</div>';
-          var cur = S.days.filter(function (x) { return x.d === S.day; })[0], sl = cur ? cur.s : [];
-          var hasQuiet = isKanonBarber() && sl.some(isQuietSlot);
+          dh += quietLoadHtml(curSl, false);
           var parts = [['Ранок', 'sun', function (s) { return s < 720; }], ['День', 'sun', function (s) { return s >= 720 && s < 1020; }], ['Вечір', 'moon', function (s) { return s >= 1020; }]];
-          dh += '<div id="st-t">' + parts.map(function (pt, idx) { var xs = sl.filter(pt[2]); if (!xs.length) return '';
+          dh += '<div id="st-t">' + parts.map(function (pt) { var xs = curSl.filter(pt[2]); if (!xs.length) return '';
             return '<p class="part">' + ic(pt[1]) + pt[0] + '</p>' +
-              (idx === 0 && hasQuiet ? '<p class="quiet-note">' + ic('tag', 1.5) + '<span>Тихий час 10:00 і 11:30: знижка −10% на послуги</span></p>' : '') +
               '<div class="times">' + xs.map(function (s) {
                 var qt = isQuietSlot(s);
                 return '<button' + (qt ? ' class="is-quiet" aria-label="' + fm(s) + ', −10% тихий час"' : '') + ' data-a="time" data-v="' + s + '">' +
@@ -1385,15 +1556,34 @@ document.addEventListener('click', function (e) {
   var a = el.dataset.a, v = el.dataset.v;
   if (a === 'ext' || a === 'tgl') { if (T) { e.preventDefault(); if (a === 'tgl') T.openTelegramLink(el.href); else T.openLink(el.href); } return; }
   if (a !== 'book') S.err = '';
-  if (a === 'var') { S.v = v; S.svc = null; S.days = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.needM = false; S.cart = {}; S.addons = {}; S.quietChair = false; S.drink = 'Без напою'; S.photoDataUrl = ''; S.photoKb = 0; S.photoErr = ''; S.wlOpen = false; S.wlSaved = ''; S.wlErr = ''; seen = {}; shownLines = {}; load(); }
-  else if (a === 'svc') { S.svc = v; pruneIncludedAddons(); S.m = '*'; S.days = null; S.day = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.needM = svc().masters.length > 1; if (S.needM) { masterFree(); render(); go('st-m'); } else slots(); }
-  else if (a === 'unsvc') { S.svc = null; S.start = null; S.needM = false; render(); go('st-s'); }
-  else if (a === 'unm') { S.needM = true; S.start = null; masterFree(); render(); go('st-m'); }
-  else if (a === 'untime') { S.start = null; render(); go('st-d'); }
-  else if (a === 'm') { S.m = v; S.needM = false; slots(); }
-  else if (a === 'day') { S.day = v; S.start = null; S.wlSaved = ''; S.wlErr = ''; render(); }
-  else if (a === 'time') { S.start = Number(v); render(); go('st-f'); }
-  else if (a === 'near') { S.day = S.days[0].d; S.start = S.days[0].s[0]; render(); go('st-f'); }
+  if (a === 'var') { S.v = v; S.svc = null; S.days = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.needM = false; S.cart = {}; S.addons = {}; S.quietChair = false; S.drink = 'Без напою'; S.photoDataUrl = ''; S.photoKb = 0; S.photoErr = ''; S.wlOpen = false; S.wlSaved = ''; S.wlErr = ''; S.chartHour = null; seen = {}; shownLines = {}; load(); }
+  else if (a === 'svc') { S.svc = v; pruneIncludedAddons(); S.m = '*'; S.days = null; S.day = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.chartHour = null; S.needM = svc().masters.length > 1; if (S.needM) { masterFree(); render(); go('st-m'); } else slots(); }
+  else if (a === 'unsvc') { S.svc = null; S.start = null; S.needM = false; S.chartHour = null; render(); go('st-s'); }
+  else if (a === 'unm') { S.needM = true; S.start = null; S.chartHour = null; masterFree(); render(); go('st-m'); }
+  else if (a === 'untime') { S.start = null; S.chartHour = null; render(); go('st-d'); }
+  else if (a === 'm') { S.m = v; S.needM = false; S.chartHour = null; slots(); }
+  else if (a === 'day') { S.day = v; S.start = null; S.wlSaved = ''; S.wlErr = ''; S.chartHour = null; render(); }
+  else if (a === 'time') { S.start = Number(v); S.chartHour = null; render(); go('st-f'); }
+  else if (a === 'near') { S.day = S.days[0].d; S.start = S.days[0].s[0]; S.chartHour = null; render(); go('st-f'); }
+  else if (a === 'pickquiet') { S.start = Number(v); S.chartHour = null; render(); }
+  else if (a === 'pickquietday') { var qp = String(v || '').split('|'); if (qp[0]) S.day = qp[0]; S.start = Number(qp[1]); S.wlSaved = ''; S.wlErr = ''; S.chartHour = null; render(); }
+  else if (a === 'qbar') {
+    var hr = Number(v);
+    var curQ = S.days ? S.days.filter(function (x) { return x.d === S.day; })[0] : null;
+    var slQ = curQ ? curQ.s : [];
+    if (hr === 10 || hr === 11) {
+      var qm = findQuietSlotMins(slQ, hr);
+      if (qm != null) { S.start = qm; S.chartHour = null; render(); return; }
+      var qd = findOtherQuietDayObj(hr);
+      if (qd) { S.day = qd.d; S.start = qd.s; S.wlSaved = ''; S.wlErr = ''; S.chartHour = null; render(); return; }
+      S.chartHour = hr; render(); return;
+    }
+    var mSlot = null;
+    for (var qi = 0; qi < slQ.length; qi++) if (hourFromMins(slQ[qi]) === hr) { mSlot = slQ[qi]; break; }
+    if (S.start != null && mSlot != null) { S.start = mSlot; S.chartHour = null; }
+    else { S.chartHour = hr; }
+    render();
+  }
   else if (a === 'qchair') { S.quietChair = !S.quietChair; render(); }
   else if (a === 'drink') { S.drink = v; render(); }
   else if (a === 'addon') {
@@ -1421,7 +1611,7 @@ document.addEventListener('click', function (e) {
   else if (a === 'share') share();
   else if (a === 'book') submit();
   else if (a === 'close') { if (T) T.close(); }
-  else if (a === 'again') { S.done = null; S.svc = null; S.days = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.needM = false; S.cart = {}; S.addons = {}; S.quietChair = false; S.drink = 'Без напою'; S.photoDataUrl = ''; S.photoKb = 0; S.photoErr = ''; S.wlOpen = false; S.wlSaved = ''; S.wlErr = ''; S.pay = 'place'; seen = {}; shownLines = {}; render(); window.scrollTo(0, 0); }
+  else if (a === 'again') { S.done = null; S.svc = null; S.days = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.needM = false; S.cart = {}; S.addons = {}; S.quietChair = false; S.drink = 'Без напою'; S.photoDataUrl = ''; S.photoKb = 0; S.photoErr = ''; S.wlOpen = false; S.wlSaved = ''; S.wlErr = ''; S.chartHour = null; S.pay = 'place'; seen = {}; shownLines = {}; render(); window.scrollTo(0, 0); }
 });
 app.addEventListener('input', function (e) {
   if (e.target.id === 'nm') S.name = e.target.value;

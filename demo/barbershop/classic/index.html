@@ -3271,6 +3271,223 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
 .qb-quiet-hint[hidden] { display: none; }
 .qb-quiet-hint svg { flex: none; }
 
+/* Hourly hall load chart & Quiet-hour (-10%) explainer (zero blur, 5 themes) */
+.qh-card {
+  margin-top: 14px;
+  padding: 12px 0 2px;
+  border-top: 1px solid var(--line);
+}
+.qh-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.qh-title {
+  font: 600 12.5px/1.2 var(--f-text);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.qh-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 600 11.5px/1.2 var(--f-text);
+  color: var(--ok);
+  white-space: nowrap;
+}
+.qh-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: var(--ok);
+  flex: none;
+}
+.qh-zones {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 0;
+  margin-bottom: 4px;
+}
+.qh-z-quiet {
+  grid-column: 1 / 3;
+  margin: 0 2px;
+  font: 600 10px/1.2 var(--f-text);
+  color: var(--ok);
+  text-align: center;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid var(--ok);
+  white-space: nowrap;
+}
+.qh-z-peak {
+  grid-column: 8 / 12;
+  margin: 0 2px;
+  font: 500 10px/1.2 var(--f-text);
+  color: var(--ink-2);
+  text-align: center;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+.qh-bars {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 0;
+  align-items: end;
+}
+.qh-col {
+  appearance: none;
+  border: 0;
+  padding: 2px 0 3px;
+  margin: 0;
+  background: transparent;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 140ms var(--ease-out);
+}
+.qh-col.is-active {
+  background: var(--pill-track);
+}
+.qh-col.is-quiet.is-active {
+  background: var(--ok-soft);
+}
+.qh-bar-track {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 6px 3px 0;
+  box-sizing: border-box;
+  position: relative;
+}
+.qh-bar {
+  display: block;
+  width: 100%;
+  max-width: 18px;
+  border-radius: 2px 2px 0 0;
+  position: relative;
+  transition: opacity 150ms var(--ease-out), background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.qh-col.is-quiet .qh-bar {
+  background: var(--ok);
+  opacity: 0.56;
+}
+.qh-col.is-day .qh-bar {
+  background: var(--ink-2);
+  opacity: 0.36;
+}
+.qh-col.is-peak .qh-bar {
+  background: var(--ink);
+  opacity: 0.52;
+}
+.qh-col.is-active .qh-bar {
+  opacity: 1;
+}
+.qh-col.is-day.is-active .qh-bar,
+.qh-col.is-peak.is-active .qh-bar {
+  background: var(--accent);
+}
+.qh-col.is-active .qh-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -5px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+.qh-col.is-quiet.is-active .qh-bar::before {
+  background: var(--ok);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qh-col:not(.is-active):hover .qh-bar {
+    opacity: 0.85;
+  }
+}
+.qh-hr {
+  font: 500 10.5px/1 var(--f-text);
+  color: var(--ink-2);
+  letter-spacing: -0.02em;
+  position: relative;
+  padding-bottom: 3px;
+}
+.qh-col.is-quiet .qh-hr {
+  color: var(--ok);
+  font-weight: 600;
+}
+.qh-col.is-active .qh-hr {
+  color: var(--ink);
+  font-weight: 700;
+}
+.qh-col.is-quiet.is-active .qh-hr {
+  color: var(--ok);
+}
+.qh-col.is-active .qh-hr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 12px;
+  height: 2px;
+  margin-left: -6px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+.qh-col.is-quiet.is-active .qh-hr::after {
+  background: var(--ok);
+}
+.qh-explain {
+  margin: 10px 0 0;
+  font: 400 12.5px/1.42 var(--f-text);
+  color: var(--ink-2);
+}
+.qh-explain strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.qh-explain.is-quiet strong {
+  color: var(--ok);
+}
+.qh-save {
+  color: var(--ok);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.qh-action-row {
+  margin-top: 8px;
+}
+.qh-pick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--ok);
+  border-radius: 4px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font: 600 13px/1 var(--f-text);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.qh-pick-btn:active { transform: scale(0.98); }
+.qh-pick-btn svg { flex: none; }
+.qh-foot {
+  margin: 8px 0 0;
+  font: 400 11.5px/1.3 var(--f-text);
+  color: var(--ink-2);
+}
+
 /* Quick-book waitlist mini-form (local demo storage, zero POST) */
 .qb-wl {
   margin-top: 12px;
@@ -6221,7 +6438,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
                 <button class="denom-btn num" type="button" aria-pressed="false" data-denom="600">600 грн</button>
                 <button class="denom-btn num" type="button" aria-pressed="false" data-denom="950">950 грн</button>
                 <button class="denom-btn num" type="button" aria-pressed="true" data-denom="1500">1 500 грн</button>
-                <button class="denom-btn num" type="button" aria-pressed="false" data-denom="2500">2 500 грн</button>
+                <button class="denom-btn num" type="button" aria-pressed="false" data-denom="3000">3 000 грн</button>
               </div>
             </div>
             <div class="line-field">
@@ -6418,10 +6635,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
         <span id="qbSlotSub">Демо-розклад · наживо у записі</span>
       </div>
       <div class="qb-slots-grid" id="qbSlots" role="group" aria-label="Час візиту"></div>
-      <p class="qb-quiet-hint" id="qbQuietHint" hidden>
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5V5h7.5L20 13.5 13.5 20z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg>
-        <span>Тихий час 10:00 і 11:30: знижка −10% на послуги</span>
-      </p>
+      <div class="qh-card" id="qbQuietChart" role="region" aria-label="Завантаженість залу по годинах"></div>
       <div class="qb-wl" id="qbWaitlist">
         <button class="qb-wl-toggle" id="qbWlToggle" type="button" aria-expanded="false" aria-controls="qbWlBox">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>
@@ -6850,6 +7064,19 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
 
   var FALLBACK_SLOTS = ["14:30", "15:15", "16:00"];
   var QUIET_TIME_SET = { "10:00": true, "11:30": true };
+  var HOUR_LOAD = [
+    { h: 10, pct: 24, zone: "quiet" },
+    { h: 11, pct: 32, zone: "quiet" },
+    { h: 12, pct: 54, zone: "day" },
+    { h: 13, pct: 64, zone: "day" },
+    { h: 14, pct: 58, zone: "day" },
+    { h: 15, pct: 62, zone: "day" },
+    { h: 16, pct: 72, zone: "day" },
+    { h: 17, pct: 88, zone: "peak" },
+    { h: 18, pct: 98, zone: "peak" },
+    { h: 19, pct: 94, zone: "peak" },
+    { h: 20, pct: 76, zone: "peak" }
+  ];
   var WAITLIST_KEY = "kanon-waitlist-v1";
   function isQuietTimeStr(t) { return !!QUIET_TIME_SET[String(t || "").trim()]; }
   function slotBtnInner(t) {
@@ -7829,6 +8056,10 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   var qbBookBtn = document.getElementById("qbBookBtn");
   var drawerState = { svc: "b_combo", master: "", date: DAY_OPTIONS[0].iso, slot: "14:30", title: "", wish: "" };
   var drawerExtraDay = null;
+  var drawerCurrentSlots = DEFAULT_DAY_SLOTS[0].slice();
+  var drawerDaysByDate = {};
+  var drawerPreviewHour = null;
+  var qbQuietChartEl = document.getElementById("qbQuietChart");
   var qbWishBar = document.getElementById("qbWishBar");
   var WD_SHORT = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
   function buildExtraDayOpt(iso) {
@@ -7996,13 +8227,103 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     });
   }
 
+  function parseHourStr(t) {
+    var m = String(t || "").match(/^(\d{1,2}):/);
+    if (!m) return 14;
+    var h = parseInt(m[1], 10);
+    return Math.max(10, Math.min(20, h));
+  }
+
+  function hourLoadMeta(h) {
+    for (var i = 0; i < HOUR_LOAD.length; i++) if (HOUR_LOAD[i].h === h) return HOUR_LOAD[i];
+    return HOUR_LOAD[4];
+  }
+
+  function findQuietSlotInList(slots, preferHour) {
+    if (!Array.isArray(slots)) return "";
+    if (preferHour === 10 && slots.indexOf("10:00") > -1) return "10:00";
+    if (preferHour === 11 && slots.indexOf("11:30") > -1) return "11:30";
+    for (var i = 0; i < slots.length; i++) if (isQuietTimeStr(slots[i])) return slots[i];
+    return "";
+  }
+
+  function findOtherQuietDay(preferHour) {
+    var daysList = DAY_OPTIONS.slice();
+    if (drawerExtraDay && !daysList.some(function (x) { return x.iso === drawerExtraDay.iso; })) daysList.push(drawerExtraDay);
+    for (var i = 0; i < daysList.length; i++) {
+      var d = daysList[i];
+      if (d.iso === drawerState.date) continue;
+      var liveArr = drawerDaysByDate && drawerDaysByDate[d.iso];
+      var list = (Array.isArray(liveArr) && liveArr.length) ? pickUpToSix(liveArr) : (DEFAULT_DAY_SLOTS[d.offset] || []);
+      var qs = findQuietSlotInList(list, preferHour);
+      if (qs) return { iso: d.iso, word: d.word, slot: qs };
+    }
+    return null;
+  }
+
+  function renderDrawerQuietChart() {
+    if (!qbQuietChartEl) return;
+    var svc = getSvc(drawerState.svc);
+    var savedAmt = svc.price - Math.round(svc.price * 0.9);
+    var activeHour = drawerPreviewHour != null ? drawerPreviewHour : parseHourStr(drawerState.slot);
+    var activeMeta = hourLoadMeta(activeHour);
+    var slotQuiet = isQuietTimeStr(drawerState.slot);
+    var isQuietZone = drawerPreviewHour != null ? activeMeta.zone === "quiet" : (slotQuiet || activeMeta.zone === "quiet");
+    var zoneKey = isQuietZone ? "quiet" : activeMeta.zone;
+    var quietSlot = findQuietSlotInList(drawerCurrentSlots, null);
+    var otherQuiet = !quietSlot ? findOtherQuietDay(null) : null;
+
+    var barsHtml = HOUR_LOAD.map(function (b) {
+      var on = b.h === activeHour;
+      var zLabel = b.zone === "quiet" ? "тихий час, знижка −10%" : (b.zone === "peak" ? "пікові години" : "денні години");
+      return '<button type="button" class="qh-col is-' + b.zone + (on ? " is-active" : "") + '" data-qh-hour="' + b.h + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + b.h + ':00, ' + zLabel + ', завантаження приблизно ' + b.pct + '%">' +
+        '<span class="qh-bar-track" aria-hidden="true"><span class="qh-bar" style="height:' + b.pct + '%"></span></span>' +
+        '<span class="qh-hr num">' + b.h + '</span>' +
+      '</button>';
+    }).join("");
+
+    var explainHtml = "";
+    var actionHtml = "";
+    var tagSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5V5h7.5L20 13.5 13.5 20z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg>';
+
+    if (slotQuiet && drawerPreviewHour == null) {
+      explainHtml = '<p class="qh-explain is-quiet" aria-live="polite"><strong>Тихий час (−10%):</strong> зранку у залі найменше гостей, майстер працює без поспіху, а ціна на 10% нижча. Економія на цьому візиті: <span class="qh-save num">' + fmtNum(savedAmt) + ' грн</span>.</p>';
+    } else if (zoneKey === "quiet") {
+      explainHtml = '<p class="qh-explain is-quiet" aria-live="polite"><strong>Тихий час (−10%):</strong> зранку у залі найменше гостей, майстер працює без поспіху, а ціна на 10% нижча.' + (quietSlot ? ' Економія на цьому візиті: <span class="qh-save num">' + fmtNum(savedAmt) + ' грн</span>.' : ' На цей день ранкові вікна вже зайняті.') + '</p>';
+    } else if (zoneKey === "peak") {
+      explainHtml = '<p class="qh-explain" aria-live="polite"><strong>Пік після роботи:</strong> найбільший попит у залі, стандартна ціна. ' + (quietSlot ? 'Хочете тихіше й вигідніше на 10%? Є ранкові вікна.' : 'На цей день ранкові вікна (10:00, 11:30) вже зайняті.') + '</p>';
+    } else {
+      explainHtml = '<p class="qh-explain" aria-live="polite"><strong>Спокійні денні години:</strong> стандартна ціна. ' + (quietSlot ? 'Якщо підійде ранок (10:00 або 11:30), діятиме знижка −10% за тихий час.' : 'На цей день ранкові вікна (10:00, 11:30) вже зайняті.') + '</p>';
+    }
+
+    if (!slotQuiet || drawerPreviewHour != null) {
+      if (quietSlot) {
+        actionHtml = '<div class="qh-action-row"><button type="button" class="qh-pick-btn num" data-qh-pick-quiet="' + AV.esc(quietSlot) + '" aria-label="Обрати ' + AV.esc(quietSlot) + ', знижка −10%">' + tagSvg + '<span>Обрати ранок −10%</span></button></div>';
+      } else if (otherQuiet) {
+        actionHtml = '<div class="qh-action-row"><button type="button" class="qh-pick-btn num" data-qh-pick-day="' + AV.esc(otherQuiet.iso) + '" data-qh-pick-slot="' + AV.esc(otherQuiet.slot) + '" aria-label="Переглянути ' + AV.esc(otherQuiet.word.toLowerCase()) + ', ' + AV.esc(otherQuiet.slot) + ', знижка −10%">' + tagSvg + '<span>' + AV.esc(otherQuiet.word) + ' о ' + AV.esc(otherQuiet.slot) + ' (−10%)</span></button></div>';
+      }
+    }
+
+    qbQuietChartEl.innerHTML =
+      '<div class="qh-head">' +
+        '<span class="qh-title">Завантаженість залу</span>' +
+        '<span class="qh-legend num"><i class="qh-swatch" aria-hidden="true"></i>10:00..11:30 · −10%</span>' +
+      '</div>' +
+      '<div class="qh-zones" aria-hidden="true">' +
+        '<span class="qh-z-quiet num">−10%</span>' +
+        '<span class="qh-z-peak">Пік</span>' +
+      '</div>' +
+      '<div class="qh-bars" role="group" aria-label="Години роботи барбершопу">' + barsHtml + '</div>' +
+      explainHtml +
+      actionHtml +
+      '<p class="qh-foot">Типова статистика залу по годинах (демо)</p>';
+  }
+
   function renderDrawerSlots(slots, live, label) {
     document.getElementById("qbSlotTitle").textContent = live ? label : "Вільний час";
     document.getElementById("qbSlotSub").textContent = live ? "Дані з календаря залу" : "Демо-розклад · наживо у записі";
+    drawerCurrentSlots = slots.slice();
     if (slots.indexOf(drawerState.slot) === -1) drawerState.slot = slots[0];
-    var hasQuiet = slots.some(isQuietTimeStr);
-    var qHint = document.getElementById("qbQuietHint");
-    if (qHint) qHint.hidden = !hasQuiet;
     qbSlotsEl.innerHTML = slots.map(function (t) {
       var quiet = isQuietTimeStr(t);
       var cls = "slot-btn num" + (t === drawerState.slot ? " is-active" : "") + (quiet ? " is-quiet" : "");
@@ -8011,6 +8332,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     }).join("");
     [].forEach.call(qbSlotsEl.querySelectorAll("[data-qb-slot]"), function (b) {
       b.addEventListener("click", function () {
+        drawerPreviewHour = null;
         drawerState.slot = b.dataset.qbSlot;
         [].forEach.call(qbSlotsEl.querySelectorAll("[data-qb-slot]"), function (x) {
           x.classList.toggle("is-active", x === b);
@@ -8026,9 +8348,16 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     var dayOpt = getDrawerDayOpt(drawerState.date);
     var reqDate = drawerState.date;
     renderDrawerSlots(DEFAULT_DAY_SLOTS[dayOpt.offset].slice(), false, "Вільний час");
-    fetchSlots(drawerState.svc, drawerState.master, reqDate).then(function (res) {
+    fetchDaysData(drawerState.svc, drawerState.master).then(function (data) {
+      if (data && data.byDate) drawerDaysByDate = data.byDate;
       if (seq !== drawerSlotSeq) return;
-      renderDrawerSlots(res.slots, res.live, res.label);
+      var arr = data && data.byDate && data.byDate[reqDate];
+      if (arr && arr.length) {
+        var liveLabel = dayOpt.offset === 0 ? "Живі вікна сьогодні" : "Живі вікна · " + dayOpt.word.toLowerCase();
+        renderDrawerSlots(pickUpToSix(arr), true, liveLabel);
+      } else {
+        renderDrawerQuietChart();
+      }
     });
   }
 
@@ -8049,13 +8378,78 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     }
     if (saveEl) {
       saveEl.hidden = !quiet;
-      saveEl.textContent = quiet ? ("Тихий час −10% · економія " + saved + " грн") : "";
+      saveEl.textContent = quiet ? ("−10% · економія " + saved + "\u00A0грн") : "";
     }
     qbBookBtn.dataset.book = svc.id;
     qbBookBtn.dataset.m = m.id;
     qbBookBtn.dataset.date = drawerState.date;
     qbBookBtn.dataset.slot = drawerState.slot;
     qbBookBtn.dataset.title = (drawerState.title || svc.name) + (m.id ? " · " + m.name : "");
+    renderDrawerQuietChart();
+  }
+
+  if (qbQuietChartEl) {
+    qbQuietChartEl.addEventListener("click", function (e) {
+      var pickBtn = e.target.closest("[data-qh-pick-quiet]");
+      if (pickBtn) {
+        drawerPreviewHour = null;
+        drawerState.slot = pickBtn.dataset.qhPickQuiet;
+        [].forEach.call(qbSlotsEl.querySelectorAll("[data-qb-slot]"), function (x) {
+          x.classList.toggle("is-active", x.dataset.qbSlot === drawerState.slot);
+        });
+        syncDrawerSummary();
+        return;
+      }
+      var pickDayBtn = e.target.closest("[data-qh-pick-day]");
+      if (pickDayBtn) {
+        drawerPreviewHour = null;
+        drawerState.date = pickDayBtn.dataset.qhPickDay;
+        drawerState.slot = pickDayBtn.dataset.qhPickSlot;
+        renderDrawerDays();
+        refreshDrawerSlots();
+        return;
+      }
+      var hrBtn = e.target.closest("[data-qh-hour]");
+      if (hrBtn) {
+        var hr = parseInt(hrBtn.dataset.qhHour, 10);
+        if (hr === 10 || hr === 11) {
+          var qLocal = findQuietSlotInList(drawerCurrentSlots, hr);
+          if (qLocal) {
+            drawerPreviewHour = null;
+            drawerState.slot = qLocal;
+            [].forEach.call(qbSlotsEl.querySelectorAll("[data-qb-slot]"), function (x) {
+              x.classList.toggle("is-active", x.dataset.qbSlot === drawerState.slot);
+            });
+            syncDrawerSummary();
+            return;
+          }
+          var other = findOtherQuietDay(hr);
+          if (other) {
+            drawerPreviewHour = null;
+            drawerState.date = other.iso;
+            drawerState.slot = other.slot;
+            renderDrawerDays();
+            refreshDrawerSlots();
+            return;
+          }
+        }
+        var matchSlot = "";
+        for (var si = 0; si < drawerCurrentSlots.length; si++) {
+          if (parseHourStr(drawerCurrentSlots[si]) === hr) { matchSlot = drawerCurrentSlots[si]; break; }
+        }
+        if (matchSlot) {
+          drawerPreviewHour = null;
+          drawerState.slot = matchSlot;
+          [].forEach.call(qbSlotsEl.querySelectorAll("[data-qb-slot]"), function (x) {
+            x.classList.toggle("is-active", x.dataset.qbSlot === drawerState.slot);
+          });
+          syncDrawerSummary();
+        } else {
+          drawerPreviewHour = hr;
+          renderDrawerQuietChart();
+        }
+      }
+    });
   }
 
   /* Quick-book waitlist mini-form (local demo storage, zero POST) */
@@ -8131,6 +8525,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
       drawerExtraDay = null;
     }
     if (opts.slot) drawerState.slot = opts.slot;
+    drawerPreviewHour = null;
     drawerState.title = opts.title || "";
     drawerState.wish = opts.wish || "";
     if (qbWishBar) {
