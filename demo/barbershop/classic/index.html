@@ -479,7 +479,8 @@ svg { display: block; flex: none; }
 .dark-band :focus-visible,
 .site-footer :focus-visible,
 .hdr.is-on-dark :focus-visible,
-.mob-nav.is-on-dark :focus-visible {
+.mob-nav.is-on-dark :focus-visible,
+.mv-dock.is-on-dark :focus-visible {
   outline-color: var(--dark-accent);
 }
 
@@ -595,38 +596,69 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   margin-left: auto;
 }
 
-.hdr-nav a {
+.hdr-nav a,
+.hdr-nav-btn {
   display: inline-flex;
   align-items: center;
+  gap: 7px;
   padding-inline: 22px;
-  font-size: 13px;
-  font-weight: 500;
+  font: 500 13px/1 var(--f-text);
   letter-spacing: 0.02em;
   text-decoration: none;
+  border: 0;
   border-left: 1px solid var(--dark-line);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
   transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 220ms var(--ease-out);
   white-space: nowrap;
 }
 
-.hdr.is-scrolled .hdr-nav a {
+.hdr.is-scrolled .hdr-nav a,
+.hdr.is-scrolled .hdr-nav-btn {
   border-left-color: var(--line);
 }
 
-.hdr.is-scrolled.is-on-dark .hdr-nav a {
+.hdr.is-scrolled.is-on-dark .hdr-nav a,
+.hdr.is-scrolled.is-on-dark .hdr-nav-btn {
   border-left-color: var(--dark-line);
 }
 
-.hdr-nav a:hover {
+.hdr-nav a:hover,
+.hdr-nav-btn:hover {
   background: var(--dark-hover);
 }
 
-.hdr.is-scrolled .hdr-nav a:hover {
+.hdr.is-scrolled .hdr-nav a:hover,
+.hdr.is-scrolled .hdr-nav-btn:hover {
   background: var(--pill-track);
 }
 
-.hdr.is-scrolled.is-on-dark .hdr-nav a:hover {
+.hdr.is-scrolled.is-on-dark .hdr-nav a:hover,
+.hdr.is-scrolled.is-on-dark .hdr-nav-btn:hover {
   background: var(--dark-hover);
 }
+
+.hdr-nav-badge {
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--dark-accent);
+  color: var(--dark-accent-ink);
+  font: 700 11px/1 var(--f-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+.hdr.is-scrolled:not(.is-on-dark) .hdr-nav-badge {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.hdr-nav-badge[hidden] { display: none; }
 
 .hdr-actions {
   display: flex;
@@ -1197,7 +1229,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
 
 .hero-belt {
   border-top: 1px solid var(--dark-line);
-  padding: 20px 0 58px;
+  padding: 20px 0 80px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1310,7 +1342,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
 }
 
 @media (max-width: 1023px) {
-  .hero-belt { padding-bottom: 52px; }
+  .hero-belt { padding-bottom: 80px; }
 }
 
 @media (max-width: 759px) {
@@ -1350,6 +1382,9 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     gap: 12px;
     padding: 14px 0 calc(74px + env(safe-area-inset-bottom));
   }
+  body.has-mv-dock .hero-belt {
+    padding-bottom: calc(124px + env(safe-area-inset-bottom));
+  }
   .hero-slots-belt {
     flex-direction: column;
     align-items: stretch;
@@ -1386,6 +1421,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   .hero-h1 { font-size: 36px; }
   .hero-main { padding-bottom: 14px; }
   .hero-belt { gap: 10px; padding: 12px 0 calc(72px + env(safe-area-inset-bottom)); }
+  body.has-mv-dock .hero-belt { padding-bottom: calc(122px + env(safe-area-inset-bottom)); }
   .hero-slot-head { flex-wrap: wrap; row-gap: 2px; }
 }
 
@@ -3343,6 +3379,11 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   .pwa-banner-copy span { font-size: 12px; line-height: 1.2; }
   .pwa-install-btn { padding: 0 11px; font-size: 12.5px; }
   .pwa-dismiss-btn { width: 44px; height: 44px; }
+  body.has-mv-dock .pwa-banner {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    pointer-events: none;
+  }
 }
 
 .pwa-guide-backdrop {
@@ -3443,47 +3484,210 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
 
 @media (min-width: 760px) {
   .pwa-guide-backdrop { align-items: center; }
+  body.has-mv-dock .pwa-banner {
+    left: 20px;
+    bottom: 76px;
+  }
 }
 
-/* MY VISIT HERO PILL, FOOTER BADGE & SLIDE-OVER SHEET (5 themes, zero blur) */
-.mv-hero-pill {
+/* FIXED MY VISIT DOCK (Desktop bottom-left + Mobile above mob-nav, 5 themes, zero blur) */
+.mv-dock {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 55;
+  max-width: min(440px, calc(100vw - 290px));
+  min-height: 46px;
   display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  max-width: 100%;
-  min-height: 44px;
-  margin: 0 0 14px;
-  padding: 8px 14px 8px 12px;
-  border: 1px solid var(--dark-accent-line);
-  border-left: 3px solid var(--dark-accent);
-  border-radius: 4px;
+  align-items: stretch;
+  background: var(--hdr-bg);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  box-shadow: 0 14px 36px rgba(4, 6, 12, 0.24);
+  overflow: hidden;
+  transition: transform 240ms var(--ease), opacity 220ms var(--ease-out), background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), color 220ms var(--ease-out);
+  will-change: transform;
+}
+
+.mv-dock:not(.is-empty) {
+  border-left: 3px solid var(--accent);
+}
+
+.mv-dock.is-on-dark,
+[data-theme="dark"] .mv-dock,
+[data-theme="cognac"] .mv-dock,
+[data-theme="cedar"] .mv-dock,
+[data-theme="sapphire"] .mv-dock {
   background: var(--hdr-dark-bg);
   color: var(--dark-ink);
-  font: 600 13.5px/1.2 var(--f-text);
-  letter-spacing: -0.01em;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), transform 140ms var(--ease-out);
+  border-color: var(--dark-line-strong);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
 }
 
-.mv-hero-pill[hidden] { display: none; }
-.mv-hero-pill svg { color: var(--dark-accent); flex: none; }
-.mv-pill-txt {
+.mv-dock.is-on-dark:not(.is-empty),
+[data-theme="dark"] .mv-dock:not(.is-empty),
+[data-theme="cognac"] .mv-dock:not(.is-empty),
+[data-theme="cedar"] .mv-dock:not(.is-empty),
+[data-theme="sapphire"] .mv-dock:not(.is-empty) {
+  border-color: var(--dark-accent-line);
+  border-left: 3px solid var(--dark-accent);
+}
+
+.mv-dock.is-collapsed,
+.mv-dock.is-hidden {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  pointer-events: none;
+}
+
+.mv-dock-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 600 13px/1.15 var(--f-text);
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 160ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mv-dock-ico {
+  color: var(--accent);
+  flex: none;
+  display: inline-flex;
+}
+
+.mv-dock-arr {
+  color: var(--accent);
+  flex: none;
+  transition: transform 180ms var(--ease-out);
+}
+
+.mv-dock.is-empty .mv-dock-arr {
+  display: none;
+}
+
+.mv-dock.is-on-dark .mv-dock-ico,
+.mv-dock.is-on-dark .mv-dock-arr,
+[data-theme="dark"] .mv-dock-ico,
+[data-theme="dark"] .mv-dock-arr,
+[data-theme="cognac"] .mv-dock-ico,
+[data-theme="cognac"] .mv-dock-arr,
+[data-theme="cedar"] .mv-dock-ico,
+[data-theme="cedar"] .mv-dock-arr,
+[data-theme="sapphire"] .mv-dock-ico,
+[data-theme="sapphire"] .mv-dock-arr {
+  color: var(--dark-accent);
+}
+
+.mv-dock-txt {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.mv-pill-arr { transition: transform 180ms var(--ease-out); }
-.mv-hero-pill:active { transform: scale(0.98); }
+
+.mv-dock-demo {
+  padding: 2px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  font: 600 11px/1.1 var(--f-text);
+  color: var(--ink-2);
+  flex: none;
+  white-space: nowrap;
+}
+
+.mv-dock.is-on-dark .mv-dock-demo,
+[data-theme="dark"] .mv-dock-demo,
+[data-theme="cognac"] .mv-dock-demo,
+[data-theme="cedar"] .mv-dock-demo,
+[data-theme="sapphire"] .mv-dock-demo {
+  border-color: var(--dark-line-strong);
+  color: var(--dark-ink-2);
+}
+
+.mv-dock-demo[hidden] { display: none; }
+
+.mv-dock-close {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mv-dock.is-on-dark .mv-dock-close,
+[data-theme="dark"] .mv-dock-close,
+[data-theme="cognac"] .mv-dock-close,
+[data-theme="cedar"] .mv-dock-close,
+[data-theme="sapphire"] .mv-dock-close {
+  border-left-color: var(--dark-line);
+  color: var(--dark-ink-2);
+}
 
 @media (hover: hover) and (pointer: fine) {
-  .mv-hero-pill:hover {
-    background: var(--dark-surface-2);
-    border-color: var(--dark-accent);
+  .mv-dock-main:hover {
+    background: var(--pill-track);
   }
-  .mv-hero-pill:hover .mv-pill-arr {
+  .mv-dock-close:hover {
+    background: var(--pill-track);
+    color: var(--ink);
+  }
+  .mv-dock.is-on-dark .mv-dock-main:hover,
+  [data-theme="dark"] .mv-dock-main:hover,
+  [data-theme="cognac"] .mv-dock-main:hover,
+  [data-theme="cedar"] .mv-dock-main:hover,
+  [data-theme="sapphire"] .mv-dock-main:hover,
+  .mv-dock.is-on-dark .mv-dock-close:hover,
+  [data-theme="dark"] .mv-dock-close:hover,
+  [data-theme="cognac"] .mv-dock-close:hover,
+  [data-theme="cedar"] .mv-dock-close:hover,
+  [data-theme="sapphire"] .mv-dock-close:hover {
+    background: var(--dark-hover);
+    color: var(--dark-ink);
+  }
+  .mv-dock-main:hover .mv-dock-arr {
     transform: translateX(3px);
+  }
+}
+
+.mv-dock-main:active,
+.mv-dock-close:active {
+  opacity: 0.84;
+}
+
+@media (max-width: 759px) {
+  .mv-dock {
+    left: 10px;
+    right: 10px;
+    max-width: none;
+    bottom: calc(58px + env(safe-area-inset-bottom) + 8px);
+    z-index: 64;
+  }
+  .mv-dock.is-empty {
+    display: none;
+  }
+  .mv-dock-main {
+    padding: 0 10px 0 11px;
+    gap: 7px;
+    font-size: 12.5px;
   }
 }
 
@@ -4209,6 +4413,8 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     min-height: 58px;
     min-width: 0;
     padding: 4px 2px 3px;
+    border: 0;
+    background: transparent;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -4219,8 +4425,41 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     font: 500 11.5px/1.1 var(--f-text);
     white-space: nowrap;
     overflow: hidden;
+    cursor: pointer;
     transition: color 220ms var(--ease-out);
     -webkit-tap-highlight-color: transparent;
+  }
+  .mob-nav-ico {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mob-nav-badge {
+    position: absolute;
+    top: -4px;
+    right: -9px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 1.5px solid var(--hdr-bg);
+    font: 700 10.5px/1 var(--f-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mob-nav-badge[hidden] { display: none; }
+  .mob-nav.is-on-dark .mob-nav-badge,
+  [data-theme="dark"] .mob-nav-badge,
+  [data-theme="cognac"] .mob-nav-badge,
+  [data-theme="cedar"] .mob-nav-badge,
+  [data-theme="sapphire"] .mob-nav-badge {
+    background: var(--dark-accent);
+    color: var(--dark-accent-ink);
+    border-color: var(--hdr-dark-bg);
   }
   .mob-nav.is-on-dark .mob-nav-link,
   [data-theme="dark"] .mob-nav-link,
@@ -4301,6 +4540,10 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
       <a href="#services">Послуги</a>
       <a href="#team">Майстри</a>
       <a href="#club">Клуб</a>
+      <button class="hdr-nav-btn" id="hdrVisitsBtn" type="button" aria-label="Мої візити та історія">
+        <span>Візити</span>
+        <span class="hdr-nav-badge num" id="hdrVisitsBadge" hidden>0</span>
+      </button>
     </nav>
     <div class="hdr-actions">
       <div class="theme-picker" id="themePicker">
@@ -4369,11 +4612,6 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
 
     <div class="hero-inner">
       <div class="hero-main">
-        <button class="mv-hero-pill" id="myVisitPill" type="button" hidden aria-label="Відкрити мій активний візит">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 14.8l2 2 4-4"/></svg>
-          <span class="mv-pill-txt num" id="myVisitPillTxt">Мій візит</span>
-          <svg class="mv-pill-arr" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </button>
         <p class="hero-eyebrow">Канон · Дніпро</p>
         <h1 class="hero-h1">Стрижка, що лягає сама.</h1>
         <p class="hero-lead">Підбираємо форму під ріст волосся. Тримається три тижні без фена й воску.</p>
@@ -5052,10 +5290,13 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 19.5c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/></svg>
     <span>Майстри</span>
   </a>
-  <a class="mob-nav-link" href="#club" data-nav="club">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10.5h18M7 14.5h4"/></svg>
-    <span>Клуб</span>
-  </a>
+  <button class="mob-nav-link" id="mobVisitsBtn" type="button" data-nav="visits" aria-label="Мої візити та історія">
+    <span class="mob-nav-ico">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/><circle cx="12" cy="12" r="3"/><path d="M12 10.6V12l1 .8"/></svg>
+      <span class="mob-nav-badge num" id="mobVisitsBadge" hidden>0</span>
+    </span>
+    <span>Візити</span>
+  </button>
   <button class="mob-nav-cta" type="button" data-open-drawer aria-label="Записатися">
     <span class="mob-nav-cta-pill">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="1.5"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg>
@@ -5063,6 +5304,21 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     </span>
   </button>
 </nav>
+
+<!-- FIXED MY VISIT DOCK (Desktop bottom-left + Mobile above mob-nav when active booking exists, 0 blur) -->
+<aside class="mv-dock is-empty" id="mvDock" role="region" aria-label="Мій візит">
+  <button class="mv-dock-main" id="mvDockOpen" type="button">
+    <span class="mv-dock-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/><circle cx="12" cy="12" r="3"/><path d="M12 10.6V12l1 .8"/></svg>
+    </span>
+    <span class="mv-dock-demo" id="mvDockDemo" hidden>Демо</span>
+    <span class="mv-dock-txt num" id="mvDockTxt">Мої візити</span>
+    <svg class="mv-dock-arr" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+  </button>
+  <button class="mv-dock-close" id="mvDockClose" type="button" aria-label="Згорнути плашку візиту">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</aside>
 
 <!-- SMART PWA INSTALL BANNER (shown from 2nd+ visit, 0 blur, above mob-nav) -->
 <aside class="pwa-banner" id="pwaBanner" role="region" aria-label="Додати Канон на екран" hidden>
@@ -6409,6 +6665,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   /* 11. TRANSPARENT-TO-SOLID CONTEXT-ADAPTIVE HEADER & MOBILE BOTTOM NAV */
   var hdrEl = document.querySelector(".hdr");
   var mobNav = document.getElementById("mobNav");
+  var mvDock = document.getElementById("mvDock");
   var darkZones = [].slice.call(document.querySelectorAll("section.hero, .dark-band, footer"));
   var toneRaf = 0;
 
@@ -6429,6 +6686,10 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     if (mobNav) {
       mobNav.classList.toggle("is-on-dark", isOnDarkZone(window.innerHeight - 28));
     }
+    if (mvDock) {
+      var dockY = window.innerWidth <= 759 ? window.innerHeight - 88 : window.innerHeight - 42;
+      mvDock.classList.toggle("is-on-dark", isOnDarkZone(dockY));
+    }
   }
 
   function scheduleToneSync() {
@@ -6436,7 +6697,10 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   }
 
   window.addEventListener("scroll", scheduleToneSync, { passive: true });
-  window.addEventListener("resize", scheduleToneSync, { passive: true });
+  window.addEventListener("resize", function () {
+    scheduleToneSync();
+    if (typeof updateDockLayoutState === "function") updateDockLayoutState();
+  }, { passive: true });
   syncChromeTone();
 
   var mobNavInd = document.getElementById("mobNavInd");
@@ -6451,6 +6715,13 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     var guideOpen = pwaGuideBackdrop && pwaGuideBackdrop.classList.contains("is-open");
     var hideChrome = drawerOpen || mvOpen || dlgOpen || inputFocused || guideOpen;
     if (mobNav) mobNav.classList.toggle("is-hidden", hideChrome);
+    if (mvDock) {
+      mvDock.classList.toggle("is-hidden", hideChrome);
+      var dockInert = hideChrome || mvDock.classList.contains("is-collapsed") || (window.innerWidth <= 759 && mvDock.classList.contains("is-empty"));
+      mvDock.setAttribute("aria-hidden", dockInert ? "true" : "false");
+      if (mvDockOpen) mvDockOpen.tabIndex = dockInert ? -1 : 0;
+      if (mvDockClose) mvDockClose.tabIndex = dockInert ? -1 : 0;
+    }
     if (pwaBanner) pwaBanner.classList.toggle("is-hidden", hideChrome);
     if (wasDlgOpen && !dlgOpen && typeof clearRescheduleTarget === "function") {
       clearRescheduleTarget();
@@ -6477,14 +6748,15 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["open"] });
   }
 
-  var navOrder = ["works", "services", "team", "club"];
+  var navOrder = ["works", "services", "team"];
   var activeNavIdx = -1;
+  var scrollNavIdx = -1;
   function setActiveNav(idx) {
     activeNavIdx = idx;
     mobNavLinks.forEach(function (lnk, i) {
       var on = i === idx;
       lnk.classList.toggle("is-active", on);
-      if (on) lnk.setAttribute("aria-current", "location");
+      if (on && i < 3) lnk.setAttribute("aria-current", "location");
       else lnk.removeAttribute("aria-current");
     });
     if (mobNavInd) {
@@ -6498,20 +6770,24 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   }
 
   mobNavLinks.forEach(function (lnk, i) {
-    lnk.addEventListener("click", function () {
-      setActiveNav(i);
-    });
+    if (i < 3) {
+      lnk.addEventListener("click", function () {
+        scrollNavIdx = i;
+        setActiveNav(i);
+      });
+    }
   });
 
   if ("IntersectionObserver" in window && mobNav) {
     var navSections = navOrder.map(function (id) { return document.getElementById(id); }).filter(Boolean);
     var heroSec = document.getElementById("hero");
+    var clubSec = document.getElementById("club");
     var navObserver = new IntersectionObserver(function (entries) {
-      var bestIdx = activeNavIdx;
+      var bestIdx = scrollNavIdx;
       var found = false;
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        if (en.target === heroSec) {
+        if (en.target === heroSec || en.target === clubSec) {
           bestIdx = -1;
           found = true;
         } else {
@@ -6522,9 +6798,13 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
           }
         }
       });
-      if (found) setActiveNav(bestIdx);
+      if (found) {
+        scrollNavIdx = bestIdx;
+        if (!(mvPanel && mvPanel.classList.contains("is-open"))) setActiveNav(scrollNavIdx);
+      }
     }, { rootMargin: "-35% 0px -50% 0px", threshold: 0 });
     if (heroSec) navObserver.observe(heroSec);
+    if (clubSec) navObserver.observe(clubSec);
     navSections.forEach(function (sec) { navObserver.observe(sec); });
   }
   /* 12. SMART UNOBTRUSIVE PWA INSTALL (2nd+ visit or post-booking, 14-day cooldown) */
@@ -6738,12 +7018,19 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
 
   /* 13. MY VISIT, HISTORY, .ICS CALENDAR & BROWSER REMINDERS */
   var MV_KEY = "kanon-bookings-v1";
+  var MV_DEMO_DISMISSED_KEY = "kanon-demo-visits-dismissed";
   var DEFAULT_ADDR = "пр. Дмитра Яворницького, 46, Дніпро";
   var MAPS_URL = "https://maps.google.com/?q=Dmytro+Yavornytskyi+Ave+46+Dnipro";
   var UK_MONTHS_GEN = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
 
-  var mvPill = document.getElementById("myVisitPill");
-  var mvPillTxt = document.getElementById("myVisitPillTxt");
+  var hdrVisitsBtn = document.getElementById("hdrVisitsBtn");
+  var hdrVisitsBadge = document.getElementById("hdrVisitsBadge");
+  var mobVisitsBtn = document.getElementById("mobVisitsBtn");
+  var mobVisitsBadge = document.getElementById("mobVisitsBadge");
+  var mvDockOpen = document.getElementById("mvDockOpen");
+  var mvDockDemo = document.getElementById("mvDockDemo");
+  var mvDockTxt = document.getElementById("mvDockTxt");
+  var mvDockClose = document.getElementById("mvDockClose");
   var mvFootBtn = document.getElementById("myVisitFootBtn");
   var mvFootBadge = document.getElementById("myVisitFootBadge");
   var mvBackdrop = document.getElementById("mvBackdrop");
@@ -6760,12 +7047,45 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   var mvRecoverBtn = document.getElementById("mvRecoverBtn");
   var mvRecoverMsg = document.getElementById("mvRecoverMsg");
 
+  var MV_DOCK_COLLAPSE_KEY = "kanon-mv-dock-collapsed";
+  var dockCollapsed = false;
+  try { dockCollapsed = sessionStorage.getItem(MV_DOCK_COLLAPSE_KEY) === "1"; } catch (e) {}
+  var latestActiveBooking = null;
   var mvLastFocused = null;
   var mvActiveTab = "active";
   var cancelConfirmId = "";
   var rescheduleTargetId = "";
   var mvReminderNote = {};
   var mvNotifyTimers = [];
+
+  function updateDockLayoutState() {
+    if (!mvDock || !mvDockTxt || !mvDockOpen) return;
+    var isMob = window.innerWidth <= 759;
+    if (latestActiveBooking) {
+      var isDemo = !!latestActiveBooking.demo;
+      var whenTxt = formatVisitDateShort(latestActiveBooking.date) + ", " + latestActiveBooking.time + " · " + latestActiveBooking.masterName;
+      var label = isDemo
+        ? (isMob ? whenTxt : ("Мій візит · " + whenTxt))
+        : ((isMob ? "Ваш візит" : "Мій візит") + " · " + whenTxt);
+      mvDockTxt.textContent = label;
+      if (mvDockDemo) mvDockDemo.hidden = !isDemo;
+      mvDock.classList.remove("is-empty");
+      mvDockOpen.setAttribute("aria-label", "Відкрити " + (isDemo ? "демо-візит " : "") + whenTxt);
+    } else {
+      if (mvDockDemo) mvDockDemo.hidden = true;
+      mvDockTxt.textContent = "Мої візити";
+      mvDock.classList.add("is-empty");
+      mvDockOpen.setAttribute("aria-label", "Відкрити мої візити та історію");
+    }
+    mvDock.classList.toggle("is-collapsed", dockCollapsed);
+    var dockVisible = !dockCollapsed && (!isMob || !!latestActiveBooking);
+    var dockHidden = !dockVisible || mvDock.classList.contains("is-hidden");
+    mvDock.setAttribute("aria-hidden", dockHidden ? "true" : "false");
+    mvDockOpen.tabIndex = dockHidden ? -1 : 0;
+    mvDockClose.tabIndex = dockHidden ? -1 : 0;
+    document.body.classList.toggle("has-mv-dock", dockVisible);
+    scheduleToneSync();
+  }
 
   function clearRescheduleTarget() {
     rescheduleTargetId = "";
@@ -6906,6 +7226,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
       else history.push(b);
     });
     active.sort(function (a, b) {
+      if (!!a.demo !== !!b.demo) return a.demo ? 1 : -1;
       var ak = a.date + " " + a.time;
       var bk = b.date + " " + b.time;
       return ak < bk ? -1 : ak > bk ? 1 : 0;
@@ -7086,15 +7407,30 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     }
   }
 
+  function ensureInitialDemoBookings() {
+    try {
+      if (localStorage.getItem(MV_KEY) !== null) return;
+      if (localStorage.getItem(MV_DEMO_DISMISSED_KEY) === "1") return;
+      saveBookings([makeDemoActive()].concat(makeDemoHistory()));
+    } catch (e) {}
+  }
+
   function seedDemoVisits(onlyHistory) {
     var list = loadBookings();
     var parts = splitBookings(list);
     var changed = false;
     if (!onlyHistory && !parts.active.length) {
+      list = list.filter(function (x) { return x.id !== "demo-active-1"; });
       list.unshift(makeDemoActive());
+      dockCollapsed = false;
+      try {
+        sessionStorage.removeItem(MV_DOCK_COLLAPSE_KEY);
+        localStorage.removeItem(MV_DEMO_DISMISSED_KEY);
+      } catch (e) {}
       changed = true;
     }
     if (!parts.history.length) {
+      list = list.filter(function (x) { return x.id !== "demo-hist-1" && x.id !== "demo-hist-2"; });
       list = list.concat(makeDemoHistory());
       changed = true;
     }
@@ -7105,6 +7441,8 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   function saveIncomingBooking(raw) {
     var normalized = normalizeBooking(raw);
     if (!normalized) return;
+    dockCollapsed = false;
+    try { sessionStorage.removeItem(MV_DOCK_COLLAPSE_KEY); } catch (e) {}
     var list = loadBookings();
     if (rescheduleTargetId) {
       var oldIdx = list.findIndex(function (x) { return x.id === rescheduleTargetId; });
@@ -7219,7 +7557,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
           '<span class="mv-hist-price num">' + fmtNum(b.price) + ' грн</span>' +
         '</div>' +
         '<div class="mv-hist-foot">' +
-          '<span class="mv-hist-master">Майстер: ' + AV.esc(b.masterName) + (b.demo ? ' · демо' : '') + '</span>' +
+          '<span class="mv-hist-master">Майстер: ' + AV.esc(b.masterName) + (b.demo ? ' · Демо-приклад' : '') + '</span>' +
           '<button class="mv-repeat-btn" type="button" data-mv-repeat="' + AV.esc(b.id) + '">' +
             '<span>Повторити</span>' +
             '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>' +
@@ -7234,24 +7572,30 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     var parts = splitBookings(list);
     var active = parts.active;
     var history = parts.history;
+    latestActiveBooking = active.length ? active[0] : null;
+    updateDockLayoutState();
 
-    if (mvPill && mvPillTxt) {
-      if (active.length) {
-        var next = active[0];
-        mvPillTxt.textContent = "Мій візит · " + formatVisitDateShort(next.date) + ", " + next.time;
-        mvPill.hidden = false;
-      } else {
-        mvPill.hidden = true;
-      }
+    var cntStr = String(active.length);
+    var hasAct = active.length > 0;
+    var navAria = hasAct
+      ? ("Мої візити · " + formatVisitDateShort(latestActiveBooking.date) + ", " + latestActiveBooking.time)
+      : "Мої візити та історія";
+
+    if (hdrVisitsBadge) {
+      hdrVisitsBadge.textContent = cntStr;
+      hdrVisitsBadge.hidden = !hasAct;
     }
+    if (hdrVisitsBtn) hdrVisitsBtn.setAttribute("aria-label", navAria);
+
+    if (mobVisitsBadge) {
+      mobVisitsBadge.textContent = cntStr;
+      mobVisitsBadge.hidden = !hasAct;
+    }
+    if (mobVisitsBtn) mobVisitsBtn.setAttribute("aria-label", navAria);
 
     if (mvFootBadge) {
-      if (active.length) {
-        mvFootBadge.textContent = String(active.length);
-        mvFootBadge.hidden = false;
-      } else {
-        mvFootBadge.hidden = true;
-      }
+      mvFootBadge.textContent = cntStr;
+      mvFootBadge.hidden = !hasAct;
     }
 
     if (mvActiveCnt) {
@@ -7318,8 +7662,9 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     mvLastFocused = triggerEl || document.activeElement;
     cancelConfirmId = "";
     showMvFeedback("", "");
-    setMvTab(tab || (splitBookings(loadBookings()).active.length ? "active" : "active"));
+    setMvTab(tab || "active");
     renderMyVisits();
+    setActiveNav(3);
     mvBackdrop.classList.add("is-open");
     mvPanel.classList.add("is-open");
     mvPanel.setAttribute("aria-hidden", "false");
@@ -7334,13 +7679,30 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     mvPanel.classList.remove("is-open");
     mvPanel.setAttribute("aria-hidden", "true");
     if (!qbPanel.classList.contains("is-open")) document.body.style.overflow = "";
+    setActiveNav(scrollNavIdx);
     syncMobNavHidden();
     if (!skipFocus && mvLastFocused && typeof mvLastFocused.focus === "function") {
       mvLastFocused.focus({ preventScroll: true });
     }
   }
 
-  if (mvPill) mvPill.addEventListener("click", function () { openMyVisits("active", mvPill); });
+  if (hdrVisitsBtn) hdrVisitsBtn.addEventListener("click", function () { openMyVisits("active", hdrVisitsBtn); });
+  if (mobVisitsBtn) mobVisitsBtn.addEventListener("click", function () { openMyVisits("active", mobVisitsBtn); });
+  if (mvDockOpen) mvDockOpen.addEventListener("click", function () { openMyVisits("active", mvDockOpen); });
+  if (mvDockClose) {
+    mvDockClose.addEventListener("click", function () {
+      dockCollapsed = true;
+      try { sessionStorage.setItem(MV_DOCK_COLLAPSE_KEY, "1"); } catch (e) {}
+      updateDockLayoutState();
+      if (window.innerWidth <= 759 && mobVisitsBtn) {
+        mobVisitsBtn.focus({ preventScroll: true });
+      } else if (window.innerWidth >= 1024 && hdrVisitsBtn) {
+        hdrVisitsBtn.focus({ preventScroll: true });
+      } else {
+        mvDockClose.blur();
+      }
+    });
+  }
   if (mvFootBtn) mvFootBtn.addEventListener("click", function () { openMyVisits("active", mvFootBtn); });
   if (mvClose) mvClose.addEventListener("click", function () { closeMyVisits(false); });
   if (mvBackdrop) mvBackdrop.addEventListener("click", function () { closeMyVisits(false); });
@@ -7426,6 +7788,9 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
         if (rec) {
           rec.status = "cancelled";
           rec.reminded = false;
+          if (rec.demo) {
+            try { localStorage.setItem(MV_DEMO_DISMISSED_KEY, "1"); } catch (e) {}
+          }
           saveBookings(list);
         }
         cancelConfirmId = "";
@@ -7474,6 +7839,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     }
   });
 
+  ensureInitialDemoBookings();
   renderMyVisits();
   syncMobNavHidden();
 })();

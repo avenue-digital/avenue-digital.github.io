@@ -279,3 +279,26 @@
    - `my-visit-375-sapphire.png`
    - `my-visit-history-375-light.png`
    - `my-visit-pill-375-sapphire.png`
+
+## 11. Закреплённый док «Мої візити» (`mob-nav` + `.hdr-nav` + плашка-билет + автодемо, `n1b-v2j-my-visit-dock`, 2026-12-26)
+
+1. **Убрана старая одинокая капсула `#myVisitPill` из середины Hero (`old_hero_pill_exists: 0`):**
+   - Hero остаётся чистым (`КАНОН · ДНІПРО` -> H1 -> лид -> слоты/CTA), с увеличенным нижним запасом `.hero-belt` (`80px` на десктопе, `calc(124px + env(safe-area-inset-bottom))` на мобильном при открытом билете).
+2. **Мобильная нижняя навигация `.mob-nav` (`<= 759px`):**
+   - 4-й пункт `Клуб` заменён на **`Візити`** (`#mobVisitsBtn`, `1.5px` inline SVG билета с часами + живой счётчик `#mobVisitsBadge`, `72×58px` на `360px`, `lines: 1`, `0` переносов, динамический `aria-label`).
+   - `IntersectionObserver` scroll-spy работает по 3 якорным секциям (`works`, `services`, `team`), при открытии `#mvPanel` индикатор переводится на `Візити` (`translate3d(300%, 0px, 0px)`), а панель умно прячется (`mobHidden: true`).
+   - Закреплённая плашка-билет `#mvDock` над `.mob-nav` (`gapAboveMobNav: 8px`, `46px` с `44px` целями, `0` `blur()`, `is-on-dark` в светлой теме) с кнопкой `×` для сворачивания на сессию (с сохранением бейджа `1` на `Візити`) и приоритетом над PWA-баннером (`pwaOpacityWhenDockActive: "0"`).
+3. **Десктоп (`>= 760px`):**
+   - В `.hdr-nav` добавлена кнопка **`Візити`** (`#hdrVisitsBtn`) со счётчиком `#hdrVisitsBadge`.
+   - Внизу слева (`left: 20px; bottom: 20px; z-index: 55`) закреплена интерактивная плашка `#mvDock` (`Мій візит · ... ->` / `Мої візити` в пустом состоянии) в палитре всех 5 тем и `is-on-dark`, `0` пересечений с `.av-credit` справа (`gapDockToCredit: 795px` на `1440×900`, `gapCtaToDock: 15px`).
+4. **Автоматическое демо-заполнение при первом визите:**
+   - При чистом `localStorage` сразу предзагружаются 1 тестовый активный визит + 2 визита в истории (`auto_seed_on_first_load: total 3, activeCount 1, histCount 2`) с пометкой `Демо` на плашке и `Демо-приклад` на билете/в истории.
+   - При реальной записи (`av-booked`) она становится главным активным визитом (`demo: false` первым в списке: `dockDemoHidden: true`, `"Ваш візит · Сьогодні, 17:30 · Максим"`, `badgeText: "2"`).
+   - При отмене демо-визита сохраняется `kanon-demo-visits-dismissed: "1"`, после reload демо не воскресает (`mobBadgeHidden: true`).
+5. **Проверка (`http://127.0.0.1:8799`, Chrome `channel='chrome'`, 1 контекст, 1 вкладка, `39` POST к `supabase.co`/`telegram.org` перехвачены, порт `8799` закрыт, `8787` не затронут):**
+   - `overflowX: 0px` на `360×800`, `375×812`, `1440×900` (`light` и `sapphire`); `console_errors: 0`, `page_errors: 0`, `html_dashes: 0`, `text_dashes: 0`, `blurCountClassic: 0`.
+   - `gitleaks detect --no-git`: `scanned ~7.03 MB in 0.98s · no leaks found` (`exit 0`).
+6. **Обновлённые PNG (`docs/verify/img/n1b-v2b-classic/`), отсмотрены через `read_file`:**
+   - `my-visit-dock-375-sapphire.png`
+   - `my-visit-dock-375-light.png`
+   - `my-visit-dock-1440-sapphire.png`
