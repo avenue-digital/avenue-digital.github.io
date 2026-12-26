@@ -7351,6 +7351,7 @@ html.has-arch-motion .arch-vrule {
   border-bottom: 1px solid var(--line);
   overflow-x: clip;
   position: relative;
+  padding-bottom: clamp(12px, 1.8vw, 24px);
 }
 
 .arch-grow-shell {
@@ -7367,7 +7368,7 @@ html.has-arch-motion .arch-vrule {
 }
 
 .arch-head {
-  padding: clamp(38px, 4.2vw, 58px) var(--pad) clamp(18px, 2.2vw, 26px);
+  padding: clamp(32px, 3.6vw, 48px) var(--pad) clamp(16px, 2vw, 24px);
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 16px clamp(24px, 4vw, 64px);
@@ -7389,7 +7390,7 @@ html.has-arch-motion .arch-vrule {
 }
 
 .arch-stage-col {
-  padding: clamp(18px, 2.2vw, 28px) var(--pad) clamp(24px, 2.8vw, 38px);
+  padding: clamp(18px, 2.2vw, 26px) var(--pad) clamp(26px, 3vw, 40px);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -7398,7 +7399,7 @@ html.has-arch-motion .arch-vrule {
 .arch-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3.05;
+  aspect-ratio: 4 / 2.85;
   overflow: hidden;
   background: var(--img-ph);
   border: 1px solid var(--line);
@@ -7784,6 +7785,10 @@ html.has-arch-motion .arch-vrule {
 
 .arch-spec-v.is-ok {
   color: var(--ok);
+}
+
+.arch-nw {
+  white-space: nowrap;
 }
 
 .arch-cta-row {
@@ -8189,7 +8194,7 @@ html.has-arch-motion .arch-vrule {
               <span class="arch-stage-mm num" id="archGrowthMm">Приріст ~0 мм</span>
             </div>
           </div>
-          <p class="arch-honesty">Ілюстративні кадри трьох етапів (різні приклади атмосфери й ритму, не фото одного гостя «до/після»). Реальний темп відростання залежить від густоти й структури волосся.</p>
+          <p class="arch-honesty">Ілюстративні кадри етапів (не фото одного гостя «до/після»). Темп залежить від густоти волосся.</p>
         </div>
 
         <div class="arch-vrule" aria-hidden="true"></div>
@@ -11229,7 +11234,7 @@ html.has-arch-motion .arch-vrule {
     toneRaf = 0;
     if (hdrEl) {
       hdrEl.classList.toggle("is-scrolled", window.scrollY > 40);
-      hdrEl.classList.toggle("is-on-dark", isOnDarkZone(32));
+      hdrEl.classList.toggle("is-on-dark", isOnDarkZone(hdrEl.offsetHeight || 64));
     }
     if (mobNav) {
       mobNav.classList.toggle("is-on-dark", isOnDarkZone(window.innerHeight - 28));
@@ -14404,9 +14409,9 @@ html.has-arch-motion .arch-vrule {
         title: "Чіткий контур без стайлінгу",
         desc: "Одразу після крісла форма зібрана під природний напрямок росту. Волосся лягає само після душу, без фена й воску.",
         style: "0\u00A0хв",
-        lines: "Чиста межа, ~0..2\u00A0мм",
+        linesHtml: 'Чиста межа, <span class="arch-nw">~0-2\u00A0мм</span>',
         volume: "Зібрана форма за ростом",
-        action: "Звичне миття, без дій",
+        actionHtml: "Звичне миття, без дій",
         actionOk: false,
         cta: "Записатися на стрижку",
         note: "600\u00A0грн · 45\u00A0хв · 0% передоплати",
@@ -14418,10 +14423,10 @@ html.has-arch-motion .arch-vrule {
         top: "Природне відростання",
         title: "М'яка посадка без різких переходів",
         desc: "Скроні й потилиця відростають рівномірно, без «шапки» й заломів. Уранці достатньо гребінця або 1 хвилини з водою.",
-        style: "1..2\u00A0хв",
-        lines: "М'який контур, ~4..6\u00A0мм",
+        style: "1-2\u00A0хв",
+        linesHtml: 'М\'який контур, <span class="arch-nw">~4-6\u00A0мм</span>',
         volume: "Природна форма без воску",
-        action: "Ще тиждень чистого силуету",
+        actionHtml: "Ще тиждень чистого силуету",
         actionOk: false,
         cta: "Запланувати повтор наперед",
         note: "Чоловіча стрижка · 600\u00A0грн · 45\u00A0хв",
@@ -14433,10 +14438,10 @@ html.has-arch-motion .arch-vrule {
         top: "Ритм оновлення форми",
         title: "Оптимальний момент оновити контур",
         desc: "Близько 21-го дня лінія шиї та скронь втрачає графічність. Спокійне ранкове вікно знімає питання зі знижкою −10%.",
-        style: "3..5\u00A0хв",
-        lines: "Пора підчистити, ~8..10\u00A0мм",
+        style: "3-5\u00A0хв",
+        linesHtml: 'Пора підчистити, <span class="arch-nw">~8-10\u00A0мм</span>',
         volume: "Розмивається пробір і силует",
-        action: "Тихий час −10% (10:00..11:30)",
+        actionHtml: 'Тихий час −10% <span class="arch-nw">(10:00-11:30)</span>',
         actionOk: true,
         cta: "Оновити форму · −10% ранок",
         note: "540\u00A0грн замість 600\u00A0грн · ранкові вікна",
@@ -14505,10 +14510,10 @@ html.has-arch-motion .arch-vrule {
         if (stageTitle) stageTitle.textContent = st.title;
         if (stageDesc) stageDesc.textContent = st.desc;
         if (valStyle) valStyle.textContent = st.style;
-        if (valLines) valLines.textContent = st.lines;
+        if (valLines) valLines.innerHTML = st.linesHtml;
         if (valVolume) valVolume.textContent = st.volume;
         if (valAction) {
-          valAction.textContent = st.action;
+          valAction.innerHTML = st.actionHtml;
           valAction.classList.toggle("is-ok", st.actionOk);
         }
         if (bookLbl) bookLbl.innerHTML = st.cta + arrowSvg;
