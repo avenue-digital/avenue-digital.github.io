@@ -29,10 +29,15 @@
   if (raw === 'silk') raw = 'sapphire';
   var isFlagshipBarberDs = /^(classic|stal|svoi|loft)$/.test(ds);
   var isStalPalette = /^(bronze|emerald|steel)$/.test(raw) || (ds === 'stal' && /^(dark|light|bronze|emerald|steel)$/.test(raw));
-  var isKanonPalette = !isStalPalette && /^(light|dark|cognac|cedar|sapphire)$/.test(raw);
+  var isSvoiPalette = /^(sage|forest|walnut|olive|slate)$/.test(raw);
+  var isKanonPalette = !isStalPalette && !isSvoiPalette && /^(light|dark|cognac|cedar|sapphire)$/.test(raw);
   var tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData;
-  var useKanon = false, useStal = false, t = '';
-  if (isStalPalette && (v === 'barber' || ds === 'stal' || /^(bronze|emerald|steel)$/.test(raw))) {
+  var useKanon = false, useStal = false, useSvoi = false, t = '';
+  if (isSvoiPalette && (v === 'barber' || ds === 'svoi' || isSvoiPalette)) {
+    useKanon = true; useSvoi = true; t = raw;
+  } else if (ds === 'svoi' && b === 'demo' && v === 'barber' && !tg) {
+    useKanon = true; useSvoi = true; t = 'sage';
+  } else if (isStalPalette && (v === 'barber' || ds === 'stal' || /^(bronze|emerald|steel)$/.test(raw))) {
     useKanon = true; useStal = true; t = raw;
   } else if (ds === 'stal' && b === 'demo' && v === 'barber' && !tg) {
     useKanon = true; useStal = true; t = 'dark';
@@ -44,17 +49,21 @@
   }
   window.__KANON_THEME = useKanon ? t : '';
   window.__STAL_THEME = useStal ? t : '';
+  window.__SVOI_THEME = useSvoi ? t : '';
   if (useKanon) {
     var r = document.documentElement;
     r.classList.add('is-kanon');
     if (useStal) r.classList.add('is-stal');
+    if (useSvoi) r.classList.add('is-svoi');
     r.setAttribute('data-theme', t);
     var fl = document.createElement('link');
-    fl.id = useStal ? 'stal-fonts-link' : 'kanon-fonts-link';
+    fl.id = useSvoi ? 'svoi-fonts-link' : (useStal ? 'stal-fonts-link' : 'kanon-fonts-link');
     fl.rel = 'stylesheet';
-    fl.href = useStal
-      ? 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Golos+Text:wght@400;500;600;700&display=swap'
-      : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap';
+    fl.href = useSvoi
+      ? 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap'
+      : (useStal
+        ? 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Golos+Text:wght@400;500;600;700&display=swap'
+        : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
     document.head.appendChild(fl);
   }
 })();
@@ -385,6 +394,87 @@ html.is-stal[data-theme="steel"]{
   --bar-bg:#0D1217;
   color-scheme:dark;
 }
+/* ===== СВОЇ · ТЕМИ ЗАПИСУ (ds=svoi, 5 теплих палітр, 0 blur, >= 4.5:1) ===== */
+html.is-svoi{
+  --font-display:"Unbounded",system-ui,sans-serif;
+  --font-text:"Manrope",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+}
+html.is-svoi[data-theme="sage"]{
+  --bg:#E7ECE6;
+  --bg-grad:radial-gradient(110% 70% at 88% 0%,rgba(200,100,22,.09) 0%,transparent 58%),linear-gradient(165deg,#E7ECE6 0%,#EEF2EC 55%,#E2E8E0 100%);
+  --card:#F2F4EE;--card-2:#DCE3DA;
+  --text:#131E18;--mute:#3E4D44;
+  --line:rgba(19,30,24,.14);--line-strong:rgba(19,30,24,.26);
+  --acc:#A84B07;--acct:#FFFFFF;--acc-ink:#9B4506;--acc-border:rgba(168,75,7,.42);
+  --cta-bg:#131E18;--cta-ink:#F2F4EE;
+  --soft:rgba(200,100,22,.10);
+  --ok:#1D5C3C;--ok-soft:rgba(29,92,60,.12);
+  --err:#9E2A2B;
+  --bar-bg:#F2F4EE;
+  color-scheme:light;
+}
+html.is-svoi[data-theme="forest"]{
+  --bg:#0F1915;
+  --bg-grad:radial-gradient(118% 76% at 86% 4%,rgba(44,96,74,.28) 0%,transparent 60%),linear-gradient(160deg,#0F1915 0%,#14221C 56%,#0B1310 100%);
+  --card:#16241E;--card-2:#1E3028;
+  --text:#EFF2EC;--mute:#AABAB1;
+  --line:rgba(239,242,236,.14);--line-strong:rgba(239,242,236,.26);
+  --acc:#EAB338;--acct:#101A15;--acc-ink:#F2C452;--acc-border:rgba(234,179,56,.44);
+  --cta-bg:#EAB338;--cta-ink:#101A15;
+  --soft:rgba(234,179,56,.12);
+  --ok:#6ED09C;--ok-soft:rgba(110,208,156,.14);
+  --err:#F28B82;
+  --bar-bg:#121E19;
+  color-scheme:dark;
+}
+html.is-svoi[data-theme="walnut"]{
+  --bg:#1D1611;
+  --bg-grad:radial-gradient(122% 78% at 14% 0%,rgba(232,155,76,.18) 0%,transparent 62%),linear-gradient(155deg,#1D1611 0%,#2A1F17 55%,#17110D 100%);
+  --card:#241B14;--card-2:#31251B;
+  --text:#F5ECE2;--mute:#C8B6A3;
+  --line:rgba(245,236,226,.15);--line-strong:rgba(245,236,226,.28);
+  --acc:#E89B4C;--acct:#1B120C;--acc-ink:#F0AF6C;--acc-border:rgba(232,155,76,.46);
+  --cta-bg:#E89B4C;--cta-ink:#1B120C;
+  --soft:rgba(232,155,76,.13);
+  --ok:#72CF9A;--ok-soft:rgba(114,207,154,.14);
+  --err:#F28B82;
+  --bar-bg:#1B140F;
+  color-scheme:dark;
+}
+html.is-svoi[data-theme="olive"]{
+  --bg:#DFE5D5;
+  --bg-grad:radial-gradient(115% 70% at 12% 0%,rgba(158,78,27,.08) 0%,transparent 58%),linear-gradient(155deg,#DFE5D5 0%,#EDEADF 60%,#D9E0CD 100%);
+  --card:#F3F1E8;--card-2:#D4DBC8;
+  --text:#1A1D15;--mute:#464C3C;
+  --line:rgba(26,29,21,.15);--line-strong:rgba(26,29,21,.28);
+  --acc:#9E4E1B;--acct:#FFFFFF;--acc-ink:#8A4012;--acc-border:rgba(158,78,27,.44);
+  --cta-bg:#1A1D15;--cta-ink:#F3F1E8;
+  --soft:rgba(158,78,27,.10);
+  --ok:#1E5B3B;--ok-soft:rgba(30,91,59,.12);
+  --err:#9E2A2B;
+  --bar-bg:#EDEADF;
+  color-scheme:light;
+}
+html.is-svoi[data-theme="slate"]{
+  --bg:#11171F;
+  --bg-grad:radial-gradient(124% 78% at 84% 4%,rgba(82,118,162,.24) 0%,transparent 62%),linear-gradient(155deg,#11171F 0%,#1A232E 55%,#0D1219 100%);
+  --card:#161E28;--card-2:#202B39;
+  --text:#EEF2F7;--mute:#A6B5C7;
+  --line:rgba(238,242,247,.14);--line-strong:rgba(238,242,247,.27);
+  --acc:#F0B43A;--acct:#11171F;--acc-ink:#F5C55C;--acc-border:rgba(240,180,58,.46);
+  --cta-bg:#F0B43A;--cta-ink:#11171F;
+  --soft:rgba(240,180,58,.12);
+  --ok:#6ED0B0;--ok-soft:rgba(110,208,176,.14);
+  --err:#F28B82;
+  --bar-bg:#131A23;
+  color-scheme:dark;
+}
+html.is-svoi .card{border-radius:18px}
+html.is-svoi .mono,html.is-svoi .n{border-radius:10px}
+html.is-svoi button,html.is-svoi .btn,html.is-svoi .svc,html.is-svoi .mst button,html.is-svoi .day,html.is-svoi .times button,html.is-svoi input,html.is-svoi select,html.is-svoi .near,html.is-svoi .dual-bar,html.is-svoi .wl-toggle,html.is-svoi .wl-row input,html.is-svoi .wl-row button,html.is-svoi .photo-pick-btn,html.is-svoi .photo-prev,html.is-svoi .quiet-switch,html.is-svoi .drink-chip,html.is-svoi .addon-chip,html.is-svoi .quiet-sum,html.is-svoi .main,html.is-svoi .bar button,html.is-svoi .qh-pick-btn,html.is-svoi .po,html.is-svoi .prod,html.is-svoi .set{border-radius:12px}
+html.is-svoi .tk{border-radius:18px}
+html.is-svoi .mst .av{border-radius:50%}
+html.is-svoi h1,html.is-svoi .ok h2,html.is-svoi .tk-h b{font-weight:700;letter-spacing:-.025em}
 
 html.is-kanon,html.is-kanon body{background:var(--bg);background-image:var(--bg-grad);background-attachment:fixed;color:var(--text);font-family:var(--font-text);min-height:100%}
 html.is-kanon .lay{padding:14px 14px calc(184px + env(safe-area-inset-bottom))}
@@ -909,15 +999,19 @@ function isKanonBarber() {
 }
 function isQuietSlot(mins) { return isKanonBarber() && QUIET_SLOTS.indexOf(Number(mins)) > -1; }
 function isDualDad() { return isKanonBarber() && S.svc === 'b_dad'; }
+function isSvoiBarber() { return DS_KEY === 'svoi' || document.documentElement.classList.contains('is-svoi'); }
 function getDualPair(timeStr) {
   var m = String(timeStr || '').match(/^(\d{1,2}):/);
   var h = m ? parseInt(m[1], 10) : 14;
+  if (isSvoiBarber()) return h >= 17 ? 'Тарас + Денис' : 'Тарас + Ілля';
   return h >= 17 ? 'Андрій + Дмитро' : 'Андрій + Максим';
 }
 function dualChairsBannerHtml(slotMins, isFolded) {
   if (!isDualDad()) return '';
-  var pair = slotMins != null ? getDualPair(fm(slotMins)) : (S.wantSlot ? getDualPair(S.wantSlot) : 'Андрій + Максим');
-  var lbl = slotMins != null ? ('Пара майстрів: <b>' + esc(pair) + '</b>') : ('Вільна пара: <b>' + esc(pair) + '</b> (ввечері Андрій + Дмитро)');
+  var defPair = isSvoiBarber() ? 'Тарас + Ілля' : 'Андрій + Максим';
+  var evePair = isSvoiBarber() ? 'Тарас + Денис' : 'Андрій + Дмитро';
+  var pair = slotMins != null ? getDualPair(fm(slotMins)) : (S.wantSlot ? getDualPair(S.wantSlot) : defPair);
+  var lbl = slotMins != null ? ('Пара майстрів: <b>' + esc(pair) + '</b>') : ('Вільна пара: <b>' + esc(pair) + '</b> (ввечері ' + esc(evePair) + ')');
   return '<div class="dual-bar' + (isFolded ? ' is-folded' : '') + '" role="status">' +
     ic('chairs', 1.6) +
     '<div class="dual-bar-txt"><strong>2 крісла поруч · синхронно</strong><span>' + lbl + '</span></div>' +
@@ -982,15 +1076,18 @@ function safeCssVal(v) {
   return s;
 }
 function ensureKanonFonts() {
-  var isStal = (q.get('ds') === 'stal') || document.documentElement.classList.contains('is-stal');
-  var id = isStal ? 'stal-fonts-link' : 'kanon-fonts-link';
+  var isSvoi = (q.get('ds') === 'svoi') || document.documentElement.classList.contains('is-svoi');
+  var isStal = !isSvoi && ((q.get('ds') === 'stal') || document.documentElement.classList.contains('is-stal'));
+  var id = isSvoi ? 'svoi-fonts-link' : (isStal ? 'stal-fonts-link' : 'kanon-fonts-link');
   if (document.getElementById(id)) return;
   var fl = document.createElement('link');
   fl.id = id;
   fl.rel = 'stylesheet';
-  fl.href = isStal
-    ? 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Golos+Text:wght@400;500;600;700&display=swap'
-    : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap';
+  fl.href = isSvoi
+    ? 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap'
+    : (isStal
+      ? 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Golos+Text:wght@400;500;600;700&display=swap'
+      : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
   document.head.appendChild(fl);
 }
 function applyAvPalette(th, pal) {
@@ -1000,7 +1097,8 @@ function applyAvPalette(th, pal) {
   if (safeTh || pal) {
     KANON_THEME = safeTh || 'custom';
     r.classList.add('is-kanon');
-    if (q.get('ds') === 'stal' || /^(bronze|emerald|steel)$/.test(safeTh)) r.classList.add('is-stal');
+    if (q.get('ds') === 'svoi' || /^(sage|forest|walnut|olive|slate)$/.test(safeTh)) { r.classList.add('is-svoi'); r.classList.remove('is-stal'); }
+    else if (q.get('ds') === 'stal' || /^(bronze|emerald|steel)$/.test(safeTh)) r.classList.add('is-stal');
     ensureKanonFonts();
   }
   if (!pal || typeof pal !== 'object') return;
@@ -1150,7 +1248,8 @@ function ticketHtml(final) {
   function l(k, v, key, cls) { var nw = !final && !shownLines[key] ? ' new' : ''; shownLines[key] = 1; return '<div class="tk-l' + nw + (cls ? ' ' + cls : '') + '"><span>' + k + '</span><b>' + v + '</b></div>'; }
   h += l(esc(sv.name), money(sv.price), 'svc' + sv.id);
   if (isDualDad()) {
-    var tkPair = S.start != null ? getDualPair(fm(S.start)) : (S.wantSlot ? getDualPair(S.wantSlot) : 'Андрій + Максим');
+    var defTkPair = isSvoiBarber() ? 'Тарас + Ілля' : 'Андрій + Максим';
+    var tkPair = S.start != null ? getDualPair(fm(S.start)) : (S.wantSlot ? getDualPair(S.wantSlot) : defTkPair);
     h += l('Формат', '2 крісла поруч · синхронно', 'dc');
     h += l('Пара майстрів', esc(tkPair), 'pm' + tkPair);
   } else if (sv.masters.length > 1 && !S.needM) h += l(esc(V('resource', 'Майстер')), S.m === '*' ? esc(V('any_resource', 'будь-який')).toLowerCase() : esc(mname(S.m)), 'm' + S.m);
