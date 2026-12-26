@@ -13,15 +13,16 @@
 <meta name="theme-color" content="#DED5C7" id="themeMeta">
 <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Канон">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1440&q=75" imagesrcset="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=75 1200w, https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1440&q=75 1440w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="preload" as="image" type="image/webp" href="../../../assets/hero/barber-classic-1440.webp" imagesrcset="../../../assets/hero/barber-classic-800.webp 800w, ../../../assets/hero/barber-classic-1440.webp 1440w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"></noscript>
 <script>
 (function () {
   var colors = { light: "#DED5C7", dark: "#1A1815", cognac: "#1A130E", cedar: "#0E1915", sapphire: "#0C1320" };
@@ -3367,6 +3368,8 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
 }
 
+.pwa-guide:focus { outline: none; }
+
 .pwa-guide-head {
   display: flex;
   align-items: flex-start;
@@ -3400,8 +3403,25 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--slot-bg);
-  font: 400 13.5px/1.4 var(--f-text);
+  font: 400 13px/1.45 var(--f-text);
   color: var(--ink);
+}
+
+.pwa-share-wrap {
+  white-space: nowrap;
+}
+
+.pwa-share-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  margin-left: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  color: var(--ink);
+  vertical-align: -5px;
 }
 
 .pwa-steps strong {
@@ -3683,8 +3703,9 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   <section class="hero" id="hero" aria-label="Головний екран">
     <div class="hero-bg" aria-hidden="true">
       <img
-        src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1440&q=75"
-        srcset="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=75 1200w, https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1440&q=75 1440w"
+        class="hero-img"
+        src="../../../assets/hero/barber-classic-1440.webp"
+        srcset="../../../assets/hero/barber-classic-800.webp 800w, ../../../assets/hero/barber-classic-1440.webp 1440w"
         sizes="100vw"
         width="1440" height="960"
         alt="Майстер барбершопу «Канон» виконує точну роботу ножицями"
@@ -4355,10 +4376,9 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <p class="pwa-guide-intro">У проді на HTTPS додається в 1 тап. Зараз або на iPhone зробіть 2 кроки:</p>
-    <ol class="pwa-steps">
-      <li><strong>iPhone (Safari)</strong>Кнопка «Поділитися» → «На екран «Домой»».</li>
-      <li><strong>Android (Chrome)</strong>Меню ⋮ → «Додати на головний екран».</li>
+    <p class="pwa-guide-intro" id="pwaGuideIntro">Додайте «Канон» на екран смартфона через меню браузера:</p>
+    <ol class="pwa-steps" id="pwaGuideSteps">
+      <li>Натисніть «Додати на екран» у меню браузера</li>
     </ol>
     <button class="pwa-guide-ok" id="pwaGuideOk" type="button">Зрозуміло</button>
   </div>
@@ -5794,9 +5814,80 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   var pwaGuideBackdrop = document.getElementById("pwaGuideBackdrop");
   var pwaGuideClose = document.getElementById("pwaGuideClose");
   var pwaGuideOk = document.getElementById("pwaGuideOk");
+  var pwaGuideIntro = document.getElementById("pwaGuideIntro");
+  var pwaGuideSteps = document.getElementById("pwaGuideSteps");
+  var pwaLastTrigger = null;
   var deferredInstallPrompt = null;
   var pwaTimer = 0;
   var PWA_COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000;
+
+  function detectPwaPlatform() {
+    var ua = navigator.userAgent || "";
+    var plat = navigator.platform || "";
+    var mtp = navigator.maxTouchPoints || 0;
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(plat) && mtp > 1) || (/Macintosh/i.test(ua) && mtp > 1)) {
+      return "ios";
+    }
+    if (/Android/i.test(ua)) return "android";
+    return "desktop";
+  }
+
+  function makeShareIconSvg() {
+    var ns = "http://www.w3.org/2000/svg";
+    var wrap = document.createElement("span");
+    wrap.className = "pwa-share-ico";
+    wrap.setAttribute("aria-hidden", "true");
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "14");
+    svg.setAttribute("height", "14");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.8");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    ["M12 3v12", "M8 7l4-4 4 4", "M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"].forEach(function (d) {
+      var path = document.createElementNS(ns, "path");
+      path.setAttribute("d", d);
+      svg.appendChild(path);
+    });
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
+  function renderPwaGuide() {
+    if (!pwaGuideIntro || !pwaGuideSteps) return;
+    var plat = detectPwaPlatform();
+    pwaGuideSteps.textContent = "";
+    var li1 = document.createElement("li");
+    var li2;
+
+    if (plat === "ios") {
+      pwaGuideIntro.textContent = "Додайте «Канон» на початковий екран за 2 кроки:";
+      li1.appendChild(document.createTextNode("1. Натисніть «Поділитися» внизу "));
+      var shareWrap = document.createElement("span");
+      shareWrap.className = "pwa-share-wrap";
+      shareWrap.appendChild(document.createTextNode("екрана"));
+      shareWrap.appendChild(makeShareIconSvg());
+      li1.appendChild(shareWrap);
+      pwaGuideSteps.appendChild(li1);
+      li2 = document.createElement("li");
+      li2.textContent = "2. Оберіть «На початковий екран»";
+      pwaGuideSteps.appendChild(li2);
+    } else if (plat === "android") {
+      pwaGuideIntro.textContent = "Додайте «Канон» на головний екран за 2 кроки:";
+      li1.textContent = "1. Відкрийте меню браузера (⋮)";
+      pwaGuideSteps.appendChild(li1);
+      li2 = document.createElement("li");
+      li2.textContent = "2. Натисніть «Додати на головний екран» або «Встановити додаток»";
+      pwaGuideSteps.appendChild(li2);
+    } else {
+      pwaGuideIntro.textContent = "Встановіть «Канон» як додаток:";
+      li1.textContent = "Натисніть іконку встановлення в адресному рядку браузера або відкрийте сайт зі смартфона";
+      pwaGuideSteps.appendChild(li1);
+    }
+    if (pwaGuideBackdrop) pwaGuideBackdrop.setAttribute("data-platform", plat);
+  }
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     navigator.serviceWorker.register("./sw.js").catch(function () {});
@@ -5837,8 +5928,10 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     pwaTimer = setTimeout(showPwaBanner, delayMs);
   }
 
-  function openPwaGuide() {
+  function openPwaGuide(triggerEl) {
     if (!pwaGuideBackdrop) return;
+    pwaLastTrigger = triggerEl || document.activeElement;
+    renderPwaGuide();
     pwaGuideBackdrop.hidden = false;
     pwaGuideBackdrop.classList.add("is-open");
     syncMobNavHidden();
@@ -5851,9 +5944,13 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     pwaGuideBackdrop.classList.remove("is-open");
     pwaGuideBackdrop.hidden = true;
     syncMobNavHidden();
+    if (pwaLastTrigger && typeof pwaLastTrigger.focus === "function") {
+      pwaLastTrigger.focus({ preventScroll: true });
+    }
+    pwaLastTrigger = null;
   }
 
-  function triggerPwaInstall() {
+  function triggerPwaInstall(triggerEl) {
     if (deferredInstallPrompt && typeof deferredInstallPrompt.prompt === "function") {
       var p = deferredInstallPrompt;
       deferredInstallPrompt = null;
@@ -5864,7 +5961,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
         }).catch(function () {});
       }
     } else {
-      openPwaGuide();
+      openPwaGuide(triggerEl);
     }
   }
 
@@ -5883,8 +5980,8 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     if (e.data && e.data.type === "av-booked") schedulePwaBanner(1800);
   });
 
-  if (pwaInstallBtn) pwaInstallBtn.addEventListener("click", triggerPwaInstall);
-  if (pwaFootBtn) pwaFootBtn.addEventListener("click", triggerPwaInstall);
+  if (pwaInstallBtn) pwaInstallBtn.addEventListener("click", function () { triggerPwaInstall(pwaInstallBtn); });
+  if (pwaFootBtn) pwaFootBtn.addEventListener("click", function () { triggerPwaInstall(pwaFootBtn); });
   if (pwaDismissBtn) {
     pwaDismissBtn.addEventListener("click", function () {
       try { localStorage.setItem("kanon-pwa-dismissed", String(Date.now())); } catch (e) {}
@@ -5912,6 +6009,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   } catch (e) {}
   if (visitCount >= 2) schedulePwaBanner(2500);
 
+  renderPwaGuide();
   syncMobNavHidden();
 })();
 </script>

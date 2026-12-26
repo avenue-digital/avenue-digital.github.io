@@ -228,3 +228,25 @@
    - `drawer-days-375-sapphire.png`
    - `book-from-drawer-375-sapphire.png`
    - `pwa-prompt-375-sapphire.png`
+
+## 9. PNG-иконки PWA, автоопределение устройства и локальный Hero WebP (`n1b-v2h-pwa-lcp-polish`, 2026-12-26)
+
+1. **Реальные PNG-иконки PWA и `apple-touch-icon`:**
+   - Отрендерены из `demo/barbershop/classic/icon.svg` на фоне `#1A1815` файлы `demo/barbershop/classic/icon-192.png` (`192×192`, `3 324` байт) и `demo/barbershop/classic/icon-512.png` (`512×512`, `9 218` байт).
+   - Обе PNG-иконки (`"type": "image/png"`, `"purpose": "any maskable"`) + `icon.svg` добавлены в `demo/barbershop/classic/manifest.webmanifest`.
+   - В `<head>` файла `demo/barbershop/classic/index.html` добавлен `<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">`.
+2. **Умная PWA-модалка под устройство (0 dev-жаргона):**
+   - Полностью удалена разработческая фраза «У проді на HTTPS додається в 1 тап.»; в клиентском UI ноль слов `HTTPS` и `проді`.
+   - При наличии `beforeinstallprompt` (`deferredInstallPrompt`) клик по `Встановити` или кнопке в футере сразу вызывает `prompt()` в 1 тап без открытия модалки.
+   - При открытии `#pwaGuideBackdrop` автоопределение (`navigator.userAgent` + `navigator.platform` / `navigator.maxTouchPoints` для iPadOS) рендерит **только один** релевантный блок: iOS (с чистой inline SVG-иконкой «Поділитися»), Android или Desktop; кнопка `Зрозуміло` (`46px >= 44px`), 0 `blur()`, 0 тире `—`/`–`.
+3. **Локальный Hero `WebP` и неблокирующие шрифты:**
+   - Сохранены локально `assets/hero/barber-classic-1440.webp` (`1440×960`, `q=82`, `32 430` байт) и `assets/hero/barber-classic-800.webp` (`800×533`, `q=80`, `11 954` байт).
+   - Подключены в `<link rel="preload" as="image" type="image/webp" ...>` и `<img class="hero-img" ...>` (`srcset` `800w, 1440w`); `og:image` сохранён абсолютным URL; Google Fonts переведён на неблокирующую загрузку (`media="print" onload="this.media='all'"` + `<noscript>`).
+4. **Проверка (`http://127.0.0.1:8797`, Playwright `channel='chrome'`, `supabase.co`/`telegram.org` POST перехвачены (`15`), порт `8797` закрыт, `8787` не тронут):**
+   - **Холодный LCP без кэша (чистый incognito-контекст):** `1440×900` — **`LCP 624 ms`** (`FCP 492 ms`, `CLS 0.002033`, `barber-classic-1440.webp`, `32 730` байт по сети за `91 ms`, `naturalWidth: 1440`; первый холодный старт процесса Chrome — `1948 ms`); `375×812` — **`LCP 612 ms`** (`FCP 612 ms`, `CLS 0.013099`, `barber-classic-800.webp`, `12 254` байт за `28 ms`; при `CacheDisabled` на тёплом шрифте — `LCP 340 ms`, `CLS 0.000851`).
+   - **PWA-модалка по UA:** iPhone UA (`platform: "ios"`, `hasIosStep: true`, `hasShareSvg: true`, `hasAndroidText: false`, `hasDevText: false`, `okHeight: 46px`), Android UA (`platform: "android"`, `hasAndroidStep: true`, `hasIosText: false`, `hasDevText: false`, `okHeight: 46px`), Desktop UA (`platform: "desktop"`), 1-тап `beforeinstallprompt` (`promptCalled: 1`, `guideOpen: false`).
+   - **Гигиена и безопасность:** `overflowX: 0px` (`360`/`375`/`1440`), `textDashes: 0`, `htmlDashes: 0`, реальных `console_errors: 0`, `page_errors: 0`, `gitleaks detect --no-git` — `scanned ~6.96 MB in 1.49s · no leaks found` (`exit 0`).
+5. **Новые/обновлённые PNG (`docs/verify/img/n1b-v2b-classic/`), отсмотрены через `read_file`:**
+   - `pwa-ios-375.png`
+   - `pwa-android-375.png`
+   - `hero-local-1440.png`
