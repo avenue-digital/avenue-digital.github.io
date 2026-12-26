@@ -112,3 +112,30 @@
 3. Оптимизирован `srcset` Hero (`1600w q=82` 143 KB → `1440w q=75` 103 KB raw / 32.7 KB WebP) и переведено `#hoverPreviewImg` на `loading="lazy" fetchpriority="low"`.
 4. `gallery-1440-light.png` переснят на 2-м ряду карточек, чтобы 5-я карточка «Форма бороди» (монохром) была полностью в кадре.
 5. `n1b-v2c`: исправлен низкий контраст `.ctrl-label` («Номінал сертифіката») в светлой секции `#club`, и добавлен `padding-bottom: 44px` на `.portfolio` (`<= 759px`), чтобы на `#works` обе панели (`.hdr` и `.mob-nav`) оставались в тёплом травертине `#DED5C7`.
+
+## 5. Премиальные градиентные темы и палитра в шапке (`n1b-v2d-gradient-themes`, 2026-12-26)
+
+1. **5 тем единого люксового класса (0 фиолетово-неоновой AI-авроры, 0 `blur()`):**
+   - `light` («Травертин») и `dark` («Обсидіан») сохранены без регрессий.
+   - `cognac` («Коньяк»): глубокий градиент выдержанного дуба и копчёного эспрессо (`radial-gradient` + `linear-gradient 155deg #1E1611 -> #2A1E16 -> #15100C`), текст `#F2E9DC`, вторичный `#C2B3A1`, латунь `#DAB991`, кнопки `#DAB991`/`#1A130E`, плотные шапка и `mob-nav` `#1A130E`, 3D-карта «Клуба» в оттенке копчёной бронзы.
+   - `cedar` («Кедр»): британский мужской клуб (`radial-gradient` + `linear-gradient 155deg #0D1814 -> #162822 -> #0A1310`), текст `#EDF1EC`, вторичный `#A9B8B0`, шампань-латунь `#D4BE98`, кнопки `#D4BE98`/`#0D1814`, плотные шапка и `mob-nav` `#0E1915`, 3D-карта из хвойно-сланцевой кожи.
+   - `silk` («Шовк»): светлый перламутровый песчаник (`#EAE1D5 -> #DED1C2 -> #D2C3B3`), вторичная полоса `#club` (`#DFD3C5 -> #D2C4B4`), контрастные `.dark-band` (`#211C19 -> #2B2420 -> #1A1614`), акцент `#D8C1AA`, адаптивные `.hdr` и `mob-nav` (`#E4DACD` ↔ `#1E1916`). При проверке контраста подтянуты `silk` `--muted-em: #5D4A3A` (`4.87:1`) и `--accent: #674D35` (`5.21:1` / `4.53:1` AA).
+   - Ритм 7 сцен сохранён в каждой теме через отдельные токены `--bg-grad`, `--surface-grad`, `--dark-grad`, `--footer-grad`, `--card-bg`, при сохранении `.grid-guides`.
+2. **Архитектурный переключатель тем в шапке (`.theme-picker` / `.theme-menu`):**
+   - Кнопка `.theme-btn` с inline `1.5px` SVG-палитрой и живым мини-свотчем активной темы (`68×63px` desktop, `min-width: 52px` mobile, `aria-haspopup="menu"`, `aria-expanded`, динамический `aria-label`).
+   - Выпадающее меню `#themeMenu` (`role="menu"`, плотный фон без `blur()`, `z-index: 80`, на `<= 759px` фиксированное справа `12px`, `fits: true` на `360px`/`375px`/`1440px`), 5 строк `role="menuitemradio"` (`51–52px` высотой): свотч `20×20px` с реальным градиентом темы, название, 1-словная подпись тона (`Світла` / `Темна` / `Градієнт`) и галочка активной темы.
+   - Клавиатура (`ArrowDown`/`ArrowUp`/`Home`/`End`/`Enter`/`Escape`/`Tab`), клик снаружи, закрытие при открытии шторки записи, возврат фокуса на `#themeBtn`.
+   - Анти-FOUC скрипт в `<head>` поддерживает все 5 значений из `localStorage("kanon-theme")` и query-параметр `?theme=light|dark|cognac|cedar|silk` (без перезаписи сохранённого выбора пользователя), обновляет `<meta name="theme-color">` и пересчитывает `is-on-dark`.
+3. **Проверка (временный `http.server` на `127.0.0.1:8793`, Chrome, `15` проверок overflow):**
+   - `overflowX: 0px` на всех `15` комбинациях (`light`/`dark`/`cognac`/`cedar`/`silk` × `360×800`/`375×812`/`1440×900`).
+   - Габариты меню: `1440` (`1057..1305`, `fits: true`), `375` (`107..363`, `fits: true`), `360` (`92..348`, `fits: true`).
+   - `is-on-dark` на `375×812` в `light` и `silk` проверен по всем 7 зонам (`#hero`, `#works`, `#services`, `#team`, `#after`, `#club`, `#visit`): 100% точное переключение `.hdr` и `.mob-nav`.
+   - Интерактив: выбор `cognac` мышью и `ArrowDown`+`ArrowDown`+`Enter`, сохранение после `reload()`, `?theme=cedar` без перезаписи `localStorage`, закрытие по `Escape` и клику снаружи с возвратом фокуса на `#themeBtn`.
+   - `console_errors: 0`, `page_errors: 0`, `backdrop-filter: blur`: `0`, тире `—`/`–` (HTML и видимый текст): `0`/`0`.
+   - Контраст `cognac`, `cedar`, `silk` (все проверенные пары): `>= 4.53:1` (AA+/AAA; до `14.90:1`).
+   - `gitleaks detect --no-git`: `scanned ~6.83 MB in 1.07s · no leaks found` (`exit 0`).
+4. **Новые PNG (`docs/verify/img/n1b-v2b-classic/`), отсмотрены через `read_file`:**
+   - `theme-menu-1440.png`, `theme-menu-375.png`
+   - `theme-cognac-1440.png`, `theme-cognac-375.png`
+   - `theme-cedar-1440.png`, `theme-cedar-375.png`
+   - `theme-silk-1440.png`, `theme-silk-375.png`
