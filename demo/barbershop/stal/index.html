@@ -216,20 +216,20 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 .hero .btn{background:#B8925A;color:#120F0B}
 .hero .btn:hover{background:#CAA670}
 @media (max-width:759px){
-  .hero{padding:68px var(--g) clamp(78px,10.5vh,96px);min-height:610px}
-  .hero-img img{object-position:60% 28%}
-  .h1{font-size:clamp(58px,17.2vw,88px)}
+  .hero{padding:64px var(--g) calc(118px + env(safe-area-inset-bottom));min-height:610px}
+  .hero-img img{object-position:60% 24%}
+  .h1{font-size:clamp(54px,16vw,80px)}
   .h1 em{padding-left:.44em}
-  .hero-row{gap:14px;padding-top:14px;margin-top:16px}
-  .hero-row p{font-size:14.5px;line-height:1.45}
-  .cta-col{width:100%;min-width:0;gap:10px}
+  .hero-row{gap:10px;padding-top:12px;margin-top:12px}
+  .hero-row p{font-size:14px;line-height:1.4}
+  .cta-col{width:100%;min-width:0;gap:8px}
   .hero-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .hslot{width:100%;padding:0 8px;font-size:13.5px}
-  .hero .btn{width:100%;min-height:50px}
+  .hero .btn{width:100%;min-height:48px}
 }
 @media (max-width:360px){
-  .hero{padding:64px var(--g) 76px;min-height:590px}
-  .h1{font-size:54px}
+  .hero{padding:60px var(--g) calc(116px + env(safe-area-inset-bottom));min-height:590px}
+  .h1{font-size:50px}
 }
 
 /* Маніфест */
@@ -318,11 +318,11 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 .mrow .t small{display:block;font:400 14.5px/1.45 var(--t);color:var(--bone2);margin-top:5px;letter-spacing:0}
 .mrow-tag{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:999px;border:1px solid var(--brass-line);font:500 11.5px/1.3 var(--t);letter-spacing:.05em;text-transform:uppercase;color:var(--brass-ink);vertical-align:middle}
 .mrow.is-featured .t{color:var(--bone)}
-.mrow .d{font:500 13px/1 var(--t);letter-spacing:.06em;text-transform:uppercase;color:var(--bone2);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
-.mrow .p{font:600 clamp(24px,2.5vw,34px)/1 var(--d);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.mrow .d{font:500 13px/1 var(--t);letter-spacing:.06em;text-transform:uppercase;color:var(--bone2);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;position:relative;z-index:2}
+.mrow .p{font:600 clamp(24px,2.5vw,34px)/1 var(--d);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;position:relative;z-index:2}
 .mrow .p small{font:500 13px/1 var(--t);margin-left:5px;color:var(--bone2)}
 .mrow:hover .t{transform:translateX(12px);color:var(--brass-ink)}
-.peek{position:fixed;left:0;top:0;width:240px;height:300px;pointer-events:none;z-index:20;border-radius:4px;overflow:hidden;opacity:0;transform:scale(.82);border:1px solid var(--line-strong)}
+.peek{position:fixed;left:0;top:0;width:224px;height:280px;pointer-events:none;z-index:25;border-radius:4px;overflow:hidden;opacity:0;transform:scale(.86);border:1px solid var(--brass-line);background:var(--ink2);box-shadow:0 24px 56px -18px rgba(0,0,0,.64)}
 @media (max-width:760px){
   .mrow{grid-template-columns:1fr auto;gap:5px 14px;padding:18px 0}
   .mrow .d{grid-column:1;order:3}
@@ -438,14 +438,20 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
 .mob-it--cta{color:var(--on-brass)}
 .mob-it--cta .mob-cta-pill{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:calc(100% - 8px);min-height:44px;border-radius:999px;background:var(--cta-bg);color:var(--cta-ink);font-weight:600}
 .mob-nav.is-on-dark .mob-it--cta .mob-cta-pill{background:#B8925A;color:#120F0B}
-.mob-dot{position:absolute;top:8px;right:calc(50% - 14px);width:6px;height:6px;border-radius:50%;background:var(--brass)}
+.mob-cnt{position:absolute;top:2px;right:calc(50% - 20px);min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:var(--cta-bg);color:var(--cta-ink);font:700 10.5px/1 var(--t);display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.mob-nav.is-on-dark .mob-cnt{background:#B8925A;color:#120F0B}
 @media (min-width:760px){.mob-nav{display:none}}
 
-/* Десктопний плаваючий вхід «Мій візит» */
-.mv-dock{position:fixed;left:16px;bottom:16px;z-index:32;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;background:var(--ink2);border:1px solid var(--brass-line);color:var(--bone);font:500 13.5px/1 var(--t);box-shadow:0 14px 36px -14px rgba(0,0,0,.6);transition:transform .2s ease,border-color .2s ease}
+/* Компактна плашка «Мій візит» (видима на десктопі та мобільному) */
+.mv-dock{position:fixed;left:16px;bottom:16px;z-index:32;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink2);border:1px solid var(--brass-line);color:var(--bone);font:500 13.5px/1 var(--t);box-shadow:0 14px 36px -14px rgba(0,0,0,.62);transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .2s ease,border-color .2s ease;max-width:calc(100vw - 24px);font-variant-numeric:tabular-nums}
 .mv-dock:hover{border-color:var(--brass);transform:translateY(-2px)}
-.mv-dock-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--cta-bg);color:var(--cta-ink);font:600 12px/1 var(--t);font-variant-numeric:tabular-nums}
-@media (max-width:759px){.mv-dock{display:none}}
+.mv-dock.is-hidden{transform:translateY(140%);opacity:0;pointer-events:none}
+.mv-dock-lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-dock-ico{color:var(--brass-ink);flex:none}
+.mv-dock-arr{color:var(--brass-ink);flex:none;margin-left:auto}
+@media (max-width:759px){
+  .mv-dock{left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));justify-content:space-between;padding:0 14px;font-size:13px;gap:8px;max-width:none}
+}
 
 /* Загальні шторки (Quick Book, Мій візит, Пульт власника, 0 blur) */
 .sh-backdrop{position:fixed;inset:0;z-index:50;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .22s ease}
@@ -523,8 +529,8 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
 @media (max-width:440px){.qb-wl-row{flex-direction:column}.sh-foot{padding:12px 14px calc(14px + env(safe-area-inset-bottom))}.sh-body{padding:14px 16px 20px}}
 
 /* Мій візит (#mvPanel) */
-.mv-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);flex:none}
-.mv-tab{min-height:46px;font:500 13px/1.15 var(--t);color:var(--bone2);border-bottom:2px solid transparent;transition:color .18s ease,border-color .18s ease;padding:0 6px}
+.mv-tabs{display:grid;grid-template-columns:1.38fr 1fr .88fr;border-bottom:1px solid var(--line);flex:none}
+.mv-tab{min-height:46px;font:500 12.5px/1.15 var(--t);color:var(--bone2);border-bottom:2px solid transparent;transition:color .18s ease,border-color .18s ease;padding:0 4px;white-space:nowrap}
 .mv-tab[aria-selected="true"]{color:var(--bone);border-bottom-color:var(--brass);font-weight:600}
 .mv-sec{padding:14px 0;border-bottom:1px solid var(--line)}
 .mv-sec:last-child{border-bottom:0}
@@ -539,8 +545,16 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
 .mv-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font:600 11.5px/1.2 var(--t);margin-top:8px;border:1px solid var(--line)}
 .mv-badge.is-ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
 .mv-badge.is-warn{color:var(--brass-ink);border-color:var(--brass-line);background:var(--soft)}
+.mv-badge.is-demo{color:var(--bone);border-color:var(--line-strong);background:var(--ink3);margin-right:6px}
+.mv-badges{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.mv-price-col{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mv-price-col s{display:inline-block;margin-right:6px;font:400 12.5px/1 var(--t);color:var(--bone2)}
+.mv-disc-tag{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font:600 11px/1.15 var(--t)}
 .mv-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .mv-acts .sh-btn-sm{flex:1 1 auto}
+.mv-cancel-link{flex:1 1 100%;min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--bone2);font:500 13px/1 var(--t);text-decoration:underline;text-underline-offset:3px}
+.mv-cancel-link:hover{color:var(--bone)}
+.mv-club-link{width:100%;margin-top:10px;padding:10px 14px;justify-content:space-between;white-space:normal;text-align:left;line-height:1.3;gap:10px}
 .mv-stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
 .mv-stamp{aspect-ratio:1;border-radius:50%;border:1px dashed var(--line-strong);display:grid;place-items:center;color:var(--bone2);font:500 13px/1 var(--t);font-variant-numeric:tabular-nums}
 .mv-stamp.is-done{border-style:solid;border-color:var(--brass);background:var(--soft);color:var(--brass-ink)}
@@ -603,11 +617,11 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
 .toast.is-open{opacity:1;transform:translate(-50%,0)}
 
 /* Плашка встановлення (з 2-го+ візиту) */
-.pwa-bar{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:33;max-width:440px;margin:0 auto;padding:12px 14px;border-radius:8px;background:var(--ink2);border:1px solid var(--brass-line);color:var(--bone);display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 18px 42px -18px rgba(0,0,0,.6)}
+.pwa-bar{position:fixed;left:12px;right:12px;bottom:calc(120px + env(safe-area-inset-bottom));z-index:33;max-width:440px;margin:0 auto;padding:12px 14px;border-radius:8px;background:var(--ink2);border:1px solid var(--brass-line);color:var(--bone);display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 18px 42px -18px rgba(0,0,0,.6)}
 .pwa-bar p{font:400 13px/1.35 var(--t);color:var(--bone2);margin:0}
 .pwa-bar p b{display:block;color:var(--bone);font-size:14px}
 .pwa-bar-acts{display:flex;align-items:center;gap:6px;flex:none}
-@media (min-width:760px){.pwa-bar{bottom:20px;right:auto;left:16px}}
+@media (min-width:760px){.pwa-bar{bottom:70px;right:auto;left:16px}}
 
 @media (prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
@@ -633,8 +647,7 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     </button>
     <button class="top-icon-btn hdr-mv-btn" id="hdrMvBtn" type="button" aria-controls="mvPanel" aria-label="Мій візит та історія">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
-      <span class="btn-lbl">Мій візит</span>
-      <span class="mv-dot" id="hdrMvDot" hidden></span>
+      <span class="btn-lbl" id="hdrMvLbl">Візити (1)</span>
     </button>
     <button class="top-icon-btn hdr-owner-btn" id="hdrOwnerBtn" type="button" aria-controls="ownerDrawer" aria-pressed="false" aria-label="Режим власника">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
@@ -843,11 +856,11 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
   <span><button type="button" class="pwa-foot-btn" id="pwaFootBtn">Додати на екран телефону</button> · Сайт і&nbsp;онлайн-запис: <a href="../../../?s=barber" translate="no">Avenue</a></span>
 </footer>
 
-<!-- Плаваюча кнопка «Мій візит» на десктопі -->
-<button type="button" class="mv-dock" id="mvDock" aria-controls="mvPanel">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
-  <span>Мій візит</span>
-  <span class="mv-dock-cnt" id="mvDockCnt">1</span>
+<!-- Компактна плашка «Мій візит» (видима на десктопі та мобільному) -->
+<button type="button" class="mv-dock" id="mvDock" aria-controls="mvPanel" aria-label="Відкрити активний демо-візит">
+  <svg class="mv-dock-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+  <span class="mv-dock-lbl" id="mvDockLbl">Демо · Завтра, 10:00 · Андрій</span>
+  <svg class="mv-dock-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
 </button>
 
 <!-- Мобільна нижня панель (<= 759px, 0 blur, 5 цілей >= 48px) -->
@@ -867,10 +880,10 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
       <span>Запис</span>
     </span>
   </button>
-  <button type="button" class="mob-it" id="mobMvBtn" aria-controls="mvPanel">
+  <button type="button" class="mob-it" id="mobMvBtn" aria-controls="mvPanel" aria-label="Мій візит, активних: 1">
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
     <span>Візит</span>
-    <span class="mob-dot" id="mobMvDot" hidden></span>
+    <span class="mob-cnt" id="mobMvCnt">1</span>
   </button>
   <a class="mob-it" href="#team" data-spy="team">
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><path d="M16 5.5a3 3 0 0 1 0 5.5M21 20v-1a4 4 0 0 0-3-3.8"/></svg>
@@ -976,7 +989,7 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     </button>
   </div>
   <div class="mv-tabs" role="tablist" aria-label="Розділи кабінету">
-    <button type="button" class="mv-tab" role="tab" id="mvTabVisits" data-mv-tab="visits" aria-selected="true">Візити</button>
+    <button type="button" class="mv-tab" role="tab" id="mvTabVisits" data-mv-tab="visits" aria-selected="true">Активний візит (1)</button>
     <button type="button" class="mv-tab" role="tab" id="mvTabClub" data-mv-tab="club" aria-selected="false">Клуб і Картка</button>
     <button type="button" class="mv-tab" role="tab" id="mvTabCert" data-mv-tab="cert" aria-selected="false">Сертифікат</button>
   </div>
@@ -1058,7 +1071,7 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
   var WISH_STORE = "stal-repeat-wish-v1";
   var OWNER_STORE = "stal-owner-v2";
   var OWNER_LEGACY_STORE = "stal-owner-v1";
-  var DEMO_DISMISS_STORE = "stal-demo-visits-dismissed";
+  var DEMO_CLEARED_STORE = "stal-demo-cleared";
   var VISITS_STORE = "stal-visits";
   var PWA_DISMISS_STORE = "stal-pwa-dismissed";
 
@@ -1150,17 +1163,21 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
   }
   function getActivePalette() { return STAL_PALETTES[getActiveTheme()]; }
 
+  function resolveSvcImg(img, w) {
+    if (!img) return "";
+    return /^(?:\.\.?\/|\/|https?:)/.test(img) ? img : U(img, w);
+  }
   /* Прайс 2026: 9 послуг 1:1 з book/index.html */
   var SERVICES = [
-    { id: "b_combo", name: "Стрижка + борода", desc: "Вигода 100 грн, гарячий рушник і окантовка", price: 950, dur: 75, img: "1647140655214-e4a2d914971f", badge: "Вигода 100 грн", featured: true },
-    { id: "b_shave", name: "Королівське гоління", desc: "Розпарювання, пре-шейв, небезпечна бритва", price: 500, dur: 45, img: "1599351431613-18ef1fdd27e1", badge: "Ритуал 45 хв", featured: true },
+    { id: "b_combo", name: "Стрижка + борода", desc: "Гарячий рушник, окантовка, миття та укладка", price: 950, dur: 75, img: "1647140655214-e4a2d914971f", badge: "Вигода 100 грн", featured: true },
+    { id: "b_shave", name: "Королівське гоління", desc: "Розпарювання, пре-шейв, небезпечна бритва", price: 500, dur: 45, img: "../../../assets/hero/barber-stal-800.webp", badge: "Ритуал 45 хв", featured: true },
     { id: "b_cut", name: "Чоловіча стрижка", desc: "Класика, кроп або фейд, миття та укладка", price: 600, dur: 45, img: "1657105052497-f996284ffff8", badge: "", featured: false },
     { id: "b_beard", name: "Моделювання бороди", desc: "Небезпечна бритва, гарячий рушник, бальзам", price: 450, dur: 30, img: "1517832606299-7ae9b720a186", badge: "", featured: false },
     { id: "b_machine", name: "Стрижка машинкою", desc: "1 або 2 насадки, чіткий контур та миття", price: 400, dur: 30, img: "1593702275687-f8b402bf1fb5", badge: "", featured: false },
-    { id: "b_grey", name: "Камуфляж сивини", desc: "Голова або борода, природний тон без різкої межі", price: 450, dur: 30, img: "1567894340315-735d7c361db0", badge: "", featured: false },
-    { id: "b_dad", name: "Батько і син", desc: "Вигода 100 грн, синхронно 2 крісла", price: 950, dur: 60, img: "1599351431202-1e0f0137899a", badge: "Вигода 100 грн", featured: false },
-    { id: "b_kids", name: "Дитяча стрижка", desc: "Від 4 до 12 років, спокійний темп", price: 450, dur: 45, img: "1622286342621-4bd786c2447c", badge: "", featured: false },
-    { id: "b_wax", name: "Воскова депіляція обличчя", desc: "Ніс, вуха, міжбрів'я: швидкий доп", price: 200, dur: 15, img: "1629189784191-9afdcbcb0398", badge: "", featured: false }
+    { id: "b_grey", name: "Камуфляж сивини", desc: "Голова або борода, природний тон без різкої межі", price: 450, dur: 30, img: "../../../assets/hero/barber-grey-640.webp", badge: "", featured: false },
+    { id: "b_dad", name: "Батько і син", desc: "Синхронно два крісла для тата й сина, миття та укладка", price: 950, dur: 60, img: "../../../assets/hero/barber-dad-son-640.webp", badge: "Вигода 100 грн", featured: false },
+    { id: "b_kids", name: "Дитяча стрижка", desc: "Від 4 до 12 років, спокійний темп", price: 450, dur: 45, img: "../../../assets/hero/barber-kids-640.webp", badge: "", featured: false },
+    { id: "b_wax", name: "Воскова депіляція обличчя", desc: "Ніс, вуха, міжбрів'я: швидкий доп", price: 200, dur: 15, img: "../../../assets/hero/barber-wax-640.webp", badge: "", featured: false }
   ];
   var MASTERS = [
     { id: "", name: "Будь-який", full: "Будь-який майстер" },
@@ -1417,7 +1434,10 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
       !!document.querySelector("dialog.av-dlg[open]");
   }
   function syncMobNavHidden() {
-    mobNav.classList.toggle("is-hidden", inputFocused || anyOverlayOpen());
+    var hide = inputFocused || anyOverlayOpen();
+    mobNav.classList.toggle("is-hidden", hide);
+    var md = document.getElementById("mvDock");
+    if (md) md.classList.toggle("is-hidden", hide);
   }
   document.addEventListener("focusin", function (e) {
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { inputFocused = true; syncMobNavHidden(); }
@@ -1684,21 +1704,91 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     [].forEach.call(pChips.querySelectorAll(".chip"), function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
   });
 
-  /* ===== «МІЙ ВІЗИТ ТА ІСТОРІЯ» (9 фіч Пакета B, stal-* сховище) ===== */
-  function seedBookings() {
+  /* ===== «МІЙ ВІЗИТ ТА ІСТОРІЯ» (9 фіч Пакета B, stal-* сховище + м'яка нормалізація) ===== */
+  function seedActiveBooking() {
+    return { id: "demo-up-1", serviceId: "b_combo", serviceName: "Стрижка + борода", masterId: "b_andr", masterName: "Андрій", date: addDaysIso(BASE_TODAY, 1), time: "10:00", dur: 75, price: 855, originalPrice: 950, discountPct: 10, status: "upcoming", lateNote: false, demo: true };
+  }
+  function seedHistoryBookings() {
     return [
-      { id: "demo-up-1", serviceId: "b_combo", serviceName: "Стрижка + борода", masterId: "b_andr", masterName: "Андрій", date: addDaysIso(BASE_TODAY, 1), time: "10:00", dur: 75, price: 855, originalPrice: 950, status: "upcoming", lateNote: false, demo: true },
-      { id: "demo-hist-1", serviceId: "b_shave", serviceName: "Королівське гоління", masterId: "b_max", masterName: "Максим", date: addDaysIso(BASE_TODAY, -19), time: "18:30", dur: 45, price: 500, originalPrice: 500, status: "completed", demo: true },
-      { id: "demo-hist-2", serviceId: "b_beard", serviceName: "Моделювання бороди", masterId: "b_dmyt", masterName: "Дмитро", date: addDaysIso(BASE_TODAY, -49), time: "12:00", dur: 30, price: 450, originalPrice: 450, status: "cancelled", demo: true }
+      { id: "demo-hist-1", serviceId: "b_shave", serviceName: "Королівське гоління", masterId: "b_max", masterName: "Максим", date: addDaysIso(BASE_TODAY, -19), time: "18:30", dur: 45, price: 500, originalPrice: 500, discountPct: 0, status: "completed", demo: true },
+      { id: "demo-hist-2", serviceId: "b_beard", serviceName: "Моделювання бороди", masterId: "b_dmyt", masterName: "Дмитро", date: addDaysIso(BASE_TODAY, -49), time: "12:00", dur: 30, price: 450, originalPrice: 450, discountPct: 0, status: "completed", demo: true }
     ];
   }
+  function seedBookings() { return [seedActiveBooking()].concat(seedHistoryBookings()); }
+  function normalizeBooking(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var date = /^\d{4}-\d{2}-\d{2}$/.test(String(raw.date || "")) ? String(raw.date) : "";
+    var time = /^\d{2}:\d{2}$/.test(String(raw.time || "")) ? String(raw.time) : "";
+    if (!date || !time) return null;
+    var svcId = String(raw.serviceId || raw.svc || "b_combo").trim() || "b_combo";
+    var svcObj = getSvc(svcId);
+    var svcName = String(raw.serviceName || raw.service || svcObj.name || "").trim().slice(0, 80);
+    if (!svcName) return null;
+    var mId = String(raw.masterId || raw.m || "").trim();
+    if (mId === "*") mId = "";
+    var mName = String(raw.masterName || raw.master || "").trim().slice(0, 60);
+    if (!mName) mName = mId === "b_dmyt" ? "Дмитро" : getMaster(mId).full;
+    if (mName === "Макс") mName = "Максим";
+    var rawSt = String(raw.status || raw.state || "").toLowerCase();
+    var st = "upcoming";
+    if (raw.cancelled === true || rawSt === "cancelled" || rawSt === "canceled") st = "cancelled";
+    else if (rawSt === "completed" || rawSt === "done" || rawSt === "finished") st = "completed";
+    else if (rawSt === "active" || rawSt === "upcoming" || raw.cancelled === false || !rawSt) st = "upcoming";
+    if (st === "upcoming" && date < BASE_TODAY) st = "completed";
+    var durRaw = raw.dur != null ? raw.dur : raw.duration;
+    var dur = Math.max(15, Math.min(480, Math.round(Number(durRaw) || svcObj.dur || 45)));
+    var priceRaw = Number(raw.price);
+    var price = isFinite(priceRaw) && priceRaw >= 0 ? Math.min(100000, Math.round(priceRaw)) : svcObj.price;
+    var origRaw = Number(raw.originalPrice);
+    var discAmtRaw = Number(raw.discountAmount != null ? raw.discountAmount : (raw.quietDiscount != null ? raw.quietDiscount : raw.savedAmount));
+    var originalPrice = isFinite(origRaw) && origRaw >= price ? Math.min(100000, Math.round(origRaw)) : price;
+    if (originalPrice <= price && isFinite(discAmtRaw) && discAmtRaw > 0) originalPrice = price + Math.round(discAmtRaw);
+    var discountPct = originalPrice > price ? Math.round((originalPrice - price) * 100 / originalPrice) : Math.max(0, Math.min(90, Math.round(Number(raw.discountPct) || 0)));
+    var id = String(raw.id || ("bk-" + date + "-" + time.replace(":", ""))).trim().slice(0, 80);
+    return {
+      id: id,
+      serviceId: svcId,
+      serviceName: svcName,
+      masterId: mId,
+      masterName: mName,
+      date: date,
+      time: time,
+      dur: dur,
+      price: price,
+      originalPrice: originalPrice,
+      discountPct: discountPct,
+      status: st,
+      lateNote: !!raw.lateNote,
+      demo: !!raw.demo || /^demo-/.test(id)
+    };
+  }
   function loadBookings() {
-    var list = readJson(BOOKINGS_STORE, null);
-    if (Array.isArray(list) && list.length) return list;
-    if (lsGet(DEMO_DISMISS_STORE) === "1") return [];
-    var seeded = seedBookings();
-    writeJson(BOOKINGS_STORE, seeded);
-    return seeded;
+    var rawList = readJson(BOOKINGS_STORE, null);
+    var normalized = [];
+    var changed = false;
+    if (Array.isArray(rawList)) {
+      rawList.forEach(function (item) {
+        var nb = normalizeBooking(item);
+        if (nb) {
+          normalized.push(nb);
+          if (!item || item.status !== nb.status || item.dur !== nb.dur || item.discountPct !== nb.discountPct || item.masterName !== nb.masterName) changed = true;
+        } else {
+          changed = true;
+        }
+      });
+    } else if (rawList !== null) {
+      changed = true;
+    }
+    var hasUpcoming = normalized.some(function (x) { return x.status === "upcoming"; });
+    var hasHistory = normalized.some(function (x) { return x.status !== "upcoming"; });
+    var cleared = lsGet(DEMO_CLEARED_STORE) === "1";
+    if (!hasUpcoming && !cleared) {
+      normalized.unshift(seedActiveBooking());
+      if (!hasHistory) normalized = normalized.concat(seedHistoryBookings());
+      changed = true;
+    }
+    if (changed) writeJson(BOOKINGS_STORE, normalized);
+    return normalized;
   }
   function loadStyle() {
     var s = readJson(STYLE_STORE, null);
@@ -1730,13 +1820,29 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
   }
-  function syncVisitDots() {
+  function renderMvDock() {
     var list = loadBookings();
-    var upCnt = list.filter(function (x) { return x.status === "upcoming"; }).length;
-    document.getElementById("mvDockCnt").textContent = String(upCnt || 0);
-    document.getElementById("hdrMvDot").hidden = !upCnt;
-    document.getElementById("mobMvDot").hidden = !upCnt;
+    var upcoming = list.filter(function (x) { return x.status === "upcoming"; });
+    var upCnt = upcoming.length;
+    var dock = document.getElementById("mvDock");
+    var dockLbl = document.getElementById("mvDockLbl");
+    var hdrLbl = document.getElementById("hdrMvLbl");
+    var mobCnt = document.getElementById("mobMvCnt");
+    var mobBtn = document.getElementById("mobMvBtn");
+    var tabVisits = document.getElementById("mvTabVisits");
+    if (dock) {
+      dock.hidden = !upCnt;
+      if (upCnt && dockLbl) {
+        var nxt = upcoming[0];
+        dockLbl.textContent = (nxt.demo ? "Демо · " : "") + formatDateShort(nxt.date) + ", " + nxt.time + " · " + nxt.masterName;
+      }
+    }
+    if (hdrLbl) hdrLbl.textContent = upCnt ? "Візити (" + upCnt + ")" : "Візити";
+    if (mobCnt) { mobCnt.textContent = String(upCnt); mobCnt.hidden = !upCnt; }
+    if (mobBtn) mobBtn.setAttribute("aria-label", upCnt ? "Мій візит, активних: " + upCnt : "Мій візит");
+    if (tabVisits) tabVisits.textContent = upCnt ? "Активний візит (" + upCnt + ")" : "Візити";
   }
+  function syncVisitDots() { renderMvDock(); }
 
   var mvTab = "visits", mvRating = 0, mvTipAmt = 100, mvTipMaster = "Андрій", mvCertTo = "", mvFeedbackSent = false;
   var mvBody = document.getElementById("mvBody");
@@ -1749,22 +1855,33 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     var daysAgo = lastDone ? Math.max(0, daysBetween(lastDone.date, BASE_TODAY)) : 19;
     if (mvTab === "visits") {
       var upHtml = upcoming.length ? upcoming.map(function (b) {
+        var hasDisc = b.originalPrice > b.price && b.discountPct > 0;
+        var priceHtml = '<div class="mv-price-col">' +
+          (hasDisc ? '<s>' + fmt(b.originalPrice) + ' грн</s>' : '') +
+          '<span>' + fmt(b.price) + ' грн</span>' +
+          (hasDisc ? '<span class="mv-disc-tag">−' + b.discountPct + '%</span>' : '') +
+          '</div>';
         return '<div class="mv-card">' +
-          '<div class="mv-card-top"><strong>' + esc(b.serviceName) + '</strong><span>' + fmt(b.price) + ' грн</span></div>' +
+          '<div class="mv-card-top"><strong>' + esc(b.serviceName) + '</strong>' + priceHtml + '</div>' +
           '<div class="mv-card-meta">' + formatDateShort(b.date) + ' · ' + esc(b.time) + ' · ' + esc(b.masterName) + ' · ' + b.dur + ' хв</div>' +
-          (b.lateNote ? '<span class="mv-badge is-warn">Попереджено: +10 хв</span>' : '<span class="mv-badge is-ok">Підтверджено</span>') +
+          '<div class="mv-badges">' +
+            (b.demo ? '<span class="mv-badge is-demo">Демо</span>' : '') +
+            (b.lateNote ? '<span class="mv-badge is-warn">Попереджено: +10 хв</span>' : '<span class="mv-badge is-ok">Підтверджено</span>') +
+          '</div>' +
           '<div class="mv-acts">' +
-            '<button type="button" class="sh-btn-sm" data-mv-ics="' + b.id + '">У календар .ics</button>' +
-            '<button type="button" class="sh-btn-sm" data-mv-late="' + b.id + '">' + (b.lateNote ? 'Затримку знято' : 'Запізнююсь +10 хв') + '</button>' +
+            '<button type="button" class="sh-btn-sm" data-mv-ics="' + esc(b.id) + '">У календар .ics</button>' +
+            '<button type="button" class="sh-btn-sm" data-mv-late="' + esc(b.id) + '">' + (b.lateNote ? 'Затримку знято' : 'Запізнююсь +10 хв') + '</button>' +
+            '<button type="button" class="mv-cancel-link" data-mv-cancel="' + esc(b.id) + '">Скасувати запис</button>' +
           '</div></div>';
-      }).join("") : '<p class="ep-hint">Активних візитів поки немає.</p>';
+      }).join("") : '<p class="ep-hint" style="margin-bottom:10px">Активних візитів поки немає.</p><button type="button" class="sh-btn-sm" id="mvRestoreDemoBtn">Показати демо-візит</button>';
 
       var histHtml = history.map(function (b) {
         var stLbl = b.status === "completed" ? "Завершено" : "Скасовано";
         return '<div class="mv-card">' +
           '<div class="mv-card-top"><strong>' + esc(b.serviceName) + '</strong><span>' + fmt(b.price) + ' грн</span></div>' +
           '<div class="mv-card-meta">' + formatDateShort(b.date) + ' · ' + esc(b.time) + ' · ' + esc(b.masterName) + ' · ' + stLbl + '</div>' +
-          '<div class="mv-acts"><button type="button" class="sh-btn-sm" data-mv-repeat="' + b.id + '">Повторити з побажанням</button></div>' +
+          (b.demo ? '<div class="mv-badges"><span class="mv-badge is-demo">Демо</span></div>' : '') +
+          '<div class="mv-acts"><button type="button" class="sh-btn-sm" data-mv-repeat="' + esc(b.id) + '">Повторити з побажанням</button></div>' +
         '</div>';
       }).join("");
 
@@ -1789,7 +1906,8 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
       }
 
       mvBody.innerHTML =
-        '<div class="mv-sec"><div class="mv-sec-h"><b>Найближчий візит</b><span>' + upcoming.length + '</span></div>' + upHtml + '</div>' +
+        '<div class="mv-sec"><div class="mv-sec-h"><b>Активний візит</b><span>' + upcoming.length + '</span></div>' + upHtml +
+          '<button type="button" class="sh-btn-sm mv-club-link" id="mvOpenClubBtn"><span>Картка стилю, абонемент 3 з 5 і рефералка</span><span aria-hidden="true">→</span></button></div>' +
         '<div class="mv-sec"><div class="mv-sec-h"><b>Ритм стрижки</b><span>' + daysAgo + ' днів тому</span></div>' +
           '<p class="ep-hint" style="margin-bottom:10px">' + (daysAgo >= 18 ? 'Минуло майже 3 тижні: зручний час освіжити контур.' : 'Форма ще тримається, наступний візит орієнтовно за ' + (21 - daysAgo) + ' дн.') + '</p>' +
           '<button type="button" class="sh-btn-sm" id="mvWeekendBtn">Записатись на вихідні</button></div>' +
@@ -1881,8 +1999,35 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
       var list = loadBookings();
       list.forEach(function (x) { if (x.id === late.dataset.mvLate) x.lateNote = !x.lateNote; });
       writeJson(BOOKINGS_STORE, list);
+      renderMvDock();
       renderMv();
       showToast("Оновлено статус запізнення");
+      return;
+    }
+    var cancelBtn = e.target.closest("[data-mv-cancel]");
+    if (cancelBtn) {
+      var cList = loadBookings();
+      cList.forEach(function (x) { if (x.id === cancelBtn.dataset.mvCancel) { x.status = "cancelled"; x.lateNote = false; } });
+      if (!cList.some(function (x) { return x.status === "upcoming"; })) lsSet(DEMO_CLEARED_STORE, "1");
+      writeJson(BOOKINGS_STORE, cList);
+      renderMvDock();
+      renderMv();
+      showToast("Запис скасовано");
+      return;
+    }
+    if (e.target.closest("#mvRestoreDemoBtn")) {
+      lsSet(DEMO_CLEARED_STORE, "");
+      var rList = loadBookings();
+      if (!rList.some(function (x) { return x.status === "upcoming"; })) rList.unshift(seedActiveBooking());
+      writeJson(BOOKINGS_STORE, rList);
+      renderMvDock();
+      renderMv();
+      showToast("Демо-візит відновлено");
+      return;
+    }
+    if (e.target.closest("#mvOpenClubBtn")) {
+      mvTab = "club";
+      renderMv();
       return;
     }
     var rep = e.target.closest("[data-mv-repeat]");
@@ -2207,16 +2352,35 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
 
     if (FX.fine) {
       var peek = document.createElement("div"); peek.className = "peek"; document.body.appendChild(peek);
-      var pimg = null, px = gsap.quickTo(peek, "x", { duration: .55, ease: "power3" }), py = gsap.quickTo(peek, "y", { duration: .55, ease: "power3" });
+      var pimg = null, activeRow = null;
+      var px = gsap.quickTo(peek, "x", { duration: .42, ease: "power3" }), py = gsap.quickTo(peek, "y", { duration: .42, ease: "power3" });
+      var placePeek = function (row, clientX, clientY, snap) {
+        var peekW = 224, peekH = 280;
+        var anchor = row.querySelector(".d") || row.querySelector(".p");
+        var dLeft = anchor ? anchor.getBoundingClientRect().left : (window.innerWidth - 220);
+        var maxLeft = dLeft - peekW - 44;
+        var drift = Math.max(-24, Math.min(0, (clientX - dLeft) * 0.04));
+        var safeX = Math.max(16, maxLeft + drift);
+        var safeY = Math.max(76, Math.min(window.innerHeight - peekH - 24, clientY - peekH / 2));
+        if (snap) gsap.set(peek, { x: safeX, y: safeY });
+        else { px(safeX); py(safeY); }
+      };
       document.querySelectorAll(".mrow").forEach(function (r) {
-        r.addEventListener("pointerenter", function () {
+        r.addEventListener("pointerenter", function (e) {
+          activeRow = r;
           if (!pimg) { pimg = document.createElement("img"); pimg.alt = ""; peek.appendChild(pimg); }
-          pimg.src = U(r.dataset.img, 500);
-          gsap.to(peek, { opacity: 1, scale: 1, duration: .35, ease: "power3.out" });
+          pimg.src = resolveSvcImg(r.dataset.img, 640);
+          placePeek(r, e.clientX, e.clientY, true);
+          gsap.to(peek, { opacity: 1, scale: 1, duration: .32, ease: "power3.out" });
         });
-        r.addEventListener("pointerleave", function () { gsap.to(peek, { opacity: 0, scale: .82, duration: .25 }); });
+        r.addEventListener("pointerleave", function () {
+          if (activeRow === r) activeRow = null;
+          gsap.to(peek, { opacity: 0, scale: .86, duration: .22 });
+        });
       });
-      addEventListener("pointermove", function (e) { px(e.clientX + 24); py(e.clientY - 150); });
+      addEventListener("pointermove", function (e) {
+        if (activeRow) placePeek(activeRow, e.clientX, e.clientY, false);
+      });
     }
     gsap.utils.toArray(".mrow").forEach(function (r) {
       gsap.from(r, { y: 20, duration: .7, ease: "power3.out", scrollTrigger: { trigger: r, start: "top 95%", once: true } });
