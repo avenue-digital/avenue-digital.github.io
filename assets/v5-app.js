@@ -205,28 +205,28 @@
     targetPerNiche: 3,
     niches: [
       {
-        id: 'barber', name: 'Барбершоп', phrase: 'вашого барбершопу', biz: 'Сталь і Пара', city: 'Барбершоп · Дніпро', handle: '@stal.i.para',
-        retention: { cycleLabel: '21 день', remTime: '13:00', remText: 'Стрижка і борода · Андрій', retText: 'Минув 21 день після останньої стрижки. Є зручні вікна на цьому тижні.', revText: 'Як вам візит до Андрія? Оцініть у 1 тап: 4-5 ведемо на Google Maps, 1-3 тихо власнику.', ownerOk: 'Андрій бачить: клієнт буде вчасно о 13:00', ownerLate: 'Андрій бачить: запізнення +10 хв, кінець візиту зсунуто' },
-        check: 550, slotsCount: 18, demoKey: 'barber', extraUrl: 'demo/barbershop/', extraLabel: 'Ще 4 живих барбершопи',
+        id: 'barber', name: 'Барбершоп', phrase: 'вашого барбершопу', biz: 'Канон', city: 'Барбершоп · Дніпро', handle: '@kanon.dnipro',
+        retention: { cycleLabel: '21 день', remTime: '13:00', remText: 'Стрижка + борода · Андрій', retText: 'Минув 21 день після останньої стрижки. Є зручні вікна на цьому тижні.', revText: 'Як вам візит до Андрія? Оцініть у 1 тап: 4-5 ведемо на Google Maps, 1-3 тихо власнику.', ownerOk: 'Андрій бачить: клієнт буде вчасно о 13:00', ownerLate: 'Андрій бачить: запізнення +10 хв, кінець візиту зсунуто' },
+        check: 600, slotsCount: 18, demoKey: 'barber', extraUrl: 'demo/barbershop/', extraLabel: 'Ще 5 живих барбершопів',
         previewNeutralTone: '#0F1C16', examples: ['Борода і Ко', 'Крій Дніпро', 'Бритва на Соборній'],
-        nicheLine: 'Для барбершопу: запис 24/7, нагадування за 2 год і 15 хв, цикл повернення «Пора знову» кожні 3 тижні, сертифікати онлайн (абонементи й запис «Батько і син» у наступній хвилі).',
+        nicheLine: 'Для барбершопу: запис 24/7, нагадування за 2 год і 15 хв, цикл повернення «Пора знову» кожні 3 тижні, сертифікати онлайн. У демо-флагманах також показані сценарії «2 крісла поруч», «Тихий час −10%», картка стилю 9:16 і пульт власника (серверний Web Push і онлайн-оплата у наступній хвилі).',
         sim: {
           svcs: [
-            { id: 'cut', name: 'Чоловіча стрижка', dur: '45 хв', price: 550 },
-            { id: 'combo', name: 'Стрижка і борода', dur: '60 хв', price: 800 },
-            { id: 'shave', name: 'Королівське гоління', dur: '45 хв', price: 650 }
+            { id: 'cut', name: 'Чоловіча стрижка', dur: '45 хв', price: 600 },
+            { id: 'combo', name: 'Стрижка + борода', dur: '75 хв', price: 950 },
+            { id: 'shave', name: 'Королівське гоління', dur: '45 хв', price: 500 }
           ],
-          masters: ['Андрій', 'Макс'],
+          masters: ['Андрій', 'Максим'],
           times: ['11:30', '13:00', '15:30', '18:00'],
           baseRows: [
-            { time: '10:00', client: 'Роман', service: 'Чоловіча стрижка', master: 'Андрій', price: 550, source: 'повторний', status: 'confirmed' },
-            { time: '15:30', client: 'Віталій', service: 'Стрижка і борода', master: 'Макс', price: 800, source: 'повторний', status: 'confirmed' }
+            { time: '10:00', client: 'Роман', service: 'Чоловіча стрижка', master: 'Андрій', price: 600, source: 'повторний', status: 'confirmed' },
+            { time: '15:30', client: 'Віталій', service: 'Стрижка + борода', master: 'Максим', price: 950, source: 'повторний', status: 'confirmed' }
           ]
         },
         flagships: [
-          { slot: 1, status: 'live', slug: 'stal', name: 'Сталь і Пара', style: 'Темна латунь', url: 'demo/barbershop/stal/', img: 'assets/phone/barber-stal.jpg', hook: 'Закріплена сцена послуги та стриманий контраст темного салону', eta: '' },
-          { slot: 2, status: 'live', slug: 'kriy', name: 'Крій', style: 'Лукбук', url: 'demo/barbershop/kriy/', img: 'assets/phone/barber-kriy.jpg', hook: 'Вибір стрижки по фото робіт замість сухого прайсу', eta: '' },
-          { slot: 3, status: 'live', slug: 'probor', name: 'Пробор', style: 'Живе табло', url: 'demo/barbershop/probor/', img: 'assets/phone/barber-probor.jpg', hook: 'Вільні крісла на першому екрані для мережі або великого залу', eta: '' }
+          { slot: 1, status: 'live', slug: 'classic', name: 'Канон', style: 'Архітектурний клуб', url: 'demo/barbershop/classic/', img: 'assets/phone/barber-classic.jpg', hook: 'Архітектурний скрол, таймлайн «День 1 · 14 · 21» і 5 палітр інтер\'єру', eta: '' },
+          { slot: 2, status: 'live', slug: 'stal', name: 'Сталь і Пара', style: 'Кіно-ритуал · латунь', url: 'demo/barbershop/stal/', img: 'assets/phone/barber-stal.jpg', hook: '45-хвилинний ритуал гоління, 5 тем інтер\'єру і живий прайс на 9 послуг', eta: '' },
+          { slot: 3, status: 'live', slug: 'svoi', name: 'Свої', style: 'Теплий сусідський клуб', url: 'demo/barbershop/svoi/', img: 'assets/phone/barber-svoi.jpg', hook: 'Сценарій «2 крісла поруч», ритм дня, картки історії та 5 теплих тем', eta: '' }
         ]
       },
       {
@@ -1533,12 +1533,26 @@
     if (data && Array.isArray(data.niches) && data.niches.length) {
       NICHES = data.niches;
       window.AV_FLAGSHIPS = data;
+      /* Скидаємо кеш вітрини та симулятора, щоб свіжий data/flagships.json гарантовано оновив DOM. */
+      renderedNicheId = '';
+      simLastRenderNiche = '';
+      simLastRowsKey = '';
+      simLastChatKey = '';
+      simLastStep = '';
+      simRenderedChatNiche = '';
+      simRenderedChatCount = 0;
     }
     renderNicheChips();
     if (userInteracted) {
       var active = findNicheById(cur.id) || NICHES[0];
       cur = active;
+      window.AV_CUR_NICHE = active;
+      renderHeroRows();
       renderFlagships();
+      if (simState.botStep === 'service' && !simState.hasStarted) {
+        simDispatch({ type: 'SELECT_NICHE', niche: active });
+      }
+      document.dispatchEvent(new CustomEvent('av:niche', { detail: active }));
       return;
     }
     var reqId = Q.get('s');
