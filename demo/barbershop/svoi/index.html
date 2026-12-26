@@ -623,6 +623,189 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
   .exp-chip{font-size:12px;padding:6px 4px}
 }
 
+/* ===== КІНЕТИКА «СВОЇ» (60fps, 0 blur, reduced-motion safe) ===== */
+html.fx .fx-prog{height:3px;background:var(--acc);mix-blend-mode:normal;z-index:72;transform-origin:left}
+html.fx .mag{transition:background-color .2s var(--ease),border-color .2s var(--ease),opacity .2s var(--ease)}
+.hm-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.hm-i{display:inline-block;will-change:transform}
+
+/* Сцена: Скролл-маніфест */
+.manifest-sec{padding:clamp(54px,9vw,118px) 0 clamp(44px,7vw,92px);position:relative}
+.manifest-tag{margin-bottom:clamp(14px,2.2vw,24px)}
+.manifest-txt{
+  font:600 clamp(22px,4.1vw,54px)/1.18 var(--d);
+  letter-spacing:-.03em;color:var(--ink);max-width:24ch;
+  text-wrap:balance;
+}
+.manifest-txt em{font-style:normal}
+.manifest-txt .mw{display:inline-block;will-change:opacity}
+.manifest-txt .mw-acc{color:var(--acc-ink)}
+.manifest-meta{
+  display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:clamp(22px,3.6vw,40px);
+  padding-top:clamp(14px,2vw,20px);border-top:1px solid var(--line);
+  font:700 12px/1.3 var(--t);letter-spacing:.03em;text-transform:uppercase;color:var(--mute);
+}
+.manifest-meta span + span::before{content:"·";margin-right:14px;opacity:.5}
+@media (max-width:759px){
+  .manifest-sec{padding:54px 0 64px}
+  .manifest-txt{font-size:clamp(22px,6.2vw,28px);line-height:1.26;max-width:none;text-wrap:pretty}
+  .manifest-meta{gap:6px 8px;font-size:10.5px;margin-top:22px;letter-spacing:.02em}
+  .manifest-meta span + span::before{margin-right:8px}
+}
+
+/* Сцена: Закріплена історія «Субота у Своїх · 60 хв · 2 крісла поруч» (#duoPin) */
+.dp-sec{position:relative;overflow-x:clip}
+.dp-stage{width:100%;position:relative}
+.dp-inner{
+  max-width:var(--max);margin:0 auto;padding:clamp(36px,6vw,72px) var(--g);
+  display:grid;gap:28px;
+}
+.dp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.dp-head h2{font:700 clamp(26px,3.8vw,46px)/1.05 var(--d);letter-spacing:-.035em;max-width:16ch}
+.dp-head p{color:var(--mute);font-size:15px;max-width:38ch}
+.dp-fallback-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dp-beat-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.dp-beat-card figure{aspect-ratio:4/3;overflow:hidden;background:var(--card2)}
+.dp-beat-card figure img{object-position:center 20%}
+.dp-beat-copy{padding:14px 16px;display:grid;gap:5px}
+.dp-beat-copy span{font:700 11.5px/1 var(--t);color:var(--acc-ink);letter-spacing:.04em;text-transform:uppercase}
+.dp-beat-copy h3{font:700 17px/1.2 var(--d);letter-spacing:-.025em}
+.dp-beat-copy p{font:400 14px/1.45 var(--t);color:var(--mute)}
+.dp-live-ui,.dp-frames{display:none}
+.dp-fallback-cta{display:flex;justify-content:flex-start}
+@media (max-width:680px){.dp-fallback-grid{grid-template-columns:1fr}}
+
+/* Режим ScrollTrigger (.fx) для #duoPin */
+html.fx .dp-head,
+html.fx .dp-fallback-grid,
+html.fx .dp-fallback-cta{display:none}
+html.fx .dp-stage{height:100svh;min-height:560px;overflow:clip}
+html.fx .dp-inner{
+  height:100%;padding:82px var(--g) clamp(22px,3.6vh,40px);
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  gap:clamp(22px,4vw,56px);align-items:center;
+}
+html.fx .dp-live-ui{
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  height:100%;max-height:660px;min-width:0;
+}
+html.fx .dp-top{display:grid;gap:10px}
+html.fx .dp-eyebrow{
+  display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;
+  font:700 12px/1.15 var(--t);letter-spacing:.04em;text-transform:uppercase;color:var(--acc-ink);
+}
+html.fx .dp-clock-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+html.fx .dp-clock{
+  font:700 clamp(60px,10.2vw,138px)/.88 var(--d);letter-spacing:-.05em;
+  color:var(--ink);display:flex;align-items:baseline;gap:10px;
+}
+html.fx .dp-clock small{font:700 clamp(14px,1.5vw,20px)/1 var(--t);letter-spacing:.06em;color:var(--acc-ink);text-transform:uppercase}
+html.fx .dp-dots{display:flex;align-items:center;gap:6px}
+html.fx .dp-dot{
+  width:28px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;
+}
+html.fx .dp-dot i{
+  display:block;width:100%;height:3px;border-radius:99px;background:var(--line-s);
+  transition:background-color .22s var(--ease),transform .22s var(--ease);
+}
+html.fx .dp-dot.is-on i{background:var(--acc-fill)}
+html.fx .dp-bars{display:grid;gap:10px;margin-top:4px}
+html.fx .dp-bar-item{display:grid;gap:5px}
+html.fx .dp-bar-lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 12.5px/1.1 var(--t);color:var(--ink)}
+html.fx .dp-bar-lbl span{color:var(--mute);font-weight:600}
+html.fx .dp-bar-lbl b{color:var(--acc-ink)}
+html.fx .dp-bar-lbl b.is-son{color:var(--ok)}
+html.fx .dp-track{height:6px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+html.fx .dp-fill{
+  position:absolute;inset:0;border-radius:99px;background:var(--acc-fill);
+  transform-origin:left;transform:scaleX(0.03);will-change:transform;
+}
+html.fx .dp-fill.is-son{background:var(--ok)}
+html.fx .dp-beat-box{display:grid;gap:8px;min-width:0}
+html.fx .dp-step-no{font:700 12px/1 var(--t);letter-spacing:.05em;text-transform:uppercase;color:var(--acc-ink)}
+html.fx .dp-beat-box h3{font:700 clamp(22px,2.8vw,36px)/1.1 var(--d);letter-spacing:-.03em;color:var(--ink)}
+html.fx .dp-beat-box p{font:500 clamp(14.5px,1.25vw,17px)/1.48 var(--t);color:var(--mute);max-width:42ch}
+html.fx .dp-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+html.fx .dp-frames{
+  display:block;position:relative;width:100%;height:100%;max-height:660px;min-height:240px;
+  border-radius:var(--r-lg);overflow:hidden;background:var(--card2);border:1px solid var(--line);
+}
+html.fx .dp-frame{position:absolute;inset:0;overflow:hidden;will-change:clip-path;clip-path:inset(100% 0% 0% 0%)}
+html.fx .dp-frame[data-wipe="x"]{clip-path:inset(0% 0% 0% 100%)}
+html.fx .dp-frame:first-child{clip-path:inset(0% 0% 0% 0%)}
+html.fx .dp-frame img{width:100%;height:100%;object-fit:cover;object-position:center 20%;will-change:transform}
+html.fx .dp-frame-cap{
+  position:absolute;left:14px;bottom:14px;z-index:2;
+  padding:7px 11px;border-radius:10px;
+  background:rgba(15,24,19,.86);color:#F7F5EF;font:700 12px/1 var(--t);
+}
+@media (max-width:759px){
+  html.fx .dp-stage{height:100svh;min-height:540px}
+  html.fx .dp-inner{
+    padding:68px 16px calc(68px + env(safe-area-inset-bottom));
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(180px,1fr) auto;
+    gap:10px;max-height:none;align-items:stretch;
+  }
+  html.fx .dp-live-ui{display:contents}
+  html.fx .dp-top{order:1;gap:6px}
+  html.fx .dp-frames{order:2;max-height:none;min-height:180px;border-radius:18px}
+  html.fx .dp-bottom{order:3;display:grid;gap:8px}
+  html.fx .dp-eyebrow{font-size:11px}
+  html.fx .dp-clock{font-size:clamp(46px,13.5vw,60px)}
+  html.fx .dp-clock small{font-size:13px}
+  html.fx .dp-dot{width:26px;height:44px}
+  html.fx .dp-bars{grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:0}
+  html.fx .dp-bar-lbl{font-size:11px}
+  html.fx .dp-bar-lbl span{display:none}
+  html.fx .dp-beat-box{gap:4px}
+  html.fx .dp-step-no{font-size:11px}
+  html.fx .dp-beat-box h3{font-size:clamp(18px,5.2vw,22px);line-height:1.14}
+  html.fx .dp-beat-box p{font-size:13.5px;line-height:1.38;max-width:none}
+  html.fx .dp-act .btn{width:100%;min-height:46px;font-size:13.5px}
+  html.fx .dp-frame-cap{left:10px;bottom:10px;font-size:11px;padding:6px 9px}
+}
+@media (max-width:759px) and (max-height:690px){
+  html.fx .dp-inner{padding:66px 14px calc(66px + env(safe-area-inset-bottom));gap:7px}
+  html.fx .dp-clock{font-size:44px}
+  html.fx .dp-beat-box p{font-size:12.5px;line-height:1.3}
+  html.fx .dp-act .btn{min-height:44px}
+}
+html.fx .dp-bottom{display:grid;gap:14px}
+
+/* Сцена: Зустрічна кінетична стрічка атмосфери (.svoi-reel) */
+.svoi-reel{
+  overflow:clip;padding:clamp(26px,5vw,56px) 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin:clamp(12px,2vw,24px) 0;
+}
+.reel-row{
+  display:flex;align-items:center;gap:clamp(12px,1.8vw,20px);
+  width:max-content;will-change:transform;
+}
+.reel-row + .reel-row{margin-top:clamp(12px,1.8vw,20px)}
+.reel-fig{
+  width:clamp(170px,22vw,290px);aspect-ratio:16/10;border-radius:16px;
+  overflow:hidden;flex:none;background:var(--card2);border:1px solid var(--line);
+}
+.reel-fig img{object-position:center 22%}
+.reel-pill{
+  flex:none;display:inline-flex;align-items:center;gap:12px;
+  padding:clamp(12px,1.8vw,18px) clamp(18px,2.8vw,30px);
+  border-radius:999px;border:1px solid var(--line-s);background:var(--card);
+  font:700 clamp(14px,1.9vw,22px)/1 var(--d);letter-spacing:-.025em;color:var(--ink);
+  white-space:nowrap;
+}
+.reel-pill i{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.reel-pill.is-acc{background:var(--acc-soft);border-color:var(--acc-border);color:var(--acc-ink)}
+@media (max-width:759px){
+  .reel-fig{width:162px;border-radius:12px}
+  .reel-pill{padding:11px 16px;font-size:13.5px}
+}
+
 /* ===== СЦЕНА 4: КОМАНДА ===== */
 .team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .m-card{
@@ -631,8 +814,8 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
   transition:transform .24s var(--ease),border-color .2s var(--ease);
 }
 .m-card:hover{transform:translateY(-3px);border-color:var(--acc-border)}
-.m-photo{aspect-ratio:4/3;background:var(--card2);overflow:hidden}
-.m-photo img{object-position:center 18%}
+.m-photo{aspect-ratio:4/3;background:var(--card2);overflow:hidden;will-change:clip-path}
+.m-photo img{object-position:center 18%;will-change:transform}
 .m-body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .m-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .m-head h3{font:700 20px/1.15 var(--d);letter-spacing:-.025em}
@@ -1086,7 +1269,7 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
       <span class="pal-swatch" id="palSwatch" aria-hidden="true"></span>
       <span class="pal-lbl">Настрій</span>
     </button>
-    <button type="button" class="btn hdr-book" id="hdrBookBtn">Записатися</button>
+    <button type="button" class="btn hdr-book mag" id="hdrBookBtn">Записатися</button>
   </div>
 </header>
 
@@ -1123,10 +1306,10 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
           <span>Лівий берег · пр. Слобожанський, 42</span>
         </p>
-        <h1>Свої люди. <em>Своя стрижка.</em></h1>
+        <h1 id="heroTitle">Свої люди. <em>Своя стрижка.</em></h1>
         <p class="hero-lead">Тепле місце на районі, де майстри знають вас по імені, а по вихідних батьки стрижуться поруч із синами. 0% передоплати, без дзвінків.</p>
         <div class="hero-ctas">
-          <button type="button" class="hero-btn-main" id="heroBookBtn">
+          <button type="button" class="hero-btn-main mag" id="heroBookBtn">
             <span>Обрати вікно</span>
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
@@ -1141,6 +1324,120 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
           <button type="button" class="hs-btn num" data-hero-slot="14:00"><strong>14:00</strong><small class="is-std">стандарт</small></button>
         </div>
         <p class="hs-note">Натисніть час: одразу відкриємо вибір послуги або 2 крісел поруч.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- СКРОЛЛ-МАНІФЕСТ З ПОСЛОВНИМ «ЗАГОРАННЯМ» -->
+  <section class="manifest-sec" id="manifestSec" aria-label="Філософія Своїх">
+    <div class="wrap">
+      <span class="sec-tag manifest-tag">Філософія району</span>
+      <p class="manifest-txt" id="svoiManifest"><em>Свої</em> це місце на районі, де майстер <em>пам'ятає</em> вашу форму без пояснень, а по суботах батьки й сини виходять зі свіжими стрижками <em>разом</em>.</p>
+      <div class="manifest-meta num" aria-hidden="true">
+        <span>2 крісла поруч</span>
+        <span>Ранок −10%</span>
+        <span>0% передоплати</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ГОЛОВНИЙ ВАУ-ШОУ-ПРИЙОМ: ЗАКРІПЛЕНА СЦЕНА «СУБОТА У СВОЇХ · 60 ХВ» -->
+  <section class="dp-sec" id="duoPin" aria-label="Субота у Своїх: 60 хвилин у 2 крісла поруч">
+    <div class="dp-stage" id="duoPinStage">
+      <div class="dp-inner">
+        <div class="dp-head">
+          <div>
+            <span class="sec-tag">Субота у Своїх · 60 хв</span>
+            <h2>Два крісла поруч, хвилину за хвилиною</h2>
+          </div>
+          <p>Не потрібно чекати один одного по півтори години. Усе відбувається синхронно.</p>
+        </div>
+
+        <div class="dp-fallback-grid">
+          <article class="dp-beat-card">
+            <figure><img src="../../../assets/hero/barber-svoi-800.webp" alt="Світлий зал барбершопу Свої перед початком візиту" width="800" height="533" loading="lazy"></figure>
+            <div class="dp-beat-copy"><span class="num">00 ХВ · Зустріч</span><h3>Кава й какао вже чекають</h3><p>Фільтр-кава татові, какао сину: обидва крісла вже готові поруч.</p></div>
+          </article>
+          <article class="dp-beat-card">
+            <figure><img src="../../../assets/hero/barber-grey-640.webp" alt="Тарас звіряє форму стрижки тата за Карткою стилю" width="640" height="800" loading="lazy"></figure>
+            <div class="dp-beat-copy"><span class="num">15 ХВ · Дві формули</span><h3>Знаємо форму без пояснень</h3><p>Тарас відкриває Картку стилю тата, Ілля спокійно знайомиться з сином.</p></div>
+          </article>
+          <article class="dp-beat-card">
+            <figure><img src="../../../assets/hero/barber-kids-640.webp" alt="Ілля спокійно стриже сина одночасно з майстром тата" width="640" height="800" loading="lazy"></figure>
+            <div class="dp-beat-copy"><span class="num">40 ХВ · Синхронно</span><h3>Два майстри в одному ритмі</h3><p>Два майстри працюють одночасно: ніхто не чекає по півтори години.</p></div>
+          </article>
+          <article class="dp-beat-card">
+            <figure><img src="../../../assets/hero/barber-dad-son-640.webp" alt="Щасливі батько і син разом після стрижки у двох кріслах поруч" width="640" height="800" loading="lazy"></figure>
+            <div class="dp-beat-copy"><span class="num">60 ХВ · Разом у вихідні</span><h3>Попереду весь ваш день</h3><p>Обидва готові одночасно за 950 грн замість 1 050, і попереду весь день.</p></div>
+          </article>
+        </div>
+        <div class="dp-fallback-cta">
+          <button type="button" class="btn btn-acc" id="duoPinFallbackBtn">
+            <span>Закріпити 2 крісла поруч</span>
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="dp-live-ui">
+          <div class="dp-top">
+            <div class="dp-eyebrow">
+              <span>Субота у Своїх · 2 крісла поруч</span>
+              <span class="num">950 грн замість 1 050</span>
+            </div>
+            <div class="dp-clock-row">
+              <div class="dp-clock num" aria-live="off"><span id="dpMin">00</span><small>ХВ</small></div>
+              <div class="dp-dots" role="group" aria-label="Етапи візиту">
+                <button type="button" class="dp-dot is-on" data-dp-dot="0" aria-label="00 хвилин, зустріч"><i></i></button>
+                <button type="button" class="dp-dot" data-dp-dot="1" aria-label="15 хвилин, дві формули"><i></i></button>
+                <button type="button" class="dp-dot" data-dp-dot="2" aria-label="40 хвилин, синхронно"><i></i></button>
+                <button type="button" class="dp-dot" data-dp-dot="3" aria-label="60 хвилин, разом у вихідні"><i></i></button>
+              </div>
+            </div>
+            <div class="dp-bars">
+              <div class="dp-bar-item">
+                <div class="dp-bar-lbl"><div>Крісло 1 · Тарас <span>(тато)</span></div><b class="num" id="dpPctDad">0%</b></div>
+                <div class="dp-track"><div class="dp-fill" id="dpBarDad"></div></div>
+              </div>
+              <div class="dp-bar-item">
+                <div class="dp-bar-lbl"><div>Крісло 2 · Ілля <span>(син)</span></div><b class="num is-son" id="dpPctSon">0%</b></div>
+                <div class="dp-track"><div class="dp-fill is-son" id="dpBarSon"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dp-bottom">
+            <div class="dp-beat-box" id="dpBeatBox">
+              <span class="dp-step-no num" id="dpStepNo">00 ХВ · Зустріч</span>
+              <h3 id="dpStepTitle">Кава й какао вже чекають</h3>
+              <p id="dpStepText">Фільтр-кава татові, какао сину: обидва крісла вже готові поруч.</p>
+            </div>
+            <div class="dp-act">
+              <button type="button" class="btn btn-acc mag" id="duoPinBookBtn">
+                <span>Закріпити 2 крісла поруч</span>
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dp-frames" aria-hidden="true">
+          <figure class="dp-frame" data-wipe="none">
+            <img src="../../../assets/hero/barber-svoi-800.webp" alt="" width="800" height="533" loading="eager">
+            <figcaption class="dp-frame-cap num">00 ХВ · Зал готовий</figcaption>
+          </figure>
+          <figure class="dp-frame" data-wipe="y">
+            <img src="../../../assets/hero/barber-grey-640.webp" alt="" width="640" height="800" loading="eager">
+            <figcaption class="dp-frame-cap num">15 ХВ · Картка стилю тата</figcaption>
+          </figure>
+          <figure class="dp-frame" data-wipe="x">
+            <img src="../../../assets/hero/barber-kids-640.webp" alt="" width="640" height="800" loading="eager">
+            <figcaption class="dp-frame-cap num">40 ХВ · Крісло сина поруч</figcaption>
+          </figure>
+          <figure class="dp-frame" data-wipe="y">
+            <img src="../../../assets/hero/barber-dad-son-640.webp" alt="" width="640" height="800" loading="eager">
+            <figcaption class="dp-frame-cap num">60 ХВ · Разом у вихідні</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -1191,7 +1488,7 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
               <span id="duoSyncText">Обидва вільні завтра о 10:00 · −10% -> 855 грн</span>
             </div>
             <div class="duo-act">
-              <button type="button" class="btn btn-acc" id="duoBookBtn">
+              <button type="button" class="btn btn-acc mag" id="duoBookBtn">
                 <span id="duoBookLbl">Закріпити 2 крісла поруч</span>
                 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
@@ -1225,7 +1522,7 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
             <b id="expName">Батько і син</b>
             <span class="num" id="expMeta">950 грн · 60 хв · зранку <strong>855 грн (−10%)</strong></span>
           </div>
-          <button type="button" class="btn btn-cta btn-sm" id="expBookBtn">Записатися</button>
+          <button type="button" class="btn btn-cta btn-sm mag" id="expBookBtn">Записатися</button>
         </div>
       </div>
 
@@ -1236,6 +1533,30 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
         <button type="button" class="cat-btn" data-cat="beard" aria-pressed="false">Борода і догляд</button>
       </div>
       <div class="svc-grid rv" id="svcGrid"></div>
+    </div>
+  </section>
+
+  <!-- ЗУСТРІЧНА КІНЕТИЧНА СТРІЧКА АТМОСФЕРИ -->
+  <section class="svoi-reel" aria-label="Атмосфера Своїх">
+    <div class="reel-row" id="svoiReel1">
+      <figure class="reel-fig"><img src="../../../assets/hero/barber-svoi-800.webp" alt="Світлий зал барбершопу Свої" width="800" height="533" loading="lazy"></figure>
+      <span class="reel-pill is-acc"><i></i><span>2 крісла поруч</span></span>
+      <figure class="reel-fig"><img src="../../../assets/hero/barber-dad-son-640.webp" alt="Батько і син у сусідніх кріслах" width="640" height="800" loading="lazy"></figure>
+      <span class="reel-pill"><i></i><span>Тихі ранки −10%</span></span>
+      <figure class="reel-fig"><img src="../../../assets/hero/barber-kids-640.webp" alt="Дитяча стрижка у спокійному темпі" width="640" height="800" loading="lazy"></figure>
+      <span class="reel-pill is-acc"><i></i><span>Картка стилю 9:16</span></span>
+      <figure class="reel-fig"><img src="../../../assets/hero/barber-svoi-800.webp" alt="Сонячні вікна та дерево" width="800" height="533" loading="lazy"></figure>
+      <span class="reel-pill"><i></i><span>0% передоплати</span></span>
+    </div>
+    <div class="reel-row" id="svoiReel2">
+      <span class="reel-pill"><i></i><span>0% передоплати</span></span>
+      <figure class="reel-fig"><img src="../../../assets/hero/barber-grey-640.webp" alt="Точна форма і догляд" width="640" height="800" loading="lazy"></figure>
+      <span class="reel-pill is-acc"><i></i><span>Фільтр-кава і какао</span></span>
+      <figure class="reel-fig"><img src="../../../assets/hero/barber-classic-800.webp" alt="Класична робота ножицями" width="800" height="533" loading="lazy"></figure>
+      <span class="reel-pill"><i></i><span>Знаємо по імені</span></span>
+      <figure class="reel-fig"><img src="../../../assets/hero/barber-dad-son-640.webp" alt="Сімейна субота у Своїх" width="640" height="800" loading="lazy"></figure>
+      <span class="reel-pill is-acc"><i></i><span>60 хв замість 90</span></span>
+      <figure class="reel-fig"><img src="../../../assets/hero/barber-wax-640.webp" alt="Швидкий догляд та комфорт" width="640" height="800" loading="lazy"></figure>
     </div>
   </section>
 
@@ -1285,7 +1606,7 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
             <input class="inp" id="certForIn" type="text" maxlength="40" placeholder="Кому (наприклад, татові Олегу)" aria-label="Ім'я отримувача">
             <input class="inp" id="certNoteIn" type="text" maxlength="60" placeholder="Коротке побажання" aria-label="Коротке побажання">
           </div>
-          <button type="button" class="btn btn-cta" id="certIssueBtn">Випустити сертифікат</button>
+          <button type="button" class="btn btn-cta mag" id="certIssueBtn">Випустити сертифікат</button>
           <div class="cert-issued" id="certList"></div>
         </div>
 
@@ -1582,6 +1903,9 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="../fx.js"></script>
 <script src="../../demo.js"></script>
 <script>
 (function () {
@@ -1967,7 +2291,7 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
   });
   renderServices();
 
-  /* ===== СЦЕНА 4: КОМАНДА ===== */
+    /* ===== СЦЕНА 4: КОМАНДА ===== */
   document.getElementById("teamGrid").innerHTML = MASTERS.map(function (m) {
     return '<article class="m-card">' +
       '<div class="m-photo"><img src="' + esc(m.img) + '" alt="Майстер ' + esc(m.name) + '" loading="lazy" width="640" height="480"></div>' +
@@ -2927,6 +3251,202 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
     try { localStorage.removeItem(DEMO_CLEARED_STORE); } catch (ex) {}
     syncMvDock();
   });
+
+  /* ===== КІНЕТИЧНА ХОРЕОГРАФІЯ «СВОЇ» (GSAP ScrollTrigger, 60fps, reduced-motion safe) ===== */
+  var duoPinBookBtn = document.getElementById("duoPinBookBtn");
+  var duoPinFallbackBtn = document.getElementById("duoPinFallbackBtn");
+  function openDuoPinBooking() {
+    openQb({ svcId: "b_dad", day: addDays(BASE_TODAY, 1), time: "10:00", masterId: "b_andr" });
+  }
+  if (duoPinBookBtn) duoPinBookBtn.addEventListener("click", openDuoPinBooking);
+  if (duoPinFallbackBtn) duoPinFallbackBtn.addEventListener("click", openDuoPinBooking);
+
+  function splitWordsInto(el, wordClass, innerClass) {
+    if (!el) return [];
+    var words = [];
+    function walk(node, isAcc) {
+      if (node.nodeType === 3) {
+        var parts = node.nodeValue.split(/(\s+)/);
+        var frag = document.createDocumentFragment();
+        parts.forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            var sp = document.createElement("span");
+            sp.className = wordClass + (isAcc ? " mw-acc" : "");
+            if (innerClass) {
+              var inn = document.createElement("span");
+              inn.className = innerClass;
+              inn.textContent = part;
+              sp.appendChild(inn);
+              words.push(inn);
+            } else {
+              sp.textContent = part;
+              words.push(sp);
+            }
+            frag.appendChild(sp);
+          }
+        });
+        node.parentNode.replaceChild(frag, node);
+      } else if (node.nodeType === 1) {
+        var acc = isAcc || node.tagName === "EM";
+        [].slice.call(node.childNodes).forEach(function (ch) { walk(ch, acc); });
+      }
+    }
+    [].slice.call(el.childNodes).forEach(function (ch) { walk(ch, false); });
+    return words;
+  }
+
+  if (window.FX && FX.ok) {
+    // 1. Hero: плавний вхід заголовка з-під маски + кінетичний паралакс фото і тексту
+    var heroWords = splitWordsInto(document.getElementById("heroTitle"), "hm-w", "hm-i");
+    if (heroWords.length) {
+      gsap.from(heroWords, { yPercent: 108, duration: 0.92, ease: "expo.out", stagger: 0.085, delay: 0.06, clearProps: "transform" });
+    }
+    gsap.from(".hero-loc, .hero-lead, .hero-ctas, .hero-slots", {
+      y: 20, opacity: 0, duration: 0.72, ease: "power3.out", stagger: 0.07, delay: 0.16, clearProps: "transform,opacity"
+    });
+    gsap.fromTo(".hero-bg img", { scale: 1.07 }, { scale: 1.0, duration: 1.35, ease: "expo.out" });
+    gsap.to(".hero-bg", {
+      scale: 1.1, yPercent: 10, ease: "none",
+      scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true }
+    });
+    gsap.to(".hero-inner", {
+      yPercent: -14, opacity: 0.16, ease: "none",
+      scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true }
+    });
+
+    // 2. Скролл-маніфест: пословне «загорання» з теплим теракотово-янтарним акцентом
+    var manifestWords = splitWordsInto(document.getElementById("svoiManifest"), "mw", "");
+    if (manifestWords.length) {
+      gsap.fromTo(manifestWords,
+        { opacity: 0.18 },
+        {
+          opacity: 1, stagger: 0.08, ease: "none",
+          scrollTrigger: { trigger: "#svoiManifest", start: "top 82%", end: "bottom 42%", scrub: 0.5 }
+        }
+      );
+    }
+
+    // 3. Закріплена сцена «Субота у Своїх · 60 хв · 2 крісла поруч»
+    var dpStage = document.getElementById("duoPinStage");
+    var dpMinEl = document.getElementById("dpMin");
+    var dpBarDad = document.getElementById("dpBarDad");
+    var dpBarSon = document.getElementById("dpBarSon");
+    var dpPctDad = document.getElementById("dpPctDad");
+    var dpPctSon = document.getElementById("dpPctSon");
+    var dpStepNo = document.getElementById("dpStepNo");
+    var dpStepTitle = document.getElementById("dpStepTitle");
+    var dpStepText = document.getElementById("dpStepText");
+    var dpBeatBox = document.getElementById("dpBeatBox");
+    var dpDots = [].slice.call(document.querySelectorAll("[data-dp-dot]"));
+    var dpFrames = gsap.utils.toArray(".dp-frame");
+    var dpBeats = [
+      { no: "00 ХВ · Зустріч", title: "Кава й какао вже чекають", text: "Фільтр-кава татові, какао сину: обидва крісла вже готові поруч." },
+      { no: "15 ХВ · Дві формули", title: "Знаємо форму без пояснень", text: "Тарас відкриває Картку стилю тата, Ілля спокійно знайомиться з сином." },
+      { no: "40 ХВ · Синхронно", title: "Два майстри в одному ритмі", text: "Два майстри працюють одночасно: ніхто не чекає по півтори години." },
+      { no: "60 ХВ · Разом у вихідні", title: "Попереду весь ваш день", text: "Обидва готові одночасно за 950 грн замість 1 050, і попереду весь день." }
+    ];
+    var activeBeat = -1;
+    function setBeat(idx) {
+      if (idx === activeBeat || !dpBeats[idx]) return;
+      var animate = activeBeat !== -1;
+      activeBeat = idx;
+      dpStepNo.textContent = dpBeats[idx].no;
+      dpStepTitle.textContent = dpBeats[idx].title;
+      dpStepText.textContent = dpBeats[idx].text;
+      dpDots.forEach(function (d, k) { d.classList.toggle("is-on", k <= idx); });
+      if (animate) {
+        gsap.fromTo(dpBeatBox.children,
+          { y: 12, opacity: 0.35 },
+          { y: 0, opacity: 1, duration: 0.32, ease: "power3.out", stagger: 0.04, overwrite: "auto" }
+        );
+      }
+    }
+    setBeat(0);
+
+    var dpST = null;
+    if (dpStage && dpFrames.length === 4) {
+      var dpTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: dpStage,
+          start: "top top",
+          end: function () { return window.innerWidth < 760 ? "+=220%" : "+=260%"; },
+          pin: true,
+          scrub: 0.5,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: function (self) {
+            var p = Math.max(0, Math.min(1, self.progress));
+            var mins = Math.round(p * 60);
+            var pct = Math.round(p * 100);
+            dpMinEl.textContent = ("0" + mins).slice(-2);
+            var sc = (0.02 + p * 0.98).toFixed(4);
+            dpBarDad.style.transform = "scaleX(" + sc + ")";
+            dpBarSon.style.transform = "scaleX(" + sc + ")";
+            dpPctDad.textContent = pct + "%";
+            dpPctSon.textContent = pct + "%";
+            var bIdx = Math.min(3, Math.floor(p * 3.999));
+            setBeat(bIdx);
+          }
+        }
+      });
+      dpST = dpTl.scrollTrigger;
+      dpTl.to({}, { duration: 1.0 }, 0)
+        .fromTo(dpFrames[1], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.24, ease: "power2.inOut" }, 0.14)
+        .fromTo(dpFrames[1].querySelector("img"), { scale: 1.14 }, { scale: 1.0, duration: 0.26, ease: "power2.out" }, 0.14)
+        .fromTo(dpFrames[2], { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.24, ease: "power2.inOut" }, 0.42)
+        .fromTo(dpFrames[2].querySelector("img"), { scale: 1.14 }, { scale: 1.0, duration: 0.26, ease: "power2.out" }, 0.42)
+        .fromTo(dpFrames[3], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.24, ease: "power2.inOut" }, 0.72)
+        .fromTo(dpFrames[3].querySelector("img"), { scale: 1.14 }, { scale: 1.0, duration: 0.26, ease: "power2.out" }, 0.72);
+
+      dpDots.forEach(function (dot) {
+        dot.addEventListener("click", function () {
+          if (!dpST) return;
+          var idx = Number(dot.dataset.dpDot) || 0;
+          var targets = [0.02, 0.39, 0.67, 0.98];
+          var y = dpST.start + (dpST.end - dpST.start) * (targets[idx] || 0);
+          window.scrollTo({ top: y, behavior: "smooth" });
+        });
+      });
+    }
+
+    // 4. Зустрічна кінетична стрічка атмосфери (.svoi-reel)
+    gsap.fromTo("#svoiReel1", { xPercent: 0 }, {
+      xPercent: -22, ease: "none",
+      scrollTrigger: { trigger: ".svoi-reel", start: "top bottom", end: "bottom top", scrub: true }
+    });
+    gsap.fromTo("#svoiReel2", { xPercent: -22 }, {
+      xPercent: 0, ease: "none",
+      scrollTrigger: { trigger: ".svoi-reel", start: "top bottom", end: "bottom top", scrub: true }
+    });
+
+    // 5. Плавне clip-path розкриття карток майстрів + магнітні CTA на десктопі
+    gsap.utils.toArray(".m-photo").forEach(function (fig) {
+      gsap.fromTo(fig,
+        { clipPath: "inset(12% 0% 0% 0%)" },
+        {
+          clipPath: "inset(0% 0% 0% 0%)", ease: "none",
+          scrollTrigger: { trigger: fig, start: "top 92%", end: "top 48%", scrub: 0.4 }
+        }
+      );
+      var im = fig.querySelector("img");
+      if (im) {
+        gsap.fromTo(im,
+          { scale: 1.08 },
+          {
+            scale: 1.0, ease: "none",
+            scrollTrigger: { trigger: fig, start: "top 92%", end: "top 48%", scrub: 0.4 }
+          }
+        );
+      }
+    });
+
+    FX.magnetic(".mag", 0.22);
+    FX.fonts(function () { ScrollTrigger.refresh(); });
+    addEventListener("load", function () { ScrollTrigger.refresh(); });
+  }
 
   loadBookings();
   syncMvDock();
