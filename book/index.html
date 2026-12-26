@@ -932,7 +932,21 @@ function submit(paid) {
     ls('zp_name', S.name.trim()); ls('zp_phone', S.phone);
     S.busy = false;
     if (window.avTrack) avTrack(S.pay === 'online' ? 'booked_paid' : 'booked');
-    if (EMBED && window.parent && window.parent !== window) { try { window.parent.postMessage({ type: 'av-booked' }, location.origin); } catch (e) {} }
+    var bookedPayload = {
+      id: (r && r.id) ? String(r.id) : ('bk-' + S.day + '-' + S.start + '-' + Date.now().toString(36)),
+      serviceId: S.svc || '',
+      serviceName: sv.name || '',
+      masterId: S.m || '*',
+      masterName: (r && r.master) ? String(r.master) : (S.m && S.m !== '*' ? mname(S.m) : ''),
+      date: S.day || '',
+      time: fm(S.start),
+      duration: sv.min || 0,
+      price: t.total,
+      address: (S.c && S.c.address) || '',
+      status: 'active',
+      createdAt: new Date().toISOString()
+    };
+    if (window.parent && window.parent !== window) { try { window.parent.postMessage({ type: 'av-booked', booking: bookedPayload }, location.origin); } catch (e) {} }
     S.done = { name: sv.name, min: sv.min, day: S.day, start: S.start, master: r.master, f: fv, lines: ln, off: t.off, total: t.total, paid: S.pay === 'online' && !!shop(),
       remind: /^https:\/\/t\.me\/[A-Za-z0-9_]+\?start=r_[a-z0-9]{12}$/.test(r.remind_url || '') ? r.remind_url : null };
     if (!ln.length) S.cart = {};

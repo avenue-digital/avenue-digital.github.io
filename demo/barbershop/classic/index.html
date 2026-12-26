@@ -3445,6 +3445,661 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   .pwa-guide-backdrop { align-items: center; }
 }
 
+/* MY VISIT HERO PILL, FOOTER BADGE & SLIDE-OVER SHEET (5 themes, zero blur) */
+.mv-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0 0 14px;
+  padding: 8px 14px 8px 12px;
+  border: 1px solid var(--dark-accent-line);
+  border-left: 3px solid var(--dark-accent);
+  border-radius: 4px;
+  background: var(--hdr-dark-bg);
+  color: var(--dark-ink);
+  font: 600 13.5px/1.2 var(--f-text);
+  letter-spacing: -0.01em;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.mv-hero-pill[hidden] { display: none; }
+.mv-hero-pill svg { color: var(--dark-accent); flex: none; }
+.mv-pill-txt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mv-pill-arr { transition: transform 180ms var(--ease-out); }
+.mv-hero-pill:active { transform: scale(0.98); }
+
+@media (hover: hover) and (pointer: fine) {
+  .mv-hero-pill:hover {
+    background: var(--dark-surface-2);
+    border-color: var(--dark-accent);
+  }
+  .mv-hero-pill:hover .mv-pill-arr {
+    transform: translateX(3px);
+  }
+}
+
+.mv-foot-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--dark-accent);
+  color: var(--dark-accent-ink);
+  font: 700 11.5px/1 var(--f-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mv-foot-badge[hidden] { display: none; }
+
+.mv-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 92;
+  background-color: var(--overlay);
+  background-image: radial-gradient(var(--overlay-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-out), visibility 0s linear 280ms;
+}
+
+.mv-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 280ms var(--ease-out), visibility 0s;
+}
+
+.mv-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 93;
+  width: min(500px, 100vw);
+  background: var(--bg-grad);
+  color: var(--ink);
+  border-left: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 320ms cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 320ms;
+  --mv-danger: #8F2D27;
+  --mv-danger-bg: rgba(143, 45, 39, 0.10);
+  --mv-danger-border: rgba(143, 45, 39, 0.44);
+  --mv-danger-ink: #EFE8DC;
+}
+
+[data-theme="dark"] .mv-panel,
+[data-theme="cognac"] .mv-panel,
+[data-theme="cedar"] .mv-panel,
+[data-theme="sapphire"] .mv-panel {
+  --mv-danger: #F0948B;
+  --mv-danger-bg: rgba(240, 148, 139, 0.12);
+  --mv-danger-border: rgba(240, 148, 139, 0.42);
+  --mv-danger-ink: #1A1311;
+}
+
+.mv-panel.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 380ms var(--ease), visibility 0s;
+}
+
+.mv-panel:focus { outline: none; }
+
+.mv-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 12px 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.mv-tab {
+  min-height: 46px;
+  padding: 0 10px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font: 600 13.5px/1.2 var(--f-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.mv-tab[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.mv-tab-cnt {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--pill-track);
+  color: var(--ink);
+  font: 600 11.5px/1 var(--f-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mv-tab-cnt[hidden] { display: none; }
+
+.mv-tab[aria-selected="true"] .mv-tab-cnt {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.mv-body {
+  padding: 20px 24px calc(24px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mv-pane[hidden] { display: none; }
+
+.mv-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mv-feedback {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ok);
+  border-radius: 4px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font: 500 13px/1.4 var(--f-text);
+}
+
+.mv-feedback.is-warn {
+  border-color: var(--line-strong);
+  background: var(--slot-bg);
+  color: var(--ink-2);
+}
+
+.mv-feedback.is-err {
+  border-color: var(--mv-danger-border);
+  background: var(--mv-danger-bg);
+  color: var(--mv-danger);
+}
+
+.mv-feedback[hidden] { display: none; }
+
+.mv-empty {
+  padding: 26px 18px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 6px;
+  background: var(--slot-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mv-empty-ico {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+
+.mv-empty h3 {
+  margin: 0;
+  font: 500 22px/1.15 var(--f-display);
+  color: var(--ink);
+}
+
+.mv-empty p {
+  margin: 0;
+  font: 400 14px/1.48 var(--f-text);
+  color: var(--ink-2);
+}
+
+.mv-empty-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.mv-ticket {
+  border: 1px solid var(--slot-border);
+  border-top: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--slot-bg);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.mv-tk-top {
+  padding: 16px 16px 14px;
+  border-bottom: 1px dashed var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mv-tk-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mv-status-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ok);
+  font: 600 13px/1.2 var(--f-text);
+}
+
+.mv-demo-note {
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font: 500 12px/1.2 var(--f-text);
+  color: var(--ink-2);
+}
+
+.mv-tk-svc {
+  margin: 0;
+  font: 500 23px/1.15 var(--f-display);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.mv-tk-when {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.mv-tk-date {
+  font: 600 15px/1.3 var(--f-text);
+  color: var(--ink);
+}
+
+.mv-tk-time {
+  font: 600 26px/1 var(--f-text);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.mv-tk-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.mv-meta-cell {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mv-meta-cell + .mv-meta-cell {
+  border-left: 1px solid var(--line);
+}
+
+.mv-meta-cell span {
+  font: 400 12.5px/1.2 var(--f-text);
+  color: var(--ink-2);
+}
+
+.mv-meta-cell strong {
+  font: 600 15px/1.25 var(--f-text);
+  color: var(--ink);
+}
+
+.mv-tk-addr {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mv-addr-txt {
+  font: 400 13.5px/1.35 var(--f-text);
+  color: var(--ink-2);
+  min-width: 0;
+}
+
+.mv-map-link {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 13px/1 var(--f-text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.mv-map-link svg { color: var(--accent); }
+
+.mv-tk-actions {
+  padding: 14px 16px 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mv-btn {
+  min-height: 46px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 13px/1.25 var(--f-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.mv-btn:active { transform: scale(0.98); }
+
+.mv-btn-primary {
+  grid-column: 1 / -1;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-size: 14px;
+}
+
+.mv-btn-wide {
+  grid-column: 1 / -1;
+}
+
+.mv-btn.is-ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.mv-btn-danger {
+  color: var(--mv-danger);
+  border-color: var(--mv-danger-border);
+}
+
+.mv-btn-danger-fill {
+  background: var(--mv-danger);
+  border-color: var(--mv-danger);
+  color: var(--mv-danger-ink);
+}
+
+.mv-btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.mv-cancel-box {
+  margin: 0 16px 16px;
+  padding: 12px;
+  border: 1px solid var(--mv-danger-border);
+  border-radius: 4px;
+  background: var(--mv-danger-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mv-cancel-box p {
+  margin: 0;
+  font: 600 13.5px/1.35 var(--f-text);
+  color: var(--ink);
+}
+
+.mv-cancel-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mv-notify-note {
+  margin: 0 16px 16px;
+  font: 400 12.5px/1.45 var(--f-text);
+  color: var(--ink-2);
+}
+
+.mv-hist-item {
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--slot-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mv-hist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mv-hist-date {
+  font: 500 13px/1.2 var(--f-text);
+  color: var(--ink-2);
+}
+
+.mv-hist-status {
+  font: 600 12.5px/1.2 var(--f-text);
+  color: var(--ok);
+}
+
+.mv-hist-status.is-cancelled {
+  color: var(--ink-2);
+}
+
+.mv-hist-mid {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mv-hist-svc {
+  font: 600 15.5px/1.3 var(--f-text);
+  color: var(--ink);
+}
+
+.mv-hist-price {
+  font: 600 15px/1.2 var(--f-text);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.mv-hist-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.mv-hist-master {
+  font: 400 13px/1.3 var(--f-text);
+  color: var(--ink-2);
+  min-width: 0;
+}
+
+.mv-repeat-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 13.5px/1 var(--f-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mv-btn:not(.mv-btn-primary):not(.mv-btn-danger):not(.mv-btn-danger-fill):not(.is-ok):hover,
+  .mv-map-link:hover {
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+  .mv-repeat-btn:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .mv-btn-primary:hover {
+    opacity: 0.92;
+  }
+}
+
+.mv-recover {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.mv-recover summary {
+  list-style: none;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font: 600 14px/1.3 var(--f-text);
+  color: var(--ink);
+}
+
+.mv-recover summary::-webkit-details-marker { display: none; }
+.mv-recover summary svg {
+  color: var(--accent);
+  flex: none;
+  transition: transform 200ms var(--ease-out);
+}
+.mv-recover[open] summary svg { transform: rotate(45deg); }
+
+.mv-recover-body {
+  padding: 6px 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mv-recover-note {
+  margin: 0;
+  font: 400 13px/1.45 var(--f-text);
+  color: var(--ink-2);
+}
+
+.mv-recover-lbl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: 500 13px/1.2 var(--f-text);
+  color: var(--ink-2);
+}
+
+.mv-recover-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 16px/1.2 var(--f-text);
+}
+
+.mv-recover-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+@media (max-width: 599px) {
+  .mv-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    max-height: 92dvh;
+    border-left: 0;
+    border-top: 1px solid var(--line-strong);
+    transform: translateY(100%);
+  }
+  .mv-panel.is-open { transform: translateY(0); }
+  .mv-panel .qb-head { padding: 14px 16px 10px; }
+  .mv-panel .qb-title { font-size: 27px; }
+  .mv-tabs { padding: 8px 16px 0; }
+  .mv-tab { min-height: 44px; padding: 0 8px 8px; }
+  .mv-body { padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); gap: 12px; }
+  .mv-tk-top { padding: 14px 14px 12px; gap: 8px; }
+  .mv-meta-cell { padding: 10px 14px; }
+  .mv-tk-addr { padding: 10px 14px; }
+  .mv-tk-actions { padding: 12px 14px 14px; gap: 8px; }
+  .mv-tk-actions .mv-btn { padding: 8px 8px; font-size: 12.5px; gap: 6px; }
+  .mv-tk-actions .mv-btn-primary { font-size: 13.5px; }
+}
+
+@media (max-width: 374px) {
+  .mv-tab { font-size: 13px; padding: 0 6px 10px; }
+  .mv-hero-pill { font-size: 13px; padding: 8px 11px; margin-bottom: 10px; }
+}
+
 .qb-foot {
   padding: 18px 24px calc(22px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
@@ -3714,6 +4369,11 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
 
     <div class="hero-inner">
       <div class="hero-main">
+        <button class="mv-hero-pill" id="myVisitPill" type="button" hidden aria-label="Відкрити мій активний візит">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 14.8l2 2 4-4"/></svg>
+          <span class="mv-pill-txt num" id="myVisitPillTxt">Мій візит</span>
+          <svg class="mv-pill-arr" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
         <p class="hero-eyebrow">Канон · Дніпро</p>
         <h1 class="hero-h1">Стрижка, що лягає сама.</h1>
         <p class="hero-lead">Підбираємо форму під ріст волосся. Тримається три тижні без фена й воску.</p>
@@ -4215,6 +4875,11 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5M10 18h4"/></svg>
             <span>Додати як додаток на телефон</span>
           </button>
+          <button class="pwa-foot-btn" id="myVisitFootBtn" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            <span>Мої візити та історія</span>
+            <span class="mv-foot-badge num" id="myVisitFootBadge" hidden>0</span>
+          </button>
         </div>
       </div>
 
@@ -4321,6 +4986,54 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
       </span>
     </button>
     <p class="qb-note">Оплата у залі після візиту. Без реєстрації.</p>
+  </div>
+</aside>
+
+<!-- MY VISIT & HISTORY SLIDE-OVER SHEET (5 themes, zero blur, no login) -->
+<div class="mv-backdrop" id="mvBackdrop" aria-hidden="true"></div>
+<aside class="mv-panel" id="mvPanel" role="dialog" aria-modal="true" aria-labelledby="mvHeading" aria-hidden="true" tabindex="-1">
+  <div class="qb-head">
+    <div>
+      <h2 class="qb-title" id="mvHeading">Мій <em>візит</em></h2>
+      <p class="qb-sub">Без паролів · дані зберігаються на цьому пристрої</p>
+    </div>
+    <button class="qb-close" id="mvClose" type="button" aria-label="Закрити мої візити">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="mv-tabs" role="tablist" aria-label="Розділи моїх візитів">
+    <button class="mv-tab" id="mvTabActive" type="button" role="tab" aria-selected="true" aria-controls="mvPaneActive" data-mv-tab="active">
+      <span>Активний візит</span>
+      <span class="mv-tab-cnt num" id="mvActiveCnt" hidden>0</span>
+    </button>
+    <button class="mv-tab" id="mvTabHistory" type="button" role="tab" aria-selected="false" aria-controls="mvPaneHistory" data-mv-tab="history">
+      <span>Історія візитів</span>
+      <span class="mv-tab-cnt num" id="mvHistCnt" hidden>0</span>
+    </button>
+  </div>
+
+  <div class="mv-body">
+    <p class="mv-feedback" id="mvFeedback" role="status" aria-live="polite" hidden></p>
+
+    <div class="mv-pane" id="mvPaneActive" role="tabpanel" aria-labelledby="mvTabActive"></div>
+    <div class="mv-pane" id="mvPaneHistory" role="tabpanel" aria-labelledby="mvTabHistory" hidden></div>
+
+    <details class="mv-recover" id="mvRecoverDetails">
+      <summary>
+        <span>Відкрили з іншого телефону?</span>
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+      </summary>
+      <div class="mv-recover-body">
+        <p class="mv-recover-note">Чужі записи за номером не показуються. Для відновлення історії ми надсилаємо особисте посилання підтвердження власнику номера у Telegram.</p>
+        <label class="mv-recover-lbl" for="mvRecoverPhone">
+          <span>Ваш номер телефону</span>
+          <input class="mv-recover-input num" id="mvRecoverPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+380 67 123 45 67">
+        </label>
+        <button class="mv-btn mv-btn-primary" id="mvRecoverBtn" type="button">Надіслати посилання</button>
+        <p class="mv-feedback" id="mvRecoverMsg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </details>
   </div>
 </aside>
 
@@ -5644,6 +6357,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     }
     var op = e.target.closest("[data-open-drawer]");
     if (op) {
+      if (typeof clearRescheduleTarget === "function") clearRescheduleTarget();
       openDrawer({ svc: op.dataset.svc || "b_combo", title: op.dataset.title || "" });
       return;
     }
@@ -5651,6 +6365,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     if (bk && bk !== qbBookBtn && window.AV && typeof AV.openBook === "function") {
       e.preventDefault();
       e.stopPropagation();
+      if (typeof clearRescheduleTarget === "function") clearRescheduleTarget();
       AV.openBook({
         svc: bk.dataset.book || "",
         m: bk.dataset.m || "",
@@ -5727,14 +6442,20 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   var mobNavInd = document.getElementById("mobNavInd");
   var mobNavLinks = mobNav ? [].slice.call(mobNav.querySelectorAll(".mob-nav-link")) : [];
   var inputFocused = false;
+  var wasDlgOpen = false;
 
   function syncMobNavHidden() {
     var dlgOpen = !!document.querySelector("dialog.av-dlg[open]");
     var drawerOpen = qbPanel.classList.contains("is-open");
+    var mvOpen = mvPanel && mvPanel.classList.contains("is-open");
     var guideOpen = pwaGuideBackdrop && pwaGuideBackdrop.classList.contains("is-open");
-    var hideChrome = drawerOpen || dlgOpen || inputFocused || guideOpen;
+    var hideChrome = drawerOpen || mvOpen || dlgOpen || inputFocused || guideOpen;
     if (mobNav) mobNav.classList.toggle("is-hidden", hideChrome);
     if (pwaBanner) pwaBanner.classList.toggle("is-hidden", hideChrome);
+    if (wasDlgOpen && !dlgOpen && typeof clearRescheduleTarget === "function") {
+      clearRescheduleTarget();
+    }
+    wasDlgOpen = dlgOpen;
   }
 
   document.addEventListener("focusin", function (e) {
@@ -5977,7 +6698,11 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
 
   window.addEventListener("message", function (e) {
     if (e.origin !== location.origin) return;
-    if (e.data && e.data.type === "av-booked") schedulePwaBanner(1800);
+    if (!e.data || e.data.type !== "av-booked") return;
+    if (e.data.booking && typeof e.data.booking === "object" && typeof saveIncomingBooking === "function") {
+      saveIncomingBooking(e.data.booking);
+    }
+    schedulePwaBanner(1800);
   });
 
   if (pwaInstallBtn) pwaInstallBtn.addEventListener("click", function () { triggerPwaInstall(pwaInstallBtn); });
@@ -6010,6 +6735,746 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   if (visitCount >= 2) schedulePwaBanner(2500);
 
   renderPwaGuide();
+
+  /* 13. MY VISIT, HISTORY, .ICS CALENDAR & BROWSER REMINDERS */
+  var MV_KEY = "kanon-bookings-v1";
+  var DEFAULT_ADDR = "пр. Дмитра Яворницького, 46, Дніпро";
+  var MAPS_URL = "https://maps.google.com/?q=Dmytro+Yavornytskyi+Ave+46+Dnipro";
+  var UK_MONTHS_GEN = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
+
+  var mvPill = document.getElementById("myVisitPill");
+  var mvPillTxt = document.getElementById("myVisitPillTxt");
+  var mvFootBtn = document.getElementById("myVisitFootBtn");
+  var mvFootBadge = document.getElementById("myVisitFootBadge");
+  var mvBackdrop = document.getElementById("mvBackdrop");
+  var mvPanel = document.getElementById("mvPanel");
+  var mvClose = document.getElementById("mvClose");
+  var mvTabActive = document.getElementById("mvTabActive");
+  var mvTabHistory = document.getElementById("mvTabHistory");
+  var mvActiveCnt = document.getElementById("mvActiveCnt");
+  var mvHistCnt = document.getElementById("mvHistCnt");
+  var mvPaneActive = document.getElementById("mvPaneActive");
+  var mvPaneHistory = document.getElementById("mvPaneHistory");
+  var mvFeedback = document.getElementById("mvFeedback");
+  var mvRecoverPhone = document.getElementById("mvRecoverPhone");
+  var mvRecoverBtn = document.getElementById("mvRecoverBtn");
+  var mvRecoverMsg = document.getElementById("mvRecoverMsg");
+
+  var mvLastFocused = null;
+  var mvActiveTab = "active";
+  var cancelConfirmId = "";
+  var rescheduleTargetId = "";
+  var mvReminderNote = {};
+  var mvNotifyTimers = [];
+
+  function clearRescheduleTarget() {
+    rescheduleTargetId = "";
+  }
+
+  function safeStr(val, maxLen) {
+    return typeof val === "string" ? val.trim().slice(0, maxLen || 120) : "";
+  }
+
+  function normalizeBooking(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var date = /^\d{4}-\d{2}-\d{2}$/.test(raw.date || "") ? raw.date : "";
+    var time = /^\d{2}:\d{2}$/.test(raw.time || "") ? raw.time : "";
+    var serviceName = safeStr(raw.serviceName, 80);
+    if (!date || !time || !serviceName) return null;
+    var st = raw.status === "completed" || raw.status === "cancelled" ? raw.status : "active";
+    var mId = safeStr(raw.masterId, 32);
+    if (mId === "*") mId = "";
+    var dur = Math.max(0, Math.min(480, Math.round(Number(raw.duration) || 0)));
+    var price = Math.max(0, Math.min(100000, Math.round(Number(raw.price) || 0)));
+    var id = safeStr(raw.id, 80) || ("bk-" + date + "-" + time.replace(":", "") + "-" + Date.now().toString(36));
+    return {
+      id: id,
+      serviceId: safeStr(raw.serviceId, 32) || "b_cut",
+      serviceName: serviceName,
+      masterId: mId,
+      masterName: safeStr(raw.masterName, 60) || "Будь-який майстер",
+      date: date,
+      time: time,
+      duration: dur || 45,
+      price: price,
+      address: safeStr(raw.address, 140) || DEFAULT_ADDR,
+      status: st,
+      reminded: !!raw.reminded,
+      demo: !!raw.demo,
+      createdAt: safeStr(raw.createdAt, 40) || new Date().toISOString()
+    };
+  }
+
+  function loadBookings() {
+    try {
+      var raw = localStorage.getItem(MV_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      var out = [];
+      for (var i = 0; i < arr.length; i++) {
+        var b = normalizeBooking(arr[i]);
+        if (b) out.push(b);
+      }
+      return out;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveBookings(list) {
+    try {
+      localStorage.setItem(MV_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function makeDemoActive() {
+    return {
+      id: "demo-active-1",
+      serviceId: "b_combo",
+      serviceName: "Стрижка + борода",
+      masterId: "b_andr",
+      masterName: "Андрій",
+      date: DAY_OPTIONS[1].iso,
+      time: "15:00",
+      duration: 75,
+      price: 950,
+      address: DEFAULT_ADDR,
+      status: "active",
+      reminded: false,
+      demo: true,
+      createdAt: new Date().toISOString()
+    };
+  }
+
+  function makeDemoHistory() {
+    return [
+      {
+        id: "demo-hist-1",
+        serviceId: "b_cut",
+        serviceName: "Чоловіча стрижка",
+        masterId: "b_max",
+        masterName: "Максим",
+        date: addDaysIso(BASE_TODAY, -21),
+        time: "18:30",
+        duration: 45,
+        price: 600,
+        address: DEFAULT_ADDR,
+        status: "completed",
+        reminded: false,
+        demo: true,
+        createdAt: new Date(Date.now() - 21 * 86400000).toISOString()
+      },
+      {
+        id: "demo-hist-2",
+        serviceId: "b_beard",
+        serviceName: "Моделювання бороди",
+        masterId: "b_andr",
+        masterName: "Андрій",
+        date: addDaysIso(BASE_TODAY, -49),
+        time: "12:00",
+        duration: 30,
+        price: 450,
+        address: DEFAULT_ADDR,
+        status: "cancelled",
+        reminded: false,
+        demo: true,
+        createdAt: new Date(Date.now() - 49 * 86400000).toISOString()
+      }
+    ];
+  }
+
+  function formatVisitDateShort(iso) {
+    if (iso === BASE_TODAY) return "Сьогодні";
+    if (iso === addDaysIso(BASE_TODAY, 1)) return "Завтра";
+    var p = iso.split("-").map(Number);
+    return p[2] + " " + (UK_MONTHS_GEN[p[1] - 1] || "");
+  }
+
+  function formatVisitDateLong(iso) {
+    var p = iso.split("-").map(Number);
+    var mName = UK_MONTHS_GEN[p[1] - 1] || "";
+    if (iso === BASE_TODAY) return "Сьогодні, " + p[2] + " " + mName;
+    if (iso === addDaysIso(BASE_TODAY, 1)) return "Завтра, " + p[2] + " " + mName;
+    return p[2] + " " + mName + " " + p[0];
+  }
+
+  function splitBookings(list) {
+    var active = [], history = [];
+    list.forEach(function (b) {
+      if (b.status === "active") active.push(b);
+      else history.push(b);
+    });
+    active.sort(function (a, b) {
+      var ak = a.date + " " + a.time;
+      var bk = b.date + " " + b.time;
+      return ak < bk ? -1 : ak > bk ? 1 : 0;
+    });
+    history.sort(function (a, b) {
+      var ak = a.date + " " + a.time;
+      var bk = b.date + " " + b.time;
+      return ak > bk ? -1 : ak < bk ? 1 : 0;
+    });
+    return { active: active, history: history };
+  }
+
+  function showMvFeedback(text, kind) {
+    if (!mvFeedback) return;
+    if (!text) {
+      mvFeedback.hidden = true;
+      mvFeedback.textContent = "";
+      mvFeedback.className = "mv-feedback";
+      return;
+    }
+    mvFeedback.textContent = text;
+    mvFeedback.className = "mv-feedback" + (kind === "warn" ? " is-warn" : kind === "err" ? " is-err" : "");
+    mvFeedback.hidden = false;
+  }
+
+  function escapeIcs(s) {
+    return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  }
+
+  function kyivToUtcStamp(isoDate, hhmm, addMin) {
+    var dp = isoDate.split("-").map(Number);
+    var tp = hhmm.split(":").map(Number);
+    var guess = Date.UTC(dp[0], dp[1] - 1, dp[2], tp[0], tp[1] + (addMin || 0), 0);
+    var offsetMin = 120;
+    try {
+      var parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Kyiv",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }).formatToParts(new Date(guess));
+      var m = {};
+      parts.forEach(function (p) { if (p.type !== "literal") m[p.type] = Number(p.value); });
+      var asUtc = Date.UTC(m.year, m.month - 1, m.day, m.hour === 24 ? 0 : m.hour, m.minute, 0);
+      offsetMin = Math.round((asUtc - guess) / 60000);
+    } catch (e) {
+      offsetMin = (dp[1] >= 4 && dp[1] <= 10) ? 180 : 120;
+    }
+    return new Date(guess - offsetMin * 60000).toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  }
+
+  function buildVisitIcs(b) {
+    var startUtc = kyivToUtcStamp(b.date, b.time, 0);
+    var endUtc = kyivToUtcStamp(b.date, b.time, b.duration || 45);
+    var stampUtc = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    var summary = b.serviceName + " · Канон";
+    var desc = "Майстер: " + b.masterName + "\nТривалість: " + (b.duration || 45) + " хв\nЦіна: " + fmtNum(b.price) + " грн\nАдреса: " + b.address;
+    return [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Kanon//Barbershop//UK",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      "UID:" + escapeIcs(b.id) + "@kanon.barbershop",
+      "DTSTAMP:" + stampUtc,
+      "DTSTART:" + startUtc,
+      "DTEND:" + endUtc,
+      "SUMMARY:" + escapeIcs(summary),
+      "DESCRIPTION:" + escapeIcs(desc),
+      "LOCATION:" + escapeIcs(b.address),
+      "STATUS:CONFIRMED",
+      "BEGIN:VALARM",
+      "TRIGGER:-PT2H",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:" + escapeIcs("Через 2 години візит у Канон: " + b.serviceName),
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n") + "\r\n";
+  }
+
+  function downloadVisitIcs(b) {
+    var icsText = buildVisitIcs(b);
+    window.__lastKanonIcs = icsText;
+    var fileName = "kanon-visit-" + b.date + ".ics";
+    try {
+      var blob = new Blob([icsText], { type: "text/calendar;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 1200);
+      showMvFeedback("Файл календаря (.ics) збережено з нагадуванням за 2 години.", "ok");
+    } catch (e) {
+      showMvFeedback("Не вдалося зберегти файл календаря у цьому браузері.", "err");
+    }
+  }
+
+  function clearNotifyTimers() {
+    mvNotifyTimers.forEach(function (t) { clearTimeout(t); });
+    mvNotifyTimers = [];
+  }
+
+  function sendBrowserNotification(title, body) {
+    try {
+      new Notification(title, { body: body, icon: "./icon-192.png" });
+    } catch (e) {
+      if ("serviceWorker" in navigator && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready.then(function (reg) {
+          if (reg && reg.showNotification) {
+            reg.showNotification(title, { body: body, icon: "./icon-192.png" });
+          }
+        }).catch(function () {});
+      }
+    }
+  }
+
+  function enableBrowserReminder(bookingId) {
+    var list = loadBookings();
+    var target = list.find(function (x) { return x.id === bookingId && x.status === "active"; });
+    if (!target) return;
+
+    if (!("Notification" in window)) {
+      mvReminderNote[bookingId] = "На цьому пристрої сповіщення браузера недоступні. Додайте візит у календар (.ics) для нагадування за 2 години або додайте «Канон» на головний екран.";
+      showMvFeedback("На цьому пристрої доступний 1-тап календар (.ics).", "warn");
+      renderMyVisits();
+      return;
+    }
+
+    function finishWithPermission(perm) {
+      if (perm === "granted") {
+        var fresh = loadBookings();
+        var rec = fresh.find(function (x) { return x.id === bookingId; });
+        if (rec) {
+          rec.reminded = true;
+          saveBookings(fresh);
+        }
+        mvReminderNote[bookingId] = "Нагадування увімкнено. Щоб сигнал прийшов навіть коли браузер закрито, додайте також візит у календар (.ics).";
+        sendBrowserNotification(
+          "Канон · нагадування увімкнено",
+          target.serviceName + " · " + formatVisitDateShort(target.date) + ", " + target.time
+        );
+        showMvFeedback("Нагадування у браузері увімкнено.", "ok");
+      } else if (perm === "denied") {
+        mvReminderNote[bookingId] = "Сповіщення вимкнені у налаштуваннях браузера. Додайте візит у календар (.ics), щоб не пропустити час.";
+        showMvFeedback("Дозвіл на сповіщення не надано. Скористайтеся календарем (.ics).", "warn");
+      }
+      renderMyVisits();
+    }
+
+    if (Notification.permission === "granted") {
+      finishWithPermission("granted");
+      return;
+    }
+    if (Notification.permission === "denied") {
+      finishWithPermission("denied");
+      return;
+    }
+    try {
+      var req = Notification.requestPermission(function (res) {
+        if (res && typeof req === "undefined") finishWithPermission(res);
+      });
+      if (req && typeof req.then === "function") {
+        req.then(finishWithPermission).catch(function () {
+          mvReminderNote[bookingId] = "Не вдалося запитати дозвіл. Використайте календар (.ics) для нагадування за 2 години.";
+          renderMyVisits();
+        });
+      }
+    } catch (e) {
+      mvReminderNote[bookingId] = "Не вдалося увімкнути сповіщення. Використайте календар (.ics) для нагадування за 2 години.";
+      renderMyVisits();
+    }
+  }
+
+  function seedDemoVisits(onlyHistory) {
+    var list = loadBookings();
+    var parts = splitBookings(list);
+    var changed = false;
+    if (!onlyHistory && !parts.active.length) {
+      list.unshift(makeDemoActive());
+      changed = true;
+    }
+    if (!parts.history.length) {
+      list = list.concat(makeDemoHistory());
+      changed = true;
+    }
+    if (changed) saveBookings(list);
+    renderMyVisits();
+  }
+
+  function saveIncomingBooking(raw) {
+    var normalized = normalizeBooking(raw);
+    if (!normalized) return;
+    var list = loadBookings();
+    if (rescheduleTargetId) {
+      var oldIdx = list.findIndex(function (x) { return x.id === rescheduleTargetId; });
+      if (oldIdx >= 0) {
+        list[oldIdx].serviceId = normalized.serviceId;
+        list[oldIdx].serviceName = normalized.serviceName;
+        list[oldIdx].masterId = normalized.masterId;
+        list[oldIdx].masterName = normalized.masterName;
+        list[oldIdx].date = normalized.date;
+        list[oldIdx].time = normalized.time;
+        list[oldIdx].duration = normalized.duration;
+        list[oldIdx].price = normalized.price;
+        list[oldIdx].address = normalized.address;
+        list[oldIdx].status = "active";
+        list[oldIdx].reminded = false;
+        list[oldIdx].demo = false;
+        rescheduleTargetId = "";
+        saveBookings(list);
+        renderMyVisits();
+        return;
+      }
+      rescheduleTargetId = "";
+    }
+    var dup = list.findIndex(function (x) { return x.id === normalized.id; });
+    if (dup >= 0) list[dup] = normalized;
+    else list.unshift(normalized);
+    saveBookings(list);
+    renderMyVisits();
+  }
+
+  function setMvTab(tab) {
+    mvActiveTab = tab === "history" ? "history" : "active";
+    var isAct = mvActiveTab === "active";
+    if (mvTabActive) mvTabActive.setAttribute("aria-selected", isAct ? "true" : "false");
+    if (mvTabHistory) mvTabHistory.setAttribute("aria-selected", isAct ? "false" : "true");
+    if (mvPaneActive) mvPaneActive.hidden = !isAct;
+    if (mvPaneHistory) mvPaneHistory.hidden = isAct;
+  }
+
+  function renderActiveCard(b) {
+    var note = mvReminderNote[b.id] || "";
+    var remindLabel = b.reminded ? "Нагадування увімкнено" : "Нагадування у браузері";
+    var remindCls = b.reminded ? "mv-btn is-ok" : "mv-btn";
+    var remindIcon = b.reminded
+      ? '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.4l3 3 7-7"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>';
+    var isConfirm = cancelConfirmId === b.id;
+    return (
+      '<article class="mv-ticket" data-mv-id="' + AV.esc(b.id) + '">' +
+        '<div class="mv-tk-top">' +
+          '<div class="mv-tk-status-row">' +
+            '<span class="mv-status-ok"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.4l3 3 7-7"/></svg>Запис підтверджено</span>' +
+            (b.demo ? '<span class="mv-demo-note">Демо-приклад</span>' : '') +
+          '</div>' +
+          '<h3 class="mv-tk-svc">' + AV.esc(b.serviceName) + '</h3>' +
+          '<div class="mv-tk-when">' +
+            '<span class="mv-tk-date num">' + AV.esc(formatVisitDateLong(b.date)) + '</span>' +
+            '<span class="mv-tk-time num">' + AV.esc(b.time) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mv-tk-meta">' +
+          '<div class="mv-meta-cell"><span>Майстер</span><strong>' + AV.esc(b.masterName) + '</strong></div>' +
+          '<div class="mv-meta-cell"><span>Ціна і тривалість</span><strong class="num">' + fmtNum(b.price) + ' грн · ' + b.duration + ' хв</strong></div>' +
+        '</div>' +
+        '<div class="mv-tk-addr">' +
+          '<span class="mv-addr-txt">' + AV.esc(b.address) + '</span>' +
+          '<a class="mv-map-link" href="' + MAPS_URL + '" target="_blank" rel="noopener">' +
+            '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>' +
+            '<span>Маршрут</span>' +
+          '</a>' +
+        '</div>' +
+        '<div class="mv-tk-actions">' +
+          '<button class="mv-btn mv-btn-primary" type="button" data-mv-ics="' + AV.esc(b.id) + '">' +
+            '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15l2 2 2-2"/></svg>' +
+            '<span>Додати в календар (.ics)</span>' +
+          '</button>' +
+          '<button class="' + remindCls + ' mv-btn-wide" type="button" data-mv-notify="' + AV.esc(b.id) + '">' + remindIcon + '<span>' + remindLabel + '</span></button>' +
+          '<button class="mv-btn" type="button" data-mv-resched="' + AV.esc(b.id) + '">' +
+            '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></svg>' +
+            '<span>Перенести час</span>' +
+          '</button>' +
+          '<button class="mv-btn mv-btn-danger" type="button" data-mv-cancel-ask="' + AV.esc(b.id) + '">' +
+            '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+            '<span>Скасувати візит</span>' +
+          '</button>' +
+        '</div>' +
+        (isConfirm
+          ? '<div class="mv-cancel-box" role="alertdialog" aria-label="Підтвердження скасування">' +
+              '<p>Скасувати цей візит?</p>' +
+              '<div class="mv-cancel-row">' +
+                '<button class="mv-btn mv-btn-danger-fill" type="button" data-mv-cancel-yes="' + AV.esc(b.id) + '">Так, скасувати</button>' +
+                '<button class="mv-btn mv-btn-ghost" type="button" data-mv-cancel-no>Залишити</button>' +
+              '</div>' +
+            '</div>'
+          : '') +
+        (note ? '<p class="mv-notify-note">' + AV.esc(note) + '</p>' : '') +
+      '</article>'
+    );
+  }
+
+  function renderHistoryCard(b) {
+    var cancelled = b.status === "cancelled";
+    var statusLabel = cancelled ? "Скасовано" : "Завершено";
+    return (
+      '<article class="mv-hist-item" data-mv-hist-id="' + AV.esc(b.id) + '">' +
+        '<div class="mv-hist-head">' +
+          '<span class="mv-hist-date num">' + AV.esc(formatVisitDateLong(b.date)) + ' · ' + AV.esc(b.time) + '</span>' +
+          '<span class="mv-hist-status' + (cancelled ? " is-cancelled" : "") + '">' + statusLabel + '</span>' +
+        '</div>' +
+        '<div class="mv-hist-mid">' +
+          '<span class="mv-hist-svc">' + AV.esc(b.serviceName) + '</span>' +
+          '<span class="mv-hist-price num">' + fmtNum(b.price) + ' грн</span>' +
+        '</div>' +
+        '<div class="mv-hist-foot">' +
+          '<span class="mv-hist-master">Майстер: ' + AV.esc(b.masterName) + (b.demo ? ' · демо' : '') + '</span>' +
+          '<button class="mv-repeat-btn" type="button" data-mv-repeat="' + AV.esc(b.id) + '">' +
+            '<span>Повторити</span>' +
+            '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>' +
+          '</button>' +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  function renderMyVisits() {
+    var list = loadBookings();
+    var parts = splitBookings(list);
+    var active = parts.active;
+    var history = parts.history;
+
+    if (mvPill && mvPillTxt) {
+      if (active.length) {
+        var next = active[0];
+        mvPillTxt.textContent = "Мій візит · " + formatVisitDateShort(next.date) + ", " + next.time;
+        mvPill.hidden = false;
+      } else {
+        mvPill.hidden = true;
+      }
+    }
+
+    if (mvFootBadge) {
+      if (active.length) {
+        mvFootBadge.textContent = String(active.length);
+        mvFootBadge.hidden = false;
+      } else {
+        mvFootBadge.hidden = true;
+      }
+    }
+
+    if (mvActiveCnt) {
+      mvActiveCnt.textContent = String(active.length);
+      mvActiveCnt.hidden = !active.length;
+    }
+    if (mvHistCnt) {
+      mvHistCnt.textContent = String(history.length);
+      mvHistCnt.hidden = !history.length;
+    }
+
+    if (mvPaneActive) {
+      if (!active.length) {
+        mvPaneActive.innerHTML =
+          '<div class="mv-empty">' +
+            '<span class="mv-empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>' +
+            '<h3>Активних візитів ще немає</h3>' +
+            '<p>Після онлайн-запису тут з\'явиться ваш квиток із датою, майстром, календарем .ics і нагадуваннями. Без логінів і паролів.</p>' +
+            '<div class="mv-empty-actions">' +
+              '<button class="mv-btn mv-btn-primary" type="button" data-mv-seed>Показати демо-приклад візиту</button>' +
+              '<button class="mv-btn mv-btn-ghost" type="button" data-mv-book-new>Обрати час</button>' +
+            '</div>' +
+          '</div>';
+      } else {
+        mvPaneActive.innerHTML = '<div class="mv-stack">' + active.map(renderActiveCard).join("") + '</div>';
+      }
+    }
+
+    if (mvPaneHistory) {
+      if (!history.length) {
+        mvPaneHistory.innerHTML =
+          '<div class="mv-empty">' +
+            '<span class="mv-empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>' +
+            '<h3>Історія візитів поки порожня</h3>' +
+            '<p>Завершені або скасовані записи залишаються тут, щоб повторити той самий візит до свого майстра в один тап.</p>' +
+            '<div class="mv-empty-actions">' +
+              '<button class="mv-btn mv-btn-primary" type="button" data-mv-seed>Показати демо-приклад візиту</button>' +
+            '</div>' +
+          '</div>';
+      } else {
+        mvPaneHistory.innerHTML = '<div class="mv-stack">' + history.map(renderHistoryCard).join("") + '</div>';
+      }
+    }
+
+    clearNotifyTimers();
+    if ("Notification" in window && Notification.permission === "granted") {
+      active.forEach(function (b) {
+        if (!b.reminded) return;
+        var targetTs = new Date(b.date + "T" + b.time + ":00").getTime() - 2 * 3600000;
+        var delay = targetTs - Date.now();
+        if (delay > 5000 && delay < 24 * 3600000) {
+          mvNotifyTimers.push(setTimeout(function () {
+            sendBrowserNotification("Канон · візит через 2 години", b.serviceName + " о " + b.time);
+          }, delay));
+        }
+      });
+    }
+  }
+
+  function openMyVisits(tab, triggerEl) {
+    if (!mvPanel || !mvBackdrop) return;
+    if (typeof setThemeMenuOpen === "function" && themeMenuOpen) setThemeMenuOpen(false, null);
+    if (qbPanel.classList.contains("is-open")) closeDrawer(true);
+    mvLastFocused = triggerEl || document.activeElement;
+    cancelConfirmId = "";
+    showMvFeedback("", "");
+    setMvTab(tab || (splitBookings(loadBookings()).active.length ? "active" : "active"));
+    renderMyVisits();
+    mvBackdrop.classList.add("is-open");
+    mvPanel.classList.add("is-open");
+    mvPanel.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    syncMobNavHidden();
+    mvPanel.focus({ preventScroll: true });
+  }
+
+  function closeMyVisits(skipFocus) {
+    if (!mvPanel || !mvBackdrop) return;
+    mvBackdrop.classList.remove("is-open");
+    mvPanel.classList.remove("is-open");
+    mvPanel.setAttribute("aria-hidden", "true");
+    if (!qbPanel.classList.contains("is-open")) document.body.style.overflow = "";
+    syncMobNavHidden();
+    if (!skipFocus && mvLastFocused && typeof mvLastFocused.focus === "function") {
+      mvLastFocused.focus({ preventScroll: true });
+    }
+  }
+
+  if (mvPill) mvPill.addEventListener("click", function () { openMyVisits("active", mvPill); });
+  if (mvFootBtn) mvFootBtn.addEventListener("click", function () { openMyVisits("active", mvFootBtn); });
+  if (mvClose) mvClose.addEventListener("click", function () { closeMyVisits(false); });
+  if (mvBackdrop) mvBackdrop.addEventListener("click", function () { closeMyVisits(false); });
+
+  [mvTabActive, mvTabHistory].forEach(function (tabBtn, idx, arr) {
+    if (!tabBtn) return;
+    tabBtn.addEventListener("click", function () {
+      showMvFeedback("", "");
+      setMvTab(tabBtn.dataset.mvTab);
+    });
+    tabBtn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        var next = arr[(idx + (e.key === "ArrowRight" ? 1 : -1) + arr.length) % arr.length];
+        if (next) {
+          next.focus();
+          showMvFeedback("", "");
+          setMvTab(next.dataset.mvTab);
+        }
+      }
+    });
+  });
+
+  if (mvPanel) {
+    mvPanel.addEventListener("click", function (e) {
+      var seedBtn = e.target.closest("[data-mv-seed]");
+      if (seedBtn) {
+        seedDemoVisits(false);
+        showMvFeedback("Демо-приклад візиту та історії завантажено.", "ok");
+        return;
+      }
+      var newBtn = e.target.closest("[data-mv-book-new]");
+      if (newBtn) {
+        clearRescheduleTarget();
+        closeMyVisits(true);
+        openDrawer({ svc: "b_combo", master: "" });
+        return;
+      }
+      var icsBtn = e.target.closest("[data-mv-ics]");
+      if (icsBtn) {
+        var bIcs = loadBookings().find(function (x) { return x.id === icsBtn.dataset.mvIcs; });
+        if (bIcs) downloadVisitIcs(bIcs);
+        return;
+      }
+      var notifBtn = e.target.closest("[data-mv-notify]");
+      if (notifBtn) {
+        enableBrowserReminder(notifBtn.dataset.mvNotify);
+        return;
+      }
+      var reschedBtn = e.target.closest("[data-mv-resched]");
+      if (reschedBtn) {
+        var bRes = loadBookings().find(function (x) { return x.id === reschedBtn.dataset.mvResched; });
+        if (bRes && window.AV && typeof AV.openBook === "function") {
+          closeMyVisits(true);
+          AV.openBook({
+            svc: bRes.serviceId,
+            m: bRes.masterId || "",
+            title: "Перенесення: " + bRes.serviceName,
+            theme: getActiveTheme(),
+            palette: getActivePalette()
+          });
+          rescheduleTargetId = bRes.id;
+        }
+        return;
+      }
+      var askBtn = e.target.closest("[data-mv-cancel-ask]");
+      if (askBtn) {
+        cancelConfirmId = askBtn.dataset.mvCancelAsk;
+        renderMyVisits();
+        return;
+      }
+      var noBtn = e.target.closest("[data-mv-cancel-no]");
+      if (noBtn) {
+        cancelConfirmId = "";
+        renderMyVisits();
+        return;
+      }
+      var yesBtn = e.target.closest("[data-mv-cancel-yes]");
+      if (yesBtn) {
+        var cid = yesBtn.dataset.mvCancelYes;
+        var list = loadBookings();
+        var rec = list.find(function (x) { return x.id === cid; });
+        if (rec) {
+          rec.status = "cancelled";
+          rec.reminded = false;
+          saveBookings(list);
+        }
+        cancelConfirmId = "";
+        showMvFeedback("Візит скасовано і перенесено в історію.", "warn");
+        renderMyVisits();
+        return;
+      }
+      var repBtn = e.target.closest("[data-mv-repeat]");
+      if (repBtn) {
+        var bRep = loadBookings().find(function (x) { return x.id === repBtn.dataset.mvRepeat; });
+        if (bRep) {
+          clearRescheduleTarget();
+          closeMyVisits(true);
+          openDrawer({ svc: bRep.serviceId, master: bRep.masterId || "" });
+        }
+      }
+    });
+  }
+
+  if (mvRecoverBtn && mvRecoverPhone && mvRecoverMsg) {
+    mvRecoverBtn.addEventListener("click", function () {
+      var digits = (mvRecoverPhone.value || "").replace(/\D/g, "");
+      if (digits.length < 9) {
+        mvRecoverMsg.textContent = "Перевірте номер телефону, наприклад +380 67 123 45 67.";
+        mvRecoverMsg.className = "mv-feedback is-err";
+        mvRecoverMsg.hidden = false;
+        return;
+      }
+      var parts = splitBookings(loadBookings());
+      var loadedDemo = false;
+      if (!parts.history.length) {
+        seedDemoVisits(true);
+        loadedDemo = true;
+      }
+      mvRecoverMsg.textContent = loadedDemo
+        ? "У робочому залі посилання підтвердження прийде власнику номера у Telegram. Для демонстрації завантажено приклад історії візитів."
+        : "У робочому залі посилання підтвердження прийде власнику номера у Telegram. Чужі записи за номером не відкриваються.";
+      mvRecoverMsg.className = "mv-feedback";
+      mvRecoverMsg.hidden = false;
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && mvPanel && mvPanel.classList.contains("is-open") && !document.querySelector("dialog.av-dlg[open]") && !themeMenuOpen) {
+      closeMyVisits(false);
+    }
+  });
+
+  renderMyVisits();
   syncMobNavHidden();
 })();
 </script>
