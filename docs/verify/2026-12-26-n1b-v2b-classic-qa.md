@@ -138,4 +138,24 @@
    - `theme-menu-1440.png`, `theme-menu-375.png`
    - `theme-cognac-1440.png`, `theme-cognac-375.png`
    - `theme-cedar-1440.png`, `theme-cedar-375.png`
-   - `theme-silk-1440.png`, `theme-silk-375.png`
+   - `theme-silk-1440.png`, `theme-silk-375.png` (заменены в `n1b-v2e-sapphire-theme` на `theme-sapphire-1440.png` / `theme-sapphire-375.png`).
+
+## 6. Замена `silk` на градиентную тему `sapphire` («Сапфір», `n1b-v2e-sapphire-theme`, 2026-12-26)
+
+1. **5 радикально разных по эмоции тем (1 светлая + 1 тёмная + 3 разных градиента, 0 фиолетового неона, 0 `blur()`):**
+   - `light` («Травертин», `Світла`), `dark` («Обсидіан», `Темна`), `cognac` («Коньяк», `Градієнт` — дуб и латунь), `cedar` («Кедр», `Градієнт` — британский хвойный клуб и шампань), **`sapphire` («Сапфір», `Градієнт` — полуночный сапфир-индиго и полированная платина в эстетике Patek Philippe / Tom Ford Midnight)**.
+   - Убраны `[data-theme="silk"]`, `.theme-sw[data-sw="silk"]` и устаревшие `theme-silk-1440.png` / `theme-silk-375.png`.
+   - В анти-FOUC скрипте сохранён безопасный фоллбэк: старое `localStorage("kanon-theme") === "silk"` или `?theme=silk` автоматически переключается на `"sapphire"` без ошибок; `<meta name="theme-color">` для `sapphire` — `#0C1320`.
+   - Многослойные градиенты `--bg-grad`, `--surface-grad`, `--dark-grad`, `--footer-grad`, металлизированная сапфировая 3D-карта «Клуба» (`linear-gradient(135deg, #101C30 0%, #1C3152 48%, #0A111E 100%)` с серебристым бликом `--card-sheen`), платиновые акценты (`#C6D5E6` / `#DFEAFA` / `#0B1220`), плотные `.hdr` и `.mob-nav` (`#0C1320`), реальный синий градиентный свотч `linear-gradient(135deg, #0D1829, #24406B, #C6D5E6)`.
+   - Под `sapphire` также переведены оттенки текста Hero (`.hero-eyebrow`, `.hero-lead`, `.hero-slot-sub`), рамки `.tb-swatch`/`.theme-sw` и тень/active-tint `.theme-menu` — ноль чужеродного тёплого бежа во всех секциях (Hero, `#works`, `#services`, `#after`, `#club`, `.drawer`, футер `КАНОН`).
+2. **Проверка (временный `http.server` на `127.0.0.1:8794`, Chrome, 1 контекст, 1 вкладка, порт `8787` не затронут):**
+   - `overflowX: 0px` на всех `15` комбинациях (`light`/`dark`/`cognac`/`cedar`/`sapphire` × `360×800`/`375×812`/`1440×900`).
+   - Меню: `1440` (`1057..1305`, `fits: true`), `375` (`107..363`, `fits: true`), `360` (`92..348`, `fits: true`).
+   - Переключение кликом на `Сапфір`, сохранение после `reload()`, фоллбэк устаревшего `localStorage("silk")` -> `sapphire`, `?theme=sapphire` без перезаписи `localStorage("light")`: **PASS**.
+   - Контраст `sapphire` (включая самый светлый участок радиального блика `--surface-grad`): минимум **`5.12:1`**, максимум **`17.04:1`** (`>= 4.5:1` везде).
+   - `console_errors`: `0` реальных (`19` ожидаемо заблокированных POST к `supabase.co`/`telegram.org`), `page_errors: 0`, `backdrop-filter: blur`: `0`, тире `—`/`–` (HTML и текст): `0`/`0`.
+   - `gitleaks detect --no-git`: `scanned ~6.83 MB in 1.66s · no leaks found` (`exit 0`).
+3. **Новые/обновлённые PNG (`docs/verify/img/n1b-v2b-classic/`), отсмотрены через `read_file`:**
+   - `theme-menu-1440.png`, `theme-menu-375.png`
+   - `theme-sapphire-1440.png`, `theme-sapphire-375.png`
+   - Дополнительно отсмотрены временные кадры `sapphire` (Hero, `#works`, `#services`, `#after`, `.drawer`, футер `КАНОН`).
