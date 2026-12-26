@@ -666,6 +666,78 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   margin-left: auto;
 }
 
+.hdr-owner-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--dark-line);
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 500 13px/1 var(--f-text);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.hdr-owner-lbl {
+  display: none;
+}
+
+.hdr.is-scrolled .hdr-owner-btn {
+  border-left-color: var(--line);
+}
+
+.hdr.is-scrolled.is-on-dark .hdr-owner-btn {
+  border-left-color: var(--dark-line);
+}
+
+.hdr-owner-btn:hover {
+  background: var(--dark-hover);
+}
+
+.hdr.is-scrolled .hdr-owner-btn:hover {
+  background: var(--pill-track);
+}
+
+.hdr.is-scrolled.is-on-dark .hdr-owner-btn:hover {
+  background: var(--dark-hover);
+}
+
+html.is-owner-mode .hdr-owner-btn {
+  color: var(--dark-accent);
+  background: var(--dark-hover);
+  box-shadow: inset 0 -2px 0 var(--dark-accent);
+}
+
+html.is-owner-mode .hdr.is-scrolled:not(.is-on-dark) .hdr-owner-btn {
+  color: var(--accent);
+  background: var(--pill-track);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+html.is-owner-mode .hdr.is-scrolled.is-on-dark .hdr-owner-btn {
+  color: var(--dark-accent);
+  background: var(--dark-hover);
+  box-shadow: inset 0 -2px 0 var(--dark-accent);
+}
+
+@media (min-width: 768px) {
+  .hdr-owner-btn {
+    padding: 0 14px;
+  }
+  .hdr-owner-lbl {
+    display: inline;
+  }
+}
+
 .theme-picker {
   position: relative;
   display: flex;
@@ -1114,6 +1186,12 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     width: min(256px, calc(100vw - 24px));
   }
   .hdr-cta.wipe-btn { padding-inline: 14px; font-size: 13px; }
+}
+
+@media (max-width: 400px) {
+  .brand { padding-inline: 12px; font-size: 15.5px; gap: 7px; }
+  .theme-btn { min-width: 46px; padding: 0 8px; gap: 5px; }
+  .hdr-cta.wipe-btn { padding-inline: 11px; font-size: 12.5px; }
 }
 
 /* Section typography */
@@ -5917,12 +5995,103 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   }
 }
 
-/* OWNER MODE (?owner=1, 3-tap footer wordmark, Shift+O) - 0 footprint in normal mode, 0 blur */
+/* OWNER SUITE (header btn, pre-footer strip, ?owner=1, 3-tap wordmark, Shift+O) - 0 blur */
 .owner-bar,
 .owner-roi {
   display: none;
 }
 
+.owner-roi[hidden] {
+  display: none !important;
+}
+
+/* Calm architectural B2B strip before footer */
+.owner-b2b-strip {
+  background: var(--surface-grad);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.owner-b2b-in {
+  min-height: 64px;
+  padding: 12px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.owner-b2b-copy {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.owner-b2b-ico {
+  color: var(--accent);
+  flex: none;
+}
+
+.owner-b2b-txt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-width: 0;
+}
+
+.owner-b2b-txt strong {
+  font: 600 14px/1.3 var(--f-text);
+  color: var(--ink);
+}
+
+.owner-b2b-txt span {
+  font: 400 13px/1.35 var(--f-text);
+  color: var(--ink-2);
+}
+
+.owner-b2b-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 600 13px/1 var(--f-text);
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.owner-b2b-btn:hover {
+  background: var(--pill-track);
+  border-color: var(--accent);
+}
+
+html.is-owner-mode .owner-b2b-btn {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 759px) {
+  .owner-b2b-in {
+    padding: 14px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .owner-b2b-btn {
+    width: 100%;
+  }
+}
+
+/* Compact single-row pinned owner bar (~49px) */
 html.is-owner-mode .owner-bar {
   --ob-bg: var(--hdr-bg);
   --ob-ink: var(--ink);
@@ -5944,7 +6113,7 @@ html.is-owner-mode .owner-bar {
   background: var(--ob-bg);
   color: var(--ob-ink);
   border-bottom: 1px solid var(--ob-line-strong);
-  box-shadow: 0 10px 26px rgba(8, 6, 4, 0.22);
+  box-shadow: 0 8px 22px rgba(8, 6, 4, 0.20);
   transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), border-color 220ms var(--ease-out), opacity 180ms var(--ease-out), transform 220ms var(--ease);
 }
 
@@ -5967,7 +6136,7 @@ html.is-owner-mode[data-theme="sapphire"] .owner-bar {
 }
 
 html.is-owner-mode[data-theme="sapphire"] .owner-bar {
-  box-shadow: 0 12px 30px rgba(2, 6, 14, 0.44);
+  box-shadow: 0 10px 26px rgba(2, 6, 14, 0.42);
 }
 
 html.is-owner-mode .owner-bar.is-modal-hidden {
@@ -5977,104 +6146,35 @@ html.is-owner-mode .owner-bar.is-modal-hidden {
   transform: translate3d(0, -10px, 0);
 }
 
-html.is-owner-mode .owner-bar.is-collapsed {
-  background: transparent;
-  border-bottom: 0;
-  box-shadow: none;
-  pointer-events: none;
-  padding: 8px var(--pad) 0;
-  display: flex;
-  justify-content: center;
-}
-
 .owner-bar-in {
   max-width: var(--max);
   margin-inline: auto;
-  padding: 0 var(--pad);
-}
-
-.owner-bar.is-collapsed .owner-bar-in {
-  display: none;
-}
-
-.owner-pill {
-  display: none;
-}
-
-.owner-bar.is-collapsed .owner-pill {
-  display: inline-flex;
+  min-height: 48px;
+  display: flex;
   align-items: stretch;
-  max-width: 100%;
-  pointer-events: auto;
-  background: var(--ob-bg);
-  color: var(--ob-ink);
-  border: 1px solid var(--ob-line-strong);
-  border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(8, 6, 4, 0.28);
-  overflow: hidden;
+  justify-content: space-between;
+  gap: 0;
 }
 
-.owner-pill-main {
-  min-height: 44px;
-  padding: 0 12px 0 15px;
+.owner-bar-sum {
+  min-width: 0;
+  flex: 1;
+  min-height: 48px;
+  padding: 4px 10px 4px 14px;
   border: 0;
   background: transparent;
   color: inherit;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  font: 500 12.5px/1.1 var(--f-text);
-  white-space: nowrap;
-  min-width: 0;
-}
-
-.owner-pill-main:hover {
-  background: var(--ob-hover);
-}
-
-.owner-pill-val {
-  color: var(--ob-ok);
-  font-weight: 700;
-}
-
-.owner-pill-sep {
-  color: var(--ob-ink-2);
-}
-
-.owner-pill-exit {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-left: 1px solid var(--ob-line);
-  background: transparent;
-  color: var(--ob-ink-2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.owner-pill-exit:hover {
-  background: var(--ob-hover);
-  color: var(--ob-ink);
-}
-
-.owner-row-main {
-  display: flex;
-  align-items: center;
-  gap: 12px 16px;
-  min-height: 58px;
-  padding: 6px 0;
-}
-
-.owner-sum {
   display: flex;
   align-items: center;
   gap: 9px;
-  min-width: 0;
-  flex-shrink: 0;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.owner-bar-sum:hover {
+  background: var(--ob-hover);
 }
 
 .owner-sum-ico {
@@ -6084,73 +6184,66 @@ html.is-owner-mode .owner-bar.is-collapsed {
 
 .owner-sum-txt {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
   min-width: 0;
 }
 
-.owner-kicker {
-  font: 500 12px/1.2 var(--f-text);
-  color: var(--ob-ink-2);
-  white-space: nowrap;
-}
-
 .owner-total {
-  font: 700 16px/1.15 var(--f-text);
+  font: 700 13.5px/1.15 var(--f-text);
   color: var(--ob-ok);
   white-space: nowrap;
 }
 
-.owner-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-inline: auto;
-}
-
-.owner-grp {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.owner-grp-lbl {
-  font: 500 11.5px/1.1 var(--f-text);
+.owner-meta {
+  font: 500 11px/1.15 var(--f-text);
   color: var(--ob-ink-2);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
-.owner-segs {
+.owner-quick {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 14px;
+  border-left: 1px solid var(--ob-line);
+}
+
+.owner-q-grp {
   display: inline-flex;
   align-items: stretch;
   border: 1px solid var(--ob-line-strong);
-  overflow: hidden;
 }
 
-.owner-seg {
+.owner-q-btn {
   min-height: 44px;
   min-width: 44px;
-  padding: 0 11px;
+  padding: 0 9px;
   border: 0;
   border-right: 1px solid var(--ob-line);
   background: transparent;
   color: var(--ob-ink);
-  font: 500 12.5px/1 var(--f-text);
+  font: 500 12px/1 var(--f-text);
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
   touch-action: manipulation;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
 }
 
-.owner-seg:last-child {
+.owner-q-btn:last-child {
   border-right: 0;
 }
 
-.owner-seg:hover {
+.owner-q-btn:hover {
   background: var(--ob-hover);
 }
 
-.owner-seg[aria-pressed="true"] {
+.owner-q-btn[aria-pressed="true"] {
   background: var(--ob-active-bg);
   color: var(--ob-active-ink);
   font-weight: 700;
@@ -6158,265 +6251,673 @@ html.is-owner-mode .owner-bar.is-collapsed {
 
 .owner-actions {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: stretch;
   flex-shrink: 0;
 }
 
-.owner-btn-pulse,
-.owner-btn-hold,
-.owner-btn-collapse,
-.owner-btn-exit {
-  min-height: 44px;
-  border: 1px solid var(--ob-line-strong);
+.owner-bar-btn {
+  min-height: 48px;
+  min-width: 44px;
+  padding: 0 11px;
+  border: 0;
+  border-left: 1px solid var(--ob-line);
   background: transparent;
   color: var(--ob-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font: 500 12px/1.1 var(--f-text);
+  font: 600 12px/1 var(--f-text);
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
   touch-action: manipulation;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
 }
 
-.owner-btn-pulse {
-  padding: 0 11px;
-}
-
-.owner-btn-pulse.is-pulsing {
-  border-color: var(--ob-acc);
+.owner-bar-btn:hover {
   background: var(--ob-hover);
-  color: var(--ob-ink);
+}
+
+.owner-bar-btn--panel {
+  color: var(--ob-acc);
   box-shadow: inset 0 -2px 0 var(--ob-acc);
-  font-weight: 600;
 }
 
-.owner-btn-hold {
-  padding: 0 10px;
-  border-color: var(--ob-line);
-  color: var(--ob-ink-2);
+.owner-bar-btn--pulse.is-pulsing {
+  color: var(--ob-acc);
+  background: var(--ob-hover);
+  box-shadow: inset 0 -2px 0 var(--ob-acc);
 }
 
-.owner-btn-hold[aria-pressed="true"] {
-  background: var(--ob-active-bg);
-  color: var(--ob-active-ink);
-  border-color: var(--ob-active-bg);
-  font-weight: 600;
-}
-
-.owner-btn-collapse {
+.owner-bar-btn--exit {
   width: 44px;
   padding: 0;
-  border-color: var(--ob-line);
   color: var(--ob-ink-2);
 }
 
-.owner-btn-exit {
-  min-width: 44px;
-  padding: 0 11px;
-  border-color: var(--ob-line-strong);
+.owner-bar-btn--exit:hover {
   color: var(--ob-ink);
 }
 
-.owner-btn-pulse:hover,
-.owner-btn-hold:hover,
-.owner-btn-collapse:hover,
-.owner-btn-exit:hover {
-  background: var(--ob-hover);
+.owner-pulse-long,
+.owner-exit-lbl {
+  display: none;
 }
 
-.owner-btn-hold[aria-pressed="true"]:hover {
-  background: var(--ob-active-bg);
-  opacity: 0.92;
+@media (min-width: 1024px) {
+  .owner-bar-in {
+    min-height: 50px;
+  }
+  .owner-bar-sum {
+    flex: 0 1 auto;
+    min-height: 50px;
+    padding: 0 var(--pad);
+  }
+  .owner-sum-txt {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .owner-total {
+    font-size: 14.5px;
+  }
+  .owner-meta {
+    font-size: 12px;
+  }
+  .owner-quick {
+    display: flex;
+    margin-inline: auto;
+    border-left: 0;
+    padding-inline: 8px;
+  }
+  .owner-bar-btn {
+    min-height: 50px;
+    padding: 0 14px;
+  }
+  .owner-pulse-short {
+    display: none;
+  }
+  .owner-pulse-long,
+  .owner-exit-lbl {
+    display: inline;
+  }
+  .owner-bar-btn--exit {
+    width: auto;
+    padding: 0 15px;
+  }
 }
 
-.owner-sub {
+@media (min-width: 1024px) and (max-width: 1179px) {
+  .owner-meta {
+    display: none;
+  }
+  .owner-quick {
+    gap: 6px;
+    padding-inline: 4px;
+  }
+  .owner-q-btn {
+    padding: 0 7px;
+  }
+  .owner-bar-btn {
+    padding: 0 11px;
+  }
+}
+
+/* Expandable Owner Drawer (#ownerDrawer) - zero blur, 5 themes */
+.owner-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 94;
+  background-color: var(--overlay);
+  background-image: radial-gradient(var(--overlay-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms var(--ease-out), visibility 0s linear 240ms;
+}
+
+.owner-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 240ms var(--ease-out), visibility 0s;
+}
+
+.owner-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  width: min(490px, 100vw);
+  background: var(--bg-grad);
+  color: var(--ink);
+  border-left: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 300ms cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 300ms;
+}
+
+.owner-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 340ms var(--ease), visibility 0s;
+}
+
+.owner-drawer:focus {
+  outline: none;
+}
+
+.od-head {
+  padding: 14px 18px 11px;
+  border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  border-top: 1px solid var(--ob-line);
-  padding: 5px 0 6px;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
-.owner-note {
+.od-title {
   margin: 0;
-  font: 400 11.5px/1.3 var(--f-text);
-  color: var(--ob-ink-2);
+  font: 500 24px/1.05 var(--f-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
-.owner-note-short {
-  display: none;
+.od-title em {
+  font-style: normal;
+  color: var(--muted-em);
 }
 
-.owner-hold-mob {
-  display: none;
+[data-theme="dark"] .od-title em,
+[data-theme="cognac"] .od-title em,
+[data-theme="cedar"] .od-title em,
+[data-theme="sapphire"] .od-title em {
+  color: var(--accent);
 }
 
-/* Mobile owner bar layout (<= 1199px for clean edge-to-edge architectural hairlines) */
-@media (max-width: 1199px) {
-  .owner-bar-in {
-    padding: 0;
+.od-sub {
+  margin: 2px 0 0;
+  font: 400 12px/1.3 var(--f-text);
+  color: var(--ink-2);
+}
+
+.od-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.od-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-grad);
+}
+
+.od-kpi {
+  padding: 10px 10px 9px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.od-kpi:last-child {
+  border-right: 0;
+}
+
+.od-kpi-lbl {
+  font: 500 11px/1.2 var(--f-text);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.od-kpi-val {
+  font: 700 14.5px/1.15 var(--f-text);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.od-kpi-val--ok {
+  color: var(--ok);
+}
+
+.od-kpi-sub {
+  font: 400 10.5px/1.2 var(--f-text);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.od-honest {
+  margin: 0;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--line);
+  font: 400 11px/1.35 var(--f-text);
+  color: var(--ink-2);
+}
+
+.od-params {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.od-param-row {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.od-param-row:last-child {
+  border-bottom: 0;
+}
+
+.od-param-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.od-param-lbl {
+  font: 600 12px/1.2 var(--f-text);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.od-param-hint {
+  font: 400 11px/1.2 var(--f-text);
+  color: var(--ink-2);
+  text-align: right;
+}
+
+.od-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--line-strong);
+}
+
+.od-step-btn {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 12.5px/1 var(--f-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 140ms var(--ease-out);
+}
+
+.od-step-btn:hover {
+  background: var(--pill-track);
+}
+
+.od-step-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.od-step-val {
+  min-width: 78px;
+  padding: 0 8px;
+  border-inline: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 13px/1 var(--f-text);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.od-segs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: 1px solid var(--line-strong);
+}
+
+.od-seg {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: 500 12px/1 var(--f-text);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.od-seg:last-child {
+  border-right: 0;
+}
+
+.od-seg:hover {
+  background: var(--pill-track);
+}
+
+.od-seg[aria-pressed="true"] {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-weight: 700;
+}
+
+.od-param-duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+}
+
+.od-param-cell {
+  padding: 8px 12px 9px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.od-param-cell:last-child {
+  border-right: 0;
+}
+
+.od-mods-head {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 600 12px/1.2 var(--f-text);
+  color: var(--ink-2);
+}
+
+.od-mods-cnt {
+  color: var(--ink);
+}
+
+.od-mods {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.od-mod {
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  transition: background-color 150ms var(--ease-out), opacity 150ms var(--ease-out);
+}
+
+.od-mod:last-child {
+  border-bottom: 0;
+}
+
+.od-mod.is-off {
+  opacity: 0.62;
+}
+
+.od-mod-toggle {
+  min-height: 52px;
+  padding: 7px 10px 7px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.od-mod-toggle:hover {
+  background: var(--pill-track);
+}
+
+.od-switch {
+  width: 32px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  position: relative;
+  flex: none;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.od-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ink-2);
+  transition: transform 180ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.od-mod-toggle[aria-checked="true"] .od-switch {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+}
+
+.od-mod-toggle[aria-checked="true"] .od-switch::after {
+  transform: translateX(14px);
+  background: var(--btn-ink);
+}
+
+.od-mod-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.od-mod-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.od-mod-name {
+  font: 600 12.5px/1.22 var(--f-text);
+  color: var(--ink);
+  min-width: 0;
+}
+
+.od-mod-val {
+  font: 700 12px/1.15 var(--f-text);
+  color: var(--ok);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.od-mod.is-off .od-mod-val {
+  color: var(--ink-2);
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+.od-mod-f {
+  font: 400 11px/1.28 var(--f-text);
+  color: var(--ink-2);
+}
+
+.od-jump-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.od-jump-btn:hover {
+  background: var(--pill-track);
+}
+
+.od-foot {
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface-grad);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.od-copy-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 600 13.5px/1 var(--f-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity 150ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.od-copy-btn:hover {
+  opacity: 0.92;
+}
+
+.od-copy-btn:active {
+  transform: scale(0.99);
+}
+
+.od-foot-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line-strong);
+}
+
+.od-foot-act {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font: 500 11.5px/1.15 var(--f-text);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.od-foot-act:last-child {
+  border-right: 0;
+}
+
+.od-foot-act:hover {
+  background: var(--pill-track);
+}
+
+.od-foot-act[aria-pressed="true"],
+.od-foot-act.is-pulsing {
+  background: var(--pill-track);
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+  font-weight: 600;
+}
+
+.od-foot-exit {
+  color: var(--ink-2);
+}
+
+@media (max-width: 599px) {
+  .owner-drawer {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    max-height: 94dvh;
+    border-left: 0;
+    border-top: 1px solid var(--line-strong);
+    transform: translateY(100%);
   }
-  .owner-row-main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "sum act"
-      "ctrl ctrl";
-    gap: 0;
-    padding: 0;
-    min-height: 0;
+  .owner-drawer.is-open {
+    transform: translateY(0);
   }
-  .owner-sum {
-    grid-area: sum;
-    min-height: 46px;
-    padding: 5px 10px 5px 14px;
+  .od-head {
+    padding: 10px 14px 9px;
   }
-  .owner-sum-txt {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1px;
-  }
-  .owner-kicker {
-    font-size: 11px;
-  }
-  .owner-total {
-    font-size: 15px;
-  }
-  .owner-actions {
-    grid-area: act;
-    gap: 0;
-    align-items: stretch;
-  }
-  .owner-btn-pulse,
-  .owner-btn-hold {
-    display: none;
-  }
-  .owner-btn-collapse,
-  .owner-btn-exit {
-    min-height: 46px;
-    border-block: 0;
-    border-right: 0;
-    border-left: 1px solid var(--ob-line);
-  }
-  .owner-btn-exit {
-    padding: 0 12px;
-  }
-  .owner-controls {
-    grid-area: ctrl;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-    margin: 0;
-    border-top: 1px solid var(--ob-line);
-  }
-  .owner-grp {
-    width: 100%;
-    min-height: 44px;
-    gap: 0;
-    justify-content: space-between;
-  }
-  .owner-grp-check {
-    border-bottom: 1px solid var(--ob-line);
-  }
-  .owner-grp-lbl {
-    font-size: 11.5px;
-    min-width: 56px;
-    padding-left: 14px;
-    padding-right: 8px;
-  }
-  .owner-grp-check .owner-segs {
-    flex: 1;
-    border-block: 0;
-    border-right: 0;
-  }
-  .owner-grp-check .owner-seg {
-    flex: 1;
-    min-width: 0;
-    padding: 0 4px;
-    font-size: 12.5px;
-  }
-  .owner-grp-chairs {
-    gap: 0;
-  }
-  .owner-grp-chairs .owner-segs {
-    border-block: 0;
-    border-right: 0;
-    flex-shrink: 0;
-  }
-  .owner-grp-chairs .owner-seg {
-    min-width: 44px;
-    padding: 0 8px;
-  }
-  .owner-pulse-mob {
-    display: inline-flex;
-    flex: 1;
-    min-width: 0;
-    justify-content: center;
-    border-block: 0;
-    border-right: 0;
-    border-left: 1px solid var(--ob-line);
-    padding: 0 8px;
-    font-size: 11.5px;
-  }
-  .owner-sub {
-    padding: 0;
-    min-height: 44px;
-    gap: 0;
-  }
-  .owner-note {
-    font-size: 11px;
-    line-height: 1.25;
-    padding: 6px 10px 6px 14px;
-  }
-  .owner-hold-mob {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-self: stretch;
-    border-block: 0;
-    border-right: 0;
-    border-left: 1px solid var(--ob-line);
-    padding: 0 12px;
-    font-size: 11.5px;
+  .od-title {
+    font-size: 22px;
   }
 }
 
-@media (max-width: 440px) {
-  .owner-note-full {
-    display: none;
-  }
-  .owner-note-short {
-    display: inline;
-  }
-  .owner-exit-lbl {
-    display: none;
-  }
-  .owner-btn-exit {
-    width: 44px;
-    padding: 0;
-  }
-  .owner-grp-lbl-full {
-    display: none;
+/* Architectural Owner Toast (zero blur) */
+.owner-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 100;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 11px 16px;
+  background: var(--hdr-dark-bg);
+  color: var(--dark-ink);
+  border: 1px solid var(--dark-accent-line);
+  box-shadow: 0 12px 28px rgba(8, 6, 4, 0.36);
+  font: 600 13px/1.25 var(--f-text);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out), visibility 0s linear 180ms;
+}
+
+.owner-toast.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out), visibility 0s;
+}
+
+@media (max-width: 759px) {
+  .owner-toast {
+    bottom: calc(74px + env(safe-area-inset-bottom));
   }
 }
 
-@media (min-width: 1200px) {
-  .owner-pulse-mob {
-    display: none;
-  }
-}
-
-@media (min-width: 441px) {
-  .owner-grp-lbl-short {
-    display: none;
-  }
-}
-
-/* 4 Live ROI Badges (hidden in normal mode) */
+/* 6 Live ROI Badges (hidden in normal mode, synced with drawer toggles) */
 html.is-owner-mode .owner-roi {
   --roi-bg: var(--hdr-dark-bg);
   --roi-ink: var(--dark-ink);
@@ -6457,10 +6958,8 @@ html.is-owner-mode .hero-inner {
   padding-top: calc(var(--hdr-h) + var(--owner-bar-h, 0px) + 16px);
 }
 
-html.is-owner-mode .builder-head {
-  padding-top: clamp(28px, 3.6vw, 48px);
-}
-
+html.is-owner-mode .builder-head,
+html.is-owner-mode .team .sec-head,
 html.is-owner-mode .club .sec-head {
   padding-top: clamp(28px, 3.6vw, 48px);
 }
@@ -6521,6 +7020,13 @@ html.is-owner-mode .split-left {
   flex: none;
 }
 
+.owner-roi-nowrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
 .owner-roi-right {
   display: flex;
   align-items: center;
@@ -6565,7 +7071,7 @@ html.is-owner-mode .split-left {
   margin-right: 4px;
 }
 
-/* 10s pulse / always-on architectural highlight */
+/* 10s pulse / always-on architectural highlight + jump target */
 html.is-owner-mode.is-owner-pulse .owner-roi {
   border-left-width: 4px;
   box-shadow: inset 0 0 0 1px var(--roi-acc);
@@ -6588,6 +7094,17 @@ html.is-owner-mode.is-owner-pulse .review-sim {
 
 html.is-owner-mode.is-owner-pulse #tiltCard {
   box-shadow: 0 0 0 2px var(--accent);
+}
+
+.is-owner-jump-target {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 3px;
+}
+
+.dark-band .is-owner-jump-target,
+.site-footer .is-owner-jump-target,
+.hero .is-owner-jump-target {
+  outline-color: var(--dark-accent) !important;
 }
 
 @media (max-width: 759px) {
@@ -6636,6 +7153,12 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
       </button>
     </nav>
     <div class="hdr-actions">
+      <button class="hdr-owner-btn" id="hdrOwnerBtn" type="button" aria-pressed="false" aria-label="Режим власника" title="Режим власника">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19h16M7 16v-5M12 16V7M17 16v-3"/>
+        </svg>
+        <span class="hdr-owner-lbl">Власнику</span>
+      </button>
       <div class="theme-picker" id="themePicker">
         <button class="theme-btn" id="themeBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu" aria-label="Обрати тему оформлення">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -6686,79 +7209,50 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   </div>
 </header>
 
-<!-- PERSONAL OWNER MODE BAR (hidden in normal client mode, activated via ?owner=1 / 3-tap footer wordmark / Shift+O) -->
+<!-- COMPACT OWNER MODE BAR (~49px, opens #ownerDrawer for full ROI suite) -->
 <aside class="owner-bar" id="ownerBar" role="region" aria-label="Режим власника" hidden>
   <div class="owner-bar-in">
-    <div class="owner-row-main">
-      <div class="owner-sum">
-        <svg class="owner-sum-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 19h16M7 16v-5M12 16V7M17 16v-3"/>
-        </svg>
-        <div class="owner-sum-txt">
-          <span class="owner-kicker">Орієнтовний ефект:</span>
-          <strong class="owner-total num" id="ownerTotal">+57 760 грн / міс</strong>
-        </div>
-      </div>
-
-      <div class="owner-controls">
-        <div class="owner-grp owner-grp-check">
-          <span class="owner-grp-lbl" id="ownerCheckLbl"><span class="owner-grp-lbl-full">Середній чек</span><span class="owner-grp-lbl-short">Чек</span></span>
-          <div class="owner-segs" role="group" aria-labelledby="ownerCheckLbl">
-            <button class="owner-seg num" type="button" data-owner-check="600" aria-pressed="false">600</button>
-            <button class="owner-seg num" type="button" data-owner-check="800" aria-pressed="true">800</button>
-            <button class="owner-seg num" type="button" data-owner-check="1000" aria-pressed="false">1 000</button>
-            <button class="owner-seg num" type="button" data-owner-check="1200" aria-pressed="false">1 200</button>
-          </div>
-        </div>
-
-        <div class="owner-grp owner-grp-chairs">
-          <span class="owner-grp-lbl" id="ownerChairsLbl">Крісла</span>
-          <div class="owner-segs" role="group" aria-labelledby="ownerChairsLbl">
-            <button class="owner-seg num" type="button" data-owner-chairs="2" aria-pressed="false">2</button>
-            <button class="owner-seg num" type="button" data-owner-chairs="4" aria-pressed="true">4</button>
-            <button class="owner-seg num" type="button" data-owner-chairs="6" aria-pressed="false">6</button>
-          </div>
-          <button class="owner-btn-pulse owner-pulse-mob num" id="ownerPulseBtnMob" type="button">Підсвітити (10 с)</button>
-        </div>
-      </div>
-
-      <div class="owner-actions">
-        <button class="owner-btn-pulse num" id="ownerPulseBtn" type="button">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/>
-          </svg>
-          <span id="ownerPulseTxt">Підсвітити блоки (10 с)</span>
-        </button>
-        <button class="owner-btn-hold" id="ownerAlwaysBtn" type="button" aria-pressed="false">Тримати завжди</button>
-        <button class="owner-btn-collapse" id="ownerCollapseBtn" type="button" aria-label="Згорнути панель власника" title="Згорнути">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg>
-        </button>
-        <button class="owner-btn-exit" id="ownerExitBtn" type="button" aria-label="Вийти з режиму власника">
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
-          <span class="owner-exit-lbl">Вийти</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="owner-sub">
-      <p class="owner-note"><span class="owner-note-full">Консервативна модель розрахунку для демо (залежить від залу)</span><span class="owner-note-short">Консервативна модель для демо</span></p>
-      <button class="owner-btn-hold owner-hold-mob" id="ownerAlwaysBtnMob" type="button" aria-pressed="false">Тримати завжди</button>
-    </div>
-  </div>
-
-  <div class="owner-pill" id="ownerPill">
-    <button class="owner-pill-main" id="ownerExpandBtn" type="button" aria-label="Розгорнути панель власника">
-      <svg class="owner-sum-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <button class="owner-bar-sum" id="ownerBarSumBtn" type="button" aria-controls="ownerDrawer" aria-label="Відкрити пульт власника">
+      <svg class="owner-sum-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 19h16M7 16v-5M12 16V7M17 16v-3"/>
       </svg>
-      <span>Режим власника</span>
-      <span class="owner-pill-sep" aria-hidden="true">·</span>
-      <span class="owner-pill-val num" id="ownerPillTotal">+57 760 грн/міс</span>
-      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+      <span class="owner-sum-txt">
+        <strong class="owner-total num" id="ownerTotal">+70 960 грн/міс</strong>
+        <span class="owner-meta num" id="ownerMeta">4 кр. · 800 грн · 75%</span>
+      </span>
     </button>
-    <button class="owner-pill-exit" id="ownerPillExitBtn" type="button" aria-label="Вийти з режиму власника">
-      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
-    </button>
+
+    <div class="owner-quick" aria-label="Швидкі параметри залу">
+      <div class="owner-q-grp" role="group" aria-label="Середній чек">
+        <button class="owner-q-btn num" type="button" data-owner-check="600" aria-pressed="false">600</button>
+        <button class="owner-q-btn num" type="button" data-owner-check="800" aria-pressed="true">800</button>
+        <button class="owner-q-btn num" type="button" data-owner-check="1000" aria-pressed="false">1 000</button>
+        <button class="owner-q-btn num" type="button" data-owner-check="1200" aria-pressed="false">1 200</button>
+      </div>
+      <div class="owner-q-grp" role="group" aria-label="Кількість крісел">
+        <button class="owner-q-btn num" type="button" data-owner-chairs="2" aria-pressed="false">2</button>
+        <button class="owner-q-btn num" type="button" data-owner-chairs="4" aria-pressed="true">4</button>
+        <button class="owner-q-btn num" type="button" data-owner-chairs="6" aria-pressed="false">6</button>
+        <button class="owner-q-btn num" type="button" data-owner-chairs="8" aria-pressed="false">8</button>
+      </div>
+    </div>
+
+    <div class="owner-actions">
+      <button class="owner-bar-btn owner-bar-btn--panel" id="ownerOpenDrawerBtn" type="button" aria-controls="ownerDrawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="10" cy="18" r="2" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Пульт</span>
+      </button>
+      <button class="owner-bar-btn owner-bar-btn--pulse num" id="ownerPulseBtn" type="button" aria-label="Підсвітити блоки на 10 секунд">
+        <span class="owner-pulse-short" id="ownerPulseShort">10 с</span>
+        <span class="owner-pulse-long" id="ownerPulseLong">Підсвітка (10 с)</span>
+      </button>
+      <button class="owner-bar-btn owner-bar-btn--exit" id="ownerExitBtn" type="button" aria-label="Вийти з режиму власника" title="Вийти">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+        <span class="owner-exit-lbl">Вийти</span>
+      </button>
+    </div>
   </div>
 </aside>
 
@@ -6960,7 +7454,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
             <svg class="owner-roi-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 5v14M5 12h14"/>
             </svg>
-            <span class="owner-roi-lbl">Мікро-допи у 1 тап (+150..450 грн)</span>
+            <span class="owner-roi-lbl">Мікро-допи у 1 тап <span class="owner-roi-nowrap">(+150..450&nbsp;грн)</span></span>
           </span>
           <span class="owner-roi-right">
             <span class="owner-roi-val num" data-owner-val="addons">+12 320 грн/міс</span>
@@ -7019,6 +7513,25 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   <!-- SCENE 4: BARBERS & STUDIO STANDARD -->
   <section class="team" id="team" aria-labelledby="teamHeading">
     <div class="shell grid-guides">
+      <div class="owner-roi owner-roi--light" data-owner-badge="repeat">
+        <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-repeat">
+          <span class="owner-roi-left">
+            <svg class="owner-roi-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 2.5l3.5 3.5L17 9.5"/><path d="M4 11V9a3 3 0 0 1 3-3h13.5"/><path d="M7 21.5L3.5 18 7 14.5"/><path d="M20 13v2a3 3 0 0 1-3 3H3.5"/>
+            </svg>
+            <span class="owner-roi-lbl">Повторний запис у 1 тап + картка стилю</span>
+          </span>
+          <span class="owner-roi-right">
+            <span class="owner-roi-val num" data-owner-val="repeat">+9 600 грн/міс</span>
+            <svg class="owner-roi-chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </span>
+        </button>
+        <div class="owner-roi-formula" id="ownerFormula-repeat" hidden>
+          <span class="owner-roi-formula-k">Формула:</span>
+          <span class="num" data-owner-formula="repeat">4 кр. × 3 повторні візити/міс × 800 грн = +9 600 грн/міс</span>
+        </div>
+      </div>
+
       <div class="sec-head">
         <div class="sec-head-copy">
           <p class="eyebrow">Майстри залу</p>
@@ -7226,7 +7739,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
             <svg class="owner-roi-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10h18M7 14h4"/>
             </svg>
-            <span class="owner-roi-lbl">Сертифікати у Telegram + щит 4.9<svg class="owner-roi-star" viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.4 4.2 13.4l.7-4.3-3.1-3 4.3-.6z"/></svg></span>
+            <span class="owner-roi-lbl">Сертифікати у Telegram + щит <span class="owner-roi-nowrap">4.9<svg class="owner-roi-star" viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.4 4.2 13.4l.7-4.3-3.1-3 4.3-.6z"/></svg></span></span>
           </span>
           <span class="owner-roi-right">
             <span class="owner-roi-val num" data-owner-val="certs">+9 600 грн/міс</span>
@@ -7348,11 +7861,49 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
       </div>
     </div>
   </section>
+
+  <!-- CALM B2B OWNER MODE ENTRY STRIP -->
+  <section class="owner-b2b-strip" aria-label="Для власників барбершопів">
+    <div class="shell owner-b2b-in">
+      <div class="owner-b2b-copy">
+        <svg class="owner-b2b-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19h16M7 16v-5M12 16V7M17 16v-3"/>
+        </svg>
+        <div class="owner-b2b-txt">
+          <strong>Ви власник барбершопу?</strong>
+          <span>Порахуйте ефект на своєму чеку, кріслах та завантаженні залу.</span>
+        </div>
+      </div>
+      <button class="owner-b2b-btn" id="ownerEntryStripBtn" type="button">
+        <span id="ownerEntryStripLbl">Увімкнути режим власника</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </button>
+    </div>
+  </section>
 </main>
 
 <!-- SCENE 7B & 7C: ADDRESS, FAQ & ATMOS WORDMARK FOOTER -->
 <footer class="site-footer" id="visit">
   <div class="shell">
+    <div class="owner-roi owner-roi--band" data-owner-badge="direct">
+      <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-direct">
+        <span class="owner-roi-left">
+          <svg class="owner-roi-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l7 3v5c0 5-3.1 8.5-7 10-3.9-1.5-7-5-7-10V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.6-3.8"/>
+          </svg>
+          <span class="owner-roi-lbl">Своя база без комісій агрегаторам (0%)</span>
+        </span>
+        <span class="owner-roi-right">
+          <span class="owner-roi-val num" data-owner-val="direct">+3 600 грн/міс</span>
+          <svg class="owner-roi-chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </span>
+      </button>
+      <div class="owner-roi-formula" id="ownerFormula-direct" hidden>
+        <span class="owner-roi-formula-k">Формула:</span>
+        <span class="num" data-owner-formula="direct">4 кр. × 900 грн/міс економії на комісіях та сервісах = +3 600 грн/міс</span>
+      </div>
+    </div>
+
     <div class="visit-grid">
       <div class="visit-col">
         <h2 class="visit-h2">Зайдіть у «Канон» сьогодні</h2>
@@ -7621,6 +8172,195 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     <a class="cert-full-link" href="../../../gift/?v=barber">Відкрити повну сторінку сертифіката</a>
   </div>
 </aside>
+
+<!-- EXPANDABLE OWNER CALCULATOR DRAWER (5 themes, zero blur) -->
+<div class="owner-backdrop" id="ownerBackdrop" aria-hidden="true"></div>
+<aside class="owner-drawer" id="ownerDrawer" role="dialog" aria-modal="true" aria-labelledby="ownerDrawerHeading" aria-hidden="true" tabindex="-1">
+  <div class="od-head">
+    <div>
+      <h2 class="od-title" id="ownerDrawerHeading">Пульт <em>власника</em></h2>
+      <p class="od-sub">Розрахунок ефекту для вашого залу</p>
+    </div>
+    <button class="qb-close" id="ownerDrawerClose" type="button" aria-label="Закрити пульт власника">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="od-body">
+    <div class="od-kpi-grid" aria-label="Зведені показники">
+      <div class="od-kpi">
+        <span class="od-kpi-lbl">За місяць</span>
+        <strong class="od-kpi-val od-kpi-val--ok num" id="odKpiMonth">+70 960 грн</strong>
+      </div>
+      <div class="od-kpi">
+        <span class="od-kpi-lbl">За рік</span>
+        <strong class="od-kpi-val num" id="odKpiYear">+851 520 грн</strong>
+      </div>
+      <div class="od-kpi">
+        <span class="od-kpi-lbl">Час адміна</span>
+        <strong class="od-kpi-val num" id="odKpiHours">~20 год</strong>
+        <span class="od-kpi-sub">економія/міс</span>
+      </div>
+    </div>
+    <p class="od-honest">Консервативна модель демо-розрахунку · фактичний ефект залежить від трафіку та залу</p>
+
+    <div class="od-params">
+      <div class="od-param-row">
+        <div class="od-param-top">
+          <span class="od-param-lbl">Середній чек</span>
+          <div class="od-stepper" role="group" aria-label="Точний середній чек">
+            <button class="od-step-btn num" id="odCheckMinus" type="button" aria-label="Зменшити чек на 50 грн">−50</button>
+            <span class="od-step-val num" id="odCheckVal">800 грн</span>
+            <button class="od-step-btn num" id="odCheckPlus" type="button" aria-label="Збільшити чек на 50 грн">+50</button>
+          </div>
+        </div>
+        <div class="od-segs" role="group" aria-label="Пресет середнього чека">
+          <button class="od-seg num" type="button" data-owner-check="600" aria-pressed="false">600</button>
+          <button class="od-seg num" type="button" data-owner-check="800" aria-pressed="true">800</button>
+          <button class="od-seg num" type="button" data-owner-check="1000" aria-pressed="false">1 000</button>
+          <button class="od-seg num" type="button" data-owner-check="1200" aria-pressed="false">1 200 грн</button>
+        </div>
+      </div>
+
+      <div class="od-param-duo">
+        <div class="od-param-cell">
+          <span class="od-param-lbl">Крісла у залі</span>
+          <div class="od-segs" role="group" aria-label="Кількість крісел у залі">
+            <button class="od-seg num" type="button" data-owner-chairs="2" aria-pressed="false">2</button>
+            <button class="od-seg num" type="button" data-owner-chairs="4" aria-pressed="true">4</button>
+            <button class="od-seg num" type="button" data-owner-chairs="6" aria-pressed="false">6</button>
+            <button class="od-seg num" type="button" data-owner-chairs="8" aria-pressed="false">8</button>
+          </div>
+        </div>
+        <div class="od-param-cell">
+          <span class="od-param-lbl">Завантаження</span>
+          <div class="od-segs" role="group" aria-label="Поточне завантаження залу">
+            <button class="od-seg num" type="button" data-owner-load="60" aria-pressed="false">60%</button>
+            <button class="od-seg num" type="button" data-owner-load="75" aria-pressed="true">75%</button>
+            <button class="od-seg num" type="button" data-owner-load="85" aria-pressed="false">85%</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="od-mods-head">
+      <span>Модулі росту та економії</span>
+      <span class="od-mods-cnt num" id="odModsCnt">6 із 6 увімкнено</span>
+    </div>
+
+    <ul class="od-mods" id="odModsList">
+      <li class="od-mod" data-mod-row="waitlist">
+        <button class="od-mod-toggle" type="button" role="switch" aria-checked="true" data-owner-mod="waitlist">
+          <span class="od-switch" aria-hidden="true"></span>
+          <span class="od-mod-copy">
+            <span class="od-mod-top">
+              <span class="od-mod-name">Тихі ранкові вікна (−10%) і лист очікування</span>
+              <span class="od-mod-val num" data-od-val="waitlist">+23 040 грн</span>
+            </span>
+            <span class="od-mod-f num" data-od-formula="waitlist">4 кр. × 2 вікна/тиж (75%) × 4 тиж × 720 грн</span>
+          </span>
+        </button>
+        <button class="od-jump-btn" type="button" data-owner-jump="waitlist" aria-label="Показати на сайті: тихі вікна" title="Показати на сайті">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </li>
+
+      <li class="od-mod" data-mod-row="addons">
+        <button class="od-mod-toggle" type="button" role="switch" aria-checked="true" data-owner-mod="addons">
+          <span class="od-switch" aria-hidden="true"></span>
+          <span class="od-mod-copy">
+            <span class="od-mod-top">
+              <span class="od-mod-name">Мікро-допи у 1 тап <span class="owner-roi-nowrap">(+150..450&nbsp;грн)</span></span>
+              <span class="od-mod-val num" data-od-val="addons">+12 320 грн</span>
+            </span>
+            <span class="od-mod-f num" data-od-formula="addons">4 кр. × 14 допів/міс × 220 грн</span>
+          </span>
+        </button>
+        <button class="od-jump-btn" type="button" data-owner-jump="addons" aria-label="Показати на сайті: мікро-допи" title="Показати на сайті">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </li>
+
+      <li class="od-mod" data-mod-row="retention">
+        <button class="od-mod-toggle" type="button" role="switch" aria-checked="true" data-owner-mod="retention">
+          <span class="od-switch" aria-hidden="true"></span>
+          <span class="od-mod-copy">
+            <span class="od-mod-top">
+              <span class="od-mod-name">Анти-неявка (.ics, +10 хв) та ритм повернення</span>
+              <span class="od-mod-val num" data-od-val="retention">+12 800 грн</span>
+            </span>
+            <span class="od-mod-f num" data-od-formula="retention">4 кр. × 4 збережені візити/міс × 800 грн</span>
+          </span>
+        </button>
+        <button class="od-jump-btn" type="button" data-owner-jump="retention" aria-label="Показати на сайті: Мій візит" title="Показати на сайті">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </li>
+
+      <li class="od-mod" data-mod-row="certs">
+        <button class="od-mod-toggle" type="button" role="switch" aria-checked="true" data-owner-mod="certs">
+          <span class="od-switch" aria-hidden="true"></span>
+          <span class="od-mod-copy">
+            <span class="od-mod-top">
+              <span class="od-mod-name">Сертифікати в Telegram + щит Google Maps <span class="owner-roi-nowrap">4.9<svg class="owner-roi-star" viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.4 4.2 13.4l.7-4.3-3.1-3 4.3-.6z"/></svg></span></span>
+              <span class="od-mod-val num" data-od-val="certs">+9 600 грн</span>
+            </span>
+            <span class="od-mod-f num" data-od-formula="certs">4 кр. × 2 сертифікати/міс × 1 200 грн</span>
+          </span>
+        </button>
+        <button class="od-jump-btn" type="button" data-owner-jump="certs" aria-label="Показати на сайті: Клуб та сертифікати" title="Показати на сайті">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </li>
+
+      <li class="od-mod" data-mod-row="repeat">
+        <button class="od-mod-toggle" type="button" role="switch" aria-checked="true" data-owner-mod="repeat">
+          <span class="od-switch" aria-hidden="true"></span>
+          <span class="od-mod-copy">
+            <span class="od-mod-top">
+              <span class="od-mod-name">Повторний запис у 1 тап + картка стилю</span>
+              <span class="od-mod-val num" data-od-val="repeat">+9 600 грн</span>
+            </span>
+            <span class="od-mod-f num" data-od-formula="repeat">4 кр. × 3 повторні візити/міс × 800 грн</span>
+          </span>
+        </button>
+        <button class="od-jump-btn" type="button" data-owner-jump="repeat" aria-label="Показати на сайті: історія візитів" title="Показати на сайті">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </li>
+
+      <li class="od-mod" data-mod-row="direct">
+        <button class="od-mod-toggle" type="button" role="switch" aria-checked="true" data-owner-mod="direct">
+          <span class="od-switch" aria-hidden="true"></span>
+          <span class="od-mod-copy">
+            <span class="od-mod-top">
+              <span class="od-mod-name">Своя база без комісій агрегаторам (0%)</span>
+              <span class="od-mod-val num" data-od-val="direct">+3 600 грн</span>
+            </span>
+            <span class="od-mod-f num" data-od-formula="direct">4 кр. × 900 грн/міс економії</span>
+          </span>
+        </button>
+        <button class="od-jump-btn" type="button" data-owner-jump="direct" aria-label="Показати на сайті: своя база" title="Показати на сайті">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <div class="od-foot">
+    <button class="od-copy-btn" id="odCopyBtn" type="button">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H16"/></svg>
+      <span>Скопіювати розрахунок для партнера</span>
+    </button>
+    <div class="od-foot-row">
+      <button class="od-foot-act num" id="odPulseBtn" type="button">Підсвітка (10 с)</button>
+      <button class="od-foot-act" id="odAlwaysBtn" type="button" aria-pressed="false">Тримати завжди</button>
+      <button class="od-foot-act od-foot-exit" id="odExitBtn" type="button">Вийти</button>
+    </div>
+  </div>
+</aside>
+
+<div class="owner-toast" id="ownerToast" role="status" aria-live="polite" hidden></div>
 
 <!-- FIXED MOBILE BOTTOM NAVIGATION (<= 759px only, zero blur, scroll-spy + smart hide) -->
 <nav class="mob-nav" id="mobNav" aria-label="Мобільна навігація">
@@ -9513,7 +10253,10 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     var drawerOpen = qbPanel.classList.contains("is-open");
     var mvOpen = mvPanel && mvPanel.classList.contains("is-open");
     var guideOpen = pwaGuideBackdrop && pwaGuideBackdrop.classList.contains("is-open");
-    var hideChrome = drawerOpen || mvOpen || dlgOpen || inputFocused || guideOpen;
+    var ownerDrawerEl = document.getElementById("ownerDrawer");
+    var ownerOpen = !!(ownerDrawerEl && ownerDrawerEl.classList.contains("is-open"));
+    var certOpen = !!(certDialog && certDialog.classList.contains("is-open"));
+    var hideChrome = drawerOpen || mvOpen || dlgOpen || inputFocused || guideOpen || ownerOpen;
     if (mobNav) mobNav.classList.toggle("is-hidden", hideChrome);
     if (mvDock) {
       mvDock.classList.toggle("is-hidden", hideChrome);
@@ -9524,7 +10267,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     }
     if (pwaBanner) pwaBanner.classList.toggle("is-hidden", hideChrome);
     if (typeof syncOwnerModalState === "function") {
-      syncOwnerModalState(drawerOpen || mvOpen || dlgOpen || guideOpen || !!(certDialog && certDialog.classList.contains("is-open")));
+      syncOwnerModalState(drawerOpen || mvOpen || dlgOpen || guideOpen || certOpen || ownerOpen);
     }
     if (wasDlgOpen && !dlgOpen && typeof clearRescheduleTarget === "function") {
       clearRescheduleTarget();
@@ -11555,34 +12298,120 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   renderMyVisits();
   syncMobNavHidden();
 
-  /* 15. OWNER MODE (?owner=1, 3-tap footer wordmark within 1.5s, Shift+O) */
-  var OWNER_STORE_KEY = "kanon-owner-v1";
-  var OWNER_CHECKS = [600, 800, 1000, 1200];
-  var OWNER_CHAIRS = [2, 4, 6];
+  /* 15. OWNER SUITE (header button, pre-footer strip, ?owner=1, 3-tap wordmark, Shift+O) */
+  var OWNER_STORE_KEY = "kanon-owner-v2";
+  var OWNER_LEGACY_KEY = "kanon-owner-v1";
+  var OWNER_CHECK_MIN = 400;
+  var OWNER_CHECK_MAX = 2500;
+  var OWNER_CHECK_STEP = 50;
+  var OWNER_CHAIRS = [2, 4, 6, 8];
+  var OWNER_LOADS = [60, 75, 85];
+  var OWNER_MOD_KEYS = ["waitlist", "addons", "retention", "certs", "repeat", "direct"];
+  var OWNER_MOD_TITLES = {
+    waitlist: "Тихі ранкові вікна (−10%) і лист очікування",
+    addons: "Мікро-допи у 1 тап (+150..450 грн)",
+    retention: "Анти-неявка (.ics, +10 хв) та ритм повернення",
+    certs: "Сертифікати у Telegram + щит Google Maps 4.9",
+    repeat: "Повторний запис у 1 тап + картка стилю",
+    direct: "Своя база без комісій агрегаторам (0%)"
+  };
+
+  var hdrOwnerBtn = document.getElementById("hdrOwnerBtn");
+  var ownerEntryStripBtn = document.getElementById("ownerEntryStripBtn");
+  var ownerEntryStripLbl = document.getElementById("ownerEntryStripLbl");
   var ownerBar = document.getElementById("ownerBar");
+  var ownerBarSumBtn = document.getElementById("ownerBarSumBtn");
+  var ownerOpenDrawerBtn = document.getElementById("ownerOpenDrawerBtn");
   var ownerTotalEl = document.getElementById("ownerTotal");
-  var ownerPillTotalEl = document.getElementById("ownerPillTotal");
+  var ownerMetaEl = document.getElementById("ownerMeta");
   var ownerPulseBtn = document.getElementById("ownerPulseBtn");
-  var ownerPulseTxt = document.getElementById("ownerPulseTxt");
-  var ownerPulseBtnMob = document.getElementById("ownerPulseBtnMob");
-  var ownerAlwaysBtn = document.getElementById("ownerAlwaysBtn");
-  var ownerAlwaysBtnMob = document.getElementById("ownerAlwaysBtnMob");
-  var ownerCollapseBtn = document.getElementById("ownerCollapseBtn");
-  var ownerExpandBtn = document.getElementById("ownerExpandBtn");
+  var ownerPulseShort = document.getElementById("ownerPulseShort");
+  var ownerPulseLong = document.getElementById("ownerPulseLong");
   var ownerExitBtn = document.getElementById("ownerExitBtn");
-  var ownerPillExitBtn = document.getElementById("ownerPillExitBtn");
+
+  var ownerBackdrop = document.getElementById("ownerBackdrop");
+  var ownerDrawer = document.getElementById("ownerDrawer");
+  var ownerDrawerClose = document.getElementById("ownerDrawerClose");
+  var odKpiMonth = document.getElementById("odKpiMonth");
+  var odKpiYear = document.getElementById("odKpiYear");
+  var odKpiHours = document.getElementById("odKpiHours");
+  var odCheckMinus = document.getElementById("odCheckMinus");
+  var odCheckPlus = document.getElementById("odCheckPlus");
+  var odCheckVal = document.getElementById("odCheckVal");
+  var odModsCnt = document.getElementById("odModsCnt");
+  var odCopyBtn = document.getElementById("odCopyBtn");
+  var odPulseBtn = document.getElementById("odPulseBtn");
+  var odAlwaysBtn = document.getElementById("odAlwaysBtn");
+  var odExitBtn = document.getElementById("odExitBtn");
+  var ownerToast = document.getElementById("ownerToast");
   var footerWordmark = document.querySelector(".footer-wordmark");
 
   var ownerState = {
     active: false,
     check: 800,
     chairs: 4,
-    collapsed: false,
-    always: false
+    load: 75,
+    always: false,
+    modules: {
+      waitlist: true,
+      addons: true,
+      retention: true,
+      certs: true,
+      repeat: true,
+      direct: true
+    }
   };
   var ownerPulseTimer = null;
   var ownerPulseLeft = 0;
+  var ownerToastTimer = null;
+  var ownerJumpTimer = null;
+  var ownerJumpEls = [];
   var ownerTapTimes = [];
+  var ownerLastFocus = null;
+
+  function clampOwnerCheck(val) {
+    var n = Math.round(Number(val) / OWNER_CHECK_STEP) * OWNER_CHECK_STEP;
+    if (!isFinite(n)) n = 800;
+    return Math.max(OWNER_CHECK_MIN, Math.min(OWNER_CHECK_MAX, n));
+  }
+
+  function showOwnerToast(msg) {
+    if (!ownerToast) return;
+    if (ownerToastTimer) {
+      clearTimeout(ownerToastTimer);
+      ownerToastTimer = null;
+    }
+    ownerToast.textContent = msg;
+    ownerToast.hidden = false;
+    requestAnimationFrame(function () {
+      ownerToast.classList.add("is-open");
+    });
+    ownerToastTimer = setTimeout(function () {
+      ownerToast.classList.remove("is-open");
+      setTimeout(function () {
+        if (!ownerToast.classList.contains("is-open")) ownerToast.hidden = true;
+      }, 220);
+      ownerToastTimer = null;
+    }, 2600);
+  }
+
+  function clearOwnerJumpTarget() {
+    if (ownerJumpTimer) {
+      clearTimeout(ownerJumpTimer);
+      ownerJumpTimer = null;
+    }
+    ownerJumpEls.forEach(function (el) {
+      if (el && el.classList) el.classList.remove("is-owner-jump-target");
+    });
+    ownerJumpEls = [];
+  }
+
+  function flashOwnerJumpTarget(els) {
+    clearOwnerJumpTarget();
+    ownerJumpEls = (els || []).filter(Boolean);
+    ownerJumpEls.forEach(function (el) { el.classList.add("is-owner-jump-target"); });
+    ownerJumpTimer = setTimeout(clearOwnerJumpTarget, 5000);
+  }
 
   function saveOwnerState() {
     try {
@@ -11591,18 +12420,22 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
           on: 1,
           check: ownerState.check,
           chairs: ownerState.chairs,
-          collapsed: ownerState.collapsed ? 1 : 0,
-          always: ownerState.always ? 1 : 0
+          load: ownerState.load,
+          always: ownerState.always ? 1 : 0,
+          modules: ownerState.modules
         }));
       } else {
         sessionStorage.removeItem(OWNER_STORE_KEY);
+        sessionStorage.removeItem(OWNER_LEGACY_KEY);
       }
     } catch (e) {}
   }
 
   function loadOwnerState() {
     var raw = "";
-    try { raw = sessionStorage.getItem(OWNER_STORE_KEY) || ""; } catch (e) {}
+    try {
+      raw = sessionStorage.getItem(OWNER_STORE_KEY) || sessionStorage.getItem(OWNER_LEGACY_KEY) || "";
+    } catch (e) {}
     if (!raw) return false;
     if (raw === "1" || raw === "true") {
       ownerState.active = true;
@@ -11612,10 +12445,15 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
       var parsed = JSON.parse(raw);
       if (parsed && parsed.on) {
         ownerState.active = true;
-        if (OWNER_CHECKS.indexOf(Number(parsed.check)) !== -1) ownerState.check = Number(parsed.check);
+        if (parsed.check !== undefined) ownerState.check = clampOwnerCheck(parsed.check);
         if (OWNER_CHAIRS.indexOf(Number(parsed.chairs)) !== -1) ownerState.chairs = Number(parsed.chairs);
-        ownerState.collapsed = !!parsed.collapsed;
+        if (OWNER_LOADS.indexOf(Number(parsed.load)) !== -1) ownerState.load = Number(parsed.load);
         ownerState.always = !!parsed.always;
+        if (parsed.modules && typeof parsed.modules === "object") {
+          OWNER_MOD_KEYS.forEach(function (k) {
+            if (typeof parsed.modules[k] === "boolean") ownerState.modules[k] = parsed.modules[k];
+          });
+        }
         return true;
       }
     } catch (e) {}
@@ -11627,13 +12465,13 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
       document.documentElement.style.setProperty("--owner-bar-h", "0px");
       return;
     }
-    var h = ownerState.collapsed ? 52 : (ownerBar.offsetHeight || 0);
-    document.documentElement.style.setProperty("--owner-bar-h", h + "px");
+    document.documentElement.style.setProperty("--owner-bar-h", (ownerBar.offsetHeight || 49) + "px");
   }
 
   function syncOwnerTone() {
     if (!ownerBar || !ownerState.active) return;
-    ownerBar.classList.toggle("is-on-dark", isOnDarkZone(92));
+    var hdrH = hdrEl ? hdrEl.offsetHeight : 64;
+    ownerBar.classList.toggle("is-on-dark", isOnDarkZone(hdrH + 24));
   }
 
   function syncOwnerModalState(modalOpen) {
@@ -11641,83 +12479,130 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     ownerBar.classList.toggle("is-modal-hidden", !!(ownerState.active && modalOpen));
   }
 
-  function calcOwnerRoi(avgCheck, chairs) {
+  function calcOwnerRoi(avgCheck, chairs, load, mods) {
     var quietPrice = Math.round(avgCheck * 0.9);
     var certPrice = Math.round(avgCheck * 1.5);
-    var waitlist = chairs * 2 * 4 * quietPrice;
-    var addons = chairs * 14 * 220;
-    var retention = chairs * 4 * avgCheck;
-    var certs = chairs * 2 * certPrice;
+    var quietWins = load === 60 ? 3 : (load === 85 ? 1 : 2);
+    var values = {
+      waitlist: chairs * quietWins * 4 * quietPrice,
+      addons: chairs * 14 * 220,
+      retention: chairs * 4 * avgCheck,
+      certs: chairs * 2 * certPrice,
+      repeat: chairs * 3 * avgCheck,
+      direct: chairs * 900
+    };
+    var activeCount = 0;
+    var total = 0;
+    OWNER_MOD_KEYS.forEach(function (k) {
+      if (!mods || mods[k] !== false) {
+        total += values[k];
+        activeCount += 1;
+      }
+    });
     return {
       quietPrice: quietPrice,
+      quietWins: quietWins,
       certPrice: certPrice,
-      waitlist: waitlist,
-      addons: addons,
-      retention: retention,
-      certs: certs,
-      total: waitlist + addons + retention + certs
+      values: values,
+      activeCount: activeCount,
+      total: total,
+      year: total * 12,
+      adminHours: chairs * 5
+    };
+  }
+
+  function getQuietWinWord(n) {
+    return n === 1 ? "вікно/тиж" : "вікна/тиж";
+  }
+
+  function buildOwnerFormulas(r) {
+    var c = ownerState.chairs;
+    var ch = ownerState.check;
+    return {
+      waitlist: {
+        short: c + " кр. × " + r.quietWins + " " + getQuietWinWord(r.quietWins) + " (" + ownerState.load + "%) × 4 тиж × " + fmtNum(r.quietPrice) + " грн",
+        full: c + " кр. × " + r.quietWins + " " + getQuietWinWord(r.quietWins) + " (при " + ownerState.load + "%) × 4 тиж × " + fmtNum(r.quietPrice) + " грн (−10%) = +" + fmtNum(r.values.waitlist) + " грн/міс"
+      },
+      addons: {
+        short: c + " кр. × 14 допів/міс × 220 грн",
+        full: c + " кр. × 14 допів/міс × 220 грн (сер. чек допа) = +" + fmtNum(r.values.addons) + " грн/міс"
+      },
+      retention: {
+        short: c + " кр. × 4 збережені візити/міс × " + fmtNum(ch) + " грн",
+        full: c + " кр. × 4 збережені візити/міс × " + fmtNum(ch) + " грн = +" + fmtNum(r.values.retention) + " грн/міс"
+      },
+      certs: {
+        short: c + " кр. × 2 сертифікати/міс × " + fmtNum(r.certPrice) + " грн",
+        full: c + " кр. × 2 сертифікати/міс × " + fmtNum(r.certPrice) + " грн (×1,5 чека) = +" + fmtNum(r.values.certs) + " грн/міс"
+      },
+      repeat: {
+        short: c + " кр. × 3 повторні візити/міс × " + fmtNum(ch) + " грн",
+        full: c + " кр. × 3 повторні візити/міс × " + fmtNum(ch) + " грн = +" + fmtNum(r.values.repeat) + " грн/міс"
+      },
+      direct: {
+        short: c + " кр. × 900 грн/міс економії",
+        full: c + " кр. × 900 грн/міс економії на комісіях та сервісах = +" + fmtNum(r.values.direct) + " грн/міс"
+      }
     };
   }
 
   function renderOwnerNumbers() {
-    var r = calcOwnerRoi(ownerState.check, ownerState.chairs);
-    var totalStr = "+" + fmtNum(r.total) + " грн / міс";
-    if (ownerTotalEl) ownerTotalEl.textContent = totalStr;
-    if (ownerPillTotalEl) ownerPillTotalEl.textContent = "+" + fmtNum(r.total) + " грн/міс";
+    var r = calcOwnerRoi(ownerState.check, ownerState.chairs, ownerState.load, ownerState.modules);
+    var formulas = buildOwnerFormulas(r);
 
-    var map = {
-      waitlist: {
-        val: r.waitlist,
-        formula: ownerState.chairs + " кр. × 2 вікна/тиж × 4 тиж × " + fmtNum(r.quietPrice) + " грн (−10%) = +" + fmtNum(r.waitlist) + " грн/міс"
-      },
-      addons: {
-        val: r.addons,
-        formula: ownerState.chairs + " кр. × 14 допів/міс × 220 грн (сер. чек допа) = +" + fmtNum(r.addons) + " грн/міс"
-      },
-      retention: {
-        val: r.retention,
-        formula: ownerState.chairs + " кр. × 4 збережені/повернуті візити/міс × " + fmtNum(ownerState.check) + " грн = +" + fmtNum(r.retention) + " грн/міс"
-      },
-      certs: {
-        val: r.certs,
-        formula: ownerState.chairs + " кр. × 2 сертифікати/міс × " + fmtNum(r.certPrice) + " грн (×1,5 чека) = +" + fmtNum(r.certs) + " грн/міс"
-      }
-    };
+    if (ownerTotalEl) ownerTotalEl.textContent = "+" + fmtNum(r.total) + " грн/міс";
+    if (ownerMetaEl) ownerMetaEl.textContent = ownerState.chairs + " кр. · " + fmtNum(ownerState.check) + " грн · " + ownerState.load + "%";
+    if (odKpiMonth) odKpiMonth.textContent = "+" + fmtNum(r.total) + " грн";
+    if (odKpiYear) odKpiYear.textContent = "+" + fmtNum(r.year) + " грн";
+    if (odKpiHours) odKpiHours.textContent = "~" + r.adminHours + " год";
+    if (odCheckVal) odCheckVal.textContent = fmtNum(ownerState.check) + " грн";
+    if (odCheckMinus) odCheckMinus.disabled = ownerState.check <= OWNER_CHECK_MIN;
+    if (odCheckPlus) odCheckPlus.disabled = ownerState.check >= OWNER_CHECK_MAX;
+    if (odModsCnt) odModsCnt.textContent = r.activeCount + " із " + OWNER_MOD_KEYS.length + " увімкнено";
 
-    Object.keys(map).forEach(function (k) {
+    OWNER_MOD_KEYS.forEach(function (k) {
+      var on = !!ownerState.modules[k];
       var valEl = document.querySelector('[data-owner-val="' + k + '"]');
       var fEl = document.querySelector('[data-owner-formula="' + k + '"]');
-      if (valEl) valEl.textContent = "+" + fmtNum(map[k].val) + " грн/міс";
-      if (fEl) fEl.textContent = map[k].formula;
+      var badge = document.querySelector('[data-owner-badge="' + k + '"]');
+      var odVal = document.querySelector('[data-od-val="' + k + '"]');
+      var odF = document.querySelector('[data-od-formula="' + k + '"]');
+      var odRow = document.querySelector('[data-mod-row="' + k + '"]');
+      var odToggle = document.querySelector('[data-owner-mod="' + k + '"]');
+
+      if (valEl) valEl.textContent = "+" + fmtNum(r.values[k]) + " грн/міс";
+      if (fEl) fEl.textContent = formulas[k].full;
+      if (badge) badge.hidden = !on;
+      if (odVal) odVal.textContent = "+" + fmtNum(r.values[k]) + " грн";
+      if (odF) odF.textContent = formulas[k].short;
+      if (odRow) odRow.classList.toggle("is-off", !on);
+      if (odToggle) odToggle.setAttribute("aria-checked", on ? "true" : "false");
     });
 
-    if (ownerBar) {
-      ownerBar.querySelectorAll("[data-owner-check]").forEach(function (btn) {
-        btn.setAttribute("aria-pressed", Number(btn.dataset.ownerCheck) === ownerState.check ? "true" : "false");
-      });
-      ownerBar.querySelectorAll("[data-owner-chairs]").forEach(function (btn) {
-        btn.setAttribute("aria-pressed", Number(btn.dataset.ownerChairs) === ownerState.chairs ? "true" : "false");
-      });
-    }
+    document.querySelectorAll("[data-owner-check]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", Number(btn.dataset.ownerCheck) === ownerState.check ? "true" : "false");
+    });
+    document.querySelectorAll("[data-owner-chairs]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", Number(btn.dataset.ownerChairs) === ownerState.chairs ? "true" : "false");
+    });
+    document.querySelectorAll("[data-owner-load]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", Number(btn.dataset.ownerLoad) === ownerState.load ? "true" : "false");
+    });
   }
 
   function renderOwnerPulseUI() {
     var pulsing = ownerState.always || ownerPulseLeft > 0;
     document.documentElement.classList.toggle("is-owner-pulse", ownerState.active && pulsing);
     if (ownerPulseBtn) ownerPulseBtn.classList.toggle("is-pulsing", pulsing && !ownerState.always);
-    if (ownerPulseBtnMob) ownerPulseBtnMob.classList.toggle("is-pulsing", pulsing && !ownerState.always);
-    if (ownerPulseTxt) {
-      ownerPulseTxt.textContent = ownerPulseLeft > 0
-        ? "Підсвітка · " + ownerPulseLeft + " с"
-        : "Підсвітити блоки (10 с)";
+    if (odPulseBtn) odPulseBtn.classList.toggle("is-pulsing", pulsing && !ownerState.always);
+    if (ownerPulseShort) ownerPulseShort.textContent = ownerPulseLeft > 0 ? ownerPulseLeft + " с" : "10 с";
+    if (ownerPulseLong) {
+      ownerPulseLong.textContent = ownerPulseLeft > 0 ? "Підсвітка · " + ownerPulseLeft + " с" : "Підсвітка (10 с)";
     }
-    if (ownerPulseBtnMob) {
-      ownerPulseBtnMob.textContent = ownerPulseLeft > 0
-        ? "Підсвітка · " + ownerPulseLeft + " с"
-        : "Підсвітити (10 с)";
+    if (odPulseBtn) {
+      odPulseBtn.textContent = ownerPulseLeft > 0 ? "Підсвітка · " + ownerPulseLeft + " с" : "Підсвітка (10 с)";
     }
-    if (ownerAlwaysBtn) ownerAlwaysBtn.setAttribute("aria-pressed", ownerState.always ? "true" : "false");
-    if (ownerAlwaysBtnMob) ownerAlwaysBtnMob.setAttribute("aria-pressed", ownerState.always ? "true" : "false");
+    if (odAlwaysBtn) odAlwaysBtn.setAttribute("aria-pressed", ownerState.always ? "true" : "false");
   }
 
   function stopOwnerPulseTimer() {
@@ -11735,11 +12620,43 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     renderOwnerPulseUI();
     ownerPulseTimer = setInterval(function () {
       ownerPulseLeft -= 1;
-      if (ownerPulseLeft <= 0) {
-        stopOwnerPulseTimer();
-      }
+      if (ownerPulseLeft <= 0) stopOwnerPulseTimer();
       renderOwnerPulseUI();
     }, 1000);
+  }
+
+  function openOwnerDrawer(triggerEl) {
+    if (!ownerDrawer || !ownerBackdrop) return;
+    if (typeof setThemeMenuOpen === "function" && themeMenuOpen) setThemeMenuOpen(false, null);
+    if (!ownerState.active) applyOwnerMode(true, false);
+    if (qbPanel.classList.contains("is-open")) closeDrawer(true);
+    if (mvPanel && mvPanel.classList.contains("is-open")) closeMyVisits(true);
+    if (certDialog && certDialog.classList.contains("is-open")) closeCertModal(true);
+    ownerLastFocus = triggerEl || document.activeElement;
+    renderOwnerNumbers();
+    renderOwnerPulseUI();
+    ownerBackdrop.classList.add("is-open");
+    ownerDrawer.classList.add("is-open");
+    ownerDrawer.setAttribute("aria-hidden", "false");
+    if (ownerOpenDrawerBtn) ownerOpenDrawerBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    syncMobNavHidden();
+    ownerDrawer.focus({ preventScroll: true });
+  }
+
+  function closeOwnerDrawer(skipFocus) {
+    if (!ownerDrawer || !ownerBackdrop) return;
+    ownerBackdrop.classList.remove("is-open");
+    ownerDrawer.classList.remove("is-open");
+    ownerDrawer.setAttribute("aria-hidden", "true");
+    if (ownerOpenDrawerBtn) ownerOpenDrawerBtn.setAttribute("aria-expanded", "false");
+    if (!qbPanel.classList.contains("is-open") && (!mvPanel || !mvPanel.classList.contains("is-open")) && (!certDialog || !certDialog.classList.contains("is-open"))) {
+      document.body.style.overflow = "";
+    }
+    syncMobNavHidden();
+    if (!skipFocus && ownerLastFocus && typeof ownerLastFocus.focus === "function") {
+      ownerLastFocus.focus({ preventScroll: true });
+    }
   }
 
   function stripOwnerQueryFromUrl() {
@@ -11752,13 +12669,22 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     } catch (e) {}
   }
 
+  function syncOwnerEntryButtons() {
+    if (hdrOwnerBtn) {
+      hdrOwnerBtn.setAttribute("aria-pressed", ownerState.active ? "true" : "false");
+      hdrOwnerBtn.setAttribute("aria-label", ownerState.active ? "Відкрити пульт власника" : "Режим власника");
+      hdrOwnerBtn.setAttribute("title", ownerState.active ? "Пульт власника" : "Режим власника");
+    }
+    if (ownerEntryStripLbl) {
+      ownerEntryStripLbl.textContent = ownerState.active ? "Відкрити пульт розрахунку" : "Увімкнути режим власника";
+    }
+  }
+
   function applyOwnerMode(on, startPulse) {
     ownerState.active = !!on;
     document.documentElement.classList.toggle("is-owner-mode", ownerState.active);
-    if (ownerBar) {
-      ownerBar.hidden = !ownerState.active;
-      ownerBar.classList.toggle("is-collapsed", !!ownerState.collapsed);
-    }
+    if (ownerBar) ownerBar.hidden = !ownerState.active;
+    syncOwnerEntryButtons();
     if (ownerState.active) {
       renderOwnerNumbers();
       syncOwnerTone();
@@ -11772,9 +12698,10 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
         renderOwnerPulseUI();
       }
     } else {
+      closeOwnerDrawer(true);
       stopOwnerPulseTimer();
+      clearOwnerJumpTarget();
       ownerState.always = false;
-      ownerState.collapsed = false;
       document.documentElement.classList.remove("is-owner-pulse");
       document.documentElement.style.setProperty("--owner-bar-h", "0px");
       document.querySelectorAll(".owner-roi-btn[aria-expanded='true']").forEach(function (btn) {
@@ -11789,28 +12716,9 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     syncMobNavHidden();
   }
 
-  if (ownerBar) {
-    ownerBar.querySelectorAll("[data-owner-check]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        ownerState.check = Number(btn.dataset.ownerCheck) || 800;
-        renderOwnerNumbers();
-        saveOwnerState();
-      });
-    });
-    ownerBar.querySelectorAll("[data-owner-chairs]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        ownerState.chairs = Number(btn.dataset.ownerChairs) || 4;
-        renderOwnerNumbers();
-        saveOwnerState();
-      });
-    });
-  }
-
   function handleOwnerPulseClick() {
     if (!ownerState.active) return;
-    if (ownerState.always) {
-      ownerState.always = false;
-    }
+    if (ownerState.always) ownerState.always = false;
     startOwnerPulse10s();
     saveOwnerState();
   }
@@ -11818,36 +12726,202 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   function handleOwnerAlwaysClick() {
     if (!ownerState.active) return;
     ownerState.always = !ownerState.always;
-    if (ownerState.always) {
-      stopOwnerPulseTimer();
-    }
+    if (ownerState.always) stopOwnerPulseTimer();
     renderOwnerPulseUI();
     saveOwnerState();
   }
 
-  if (ownerPulseBtn) ownerPulseBtn.addEventListener("click", handleOwnerPulseClick);
-  if (ownerPulseBtnMob) ownerPulseBtnMob.addEventListener("click", handleOwnerPulseClick);
-  if (ownerAlwaysBtn) ownerAlwaysBtn.addEventListener("click", handleOwnerAlwaysClick);
-  if (ownerAlwaysBtnMob) ownerAlwaysBtnMob.addEventListener("click", handleOwnerAlwaysClick);
+  function buildOwnerShareText() {
+    var r = calcOwnerRoi(ownerState.check, ownerState.chairs, ownerState.load, ownerState.modules);
+    var lines = [
+      "Розрахунок «Канон» (демо Avenue)",
+      "Параметри залу: " + ownerState.chairs + " кр. · сер. чек " + fmtNum(ownerState.check) + " грн · завантаження " + ownerState.load + "%",
+      "",
+      "Активні модулі (" + r.activeCount + " із " + OWNER_MOD_KEYS.length + "):"
+    ];
+    OWNER_MOD_KEYS.forEach(function (k) {
+      if (ownerState.modules[k]) {
+        lines.push("• " + OWNER_MOD_TITLES[k] + ": +" + fmtNum(r.values[k]) + " грн/міс");
+      }
+    });
+    if (r.activeCount === 0) {
+      lines.push("• Жодного модуля не обрано");
+    }
+    lines.push(
+      "",
+      "Разом за місяць: +" + fmtNum(r.total) + " грн",
+      "Разом за рік: +" + fmtNum(r.year) + " грн",
+      "Економія часу адміна: ~" + r.adminHours + " год/міс",
+      "",
+      "Консервативна модель демо-розрахунку. Фактичний ефект залежить від трафіку та залу."
+    );
+    return lines.join("\n");
+  }
 
-  if (ownerCollapseBtn) {
-    ownerCollapseBtn.addEventListener("click", function () {
-      ownerState.collapsed = true;
-      if (ownerBar) ownerBar.classList.add("is-collapsed");
-      syncOwnerBarHeight();
+  function scrollToSectionOffset(el) {
+    if (!el) return;
+    var hdrH = hdrEl ? hdrEl.offsetHeight : 64;
+    var barH = ownerBar && !ownerBar.hidden ? (ownerBar.offsetHeight || 49) : 0;
+    var y = el.getBoundingClientRect().top + window.scrollY - hdrH - barH - 6;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  }
+
+  function handleOwnerJump(key) {
+    if (!ownerState.modules[key]) {
+      ownerState.modules[key] = true;
+      renderOwnerNumbers();
       saveOwnerState();
+    }
+    closeOwnerDrawer(true);
+    if (key === "waitlist") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      openDrawer({});
+      setTimeout(function () {
+        var chart = document.getElementById("qbQuietChart");
+        if (chart) {
+          chart.scrollIntoView({ behavior: "smooth", block: "center" });
+          flashOwnerJumpTarget([chart, document.querySelector(".hero-slots-belt")]);
+        }
+      }, 120);
+      return;
+    }
+    if (key === "addons") {
+      var svcSec = document.getElementById("services");
+      scrollToSectionOffset(svcSec);
+      flashOwnerJumpTarget([
+        document.querySelector('[data-owner-badge="addons"]'),
+        document.getElementById("expressBox")
+      ]);
+      return;
+    }
+    if (key === "retention") {
+      openMyVisits("active", ownerOpenDrawerBtn || hdrOwnerBtn);
+      return;
+    }
+    if (key === "certs") {
+      var clubSec = document.getElementById("club");
+      scrollToSectionOffset(clubSec);
+      flashOwnerJumpTarget([
+        document.querySelector('[data-owner-badge="certs"]'),
+        document.getElementById("tiltCard")
+      ]);
+      return;
+    }
+    if (key === "repeat") {
+      openMyVisits("history", ownerOpenDrawerBtn || hdrOwnerBtn);
+      return;
+    }
+    if (key === "direct") {
+      var visitSec = document.getElementById("visit");
+      scrollToSectionOffset(visitSec);
+      flashOwnerJumpTarget([
+        document.querySelector('[data-owner-badge="direct"]'),
+        document.querySelector(".visit-grid")
+      ]);
+    }
+  }
+
+  if (hdrOwnerBtn) {
+    hdrOwnerBtn.addEventListener("click", function () {
+      if (!ownerState.active) {
+        applyOwnerMode(true, true);
+        showOwnerToast("Режим власника увімкнено");
+      } else if (ownerDrawer && ownerDrawer.classList.contains("is-open")) {
+        closeOwnerDrawer(false);
+      } else {
+        openOwnerDrawer(hdrOwnerBtn);
+      }
     });
   }
-  if (ownerExpandBtn) {
-    ownerExpandBtn.addEventListener("click", function () {
-      ownerState.collapsed = false;
-      if (ownerBar) ownerBar.classList.remove("is-collapsed");
-      syncOwnerBarHeight();
-      saveOwnerState();
+
+  if (ownerEntryStripBtn) {
+    ownerEntryStripBtn.addEventListener("click", function () {
+      if (!ownerState.active) applyOwnerMode(true, true);
+      openOwnerDrawer(ownerEntryStripBtn);
     });
   }
+
+  if (ownerBarSumBtn) {
+    ownerBarSumBtn.addEventListener("click", function () { openOwnerDrawer(ownerBarSumBtn); });
+  }
+  if (ownerOpenDrawerBtn) {
+    ownerOpenDrawerBtn.addEventListener("click", function () {
+      if (ownerDrawer && ownerDrawer.classList.contains("is-open")) closeOwnerDrawer(false);
+      else openOwnerDrawer(ownerOpenDrawerBtn);
+    });
+  }
+  if (ownerDrawerClose) ownerDrawerClose.addEventListener("click", function () { closeOwnerDrawer(false); });
+  if (ownerBackdrop) ownerBackdrop.addEventListener("click", function () { closeOwnerDrawer(false); });
+
+  if (ownerPulseBtn) ownerPulseBtn.addEventListener("click", handleOwnerPulseClick);
+  if (odPulseBtn) odPulseBtn.addEventListener("click", handleOwnerPulseClick);
+  if (odAlwaysBtn) odAlwaysBtn.addEventListener("click", handleOwnerAlwaysClick);
   if (ownerExitBtn) ownerExitBtn.addEventListener("click", function () { applyOwnerMode(false, false); });
-  if (ownerPillExitBtn) ownerPillExitBtn.addEventListener("click", function () { applyOwnerMode(false, false); });
+  if (odExitBtn) odExitBtn.addEventListener("click", function () { applyOwnerMode(false, false); });
+
+  if (odCheckMinus) {
+    odCheckMinus.addEventListener("click", function () {
+      ownerState.check = clampOwnerCheck(ownerState.check - OWNER_CHECK_STEP);
+      renderOwnerNumbers();
+      saveOwnerState();
+    });
+  }
+  if (odCheckPlus) {
+    odCheckPlus.addEventListener("click", function () {
+      ownerState.check = clampOwnerCheck(ownerState.check + OWNER_CHECK_STEP);
+      renderOwnerNumbers();
+      saveOwnerState();
+    });
+  }
+
+  document.querySelectorAll("[data-owner-check]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      ownerState.check = clampOwnerCheck(btn.dataset.ownerCheck);
+      renderOwnerNumbers();
+      saveOwnerState();
+    });
+  });
+  document.querySelectorAll("[data-owner-chairs]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var val = Number(btn.dataset.ownerChairs);
+      ownerState.chairs = OWNER_CHAIRS.indexOf(val) !== -1 ? val : 4;
+      renderOwnerNumbers();
+      saveOwnerState();
+    });
+  });
+  document.querySelectorAll("[data-owner-load]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var val = Number(btn.dataset.ownerLoad);
+      ownerState.load = OWNER_LOADS.indexOf(val) !== -1 ? val : 75;
+      renderOwnerNumbers();
+      saveOwnerState();
+    });
+  });
+
+  document.querySelectorAll("[data-owner-mod]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var k = btn.dataset.ownerMod;
+      if (OWNER_MOD_KEYS.indexOf(k) === -1) return;
+      ownerState.modules[k] = !ownerState.modules[k];
+      renderOwnerNumbers();
+      saveOwnerState();
+    });
+  });
+
+  document.querySelectorAll("[data-owner-jump]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      handleOwnerJump(btn.dataset.ownerJump);
+    });
+  });
+
+  if (odCopyBtn) {
+    odCopyBtn.addEventListener("click", function () {
+      var summary = buildOwnerShareText();
+      shareOrCopyText("Розрахунок Канон", summary, "", function () {
+        showOwnerToast("Розрахунок скопійовано");
+      });
+    });
+  }
 
   document.querySelectorAll(".owner-roi-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -11872,6 +12946,10 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   }
 
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ownerDrawer && ownerDrawer.classList.contains("is-open")) {
+      closeOwnerDrawer(false);
+      return;
+    }
     if (!e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
     var tgt = e.target;
     if (tgt && tgt.matches && (tgt.matches("input, textarea, select") || tgt.isContentEditable)) return;
@@ -11886,10 +12964,9 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   var ownerFromUrl = /[?&]owner=(1|true)(?:&|$)/i.test(window.location.search);
   var ownerFromSession = loadOwnerState();
   if (ownerFromUrl || ownerFromSession) {
-    if (ownerFromUrl) {
-      ownerState.collapsed = false;
-    }
     applyOwnerMode(true, !ownerState.always);
+  } else {
+    syncOwnerEntryButtons();
   }
 })();
 </script>
