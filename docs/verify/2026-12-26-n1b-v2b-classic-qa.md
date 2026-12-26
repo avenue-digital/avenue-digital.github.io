@@ -82,8 +82,33 @@
 - `docs/verify/img/n1b-v2b-classic/lower-1440-light.png`
 - `assets/phone/barber-classic.jpg`
 
+## 4. Докрут тональной гармонии (`n1b-v2c-tonal-harmony`, 2026-12-26)
+
+1. **Единая тёплая минеральная палитра (`0` резкого `#F4F2EC` / `#FFF` / холодного `#111111`):**
+   - Светлая тема углублена в архитектурный песчаник/травертин: `--bg`/`--hdr-bg` `#DED5C7`, `--surface` `#D3C8B7`, `--surface-2` `#C6B9A6`, `--ink` `#1A1815` (контраст `~12.3:1` AAA), `--ink-2` `#4A4339` (`~6.7:1` AA+), `--muted-em` `#695B4A`, `--accent` `#7A5E42`, `--accent-ink` `#EFE8DC`.
+   - Тёмные полосы (`.dark-band`, `footer`, Hero) переведены в тёплый дымчатый эспрессо-графит того же спектра: `#1A1815` / `#221F1B` / `#2B2722`, текст `#EFE8DC`, вторичный `#B7ADA0`, акцент песок `#CBB195` / шампань `#D5BFA4`.
+   - В тёмной теме (`[data-theme="dark"]`) кнопки переведены со стерильно-белого на песочный `#CBB195` / `#1A1815` (`--btn-fill: #D5BFA4`).
+2. **Контекстно-адаптивные `.hdr` и `.mob-nav` (`is-on-dark` раздельно через `rAF`):**
+   - Проверка `y = 32` для `.hdr` и `y = innerHeight - 28` для `.mob-nav` против `section.hero, .dark-band, footer` на `scroll`/`resize`/смене темы.
+   - На `375x812` (light) проверены все 7 зон: `hero` (`hdr: transparent`, `mob: is-on-dark #1A1815`), `works` (`hdr: #DED5C7`, на `works.top` `mob: #DED5C7`, при подходе к `#services` `mob: #1A1815`), `services` (оба `#1A1815` + `#CBB195`), `team` (оба `#DED5C7`), `after` (оба `#1A1815`), `club` (оба `#DED5C7`), `footer` (оба `#1A1815`).
+3. **Убраны выбивающиеся белые акценты и мелкие баги контраста:**
+   - В `#services` активный выбор мастера (`Будь-який` / `Андрій` / `Максим`) переведён в тёплый песок `#CBB195` с текстом `#1A1815`; ховер `.dark-band .wipe-btn` — шампань `#D5BFA4`.
+   - В Hero кнопка `Записатися` в шапке — `#CBB195`/`#1A1815`, концентрическая `Обрати час` — `#D5BFA4`/`#1A1815` с тёплыми кольцами `rgba(203,177,149,0.42/0.22)` и инверсией при hover в `#1A1815`/`#EFE8DC`.
+   - Поправлен баг контраста `.ctrl-label` в светлой секции `#club`: базовый `.ctrl-label` теперь `var(--ink-2)` (`#4A4339` на `#D3C8B7`), `.dark-band .ctrl-label` — `var(--dark-ink-2)`.
+   - На мобильном (`<= 759px`) добавлен `padding-bottom: 44px` у `.portfolio` (`worksH: 797px`), чтобы под карточками `#works` было дыхание и `mob-nav` держал травертин `#DED5C7` по всей секции.
+   - Убран скос контраста кольца фокуса на тёмных полосах (`outline-color: #CBB195`).
+4. **Проверка (временный `http.server` на `127.0.0.1:8792`, Chrome, `12` рендеров `360–1920` × `light`/`dark`):**
+   - `overflowX: 0px` на всех `12` рендерах; `0` ошибок страницы и консоли (только `7` ожидаемо заблокированных `POST` к `supabase.co`/`telegram.org`); `0` битых картинок; `0` дублей Hero/галереи; `0` тире `—`/`–` (текст и HTML); `0` нативных `<select>`, полей `< 16px`, небезопасных `_blank`; `0` `backdrop-filter: blur` в `classic/index.html` (`1` от общего `demo.js`).
+   - Тач-цели страницы `< 44px` (`mob-nav < 48px`): `0` (на `768+` `2` мелких элемента относятся к общей плашке `demo.js` `.av-credit`).
+   - `mob-nav` умное скрытие: `drawer_hides: true`, `close_shows: true`.
+   - `gitleaks detect --no-git`: `scanned ~6.80 MB in 2.55s · no leaks found` (`exit 0`).
+   - Превью `assets/phone/barber-classic.jpg`: `375x812`, JPEG `q=80`, `41 785` байт.
+5. **Обновлённые PNG (`docs/verify/img/n1b-v2b-classic/`):**
+   - `hero-1440-light.png`, `hero-1440-dark.png`, `hero-375-light.png`, `hero-375-dark.png`, `mob-nav-375-mid-light.png`, `mob-nav-375-mid-dark.png`, `mob-nav-375-works-light.png`, `gallery-1440-light.png`, `lower-1440-light.png`, `drawer-1440-light.png`, `full-1440-light.png`.
+
 ### Исправления по результатам визуального отсмотра
 1. `.dark-band .grid-guides` перебивал отключение вертикальных линий на мобильном (`375px`): повышен охват медиаправила `@media (max-width: 759px)`.
 2. `object-position` Hero скорректирован до `62% 2%` (desktop) и `50% 0%` (mobile) с более мягкой виньеткой в центре — ножницы и профиль дышат под прозрачной шапкой.
 3. Оптимизирован `srcset` Hero (`1600w q=82` 143 KB → `1440w q=75` 103 KB raw / 32.7 KB WebP) и переведено `#hoverPreviewImg` на `loading="lazy" fetchpriority="low"`.
 4. `gallery-1440-light.png` переснят на 2-м ряду карточек, чтобы 5-я карточка «Форма бороди» (монохром) была полностью в кадре.
+5. `n1b-v2c`: исправлен низкий контраст `.ctrl-label` («Номінал сертифіката») в светлой секции `#club`, и добавлен `padding-bottom: 44px` на `.portfolio` (`<= 759px`), чтобы на `#works` обе панели (`.hdr` и `.mob-nav`) оставались в тёплом травертине `#DED5C7`.
