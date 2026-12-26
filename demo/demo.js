@@ -253,6 +253,9 @@
     ".av-dlg[data-theme='cognac']{--av-dlg-bg:#1E1611;--av-dlg-hdr:#1A130E;--av-dlg-ink:#F2E9DC;--av-dlg-line:rgba(218,185,145,.2);--av-dlg-btn:#2C2018;--av-dlg-btn-line:rgba(218,185,145,.28);--av-dlg-acc:#DAB991;--av-dlg-scrim:rgba(10,7,5,.8)}" +
     ".av-dlg[data-theme='cedar']{--av-dlg-bg:#0D1814;--av-dlg-hdr:#0E1915;--av-dlg-ink:#EDF1EC;--av-dlg-line:rgba(212,190,152,.2);--av-dlg-btn:#192D26;--av-dlg-btn-line:rgba(212,190,152,.28);--av-dlg-acc:#D4BE98;--av-dlg-scrim:rgba(4,10,8,.8)}" +
     ".av-dlg[data-theme='sapphire']{--av-dlg-bg:#0B1220;--av-dlg-hdr:#0C1320;--av-dlg-ink:#EDF2F8;--av-dlg-line:rgba(198,213,230,.2);--av-dlg-btn:#1A2B45;--av-dlg-btn-line:rgba(198,213,230,.28);--av-dlg-acc:#C6D5E6;--av-dlg-scrim:rgba(4,8,16,.82)}" +
+    ".av-dlg[data-theme='bronze']{--av-dlg-bg:#16100C;--av-dlg-hdr:#140E0A;--av-dlg-ink:#F0E6D8;--av-dlg-line:rgba(210,166,109,.2);--av-dlg-btn:#271C14;--av-dlg-btn-line:rgba(210,166,109,.28);--av-dlg-acc:#D2A66D;--av-dlg-scrim:rgba(10,7,4,.82)}" +
+    ".av-dlg[data-theme='emerald']{--av-dlg-bg:#0A1512;--av-dlg-hdr:#0B1613;--av-dlg-ink:#ECEFE9;--av-dlg-line:rgba(205,181,133,.2);--av-dlg-btn:#162B25;--av-dlg-btn-line:rgba(205,181,133,.28);--av-dlg-acc:#CDB585;--av-dlg-scrim:rgba(4,10,8,.82)}" +
+    ".av-dlg[data-theme='steel']{--av-dlg-bg:#0E1318;--av-dlg-hdr:#0D1217;--av-dlg-ink:#EDF1F5;--av-dlg-line:rgba(200,209,220,.2);--av-dlg-btn:#1B2530;--av-dlg-btn-line:rgba(200,209,220,.28);--av-dlg-acc:#C8D1DC;--av-dlg-scrim:rgba(6,9,12,.82)}" +
     ".av-dlg[open]{display:flex;flex-direction:column}.av-dlg.on{opacity:1;transform:none}" +
     ".av-dlg:focus,.av-dlg-t:focus,.av-dlg-x:focus:not(:focus-visible){outline:none}" +
     ".av-dlg-x:focus-visible{outline:2px solid var(--av-dlg-acc);outline-offset:2px}" +
