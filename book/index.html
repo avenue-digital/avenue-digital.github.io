@@ -23,26 +23,38 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var v = q.get('v') || '';
+  var ds = q.get('ds') || '';
   var b = q.get('d') ? 'leads' : (q.get('b') || 'demo');
   var raw = q.get('theme') || '';
   if (raw === 'silk') raw = 'sapphire';
-  var isKanonPalette = /^(light|dark|cognac|cedar|sapphire)$/.test(raw);
+  var isFlagshipBarberDs = /^(classic|stal|svoi|loft)$/.test(ds);
+  var isStalPalette = /^(bronze|emerald|steel)$/.test(raw) || (ds === 'stal' && /^(dark|light|bronze|emerald|steel)$/.test(raw));
+  var isKanonPalette = !isStalPalette && /^(light|dark|cognac|cedar|sapphire)$/.test(raw);
   var tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData;
-  var useKanon = false, t = '';
-  if (isKanonPalette && (v === 'barber' || q.get('ds') === 'classic' || /^(cognac|cedar|sapphire)$/.test(raw))) {
+  var useKanon = false, useStal = false, t = '';
+  if (isStalPalette && (v === 'barber' || ds === 'stal' || /^(bronze|emerald|steel)$/.test(raw))) {
+    useKanon = true; useStal = true; t = raw;
+  } else if (ds === 'stal' && b === 'demo' && v === 'barber' && !tg) {
+    useKanon = true; useStal = true; t = 'dark';
+  } else if (isKanonPalette && (v === 'barber' || isFlagshipBarberDs || /^(cognac|cedar|sapphire)$/.test(raw))) {
     useKanon = true; t = raw;
   } else if (b === 'demo' && v === 'barber' && !tg) {
     useKanon = true;
     t = matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   window.__KANON_THEME = useKanon ? t : '';
+  window.__STAL_THEME = useStal ? t : '';
   if (useKanon) {
     var r = document.documentElement;
     r.classList.add('is-kanon');
+    if (useStal) r.classList.add('is-stal');
     r.setAttribute('data-theme', t);
     var fl = document.createElement('link');
+    fl.id = useStal ? 'stal-fonts-link' : 'kanon-fonts-link';
     fl.rel = 'stylesheet';
-    fl.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap';
+    fl.href = useStal
+      ? 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Golos+Text:wght@400;500;600;700&display=swap'
+      : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap';
     document.head.appendChild(fl);
   }
 })();
@@ -300,6 +312,77 @@ html.is-kanon[data-theme="sapphire"]{
   --ok:#6FD0B0;--ok-soft:rgba(111,208,176,.14);
   --err:#F28B82;
   --bar-bg:#0C1320;
+  color-scheme:dark;
+}
+/* ===== СТАЛЬ І ПАРА · ТЕМИ ЗАПИСУ (ds=stal, 5 палітр, 0 blur, >= 4.5:1) ===== */
+html.is-stal{
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-text:"Golos Text",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+}
+html.is-stal[data-theme="dark"]{
+  --bg:#0B0A09;--bg-grad:#0B0A09;--card:#14120F;--card-2:#1D1A16;
+  --text:#E9E2D3;--mute:#B5AC9A;
+  --line:rgba(233,226,211,.14);--line-strong:rgba(233,226,211,.28);
+  --acc:#B8925A;--acct:#120F0B;--acc-ink:#CAA670;--acc-border:rgba(184,146,90,.46);
+  --cta-bg:#B8925A;--cta-ink:#120F0B;
+  --soft:rgba(184,146,90,.12);
+  --ok:#63C08C;--ok-soft:rgba(99,192,140,.14);
+  --err:#F28B82;
+  --bar-bg:#14120F;
+  color-scheme:dark;
+}
+html.is-stal[data-theme="light"]{
+  --bg:#E6DFD3;--bg-grad:#E6DFD3;--card:#EFEAE0;--card-2:#D9D0C1;
+  --text:#151310;--mute:#4A4338;
+  --line:rgba(21,19,16,.16);--line-strong:rgba(21,19,16,.28);
+  --acc:#7A5B32;--acct:#EFEAE0;--acc-ink:#614724;--acc-border:rgba(122,91,50,.46);
+  --cta-bg:#151310;--cta-ink:#EFEAE0;
+  --soft:rgba(122,91,50,.11);
+  --ok:#1D5E3F;--ok-soft:rgba(29,94,63,.12);
+  --err:#9E2A2B;
+  --bar-bg:#E6DFD3;
+  color-scheme:light;
+}
+html.is-stal[data-theme="bronze"]{
+  --bg:#16100C;
+  --bg-grad:radial-gradient(120% 75% at 18% 0%,rgba(166,112,62,.24) 0%,transparent 62%),linear-gradient(155deg,#16100C 0%,#231811 52%,#110C08 100%);
+  --card:#1D150F;--card-2:#271C14;
+  --text:#F0E6D8;--mute:#C0B09B;
+  --line:rgba(210,166,109,.18);--line-strong:rgba(210,166,109,.32);
+  --acc:#D2A66D;--acct:#140E0A;--acc-ink:#E0BA85;--acc-border:rgba(210,166,109,.46);
+  --cta-bg:#D2A66D;--cta-ink:#140E0A;
+  --soft:rgba(210,166,109,.13);
+  --ok:#6AC894;--ok-soft:rgba(106,200,148,.14);
+  --err:#F28B82;
+  --bar-bg:#140E0A;
+  color-scheme:dark;
+}
+html.is-stal[data-theme="emerald"]{
+  --bg:#0A1512;
+  --bg-grad:radial-gradient(118% 76% at 84% 4%,rgba(42,102,80,.28) 0%,transparent 60%),linear-gradient(155deg,#0A1512 0%,#12251F 52%,#08100E 100%);
+  --card:#0F1E1A;--card-2:#162B25;
+  --text:#ECEFE9;--mute:#A7B8B0;
+  --line:rgba(205,181,133,.18);--line-strong:rgba(205,181,133,.32);
+  --acc:#CDB585;--acct:#0B1512;--acc-ink:#DEC99D;--acc-border:rgba(205,181,133,.46);
+  --cta-bg:#CDB585;--cta-ink:#0B1512;
+  --soft:rgba(205,181,133,.13);
+  --ok:#6ED09C;--ok-soft:rgba(110,208,156,.14);
+  --err:#F28B82;
+  --bar-bg:#0B1613;
+  color-scheme:dark;
+}
+html.is-stal[data-theme="steel"]{
+  --bg:#0E1318;
+  --bg-grad:radial-gradient(122% 78% at 82% 6%,rgba(84,110,136,.26) 0%,transparent 62%),linear-gradient(155deg,#0E1318 0%,#161F28 52%,#0A0E12 100%);
+  --card:#131A22;--card-2:#1B2530;
+  --text:#EDF1F5;--mute:#A7B3BF;
+  --line:rgba(200,209,220,.18);--line-strong:rgba(200,209,220,.32);
+  --acc:#C8D1DC;--acct:#0E1318;--acc-ink:#DCE4EE;--acc-border:rgba(200,209,220,.46);
+  --cta-bg:#C8D1DC;--cta-ink:#0E1318;
+  --soft:rgba(200,209,220,.13);
+  --ok:#6ECDB0;--ok-soft:rgba(110,205,176,.14);
+  --err:#F28B82;
+  --bar-bg:#0D1217;
   color-scheme:dark;
 }
 
@@ -788,9 +871,17 @@ var HOUR_LOAD = [
   { h: 19, pct: 94, zone: 'peak' },
   { h: 20, pct: 76, zone: 'peak' }
 ];
-var WAITLIST_KEY = 'kanon-waitlist-v1';
+var FLAGSHIP_BARBER_DS = /^(classic|stal|svoi|loft)$/;
+var DS_KEY = q.get('ds') || '';
+var WAITLIST_KEY = (DS_KEY && FLAGSHIP_BARBER_DS.test(DS_KEY) && DS_KEY !== 'classic') ? (DS_KEY + '-waitlist-v1') : 'kanon-waitlist-v1';
 function isDemoBarber() { return !!(S.b === 'demo' && S.c && S.c.demo && (S.c.variant || S.v) === 'barber'); }
-function isKanonBarber() { return !!(isDemoBarber() && (q.get('v') === 'barber' || q.get('ds') === 'classic' || !!KANON_THEME)); }
+function isKanonBarber() {
+  if (!isDemoBarber()) return false;
+  var ds = q.get('ds') || '';
+  var v = q.get('v') || '';
+  var isFlagshipEmbed = q.get('embed') === '1' && v === 'barber' && FLAGSHIP_BARBER_DS.test(ds);
+  return !!(isFlagshipEmbed || FLAGSHIP_BARBER_DS.test(ds) || v === 'barber' || !!KANON_THEME);
+}
 function isQuietSlot(mins) { return isKanonBarber() && QUIET_SLOTS.indexOf(Number(mins)) > -1; }
 function apiSvcId(id) { return (isDemoBarber() && BARBER_EXTRA_IDS[id]) || id; }
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) {} return ''; }
@@ -851,11 +942,15 @@ function safeCssVal(v) {
   return s;
 }
 function ensureKanonFonts() {
-  if (document.getElementById('kanon-fonts-link')) return;
+  var isStal = (q.get('ds') === 'stal') || document.documentElement.classList.contains('is-stal');
+  var id = isStal ? 'stal-fonts-link' : 'kanon-fonts-link';
+  if (document.getElementById(id)) return;
   var fl = document.createElement('link');
-  fl.id = 'kanon-fonts-link';
+  fl.id = id;
   fl.rel = 'stylesheet';
-  fl.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap';
+  fl.href = isStal
+    ? 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Golos+Text:wght@400;500;600;700&display=swap'
+    : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap';
   document.head.appendChild(fl);
 }
 function applyAvPalette(th, pal) {
@@ -865,6 +960,7 @@ function applyAvPalette(th, pal) {
   if (safeTh || pal) {
     KANON_THEME = safeTh || 'custom';
     r.classList.add('is-kanon');
+    if (q.get('ds') === 'stal' || /^(bronze|emerald|steel)$/.test(safeTh)) r.classList.add('is-stal');
     ensureKanonFonts();
   }
   if (!pal || typeof pal !== 'object') return;
