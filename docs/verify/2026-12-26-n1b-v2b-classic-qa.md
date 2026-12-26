@@ -195,3 +195,36 @@
    - `book-375-sapphire.png`
    - `book-1440-cognac.png`
    - `services-1440-light.png`
+
+## 8. Мост палитры, выбор дня в шторке, 4 мобильных бага и умное PWA (`n1b-v2g-booking-dates-pwa`, 2026-12-26)
+
+1. **Универсальный бесшовный мост палитры (`demo/demo.js?v=20261226-3` + `book/index.html`):**
+   - Добавлен cache-bust `../../demo.js?v=20261226-3` в `demo/barbershop/classic/index.html`.
+   - `AV.openBook(opts)` принимает `theme`, `palette` (токены `bg`, `bgGrad`, `card`, `card2`, `text`, `mute`, `acc`, `acct`, `line`, `lineStrong`, `ok`, `hdrBg` и опциональные акценты/скрим), сразу применяет их к `<dialog class="av-dlg">` до `showModal()` (0 белой вспышки) и передаёт в `book/` через `?theme=...` + `postMessage({ type: "av-palette", theme, palette }, location.origin)` (с рукопожатием `av-palette-ready` и строгой санацией CSS-значений).
+   - `book/index.html` проверяет `e.origin === location.origin` и `e.source === window.parent`, применяет токены на `:root` и сохраняет полную совместимость с `book/?v=sto&embed=1`.
+   - Все точки бронирования в `classic/index.html` (шапка/Hero/слоты/галерея/футер через шторку `#qbBookBtn`, карточки мастеров, `#passBookBtn`, конструктор услуг) передают актуальные `theme` и `palette`.
+2. **Исправлены 4 визуальных бага с реального телефона:**
+   - **Артефакт белого полукруга слева у `Перейти до запису ->`:** `.wipe-fill` и `.lbl-top` переведены на `@media (hover: hover) and (pointer: fine)` (`opacity: 0; transform: translateX(-102%); border-radius: inherit;`), на touch (`hover: none / pointer: coarse`) отключены (`display: none`), чтобы исключить залипание `:hover` и скруглённый срез.
+   - **Тусклые невыбранные слоты в шторке:** добавлены токены `--slot-bg` / `--slot-border` для всех 5 тем; в `sapphire` все 5 невыбранных слотов имеют одинаковые `rgb(22, 38, 62)`, рамку `rgba(198,213,230,.42)`, текст `rgb(237,242,248)` и `opacity: 1`.
+   - **Грамматика в `book/index.html`:** добавлен `barPickLabel()` -> **`Обрати майстра`** вместо `Обрати майстер` (в том числе при отсутствии `choose_resource` в `pack.vocab`).
+   - **Необрезанный футер в `book/index.html`:** `padding-bottom` увеличен до `calc(168px + env(safe-area-inset-bottom))` (и `calc(156px + env(safe-area-inset-bottom))` вне `is-kanon`), на `375×812` зазор `Працює на Avenue · Конфіденційність` над `.bar` = **`90px`**. Также `.bar .s` аккуратно переносит длинную сводку без обрезки `завтр...`, а deep-link на `st-m` больше не прокручивает мимо `.note.gen`.
+3. **Выбор дня в шторке и перенос `date`/`slot` в `book/`:**
+   - Над слотами времени добавлен 3-кнопочный переключатель дней (`>= 44px`, одна строка без переносов даже на `360px`): **`Сьогодні · <ДД>`** | **`Завтра · <ДД>`** | **`Післязавтра · <ДД>`**.
+   - Слоты обновляются под выбранный день (живые из `zapys-api` или реалистичные демо-окна утро/день/вечер по 6 кнопок `3×2`).
+   - Кнопка `Перейти до запису ->` передаёт `svc`, `m`, `date=YYYY-MM-DD`, `slot=HH:MM`. В `book/` дата сохраняется даже при открытии шага 2 (`Обраний день: завтра, 27 грудня · о 15:00`) и автоматически предвыбирает `Завтра` (и слот, если свободен) после выбора мастера или сразу при переданном мастере.
+4. **Умная ненавязчивая установка PWA:**
+   - Созданы `demo/barbershop/classic/icon.svg`, `manifest.webmanifest` (`Канон · Барбершоп`, `standalone`, `#1A1815`) и безопасный network-first `sw.js` (регистрируется только на `https:`/`localhost`/`127.0.0.1` с `.catch()`).
+   - Умный триггер: на 1-м визите скрыто; со 2-го+ визита (`kanon-visits >= 2`) или после `av-booked`, если не `standalone` и нет 14-дневного скрытия (`kanon-pwa-dismissed`), через 2.5 сек появляется компактная плашка строго над `mob-nav` (`gapAboveMobNav: 10px`, `0` `blur()`, `44px` кнопки, на десктопе слева без пересечения с `.av-credit`).
+   - Клик `Встановити` вызывает нативный `beforeinstallprompt` либо компактную 2-шаговую инструкцию (iPhone Safari / Android Chrome). В футере добавлена кнопка `Додати як додаток на телефон` для показа с 1-го визита.
+5. **Проверка (`http://127.0.0.1:8796`, Chrome touch/mobile + desktop, `supabase.co`/`telegram.org` перехвачены, `33` POST, порт `8796` закрыт, `8787` не тронут):**
+   - `drawer-days-375-sapphire`: `Сьогодні · 26` / `Завтра · 27` / `Післязавтра · 28` (`44px`, `fits: true` на `360`/`375`), `unselectedSameStyle: true`, `wipeFillDisplay: "none"`, `lblTopDisplay: "none"`.
+   - `book-from-drawer-375-sapphire`: `<dialog data-theme="sapphire">` `rgb(12, 19, 32)`, iframe `rgb(11, 18, 32)`, `barText: "Обрати майстра"`, `preselectedHint: "Обраний день: завтра, 27 грудня · о 15:00"`, `clearancePx: 90`, `overflowX: 0`.
+   - Прямой deep-link `m=b_andr&date=2026-12-27&slot=15:00`: свёрнутое время `завтра о 15:00`; при занятом слоте `15:45`: активен день `2026-12-27` (`завтра`).
+   - `book/?v=sto&embed=1`: `isKanon: false`, `overflowX: 0`, услуги СТО на месте.
+   - PWA: 1-й визит `hidden: true`; 2-й визит `isOpen: true`, `gapAboveMobNav: 10`, `guideOpen/Closed: true`, `dismissedOk: true`, desktop `bannerRight: 406 < creditLeft: 1197`.
+   - Гигиена: `overflowX: 0` (`360`/`375`/`1440`), `blurCount: 0`, тире `—`/`–`: `0`/`0` во всех 6 файлах, `console_errors: 0`, `page_errors: 0`.
+   - `gitleaks detect --no-git`: `scanned ~6.90 MB in 5.33s · no leaks found`.
+6. **Новые PNG (`docs/verify/img/n1b-v2b-classic/`), отсмотрены через `read_file`:**
+   - `drawer-days-375-sapphire.png`
+   - `book-from-drawer-375-sapphire.png`
+   - `pwa-prompt-375-sapphire.png`

@@ -12,6 +12,11 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#DED5C7" id="themeMeta">
 <link rel="icon" href="../../../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Канон">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -106,6 +111,8 @@
   --pill-track: rgba(26, 24, 21, 0.09);
   --wordmark: rgba(203, 177, 149, 0.26);
   --swatch-bg: linear-gradient(155deg, #EAE3D7 0%, #D8CEBC 58%, #BFB19B 100%);
+  --slot-bg: #E7E0D4;
+  --slot-border: rgba(26, 24, 21, 0.34);
   --f-display: "Playfair Display", Georgia, serif;
   --f-text: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --hdr-h: 64px;
@@ -186,6 +193,8 @@
   --pill-track: rgba(239, 232, 220, 0.09);
   --wordmark: rgba(203, 177, 149, 0.28);
   --swatch-bg: linear-gradient(155deg, #322D27 0%, #1A1815 58%, #0E0D0B 100%);
+  --slot-bg: #26231F;
+  --slot-border: rgba(239, 232, 220, 0.34);
   color-scheme: dark;
 }
 
@@ -260,6 +269,8 @@
   --pill-track: rgba(218, 185, 145, 0.10);
   --wordmark: rgba(218, 185, 145, 0.25);
   --swatch-bg: radial-gradient(120% 85% at 18% 0%, rgba(188, 128, 70, 0.72) 0%, transparent 62%), linear-gradient(155deg, #322217 0%, #1E1611 56%, #130E0A 100%);
+  --slot-bg: #2C2017;
+  --slot-border: rgba(218, 185, 145, 0.38);
   color-scheme: dark;
 }
 
@@ -334,6 +345,8 @@
   --pill-track: rgba(212, 190, 152, 0.10);
   --wordmark: rgba(212, 190, 152, 0.24);
   --swatch-bg: radial-gradient(120% 85% at 84% 12%, rgba(56, 122, 96, 0.78) 0%, transparent 62%), linear-gradient(155deg, #1B332A 0%, #0D1814 56%, #08100D 100%);
+  --slot-bg: #172B24;
+  --slot-border: rgba(212, 190, 152, 0.38);
   color-scheme: dark;
 }
 
@@ -413,6 +426,8 @@
   --pill-track: rgba(198, 213, 230, 0.10);
   --wordmark: rgba(198, 213, 230, 0.24);
   --swatch-bg: linear-gradient(135deg, #0D1829, #24406B, #C6D5E6);
+  --slot-bg: #16263E;
+  --slot-border: rgba(198, 213, 230, 0.42);
   color-scheme: dark;
 }
 
@@ -912,9 +927,11 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
 .wipe-btn .wipe-fill {
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background: var(--btn-fill);
-  transform: translateX(-101%);
-  transition: transform 340ms var(--ease);
+  opacity: 0;
+  transform: translateX(-102%);
+  transition: transform 340ms var(--ease), opacity 180ms var(--ease-out);
   z-index: 0;
   pointer-events: none;
 }
@@ -940,17 +957,33 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
 .wipe-btn .lbl-top {
   color: var(--btn-fill-ink);
   clip-path: inset(0 100% 0 0);
-  transition: clip-path 340ms var(--ease);
+  visibility: hidden;
+  transition: clip-path 340ms var(--ease), visibility 0s linear 340ms;
 }
 
-.wipe-btn:hover .wipe-fill,
-.wipe-btn:focus-visible .wipe-fill {
-  transform: translateX(0);
+@media (hover: hover) and (pointer: fine) {
+  .wipe-btn:hover .wipe-fill,
+  .wipe-btn:focus-visible .wipe-fill {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .wipe-btn:hover .lbl-top,
+  .wipe-btn:focus-visible .lbl-top {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition: clip-path 340ms var(--ease), visibility 0s;
+  }
 }
 
-.wipe-btn:hover .lbl-top,
-.wipe-btn:focus-visible .lbl-top {
-  clip-path: inset(0 0 0 0);
+@media (hover: none), (pointer: coarse) {
+  .wipe-btn .wipe-fill,
+  .wipe-btn .lbl-top {
+    display: none !important;
+  }
+  .wipe-btn:active {
+    opacity: 0.9;
+  }
 }
 
 /* Header wipe variant (square architectural cell) */
@@ -1245,10 +1278,12 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
-.slot-btn:hover {
-  background: var(--btn-bg);
-  color: var(--btn-ink);
-  border-color: var(--btn-bg);
+@media (hover: hover) and (pointer: fine) {
+  .slot-btn:hover {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border-color: var(--btn-bg);
+  }
 }
 
 .slot-btn.is-active {
@@ -1265,10 +1300,12 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   color: var(--dark-ink);
 }
 
-.hero .slot-btn:hover {
-  background: var(--dark-accent);
-  color: var(--dark-accent-ink);
-  border-color: var(--dark-accent);
+@media (hover: hover) and (pointer: fine) {
+  .hero .slot-btn:hover {
+    background: var(--dark-accent);
+    color: var(--dark-accent-ink);
+    border-color: var(--dark-accent);
+  }
 }
 
 @media (max-width: 1023px) {
@@ -3085,10 +3122,307 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   font-weight: 600;
 }
 
+.qb-days {
+  display: grid;
+  grid-template-columns: 0.96fr 0.84fr 1.2fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.qb-day-btn {
+  min-height: 44px;
+  min-width: 0;
+  padding: 0 6px;
+  border: 1px solid var(--slot-border);
+  border-radius: 4px;
+  background: var(--slot-bg);
+  color: var(--ink);
+  font: 600 12.5px/1 var(--f-text);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 1;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.qb-day-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.qb-day-btn:active { transform: scale(0.97); }
+
+@media (max-width: 374px) {
+  .qb-day-btn {
+    padding: 0 4px;
+    font-size: 11.5px;
+    letter-spacing: -0.02em;
+  }
+}
+
 .qb-slots-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+}
+
+.qb-panel .slot-btn {
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--slot-bg);
+  border: 1px solid var(--slot-border);
+  color: var(--ink);
+  opacity: 1;
+}
+
+.qb-panel .slot-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qb-day-btn:not(.is-active):hover,
+  .qb-panel .slot-btn:not(.is-active):hover {
+    border-color: var(--accent);
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+}
+
+/* Footer PWA install action + smart unobtrusive PWA banner & 2-step guide (0 blur) */
+.pwa-foot-btn {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--dark-line-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dark-ink);
+  font: 500 13.5px/1.2 var(--f-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.pwa-foot-btn svg { color: var(--dark-accent); }
+
+@media (hover: hover) and (pointer: fine) {
+  .pwa-foot-btn:hover {
+    border-color: var(--dark-accent);
+    background: var(--dark-hover);
+  }
+}
+
+.visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.pwa-banner {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 62;
+  width: min(390px, calc(100vw - 32px));
+  padding: 12px 12px 12px 14px;
+  background: var(--hdr-bg);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  box-shadow: 0 18px 44px rgba(4, 6, 12, 0.34);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  pointer-events: none;
+  transition: opacity 260ms var(--ease), transform 280ms var(--ease);
+}
+
+.pwa-banner.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.pwa-banner.is-hidden {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  pointer-events: none;
+}
+
+.pwa-banner-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--slot-bg);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+
+.pwa-banner-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pwa-banner-copy strong {
+  font: 600 13.5px/1.25 var(--f-text);
+  color: var(--ink);
+}
+
+.pwa-banner-copy span {
+  font: 400 12.5px/1.25 var(--f-text);
+  color: var(--ink-2);
+}
+
+.pwa-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.pwa-install-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 13px/1 var(--f-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pwa-install-btn:active { transform: scale(0.97); }
+
+.pwa-dismiss-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--slot-bg);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+}
+
+.pwa-dismiss-btn:active { transform: scale(0.96); }
+
+@media (max-width: 759px) {
+  .pwa-banner {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    padding: 8px 8px 8px 10px;
+    gap: 8px;
+  }
+  .pwa-banner-icon { width: 32px; height: 32px; }
+  .pwa-banner-copy strong { font-size: 13px; line-height: 1.2; }
+  .pwa-banner-copy span { font-size: 12px; line-height: 1.2; }
+  .pwa-install-btn { padding: 0 11px; font-size: 12.5px; }
+  .pwa-dismiss-btn { width: 44px; height: 44px; }
+}
+
+.pwa-guide-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 94;
+  background: var(--overlay);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+}
+
+.pwa-guide-backdrop.is-open { display: flex; }
+
+.pwa-guide {
+  width: min(440px, 100%);
+  background: var(--hdr-bg);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.pwa-guide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.pwa-guide-head h3 {
+  margin: 0;
+  font: 500 21px/1.15 var(--f-display);
+  color: var(--ink);
+}
+
+.pwa-guide-intro {
+  margin: 0 0 14px;
+  font: 400 13.5px/1.45 var(--f-text);
+  color: var(--ink-2);
+}
+
+.pwa-steps {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.pwa-steps li {
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--slot-bg);
+  font: 400 13.5px/1.4 var(--f-text);
+  color: var(--ink);
+}
+
+.pwa-steps strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.pwa-guide-ok {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 14px/1 var(--f-text);
+  cursor: pointer;
+}
+
+@media (min-width: 760px) {
+  .pwa-guide-backdrop { align-items: center; }
 }
 
 .qb-foot {
@@ -3851,10 +4185,16 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
             <dd class="num">+38 (050) 000 00 46 · @kanon.dnipro</dd>
           </div>
         </dl>
-        <a class="visit-link" href="https://maps.google.com/?q=Dmytro+Yavornytskyi+Ave+46+Dnipro" target="_blank" rel="noopener">
-          Відкрити маршрут у Google Maps
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
-        </a>
+        <div class="visit-actions">
+          <a class="visit-link" href="https://maps.google.com/?q=Dmytro+Yavornytskyi+Ave+46+Dnipro" target="_blank" rel="noopener">
+            Відкрити маршрут у Google Maps
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+          </a>
+          <button class="pwa-foot-btn" id="pwaFootBtn" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5M10 18h4"/></svg>
+            <span>Додати як додаток на телефон</span>
+          </button>
+        </div>
       </div>
 
       <div class="faq-col">
@@ -3938,6 +4278,7 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     </div>
 
     <div>
+      <div class="qb-days" id="qbDays" role="tablist" aria-label="День візиту"></div>
       <div class="qb-slots-head">
         <strong id="qbSlotTitle">Вільний час</strong>
         <span id="qbSlotSub">Демо-розклад · наживо у записі</span>
@@ -3989,11 +4330,114 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   </button>
 </nav>
 
-<script src="../../demo.js"></script>
+<!-- SMART PWA INSTALL BANNER (shown from 2nd+ visit, 0 blur, above mob-nav) -->
+<aside class="pwa-banner" id="pwaBanner" role="region" aria-label="Додати Канон на екран" hidden>
+  <span class="pwa-banner-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18"/><path d="M8.5 6.8v10.4M15.6 6.8l-5.6 5.2 5.6 5.2"/></svg>
+  </span>
+  <div class="pwa-banner-copy">
+    <strong>Додайте «Канон» на екран</strong>
+    <span>Запис у 2 тапи без пошуку сайту</span>
+  </div>
+  <div class="pwa-banner-actions">
+    <button class="pwa-install-btn" id="pwaInstallBtn" type="button">Встановити</button>
+    <button class="pwa-dismiss-btn" id="pwaDismissBtn" type="button" aria-label="Закрити підказку">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</aside>
+
+<div class="pwa-guide-backdrop" id="pwaGuideBackdrop" hidden>
+  <div class="pwa-guide" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle" tabindex="-1">
+    <div class="pwa-guide-head">
+      <h3 id="pwaGuideTitle">Як додати «Канон» на екран</h3>
+      <button class="pwa-dismiss-btn" id="pwaGuideClose" type="button" aria-label="Закрити інструкцію">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="pwa-guide-intro">У проді на HTTPS додається в 1 тап. Зараз або на iPhone зробіть 2 кроки:</p>
+    <ol class="pwa-steps">
+      <li><strong>iPhone (Safari)</strong>Кнопка «Поділитися» → «На екран «Домой»».</li>
+      <li><strong>Android (Chrome)</strong>Меню ⋮ → «Додати на головний екран».</li>
+    </ol>
+    <button class="pwa-guide-ok" id="pwaGuideOk" type="button">Зрозуміло</button>
+  </div>
+</div>
+
+<script src="../../demo.js?v=20261226-3"></script>
 <script>
 (function () {
   var API = "https://ykhvfjbolifnpstftpzk.supabase.co/functions/v1/zapys-api";
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("is-static");
+
+  var KANON_PALETTES = {
+    light: {
+      bg: "#DED5C7", bgGrad: "#DED5C7", hdrBg: "#DED5C7", barBg: "#DED5C7",
+      card: "#E6DFD4", card2: "#D3C8B7", text: "#1A1815", mute: "#4A4339",
+      acc: "#7A5E42", acct: "#EFE8DC", accInk: "#5E4630", accBorder: "rgba(122,94,66,.46)",
+      ctaBg: "#1A1815", ctaInk: "#EFE8DC", soft: "rgba(122,94,66,.11)",
+      line: "rgba(26,24,21,.16)", lineStrong: "rgba(26,24,21,.28)",
+      ok: "#1D5E3F", okSoft: "rgba(29,94,63,.12)", err: "#9E2A2B",
+      btnBg: "#E6DFD4", btnLine: "rgba(26,24,21,.22)", scrim: "rgba(18,15,12,.68)",
+      colorScheme: "light"
+    },
+    dark: {
+      bg: "#1A1815", bgGrad: "#1A1815", hdrBg: "#1A1815", barBg: "#1A1815",
+      card: "#221F1B", card2: "#2B2722", text: "#EFE8DC", mute: "#B7ADA0",
+      acc: "#CBB195", acct: "#1A1815", accInk: "#D5BFA4", accBorder: "rgba(203,177,149,.44)",
+      ctaBg: "#CBB195", ctaInk: "#1A1815", soft: "rgba(203,177,149,.12)",
+      line: "rgba(239,232,220,.14)", lineStrong: "rgba(239,232,220,.26)",
+      ok: "#56C28A", okSoft: "rgba(86,194,138,.14)", err: "#F28B82",
+      btnBg: "#2B2722", btnLine: "rgba(239,232,220,.22)", scrim: "rgba(6,5,4,.78)",
+      colorScheme: "dark"
+    },
+    cognac: {
+      bg: "#1E1611",
+      bgGrad: "radial-gradient(120% 75% at 14% 0%,rgba(154,103,58,.24) 0%,transparent 62%),linear-gradient(155deg,#1E1611 0%,#2A1E16 52%,#16100C 100%)",
+      hdrBg: "#1A130E", barBg: "#1A130E",
+      card: "#221913", card2: "#2C2018", text: "#F2E9DC", mute: "#C4B4A2",
+      acc: "#DAB991", acct: "#1A130E", accInk: "#E5CAA7", accBorder: "rgba(218,185,145,.46)",
+      ctaBg: "#DAB991", ctaInk: "#1A130E", soft: "rgba(218,185,145,.13)",
+      line: "rgba(218,185,145,.18)", lineStrong: "rgba(218,185,145,.32)",
+      ok: "#6AC894", okSoft: "rgba(106,200,148,.14)", err: "#F28B82",
+      btnBg: "#2C2018", btnLine: "rgba(218,185,145,.28)", scrim: "rgba(10,7,5,.8)",
+      colorScheme: "dark"
+    },
+    cedar: {
+      bg: "#0D1814",
+      bgGrad: "radial-gradient(115% 75% at 86% 6%,rgba(44,92,74,.28) 0%,transparent 60%),linear-gradient(155deg,#0D1814 0%,#162822 52%,#0A1310 100%)",
+      hdrBg: "#0E1915", barBg: "#0E1915",
+      card: "#111F1A", card2: "#192D26", text: "#EDF1EC", mute: "#AAB9B1",
+      acc: "#D4BE98", acct: "#0D1814", accInk: "#E0CEAE", accBorder: "rgba(212,190,152,.46)",
+      ctaBg: "#D4BE98", ctaInk: "#0D1814", soft: "rgba(212,190,152,.13)",
+      line: "rgba(212,190,152,.18)", lineStrong: "rgba(212,190,152,.32)",
+      ok: "#6FD09C", okSoft: "rgba(111,208,156,.14)", err: "#F28B82",
+      btnBg: "#192D26", btnLine: "rgba(212,190,152,.28)", scrim: "rgba(4,10,8,.8)",
+      colorScheme: "dark"
+    },
+    sapphire: {
+      bg: "#0B1220",
+      bgGrad: "radial-gradient(125% 78% at 86% 4%,rgba(56,98,158,.30) 0%,transparent 62%),linear-gradient(155deg,#0B1220 0%,#15243A 52%,#090F1A 100%)",
+      hdrBg: "#0C1320", barBg: "#0C1320",
+      card: "#111D30", card2: "#1A2B45", text: "#EDF2F8", mute: "#A6B7CD",
+      acc: "#C6D5E6", acct: "#0B1220", accInk: "#DFEAFA", accBorder: "rgba(198,213,230,.46)",
+      ctaBg: "#C6D5E6", ctaInk: "#0B1220", soft: "rgba(198,213,230,.13)",
+      line: "rgba(198,213,230,.18)", lineStrong: "rgba(198,213,230,.32)",
+      ok: "#6FD0B0", okSoft: "rgba(111,208,176,.14)", err: "#F28B82",
+      btnBg: "#1A2B45", btnLine: "rgba(198,213,230,.28)", scrim: "rgba(4,8,16,.82)",
+      colorScheme: "dark"
+    }
+  };
+
+  function getActiveTheme() {
+    var t = document.documentElement.getAttribute("data-theme") || "light";
+    if (t === "silk") t = "sapphire";
+    return KANON_PALETTES[t] ? t : "light";
+  }
+
+  function getActivePalette() {
+    return KANON_PALETTES[getActiveTheme()];
+  }
 
   AV.init({
     v: "barber",
@@ -4003,7 +4447,8 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     ds: "classic",
     acc: "1A1815",
     font: "Playfair Display",
-    theme: function () { return document.documentElement.getAttribute("data-theme") || "light"; }
+    theme: getActiveTheme,
+    palette: getActivePalette
   });
 
   var API_SVC_MAP = { b_machine: "b_cut", b_shave: "b_beard", b_grey: "b_beard", b_wax: "b_beard" };
@@ -4126,6 +4571,26 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   ];
 
   var FALLBACK_SLOTS = ["14:30", "15:15", "16:00"];
+  var DEFAULT_DAY_SLOTS = [
+    ["14:30", "15:15", "16:00", "17:30", "18:30", "19:30"],
+    ["10:00", "11:30", "13:00", "15:00", "17:30", "19:00"],
+    ["10:30", "12:00", "14:00", "15:30", "17:00", "18:30"]
+  ];
+  var BASE_TODAY = (window.AV && AV.TODAY) ? AV.TODAY : new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kiev", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  function addDaysIso(iso, offset) {
+    var d = new Date(iso + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() + offset);
+    return d.toISOString().slice(0, 10);
+  }
+  var DAY_OPTIONS = [0, 1, 2].map(function (off) {
+    var iso = addDaysIso(BASE_TODAY, off);
+    var word = off === 0 ? "Сьогодні" : off === 1 ? "Завтра" : "Післязавтра";
+    return { offset: off, iso: iso, word: word, dd: iso.slice(8, 10), label: word + " · " + iso.slice(8, 10) };
+  });
+  function getDayOpt(iso) {
+    for (var i = 0; i < DAY_OPTIONS.length; i++) if (DAY_OPTIONS[i].iso === iso) return DAY_OPTIONS[i];
+    return DAY_OPTIONS[0];
+  }
   var slotCache = {};
 
   function getSvc(id) {
@@ -4454,7 +4919,15 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   }
 
   /* 6. LIVE SLOTS FETCH WITH 3500ms ABORT & BULLETPROOF FALLBACK */
-  function fetchSlots(svc, m) {
+  function pickUpToSix(minsArr) {
+    var list = minsArr.slice();
+    if (list.length <= 6) return list.map(fmtMin);
+    var out = [], step = (list.length - 1) / 5;
+    for (var i = 0; i < 6; i++) out.push(fmtMin(list[Math.round(i * step)]));
+    return out;
+  }
+
+  function fetchDaysData(svc, m) {
     var key = svc + "|" + (m || "*");
     if (slotCache[key]) return slotCache[key];
     var ctrl = typeof AbortController === "function" ? new AbortController() : null;
@@ -4468,17 +4941,40 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         if (timer) clearTimeout(timer);
-        var d = j && j.days && j.days[0];
-        if (!d || !Array.isArray(d.s) || !d.s.length) return { live: false, slots: FALLBACK_SLOTS.slice(), label: "Найближчі вікна" };
-        var list = d.s.slice(0, 3).map(fmtMin);
-        var isToday = d.d === AV.TODAY;
-        return { live: true, slots: list, label: isToday ? "Живі вікна сьогодні" : "Живі вікна · " + d.d.slice(8, 10) + "." + d.d.slice(5, 7) };
+        var byDate = {}, first = null;
+        if (j && Array.isArray(j.days)) {
+          j.days.forEach(function (d) {
+            if (d && d.d && Array.isArray(d.s) && d.s.length) {
+              byDate[d.d] = d.s;
+              if (!first) first = d;
+            }
+          });
+        }
+        return { live: !!first, byDate: byDate, first: first };
       })
       .catch(function () {
         if (timer) clearTimeout(timer);
-        return { live: false, slots: FALLBACK_SLOTS.slice(), label: "Найближчі вікна" };
+        return { live: false, byDate: {}, first: null };
       });
     return slotCache[key];
+  }
+
+  function fetchSlots(svc, m, isoDate) {
+    return fetchDaysData(svc, m).then(function (data) {
+      if (isoDate) {
+        var dayOpt = getDayOpt(isoDate);
+        var arr = data.byDate[isoDate];
+        if (arr && arr.length) {
+          var liveLabel = dayOpt.offset === 0 ? "Живі вікна сьогодні" : "Живі вікна · " + dayOpt.word.toLowerCase();
+          return { live: true, slots: pickUpToSix(arr), label: liveLabel };
+        }
+        return { live: false, slots: DEFAULT_DAY_SLOTS[dayOpt.offset].slice(), label: "Вільний час" };
+      }
+      var d = data.first;
+      if (!d || !Array.isArray(d.s) || !d.s.length) return { live: false, slots: FALLBACK_SLOTS.slice(), label: "Найближчі вікна" };
+      var isToday = d.d === BASE_TODAY;
+      return { live: true, slots: d.s.slice(0, 3).map(fmtMin), label: isToday ? "Живі вікна сьогодні" : "Живі вікна · " + d.d.slice(8, 10) + "." + d.d.slice(5, 7) };
+    });
   }
 
   function hydrateHeroSlots() {
@@ -4892,9 +5388,11 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   var qbBackdrop = document.getElementById("qbBackdrop");
   var qbPanel = document.getElementById("qbPanel");
   var qbClose = document.getElementById("qbClose");
+  var qbDaysEl = document.getElementById("qbDays");
   var qbSlotsEl = document.getElementById("qbSlots");
   var qbBookBtn = document.getElementById("qbBookBtn");
-  var drawerState = { svc: "b_combo", master: "", slot: "14:30", title: "" };
+  var drawerState = { svc: "b_combo", master: "", date: DAY_OPTIONS[0].iso, slot: "14:30", title: "" };
+  var drawerSlotSeq = 0;
   var lastFocused = null;
 
   function createCustomSelect(root, items, getLabel, onPick) {
@@ -5024,6 +5522,26 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     if (!e.target.closest(".cselect")) closeOtherSelects(null);
   });
 
+  function renderDrawerDays() {
+    if (!qbDaysEl) return;
+    qbDaysEl.innerHTML = DAY_OPTIONS.map(function (d) {
+      var on = d.iso === drawerState.date;
+      return '<button class="qb-day-btn num' + (on ? " is-active" : "") + '" type="button" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-qb-day="' + d.iso + '">' + AV.esc(d.label) + '</button>';
+    }).join("");
+    [].forEach.call(qbDaysEl.querySelectorAll("[data-qb-day]"), function (b) {
+      b.addEventListener("click", function () {
+        if (drawerState.date === b.dataset.qbDay) return;
+        drawerState.date = b.dataset.qbDay;
+        [].forEach.call(qbDaysEl.querySelectorAll("[data-qb-day]"), function (x) {
+          var on = x === b;
+          x.classList.toggle("is-active", on);
+          x.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        refreshDrawerSlots();
+      });
+    });
+  }
+
   function renderDrawerSlots(slots, live, label) {
     document.getElementById("qbSlotTitle").textContent = live ? label : "Вільний час";
     document.getElementById("qbSlotSub").textContent = live ? "Дані з календаря залу" : "Демо-розклад · наживо у записі";
@@ -5044,8 +5562,12 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   }
 
   function refreshDrawerSlots() {
-    renderDrawerSlots(FALLBACK_SLOTS.slice(), false, "Вільний час");
-    fetchSlots(drawerState.svc, drawerState.master).then(function (res) {
+    var seq = ++drawerSlotSeq;
+    var dayOpt = getDayOpt(drawerState.date);
+    var reqDate = drawerState.date;
+    renderDrawerSlots(DEFAULT_DAY_SLOTS[dayOpt.offset].slice(), false, "Вільний час");
+    fetchSlots(drawerState.svc, drawerState.master, reqDate).then(function (res) {
+      if (seq !== drawerSlotSeq) return;
       renderDrawerSlots(res.slots, res.live, res.label);
     });
   }
@@ -5053,10 +5575,13 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   function syncDrawerSummary() {
     var svc = getSvc(drawerState.svc);
     var m = getMaster(drawerState.master);
-    document.getElementById("qbSumMeta").textContent = svc.dur + " хв · " + drawerState.slot;
+    var dayOpt = getDayOpt(drawerState.date);
+    document.getElementById("qbSumMeta").textContent = svc.dur + " хв · " + dayOpt.word + " · " + drawerState.slot;
     document.getElementById("qbSumPrice").textContent = svc.price + " грн";
     qbBookBtn.dataset.book = svc.id;
     qbBookBtn.dataset.m = m.id;
+    qbBookBtn.dataset.date = drawerState.date;
+    qbBookBtn.dataset.slot = drawerState.slot;
     qbBookBtn.dataset.title = (drawerState.title || svc.name) + (m.id ? " · " + m.name : "");
   }
 
@@ -5066,10 +5591,12 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     lastFocused = document.activeElement;
     if (opts.svc) drawerState.svc = opts.svc;
     if (opts.master !== undefined) drawerState.master = opts.master;
+    if (opts.date) drawerState.date = opts.date;
     if (opts.slot) drawerState.slot = opts.slot;
     drawerState.title = opts.title || "";
     svcSelect.setValue(drawerState.svc);
     masterSelect.setValue(drawerState.master);
+    renderDrawerDays();
     refreshDrawerSlots();
     qbBackdrop.classList.add("is-open");
     qbPanel.classList.add("is-open");
@@ -5092,21 +5619,51 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   document.addEventListener("click", function (e) {
     var qSlot = e.target.closest("[data-quick-slot]");
     if (qSlot) {
-      openDrawer({ svc: "b_cut", slot: qSlot.dataset.quickSlot });
+      openDrawer({ svc: "b_cut", date: DAY_OPTIONS[0].iso, slot: qSlot.dataset.quickSlot });
       return;
     }
     var op = e.target.closest("[data-open-drawer]");
     if (op) {
       openDrawer({ svc: op.dataset.svc || "b_combo", title: op.dataset.title || "" });
+      return;
+    }
+    var bk = e.target.closest("[data-book]");
+    if (bk && bk !== qbBookBtn && window.AV && typeof AV.openBook === "function") {
+      e.preventDefault();
+      e.stopPropagation();
+      AV.openBook({
+        svc: bk.dataset.book || "",
+        m: bk.dataset.m || "",
+        date: bk.dataset.date || "",
+        slot: bk.dataset.slot || "",
+        title: bk.dataset.title || "",
+        theme: getActiveTheme(),
+        palette: getActivePalette()
+      });
     }
   });
 
   qbClose.addEventListener("click", closeDrawer);
   qbBackdrop.addEventListener("click", closeDrawer);
-  qbBookBtn.addEventListener("click", function () {
+  qbBookBtn.addEventListener("click", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
     syncDrawerSummary();
+    var svc = getSvc(drawerState.svc);
+    var m = getMaster(drawerState.master);
+    var title = (drawerState.title || svc.name) + (m.id ? " · " + m.name : "");
     closeDrawer(true);
+    AV.openBook({
+      svc: svc.id,
+      m: m.id,
+      date: drawerState.date,
+      slot: drawerState.slot,
+      title: title,
+      theme: getActiveTheme(),
+      palette: getActivePalette()
+    });
   });
+  renderDrawerDays();
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && qbPanel.classList.contains("is-open") && !document.querySelector("dialog.av-dlg[open]") && !themeMenuOpen) {
@@ -5152,10 +5709,12 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
   var inputFocused = false;
 
   function syncMobNavHidden() {
-    if (!mobNav) return;
     var dlgOpen = !!document.querySelector("dialog.av-dlg[open]");
     var drawerOpen = qbPanel.classList.contains("is-open");
-    mobNav.classList.toggle("is-hidden", drawerOpen || dlgOpen || inputFocused);
+    var guideOpen = pwaGuideBackdrop && pwaGuideBackdrop.classList.contains("is-open");
+    var hideChrome = drawerOpen || dlgOpen || inputFocused || guideOpen;
+    if (mobNav) mobNav.classList.toggle("is-hidden", hideChrome);
+    if (pwaBanner) pwaBanner.classList.toggle("is-hidden", hideChrome);
   }
 
   document.addEventListener("focusin", function (e) {
@@ -5227,6 +5786,132 @@ section[id], footer[id] { scroll-margin-top: var(--hdr-h); }
     if (heroSec) navObserver.observe(heroSec);
     navSections.forEach(function (sec) { navObserver.observe(sec); });
   }
+  /* 12. SMART UNOBTRUSIVE PWA INSTALL (2nd+ visit or post-booking, 14-day cooldown) */
+  var pwaBanner = document.getElementById("pwaBanner");
+  var pwaInstallBtn = document.getElementById("pwaInstallBtn");
+  var pwaDismissBtn = document.getElementById("pwaDismissBtn");
+  var pwaFootBtn = document.getElementById("pwaFootBtn");
+  var pwaGuideBackdrop = document.getElementById("pwaGuideBackdrop");
+  var pwaGuideClose = document.getElementById("pwaGuideClose");
+  var pwaGuideOk = document.getElementById("pwaGuideOk");
+  var deferredInstallPrompt = null;
+  var pwaTimer = 0;
+  var PWA_COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000;
+
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  }
+
+  function isStandalonePwa() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  }
+
+  function isPwaDismissed() {
+    try {
+      var ts = parseInt(localStorage.getItem("kanon-pwa-dismissed") || "0", 10);
+      return ts > 0 && (Date.now() - ts) < PWA_COOLDOWN_MS;
+    } catch (e) { return false; }
+  }
+
+  function hidePwaBanner() {
+    if (!pwaBanner) return;
+    if (pwaTimer) { clearTimeout(pwaTimer); pwaTimer = 0; }
+    pwaBanner.classList.remove("is-open");
+    setTimeout(function () {
+      if (!pwaBanner.classList.contains("is-open")) pwaBanner.hidden = true;
+    }, RM ? 0 : 260);
+  }
+
+  function showPwaBanner() {
+    if (!pwaBanner || isStandalonePwa() || isPwaDismissed()) return;
+    pwaBanner.hidden = false;
+    requestAnimationFrame(function () {
+      pwaBanner.classList.add("is-open");
+      syncMobNavHidden();
+    });
+  }
+
+  function schedulePwaBanner(delayMs) {
+    if (isStandalonePwa() || isPwaDismissed()) return;
+    if (pwaTimer) clearTimeout(pwaTimer);
+    pwaTimer = setTimeout(showPwaBanner, delayMs);
+  }
+
+  function openPwaGuide() {
+    if (!pwaGuideBackdrop) return;
+    pwaGuideBackdrop.hidden = false;
+    pwaGuideBackdrop.classList.add("is-open");
+    syncMobNavHidden();
+    var card = pwaGuideBackdrop.querySelector(".pwa-guide");
+    if (card) card.focus({ preventScroll: true });
+  }
+
+  function closePwaGuide() {
+    if (!pwaGuideBackdrop) return;
+    pwaGuideBackdrop.classList.remove("is-open");
+    pwaGuideBackdrop.hidden = true;
+    syncMobNavHidden();
+  }
+
+  function triggerPwaInstall() {
+    if (deferredInstallPrompt && typeof deferredInstallPrompt.prompt === "function") {
+      var p = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      p.prompt();
+      if (p.userChoice && typeof p.userChoice.then === "function") {
+        p.userChoice.then(function (res) {
+          if (res && res.outcome === "accepted") hidePwaBanner();
+        }).catch(function () {});
+      }
+    } else {
+      openPwaGuide();
+    }
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+
+  window.addEventListener("appinstalled", function () {
+    deferredInstallPrompt = null;
+    hidePwaBanner();
+  });
+
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin) return;
+    if (e.data && e.data.type === "av-booked") schedulePwaBanner(1800);
+  });
+
+  if (pwaInstallBtn) pwaInstallBtn.addEventListener("click", triggerPwaInstall);
+  if (pwaFootBtn) pwaFootBtn.addEventListener("click", triggerPwaInstall);
+  if (pwaDismissBtn) {
+    pwaDismissBtn.addEventListener("click", function () {
+      try { localStorage.setItem("kanon-pwa-dismissed", String(Date.now())); } catch (e) {}
+      hidePwaBanner();
+    });
+  }
+  if (pwaGuideClose) pwaGuideClose.addEventListener("click", closePwaGuide);
+  if (pwaGuideOk) pwaGuideOk.addEventListener("click", closePwaGuide);
+  if (pwaGuideBackdrop) {
+    pwaGuideBackdrop.addEventListener("click", function (e) {
+      if (e.target === pwaGuideBackdrop) closePwaGuide();
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && pwaGuideBackdrop && pwaGuideBackdrop.classList.contains("is-open")) {
+      closePwaGuide();
+    }
+  });
+
+  var visitCount = 1;
+  try {
+    var prevVisits = parseInt(localStorage.getItem("kanon-visits") || "0", 10);
+    visitCount = (isNaN(prevVisits) ? 0 : prevVisits) + 1;
+    localStorage.setItem("kanon-visits", String(visitCount));
+  } catch (e) {}
+  if (visitCount >= 2) schedulePwaBanner(2500);
+
   syncMobNavHidden();
 })();
 </script>

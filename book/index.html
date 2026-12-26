@@ -51,7 +51,7 @@
 :root{--bg:var(--tg-theme-secondary-bg-color,var(--av-paper));--card:var(--tg-theme-bg-color,var(--av-card));--text:var(--tg-theme-text-color,var(--av-ink));--mute:var(--tg-theme-hint-color,var(--av-mute));--acc:var(--tg-theme-button-color,var(--av-terra));--acct:var(--tg-theme-button-text-color,#fff);--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.64,1);--soft:color-mix(in srgb,var(--acc) 8%,transparent)}
 body{background:var(--bg);color:var(--text)}
 svg.i{width:18px;height:18px;flex:none;vertical-align:-3px}
-.lay{max-width:1080px;margin:0 auto;padding:16px 14px 120px;display:grid;gap:20px}
+.lay{max-width:1080px;margin:0 auto;padding:16px 14px calc(156px + env(safe-area-inset-bottom));display:grid;gap:20px}
 .embed .lay{padding-top:10px}
 .col{min-width:0;max-width:600px;width:100%;margin:0 auto}
 
@@ -219,11 +219,11 @@ input:focus,select:focus{outline:0;border-color:var(--acc)}
 .cta p{color:var(--mute);font-size:14px;margin:8px 0 14px}
 .cta .row{display:grid;gap:8px}
 .cta .fill{background:var(--acc);color:var(--acct);border-color:var(--acc);font-weight:700}
-footer{text-align:center;font-size:12px;color:var(--mute);margin-top:16px}
+footer{text-align:center;font-size:12px;line-height:1.5;color:var(--mute);margin-top:16px;padding:6px 0 10px}
 footer a{color:inherit}
 .side{display:none}
 @media (min-width:960px){
-  html:not(.embed) .lay{grid-template-columns:minmax(0,600px) 360px;justify-content:center;gap:28px;padding-top:28px}
+  html:not(.embed) .lay{grid-template-columns:minmax(0,600px) 360px;justify-content:center;gap:28px;padding-top:28px;padding-bottom:48px}
   html:not(.embed) .col{margin:0}
   html:not(.embed) .side{display:block;position:sticky;top:20px;align-self:start}
   html:not(.embed) .bar{display:none}
@@ -304,7 +304,7 @@ html.is-kanon[data-theme="sapphire"]{
 }
 
 html.is-kanon,html.is-kanon body{background:var(--bg);background-image:var(--bg-grad);background-attachment:fixed;color:var(--text);font-family:var(--font-text);min-height:100%}
-html.is-kanon .lay{padding:14px 14px calc(136px + env(safe-area-inset-bottom))}
+html.is-kanon .lay{padding:14px 14px calc(168px + env(safe-area-inset-bottom))}
 html.is-kanon.embed .lay{padding-top:12px}
 html.is-kanon :focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
 html.is-kanon button:focus:not(:focus-visible),html.is-kanon a:focus:not(:focus-visible){outline:none}
@@ -467,8 +467,8 @@ html.is-kanon .bar{
   background:var(--bar-bg);backdrop-filter:none;border-top:1px solid var(--line-strong);
   padding:12px 14px calc(12px + env(safe-area-inset-bottom));gap:12px;
 }
-html.is-kanon .bar .s{color:var(--mute);font-size:12.5px}
-html.is-kanon .bar .s b{color:var(--text);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+html.is-kanon .bar .s{color:var(--mute);font-size:12px;line-height:1.25;white-space:normal}
+html.is-kanon .bar .s b{color:var(--text);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
 html.is-kanon .bar button{
   background:var(--cta-bg);color:var(--cta-ink);border:1px solid var(--cta-bg);
   border-radius:4px;min-height:46px;padding:10px 18px;font-weight:600;font-size:14.5px;
@@ -514,12 +514,75 @@ function apiSvcId(id) { return (isDemoBarber() && BARBER_EXTRA_IDS[id]) || id; }
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) {} return ''; }
 // ?d=<key> opens a personalised preview; ?b=<business>&v=<variant> opens a regular page
 var S = { b: q.get('d') ? 'leads' : (q.get('b') || 'demo'), v: q.get('d') || q.get('v') || '', p: q.get('p') || ls('zp_p'),
-  c: null, svc: null, m: '*', needM: false, mfree: {}, days: null, loading: false, day: null, start: null,
+  c: null, svc: null, m: '*', needM: false, mfree: {}, days: null, loading: false, day: null, start: null, wantDay: '', wantSlot: '',
   name: ls('zp_name'), phone: ls('zp_phone'), f: {}, cart: {}, pay: 'place', busy: false, err: '', done: null };
 // ?embed=1: сторінка у вікні на сайті бізнесу. ?svc=<id>: одразу вибір часу для послуги. ?m=<id>: і для майстра.
 // ?acc=RRGGBB&font=<назва>: колір і шрифт сайту бізнесу (лише для демо, справжній бізнес бере їх з config.brand).
 var EMBED = q.get('embed') === '1', DEEP = q.get('svc') || '', DEEPM = q.get('m') || '';
+var DEEPDATE = /^\d{4}-\d{2}-\d{2}$/.test(q.get('date') || '') ? q.get('date') : '';
+var DEEPSLOT = /^\d{2}:\d{2}$/.test(q.get('slot') || '') ? q.get('slot') : '';
 if (EMBED) document.documentElement.classList.add('embed');
+function safeCssVal(v) {
+  if (typeof v !== 'string') return '';
+  var s = v.trim();
+  if (!s || s.length > 360) return '';
+  if (/[;{}<>\\]|url\s*\(|expression\s*\(|javascript:/i.test(s)) return '';
+  return s;
+}
+function ensureKanonFonts() {
+  if (document.getElementById('kanon-fonts-link')) return;
+  var fl = document.createElement('link');
+  fl.id = 'kanon-fonts-link';
+  fl.rel = 'stylesheet';
+  fl.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap';
+  document.head.appendChild(fl);
+}
+function applyAvPalette(th, pal) {
+  var r = document.documentElement;
+  var safeTh = typeof th === 'string' && /^[a-z0-9_-]{1,32}$/i.test(th) ? (th === 'silk' ? 'sapphire' : th) : '';
+  if (safeTh) r.setAttribute('data-theme', safeTh);
+  if (safeTh || pal) {
+    KANON_THEME = safeTh || 'custom';
+    r.classList.add('is-kanon');
+    ensureKanonFonts();
+  }
+  if (!pal || typeof pal !== 'object') return;
+  var st = r.style;
+  function set(name, val) { var sv = safeCssVal(val); if (sv) st.setProperty(name, sv); }
+  var bg = safeCssVal(pal.bg), acc = safeCssVal(pal.acc), acct = safeCssVal(pal.acct);
+  var ok = safeCssVal(pal.ok), hdrBg = safeCssVal(pal.hdrBg);
+  set('--bg', bg);
+  set('--bg-grad', pal.bgGrad || bg);
+  set('--card', pal.card);
+  set('--card-2', pal.card2 || pal.card);
+  set('--text', pal.text);
+  set('--mute', pal.mute);
+  set('--acc', acc);
+  set('--acct', acct);
+  set('--acc-ink', pal.accInk || acc);
+  set('--acc-border', pal.accBorder || (acc ? 'color-mix(in srgb,' + acc + ' 46%,transparent)' : ''));
+  set('--cta-bg', pal.ctaBg || acc);
+  set('--cta-ink', pal.ctaInk || acct);
+  set('--soft', pal.soft || (acc ? 'color-mix(in srgb,' + acc + ' 12%,transparent)' : ''));
+  set('--line', pal.line);
+  set('--line-strong', pal.lineStrong || pal.line);
+  set('--ok', ok);
+  set('--ok-soft', pal.okSoft || (ok ? 'color-mix(in srgb,' + ok + ' 14%,transparent)' : ''));
+  set('--err', pal.err);
+  set('--bar-bg', pal.barBg || hdrBg || bg);
+  set('--font-display', pal.fontDisplay);
+  set('--font-text', pal.fontText);
+  if (pal.colorScheme === 'light' || pal.colorScheme === 'dark') st.colorScheme = pal.colorScheme;
+}
+window.addEventListener('message', function (e) {
+  if (e.origin !== location.origin) return;
+  if (window.parent && window.parent !== window && e.source !== window.parent) return;
+  if (!e.data || e.data.type !== 'av-palette') return;
+  applyAvPalette(e.data.theme || '', e.data.palette || null);
+});
+if (EMBED && window.parent && window.parent !== window) {
+  try { window.parent.postMessage({ type: 'av-palette-ready' }, location.origin); } catch (e) {}
+}
 var TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kiev', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 var FONTS = ['Manrope', 'Montserrat', 'Rubik', 'Unbounded', 'Playfair Display', 'Inter', 'Nunito', 'Comfortaa', 'Cormorant Garamond', 'Lora', 'Golos Text'];
 var SYS = '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
@@ -694,7 +757,7 @@ function render() {
     // 2. Майстер: з найближчим вільним часом кожного
     if (sv && sv.masters.length > 1) {
       if (!S.needM) h += card('st-m', '<h2><span class="n done">' + ic('check', 3) + '</span>' + esc(V('resource', 'Майстер')) + '<span class="pick">' + (S.m === '*' ? esc(V('any_resource', 'Будь-який')) : esc(mname(S.m))) + '</span><button class="edit" data-a="unm">Змінити</button></h2>', 'folded');
-      else h += card('st-m', '<h2><span class="n">' + n + '</span>' + esc(V('choose_resource', 'Оберіть майстра')) + '</h2><div class="mst">' +
+      else h += card('st-m', '<h2><span class="n">' + n + '</span>' + esc(V('choose_resource', 'Оберіть майстра')) + '</h2>' + (S.wantDay ? '<p class="hint" style="margin:-6px 0 12px">Обраний день: <b>' + esc(rel(S.wantDay) ? rel(S.wantDay) + ', ' + dp(S.wantDay).d + ' ' + dp(S.wantDay).m : dlong(S.wantDay)) + '</b>' + (S.wantSlot ? ' · о ' + esc(S.wantSlot) : '') + '</p>' : '') + '<div class="mst">' +
         '<button data-a="m" data-v="*"><span class="av">' + ic('dice') + '</span>' + esc(V('any_resource', 'Будь-який')) + '<small>хто вільний раніше</small></button>' +
         sv.masters.map(function (id) { var mn = mname(id), fr = S.mfree[id];
           return '<button data-a="m" data-v="' + esc(id) + '"><span class="av">' + esc(/\d/.test(mn) ? mn.replace(/\D/g, '') : bare(mn.replace(/^лікар\s+/i, '')).charAt(0)) + '</span>' + esc(mn) + '<small>' + (fr ? 'вільно <b>' + fr + '</b>' : fr === null ? 'немає вікон' : '&nbsp;') + '</small></button>'; }).join('') + '</div>');
@@ -759,12 +822,21 @@ function render() {
   renderBar(); mountGpay();
 }
 
+// Граматично правильна кнопка «Обрати майстра» / «Обрати лікаря» / «Обрати пост».
+function barPickLabel() {
+  var cr = V('choose_resource', '');
+  if (cr) return cr.replace(/^Оберіть\s+/i, 'Обрати ');
+  var res = V('resource', 'майстра').toLowerCase();
+  var acc = { 'майстер': 'майстра', 'лікар': 'лікаря', 'спеціаліст': 'спеціаліста', 'барбер': 'барбера', 'масажист': 'масажиста', 'грумер': 'грумера', 'фахівець': 'фахівця' };
+  return 'Обрати ' + (acc[res] || res);
+}
 // Нижня панель: що обрано, сума і одна кнопка до наступного кроку.
 function renderBar() {
   var sv = S.svc ? svc() : null, t = totals();
   if (S.done || !sv) { bar.classList.remove('on'); return; }
-  var step = S.needM ? ['st-m', 'Обрати ' + V('resource', 'майстра').toLowerCase()] : S.start == null ? ['st-d', 'Обрати час'] : ['st-p', S.pay === 'online' && shop() ? 'До оплати' : 'Записатися'];
-  bar.innerHTML = '<div class="s">' + esc(sv.name) + (S.start != null ? ' · ' + whenS(S.day, S.start) : '') + (lines().length ? ' · +' + lines().length + ' до візиту' : '') + '<b>' + money(t.total) + (t.off ? ' <small style="font-size:12px;color:var(--ok,#2F7A4F)">−' + SHOP.discount + '%</small>' : '') + '</b></div><button data-a="next" data-v="' + step[0] + '">' + esc(step[1]) + '</button>';
+  var step = S.needM ? ['st-m', barPickLabel()] : S.start == null ? ['st-d', 'Обрати час'] : ['st-p', S.pay === 'online' && shop() ? 'До оплати' : 'Записатися'];
+  var whenTxt = S.start != null ? ' · ' + whenS(S.day, S.start) : (S.wantDay ? ' · ' + (rel(S.wantDay) || dlong(S.wantDay)) + (S.wantSlot ? ' о ' + S.wantSlot : '') : '');
+  bar.innerHTML = '<div class="s">' + esc(sv.name) + esc(whenTxt) + (lines().length ? ' · +' + lines().length + ' до візиту' : '') + '<b>' + money(t.total) + (t.off ? ' <small style="font-size:12px;color:var(--ok,#2F7A4F)">−' + SHOP.discount + '%</small>' : '') + '</b></div><button data-a="next" data-v="' + step[0] + '">' + esc(step[1]) + '</button>';
   bar.classList.add('on');
 }
 
@@ -815,9 +887,23 @@ function fieldsHtml() {
   return h + vf.map(one).join('');
 }
 function slots(noScroll) {
+  var wantDay = S.wantDay || '', wantSlot = S.wantSlot || '';
   S.loading = true; S.days = null; S.day = null; S.start = null; render();
-  api('slots', { svc: apiSvcId(S.svc), m: S.m }).then(function (r) { S.days = r.days; S.day = r.days.length ? r.days[0].d : null; })
-    .catch(function () { S.days = []; }).then(function () { S.loading = false; render(); if (!noScroll) go('st-d'); });
+  api('slots', { svc: apiSvcId(S.svc), m: S.m }).then(function (r) {
+    S.days = r.days || [];
+    var picked = wantDay && S.days.filter(function (x) { return x.d === wantDay; })[0];
+    if (picked) {
+      S.day = picked.d;
+      if (wantSlot && /^\d{2}:\d{2}$/.test(wantSlot)) {
+        var sp = wantSlot.split(':').map(Number), mins = sp[0] * 60 + sp[1];
+        if (picked.s && picked.s.indexOf(mins) > -1) S.start = mins;
+      }
+    } else {
+      S.day = S.days.length ? S.days[0].d : null;
+    }
+    S.wantDay = ''; S.wantSlot = '';
+  })
+    .catch(function () { S.days = []; }).then(function () { S.loading = false; render(); if (!noScroll) go(S.start != null ? 'st-f' : 'st-d'); });
 }
 // Найближчий вільний час кожного майстра, щоб обирати не навмання.
 function masterFree() {
@@ -846,6 +932,7 @@ function submit(paid) {
     ls('zp_name', S.name.trim()); ls('zp_phone', S.phone);
     S.busy = false;
     if (window.avTrack) avTrack(S.pay === 'online' ? 'booked_paid' : 'booked');
+    if (EMBED && window.parent && window.parent !== window) { try { window.parent.postMessage({ type: 'av-booked' }, location.origin); } catch (e) {} }
     S.done = { name: sv.name, min: sv.min, day: S.day, start: S.start, master: r.master, f: fv, lines: ln, off: t.off, total: t.total, paid: S.pay === 'online' && !!shop(),
       remind: /^https:\/\/t\.me\/[A-Za-z0-9_]+\?start=r_[a-z0-9]{12}$/.test(r.remind_url || '') ? r.remind_url : null };
     if (!ln.length) S.cart = {};
@@ -880,9 +967,11 @@ function load() {
     var deep = DEEP && !S.svc ? c.services.filter(function (s) { return s.id === DEEP; })[0] : null;
     if (deep) {
       DEEP = ''; S.svc = deep.id;
+      if (DEEPDATE) { S.wantDay = DEEPDATE; DEEPDATE = ''; }
+      if (DEEPSLOT) { S.wantSlot = DEEPSLOT; DEEPSLOT = ''; }
       if (DEEPM && deep.masters.indexOf(DEEPM) > -1) { S.m = DEEPM; S.needM = false; } else S.needM = deep.masters.length > 1;
       DEEPM = '';
-      if (S.needM) { masterFree(); render(); go('st-m'); } else slots(true); return;
+      if (S.needM) { masterFree(); render(); } else slots(true); return;
     }
     render();
   }).catch(function (e) {
@@ -894,8 +983,8 @@ document.addEventListener('click', function (e) {
   var a = el.dataset.a, v = el.dataset.v;
   if (a === 'ext' || a === 'tgl') { if (T) { e.preventDefault(); if (a === 'tgl') T.openTelegramLink(el.href); else T.openLink(el.href); } return; }
   if (a !== 'book') S.err = '';
-  if (a === 'var') { S.v = v; S.svc = null; S.days = null; S.start = null; S.needM = false; S.cart = {}; seen = {}; shownLines = {}; load(); }
-  else if (a === 'svc') { S.svc = v; S.m = '*'; S.days = null; S.day = null; S.start = null; S.needM = svc().masters.length > 1; if (S.needM) { masterFree(); render(); go('st-m'); } else slots(); }
+  if (a === 'var') { S.v = v; S.svc = null; S.days = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.needM = false; S.cart = {}; seen = {}; shownLines = {}; load(); }
+  else if (a === 'svc') { S.svc = v; S.m = '*'; S.days = null; S.day = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.needM = svc().masters.length > 1; if (S.needM) { masterFree(); render(); go('st-m'); } else slots(); }
   else if (a === 'unsvc') { S.svc = null; S.start = null; S.needM = false; render(); go('st-s'); }
   else if (a === 'unm') { S.needM = true; S.start = null; masterFree(); render(); go('st-m'); }
   else if (a === 'untime') { S.start = null; render(); go('st-d'); }
@@ -916,7 +1005,7 @@ document.addEventListener('click', function (e) {
   else if (a === 'share') share();
   else if (a === 'book') submit();
   else if (a === 'close') { if (T) T.close(); }
-  else if (a === 'again') { S.done = null; S.svc = null; S.days = null; S.start = null; S.needM = false; S.cart = {}; S.pay = 'place'; seen = {}; shownLines = {}; render(); window.scrollTo(0, 0); }
+  else if (a === 'again') { S.done = null; S.svc = null; S.days = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.needM = false; S.cart = {}; S.pay = 'place'; seen = {}; shownLines = {}; render(); window.scrollTo(0, 0); }
 });
 app.addEventListener('input', function (e) {
   if (e.target.id === 'nm') S.name = e.target.value;

@@ -38,27 +38,81 @@
     });
   }
 
+  // Безпечний міст палітри для модалки і iframe запису (працює з будь-якими майбутніми темами).
+  var DLG_VARS = ["--av-dlg-bg", "--av-dlg-hdr", "--av-dlg-ink", "--av-dlg-line", "--av-dlg-btn", "--av-dlg-btn-line", "--av-dlg-acc", "--av-dlg-scrim", "--av-dlg-font", "--av-dlg-r", "--av-dlg-btn-r"];
+  function safeCssVal(v) {
+    if (typeof v !== "string") return "";
+    var s = v.trim();
+    if (!s || s.length > 360) return "";
+    if (/[;{}<>\\]|url\s*\(|expression\s*\(|javascript:/i.test(s)) return "";
+    return s;
+  }
+  function sanitizePalette(p) {
+    if (!p || typeof p !== "object") return null;
+    var keys = ["bg", "bgGrad", "card", "card2", "text", "mute", "acc", "acct", "accInk", "accBorder", "ctaBg", "ctaInk", "soft", "line", "lineStrong", "ok", "okSoft", "err", "hdrBg", "barBg", "btnBg", "btnLine", "scrim", "colorScheme", "font", "fontDisplay", "fontText", "r", "btnR"];
+    var out = {}, has = false;
+    for (var i = 0; i < keys.length; i++) {
+      var val = safeCssVal(p[keys[i]]);
+      if (val) { out[keys[i]] = val; has = true; }
+    }
+    return has ? out : null;
+  }
+  function normTheme(raw) {
+    var val = typeof raw === "function" ? raw() : raw;
+    if (val === "silk") val = "sapphire";
+    return typeof val === "string" && /^[a-z0-9_-]{1,32}$/i.test(val) ? val : "";
+  }
+  function resolvePalette(opts) {
+    var raw = (opts && opts.palette !== undefined) ? opts.palette : cfg.palette;
+    return sanitizePalette(typeof raw === "function" ? raw() : raw);
+  }
+  function applyDlgPalette(d, th, pal) {
+    if (th) d.setAttribute("data-theme", th); else d.removeAttribute("data-theme");
+    DLG_VARS.forEach(function (k) { d.style.removeProperty(k); });
+    if (!pal) return;
+    var map = {
+      "--av-dlg-bg": pal.bg,
+      "--av-dlg-hdr": pal.hdrBg || pal.bg,
+      "--av-dlg-ink": pal.text,
+      "--av-dlg-line": pal.line,
+      "--av-dlg-btn": pal.btnBg || pal.card2 || pal.card,
+      "--av-dlg-btn-line": pal.btnLine || pal.lineStrong || pal.line,
+      "--av-dlg-acc": pal.acc,
+      "--av-dlg-scrim": pal.scrim,
+      "--av-dlg-font": pal.font || pal.fontDisplay,
+      "--av-dlg-r": pal.r,
+      "--av-dlg-btn-r": pal.btnR
+    };
+    for (var k in map) if (map[k]) d.style.setProperty(k, map[k]);
+  }
+
+  var openBookFn = function () {};
+
   // Вікно запису: сторінка запису Avenue в режимі embed. На телефоні виїжджає знизу на весь екран.
   function dialog() {
     var d = document.createElement("dialog");
     d.className = "av-dlg"; d.setAttribute("aria-label", "Онлайн-запис"); d.setAttribute("tabindex", "-1");
     d.innerHTML = '<div class="av-dlg-h"><span class="av-dlg-t" tabindex="-1">Онлайн-запис</span><button class="av-dlg-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><iframe title="Онлайн-запис"></iframe>';
     document.body.appendChild(d);
-    var fr = d.querySelector("iframe"), t = d.querySelector(".av-dlg-t"), readyTimer = 0;
+    var fr = d.querySelector("iframe"), t = d.querySelector(".av-dlg-t"), readyTimer = 0, pendingMsg = null;
+    function sendPalette() {
+      if (!pendingMsg || !fr.contentWindow) return;
+      try { fr.contentWindow.postMessage(pendingMsg, location.origin); } catch (e) {}
+    }
     fr.addEventListener("load", function () {
       if (fr.getAttribute("src") && fr.getAttribute("src") !== "about:blank") {
         if (readyTimer) { clearTimeout(readyTimer); readyTimer = 0; }
+        sendPalette();
         fr.classList.add("is-ready");
       }
     });
-    function activeTheme() {
-      if (!cfg.theme) return "";
-      var val = typeof cfg.theme === "function" ? cfg.theme() : cfg.theme;
-      if (val === "silk") val = "sapphire";
-      return /^(light|dark|cognac|cedar|sapphire)$/.test(val || "") ? val : "";
-    }
+    window.addEventListener("message", function (e) {
+      if (e.origin !== location.origin || e.source !== fr.contentWindow) return;
+      if (e.data && e.data.type === "av-palette-ready") sendPalette();
+    });
     function close() {
       if (readyTimer) { clearTimeout(readyTimer); readyTimer = 0; }
+      pendingMsg = null;
       d.classList.remove("on");
       setTimeout(function () {
         d.close();
@@ -66,24 +120,48 @@
         fr.setAttribute("src", "about:blank");
       }, RM ? 0 : 280);
     }
+    openBookFn = function (opts) {
+      opts = opts || {};
+      var svc = opts.svc || "", m = opts.m || "";
+      var date = /^\d{4}-\d{2}-\d{2}$/.test(opts.date || "") ? opts.date : "";
+      var slot = /^\d{2}:\d{2}$/.test(opts.slot || "") ? opts.slot : "";
+      var th = normTheme(opts.theme !== undefined ? opts.theme : cfg.theme);
+      var pal = resolvePalette(opts);
+      var src = (cfg.root || "../../") + "book/?v=" + cfg.v + "&embed=1" +
+        (svc ? "&svc=" + encodeURIComponent(svc) : "") +
+        (m ? "&m=" + encodeURIComponent(m) : "") +
+        (date ? "&date=" + encodeURIComponent(date) : "") +
+        (slot ? "&slot=" + encodeURIComponent(slot) : "") +
+        (th ? "&theme=" + encodeURIComponent(th) : "") +
+        (!th && cfg.acc ? "&acc=" + cfg.acc + "&font=" + encodeURIComponent(cfg.font || "") + (cfg.bg ? "&bg=" + cfg.bg : "") : (th && cfg.font ? "&font=" + encodeURIComponent(cfg.font) : "")) +
+        (cfg.bn ? "&bn=" + encodeURIComponent(cfg.name) : "") +
+        (cfg.ds ? "&ds=" + cfg.ds : "");
+      if (!d.showModal) { location.href = src.replace("&embed=1", ""); return; }
+      applyDlgPalette(d, th, pal);
+      pendingMsg = (th || pal) ? { type: "av-palette", theme: th, palette: pal } : null;
+      fr.classList.remove("is-ready");
+      if (readyTimer) clearTimeout(readyTimer);
+      readyTimer = setTimeout(function () { sendPalette(); fr.classList.add("is-ready"); }, 500);
+      fr.src = src;
+      t.textContent = opts.title || "Запис · " + cfg.name;
+      d.showModal();
+      t.focus({ preventScroll: true });
+      requestAnimationFrame(function () { d.classList.add("on"); });
+    };
     d.querySelector(".av-dlg-x").addEventListener("click", close);
     d.addEventListener("click", function (e) { if (e.target === d) close(); });
     d.addEventListener("cancel", function (e) { e.preventDefault(); close(); });
     document.addEventListener("click", function (e) {
       var b = e.target.closest("[data-book]"); if (!b) return;
       e.preventDefault();
-      var svc = b.dataset.book, m = b.dataset.m, th = activeTheme();
-      var src = (cfg.root || "../../") + "book/?v=" + cfg.v + "&embed=1" + (svc ? "&svc=" + encodeURIComponent(svc) : "") + (m ? "&m=" + encodeURIComponent(m) : "") + (th ? "&theme=" + encodeURIComponent(th) : "") + (!th && cfg.acc ? "&acc=" + cfg.acc + "&font=" + encodeURIComponent(cfg.font || "") + (cfg.bg ? "&bg=" + cfg.bg : "") : (th && cfg.font ? "&font=" + encodeURIComponent(cfg.font) : "")) + (cfg.bn ? "&bn=" + encodeURIComponent(cfg.name) : "") + (cfg.ds ? "&ds=" + cfg.ds : "");
-      if (!d.showModal) { location.href = src.replace("&embed=1", ""); return; }
-      if (th) d.setAttribute("data-theme", th); else d.removeAttribute("data-theme");
-      fr.classList.remove("is-ready");
-      if (readyTimer) clearTimeout(readyTimer);
-      readyTimer = setTimeout(function () { fr.classList.add("is-ready"); }, 500);
-      fr.src = src;
-      t.textContent = b.dataset.title || (svc && b.dataset.name) || "Запис · " + cfg.name;
-      d.showModal();
-      t.focus({ preventScroll: true });
-      requestAnimationFrame(function () { d.classList.add("on"); });
+      var svc = b.dataset.book || "";
+      openBookFn({
+        svc: svc,
+        m: b.dataset.m || "",
+        date: b.dataset.date || "",
+        slot: b.dataset.slot || "",
+        title: b.dataset.title || (svc && b.dataset.name) || ""
+      });
     });
   }
 
@@ -190,6 +268,7 @@
 
   window.AV = {
     esc: esc, fm: fm, when: when, nextFree: nextFree, fillFree: fillFree, drag: drag, RM: RM, TODAY: TODAY,
+    openBook: function (opts) { openBookFn(opts); },
     init: function (o) {
       cfg = o;
       var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);

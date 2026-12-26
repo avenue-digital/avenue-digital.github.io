@@ -1,0 +1,19 @@
+{
+  "name": "Канон · Барбершоп",
+  "short_name": "Канон",
+  "description": "Онлайн-запис у барбершоп «Канон»: вільні вікна, 0% передоплати, запис у 2 тапи.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1A1815",
+  "theme_color": "#1A1815",
+  "lang": "uk",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
