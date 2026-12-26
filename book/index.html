@@ -304,7 +304,7 @@ html.is-kanon[data-theme="sapphire"]{
 }
 
 html.is-kanon,html.is-kanon body{background:var(--bg);background-image:var(--bg-grad);background-attachment:fixed;color:var(--text);font-family:var(--font-text);min-height:100%}
-html.is-kanon .lay{padding:14px 14px calc(168px + env(safe-area-inset-bottom))}
+html.is-kanon .lay{padding:14px 14px calc(184px + env(safe-area-inset-bottom))}
 html.is-kanon.embed .lay{padding-top:12px}
 html.is-kanon :focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
 html.is-kanon button:focus:not(:focus-visible),html.is-kanon a:focus:not(:focus-visible){outline:none}
@@ -621,11 +621,39 @@ html.is-kanon .times button.is-quiet.on .tm-off{color:var(--cta-ink);opacity:.9}
 .quiet-sum span{color:var(--text);font-weight:500}
 .quiet-sum b{white-space:nowrap}
 .pay-orig{
-  text-decoration:line-through;opacity:.72;font-weight:400;margin:0 6px 0 0;
+  text-decoration:line-through;opacity:.84;font-weight:400;margin:0 6px 0 0;
   font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;
 }
 html.is-kanon .main .main-lbl{
-  display:inline;line-height:1.25;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;line-height:1.2;text-align:center;
+}
+html.is-kanon .main .main-top{font-size:15.5px;font-weight:600;line-height:1.2}
+html.is-kanon .main .main-sum{
+  display:inline-flex;align-items:baseline;justify-content:center;gap:8px;
+  font-size:14.5px;font-weight:600;line-height:1.2;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+html.is-kanon .main .pay-orig{
+  margin:0;color:var(--cta-ink);opacity:.84;font-weight:500;
+  text-decoration:line-through;text-decoration-thickness:1.5px;
+}
+html.is-kanon .bar .s{
+  display:flex;flex-direction:column;gap:2px;min-width:0;
+}
+html.is-kanon .bar .bar-l1{
+  display:block;font-size:12.5px;font-weight:500;line-height:1.25;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+html.is-kanon .bar .bar-l2{
+  display:flex;align-items:baseline;gap:6px;font-size:12px;line-height:1.25;color:var(--mute);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums lining-nums;
+}
+html.is-kanon .bar .bar-l2 b{
+  display:inline;margin:0;font-size:15px;font-weight:600;color:var(--text);line-height:1.2;
+}
+html.is-kanon .bar .bar-off{
+  color:var(--ok);font-weight:600;white-space:nowrap;
 }
 html.is-kanon .main{
   flex-wrap:wrap;row-gap:2px;
@@ -1094,8 +1122,16 @@ function render() {
         '<button class="po' + (S.pay === 'place' ? ' on' : '') + '" data-a="pay" data-v="place" role="radio" aria-checked="' + (S.pay === 'place') + '"><span class="rd"></span><b>На місці</b><span></span><small>Готівкою або карткою після візиту</small></button></div>';
       else ph += '<p class="hint" style="margin-top:0">Оплата на місці після візиту' + (c.prepay ? ', передоплата ' + money(c.prepay) : '') + '.</p>';
       var sumLabel = t.quietOff ? '<span class="pay-orig">' + money(t.sum) + '</span><span style="white-space:nowrap">' + money(t.total) + '</span>' : '<span style="white-space:nowrap">' + money(t.total) + '</span>';
+      var bookBtnBody = '';
+      if (S.busy) bookBtnBody = '<span class="spin"></span>Записуємо…';
+      else if (isKanonBarber()) {
+        bookBtnBody = '<span class="main-lbl"><span class="main-top">Записатися на ' + fm(S.start) + '</span>' +
+          (t.total ? '<span class="main-sum">' + (t.quietOff ? '<s class="pay-orig">' + money(t.sum) + '</s>' : '') + '<span>' + money(t.total) + '</span></span>' : '') + '</span>';
+      } else {
+        bookBtnBody = '<span class="main-lbl">Записатися на ' + fm(S.start) + (t.total ? ' · ' + sumLabel : '') + '</span>';
+      }
       ph += S.pay === 'online' && sh ? '<div class="gpay" id="gpay"></div><button class="main" data-a="book" id="paycard"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? '<span class="spin"></span>Оплачуємо…' : ic('card') + '<span>Оплатити карткою · ' + money(t.total) + '</span>') + '</button>'
-        : '<button class="main" data-a="book"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? '<span class="spin"></span>Записуємо…' : '<span class="main-lbl">Записатися на ' + fm(S.start) + (t.total ? ' · ' + sumLabel : '') + '</span>') + '</button>';
+        : '<button class="main" data-a="book"' + (S.busy ? ' disabled' : '') + '>' + bookBtnBody + '</button>';
       if (S.err) ph += '<p class="err">' + ic('info') + esc(S.err) + '</p>';
       if (S.pay === 'online' && c.demo) ph += '<p class="fine">Демо: Google Pay у тестовому режимі, гроші не списуються.</p>';
       else if (S.pay === 'online') ph += '<p class="fine">Скасуєте за 2 години до візиту, і гроші повернуться на картку.</p>';
@@ -1132,7 +1168,16 @@ function renderBar() {
   var whenTxt = S.start != null ? ' · ' + whenS(S.day, S.start) : (S.wantDay ? ' · ' + (rel(S.wantDay) || dlong(S.wantDay)) + (S.wantSlot ? ' о ' + S.wantSlot : '') : '');
   var extraCnt = lines().length + selectedAddons().length;
   var badgeTxt = t.quietOff && t.off ? '−10% −' + SHOP.discount + '%' : (t.quietOff ? '−10%' : (t.off ? '−' + SHOP.discount + '%' : ''));
-  bar.innerHTML = '<div class="s">' + esc(sv.name) + esc(whenTxt) + (extraCnt ? ' · +' + extraCnt + ' до візиту' : '') + '<b>' + money(t.total) + (badgeTxt ? ' <small style="font-size:12px;color:var(--ok,#2F7A4F)">' + badgeTxt + '</small>' : '') + '</b></div><button data-a="next" data-v="' + step[0] + '">' + esc(step[1]) + '</button>';
+  if (isKanonBarber()) {
+    var l1 = esc(sv.name) + (extraCnt ? ' · +' + extraCnt : '');
+    var rawWhen = S.start != null ? whenS(S.day, S.start) : (S.wantDay ? (rel(S.wantDay) || dlong(S.wantDay)) + (S.wantSlot ? ' о ' + S.wantSlot : '') : '');
+    var l2Meta = (rawWhen ? esc(rawWhen) : '') + (badgeTxt ? (rawWhen ? ' · ' : '') + '<span class="bar-off">' + esc(badgeTxt) + '</span>' : '');
+    bar.innerHTML = '<div class="s"><span class="bar-l1">' + l1 + '</span>' +
+      (l2Meta ? '<span class="bar-l2">' + l2Meta + '</span>' : '') +
+      '<b>' + money(t.total) + '</b></div><button data-a="next" data-v="' + step[0] + '">' + esc(step[1]) + '</button>';
+  } else {
+    bar.innerHTML = '<div class="s">' + esc(sv.name) + esc(whenTxt) + (extraCnt ? ' · +' + extraCnt + ' до візиту' : '') + '<b>' + money(t.total) + (badgeTxt ? ' <small style="font-size:12px;color:var(--ok,#2F7A4F)">' + badgeTxt + '</small>' : '') + '</b></div><button data-a="next" data-v="' + step[0] + '">' + esc(step[1]) + '</button>';
+  }
   bar.classList.add('on');
 }
 
