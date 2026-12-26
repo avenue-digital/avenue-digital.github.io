@@ -580,6 +580,31 @@ html.is-kanon .times button.is-quiet .tm-off{
   font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;
 }
 html.is-kanon .times button.is-quiet.on .tm-off{color:var(--cta-ink);opacity:.9}
+html.is-kanon .times.is-dual button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:52px;padding:6px 4px;line-height:1.1;border-color:var(--acc-border);
+}
+html.is-kanon .times.is-dual .tm-dual{
+  font:600 10px/1 var(--font-text);color:var(--acc-ink);letter-spacing:0;
+  font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;
+}
+html.is-kanon .times.is-dual button.is-quiet .tm-dual{color:var(--ok)}
+html.is-kanon .times.is-dual button.on .tm-dual{color:var(--cta-ink);opacity:.92}
+@media (max-width:440px){
+  html.is-kanon .times.is-dual{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+html.is-kanon .dual-bar{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 12px;margin:0 0 12px;
+  border:1px solid var(--acc-border);border-left:2.5px solid var(--acc);
+  border-radius:4px;background:var(--soft);color:var(--text);
+}
+html.is-kanon .dual-bar.is-folded{margin:10px 0 0}
+html.is-kanon .dual-bar .i{width:17px;height:17px;color:var(--acc-ink);flex:none;margin-top:2px}
+html.is-kanon .dual-bar-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+html.is-kanon .dual-bar-txt strong{font:600 13px/1.25 var(--font-text);color:var(--text)}
+html.is-kanon .dual-bar-txt span{font:400 12.5px/1.35 var(--font-text);color:var(--mute);font-variant-numeric:tabular-nums}
+html.is-kanon .dual-bar-txt b{color:var(--acc-ink);font-weight:600}
 .quiet-note{
   display:flex;align-items:center;gap:7px;margin:2px 0 8px;
   font:500 12.5px/1.35 var(--font-text);color:var(--ok);
@@ -883,6 +908,21 @@ function isKanonBarber() {
   return !!(isFlagshipEmbed || FLAGSHIP_BARBER_DS.test(ds) || v === 'barber' || !!KANON_THEME);
 }
 function isQuietSlot(mins) { return isKanonBarber() && QUIET_SLOTS.indexOf(Number(mins)) > -1; }
+function isDualDad() { return isKanonBarber() && S.svc === 'b_dad'; }
+function getDualPair(timeStr) {
+  var m = String(timeStr || '').match(/^(\d{1,2}):/);
+  var h = m ? parseInt(m[1], 10) : 14;
+  return h >= 17 ? 'Андрій + Дмитро' : 'Андрій + Максим';
+}
+function dualChairsBannerHtml(slotMins, isFolded) {
+  if (!isDualDad()) return '';
+  var pair = slotMins != null ? getDualPair(fm(slotMins)) : (S.wantSlot ? getDualPair(S.wantSlot) : 'Андрій + Максим');
+  var lbl = slotMins != null ? ('Пара майстрів: <b>' + esc(pair) + '</b>') : ('Вільна пара: <b>' + esc(pair) + '</b> (ввечері Андрій + Дмитро)');
+  return '<div class="dual-bar' + (isFolded ? ' is-folded' : '') + '" role="status">' +
+    ic('chairs', 1.6) +
+    '<div class="dual-bar-txt"><strong>2 крісла поруч · синхронно</strong><span>' + lbl + '</span></div>' +
+  '</div>';
+}
 function apiSvcId(id) { return (isDemoBarber() && BARBER_EXTRA_IDS[id]) || id; }
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) {} return ''; }
 function parseInitAddons() {
@@ -1041,6 +1081,7 @@ var IC = {
   card: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/>',
   store: '<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"/>',
   camera: '<path d="M4 8.5A2 2 0 0 1 6 6.5h2.2l1.5-2h4.6l1.5 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.2"/>',
+  chairs: '<path d="M4 13h6v4H4zM6 7v6M4 17v3M10 17v3M14 13h6v4h-6zM16 7v6M14 17v3M20 17v3"/>',
   quiet: '<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>',
   trash: '<path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12"/>',
   tag: '<path d="M4 12.5V5h7.5L20 13.5 13.5 20z"/><circle cx="8.5" cy="9.5" r="1.2"/>'
@@ -1108,7 +1149,11 @@ function ticketHtml(final) {
   if (!sv) return h + '<p class="tk-e">Оберіть послугу, і тут з\'явиться ваш візит: час, ' + esc(V('resource', 'майстер').toLowerCase()) + ' і сума.</p>';
   function l(k, v, key, cls) { var nw = !final && !shownLines[key] ? ' new' : ''; shownLines[key] = 1; return '<div class="tk-l' + nw + (cls ? ' ' + cls : '') + '"><span>' + k + '</span><b>' + v + '</b></div>'; }
   h += l(esc(sv.name), money(sv.price), 'svc' + sv.id);
-  if (sv.masters.length > 1 && !S.needM) h += l(esc(V('resource', 'Майстер')), S.m === '*' ? esc(V('any_resource', 'будь-який')).toLowerCase() : esc(mname(S.m)), 'm' + S.m);
+  if (isDualDad()) {
+    var tkPair = S.start != null ? getDualPair(fm(S.start)) : (S.wantSlot ? getDualPair(S.wantSlot) : 'Андрій + Максим');
+    h += l('Формат', '2 крісла поруч · синхронно', 'dc');
+    h += l('Пара майстрів', esc(tkPair), 'pm' + tkPair);
+  } else if (sv.masters.length > 1 && !S.needM) h += l(esc(V('resource', 'Майстер')), S.m === '*' ? esc(V('any_resource', 'будь-який')).toLowerCase() : esc(mname(S.m)), 'm' + S.m);
   if (S.start != null) h += l('Коли', whenS(S.day, S.start) + (t.quietOn ? ' (−10%)' : ''), 't' + S.day + S.start + (t.quietOn ? 'q' : ''));
   ads.forEach(function (a) { h += l('+ ' + esc(a.name) + ' (' + a.min + ' хв)', '+' + money(a.price), 'ad' + a.id); });
   if (isKanonBarber() && S.quietChair) h += l('Режим крісла', 'Тихе крісло', 'qc');
@@ -1122,11 +1167,13 @@ function ticketHtml(final) {
 
 function calLinks(d) {
   var t = function (m) { return d.day.replace(/-/g, '') + 'T' + fm(m).replace(':', '') + '00'; };
-  var title = d.name + ' · ' + S.c.title, where = S.c.address || '';
-  var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + t(d.start) + '/' + t(d.start + d.min) + '&ctz=Europe/Kiev&location=' + encodeURIComponent(where);
+  var dualTitle = d.dualChairs ? ('Батько і син (2 крісла поруч: ' + (d.pairMasters || getDualPair(fm(d.start))) + ')') : d.name;
+  var title = dualTitle + ' · ' + S.c.title, where = S.c.address || '';
+  var desc = d.dualChairs ? (dualTitle + '\nМайстри: ' + (d.pairMasters || getDualPair(fm(d.start))) + '\nАдреса: ' + where) : ('Майстер: ' + (d.master || '') + '\nАдреса: ' + where);
+  var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + t(d.start) + '/' + t(d.start + d.min) + '&ctz=Europe/Kiev&location=' + encodeURIComponent(where) + '&details=' + encodeURIComponent(desc);
   var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Avenue//Zapys//UK', 'BEGIN:VEVENT', 'UID:' + d.day + '-' + d.start + '@avenue',
     'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART;TZID=Europe/Kiev:' + t(d.start), 'DTEND;TZID=Europe/Kiev:' + t(d.start + d.min),
-    'SUMMARY:' + title.replace(/[,;]/g, ' '), 'LOCATION:' + where.replace(/[,;]/g, ' '), 'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:' + title.replace(/[,;]/g, ' '), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    'SUMMARY:' + title.replace(/[,;]/g, ' '), 'DESCRIPTION:' + desc.replace(/[,;]/g, ' ').replace(/\n/g, '\\n'), 'LOCATION:' + where.replace(/[,;]/g, ' '), 'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:' + title.replace(/[,;]/g, ' '), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   return '<div class="cal"><a class="btn" data-a="ext" target="_blank" rel="noopener" href="' + esc(g) + '">' + ic('cal') + 'Google Календар</a>' +
     '<a class="btn" download="zapys.ics" href="data:text/calendar;charset=utf-8,' + encodeURIComponent(ics) + '">' + ic('cal') + 'Інший календар</a></div>' +
     '<button class="share" data-a="share">' + ic('share') + ' Порадити другові</button>';
@@ -1300,7 +1347,9 @@ function render() {
     var d = S.done;
     h += card('st-ok', '<div class="tick">' + ic('check', 2.6).replace('class="i"', 'width="34" height="34"') + '</div><h2>Ви записані</h2><p class="when">' + whenS(d.day, d.start) + '</p>' +
       (d.paid ? '<p style="margin:-8px 0 14px"><span class="badge">' + ic('check', 2.4) + 'Оплачено ' + money(d.total) + (c.demo ? ' (тест)' : '') + '</span></p>' : '') +
-      '<div class="tk" style="--cut:50%">' + row('Послуга', esc(d.name)) + row('Час', fm(d.start) + ' - ' + fm(d.start + d.min) + ' (' + d.min + ' хв)') + (d.master ? row(V('resource', 'Майстер'), esc(d.master)) : '') +
+      '<div class="tk" style="--cut:50%">' + row('Послуга', esc(d.name)) +
+      (d.dualChairs ? row('Формат', '2 крісла поруч · синхронно') + row('Пара майстрів', esc(d.pairMasters)) : '') +
+      row('Час', fm(d.start) + ' - ' + fm(d.start + d.min) + ' (' + d.min + ' хв)') + (!d.dualChairs && d.master ? row(V('resource', 'Майстер'), esc(d.master)) : '') +
       pfields().filter(function (f) { return d.f[f.key]; }).map(function (f) { return row(esc(f.label), esc(d.f[f.key])); }).join('') +
       (d.addons || []).map(function (a) { return row('+ ' + esc(a.name), '+' + money(a.price)); }).join('') +
       (d.quietChair ? row('Режим крісла', 'Тихе крісло') : '') +
@@ -1326,7 +1375,7 @@ function render() {
     // 2. Майстер: з найближчим вільним часом кожного
     if (sv && sv.masters.length > 1) {
       if (!S.needM) h += card('st-m', '<h2><span class="n done">' + ic('check', 3) + '</span>' + esc(V('resource', 'Майстер')) + '<span class="pick">' + (S.m === '*' ? esc(V('any_resource', 'Будь-який')) : esc(mname(S.m))) + '</span><button class="edit" data-a="unm">Змінити</button></h2>', 'folded');
-      else h += card('st-m', '<h2><span class="n">' + n + '</span>' + esc(V('choose_resource', 'Оберіть майстра')) + '</h2>' + (S.wantDay ? '<p class="hint" style="margin:-6px 0 12px">Обраний день: <b>' + esc(rel(S.wantDay) ? rel(S.wantDay) + ', ' + dp(S.wantDay).d + ' ' + dp(S.wantDay).m : dlong(S.wantDay)) + '</b>' + (S.wantSlot ? ' · о ' + esc(S.wantSlot) : '') + '</p>' : '') + '<div class="mst">' +
+      else h += card('st-m', '<h2><span class="n">' + n + '</span>' + esc(V('choose_resource', 'Оберіть майстра')) + '</h2>' + dualChairsBannerHtml(null, false) + (S.wantDay ? '<p class="hint" style="margin:-6px 0 12px">Обраний день: <b>' + esc(rel(S.wantDay) ? rel(S.wantDay) + ', ' + dp(S.wantDay).d + ' ' + dp(S.wantDay).m : dlong(S.wantDay)) + '</b>' + (S.wantSlot ? ' · о ' + esc(S.wantSlot) : '') + '</p>' : '') + '<div class="mst">' +
         '<button data-a="m" data-v="*"><span class="av">' + ic('dice') + '</span>' + esc(V('any_resource', 'Будь-який')) + '<small>хто вільний раніше</small></button>' +
         sv.masters.map(function (id) { var mn = mname(id), fr = S.mfree[id];
           return '<button data-a="m" data-v="' + esc(id) + '"><span class="av">' + esc(/\d/.test(mn) ? mn.replace(/\D/g, '') : bare(mn.replace(/^лікар\s+/i, '')).charAt(0)) + '</span>' + esc(mn) + '<small>' + (fr ? 'вільно <b>' + fr + '</b>' : fr === null ? 'немає вікон' : '&nbsp;') + '</small></button>'; }).join('') + '</div>');
@@ -1343,13 +1392,15 @@ function render() {
           ? esc(kanonPick) + (qFlag ? '<span class="pick-off"> · −10%</span>' : '')
           : whenS(S.day, S.start) + (qFlag ? ' · −10%' : '');
         var foldedHead = '<h2><span class="n done">' + ic('check', 3) + '</span>Час<span class="pick">' + pickHtml + '</span><button class="edit" data-a="untime">Змінити</button></h2>';
-        h += card('st-d', foldedHead + (isKanonBarber() ? quietLoadHtml(curSl, true) : ''), 'folded');
+        h += card('st-d', foldedHead + dualChairsBannerHtml(S.start, true) + (isKanonBarber() ? quietLoadHtml(curSl, true) : ''), 'folded');
       } else {
         var dh = '<h2><span class="n">' + n + '</span>Оберіть день і час</h2>';
+        dh += dualChairsBannerHtml(null, false);
         if (S.loading) dh += '<div class="skel"></div><div class="skel" style="margin-top:10px"></div>';
         else if (!S.days || !S.days.length) dh += '<p class="hint">Найближчим часом вільних вікон немає. Спробуйте іншу послугу.</p>';
         else {
           var f0 = S.days[0];
+          var dualOn = isDualDad();
           dh += '<button class="near" data-a="near">' + ic('bolt') + '<span>Найближчий вільний час: <b>' + whenS(f0.d, f0.s[0]) + '</b></span></button>';
           dh += '<p class="month">' + dp(S.day || f0.d).mn + '</p><div class="days">' + S.days.map(function (x) { var p = dp(x.d), r = rel(x.d);
             return '<button class="day' + (x.d === S.day ? ' on' : '') + '" data-a="day" data-v="' + x.d + '"><small>' + (r || p.w) + '</small><b>' + p.d + '</b><i>' + wk(x.s.length) + '</i></button>'; }).join('') + '</div>';
@@ -1357,10 +1408,16 @@ function render() {
           var parts = [['Ранок', 'sun', function (s) { return s < 720; }], ['День', 'sun', function (s) { return s >= 720 && s < 1020; }], ['Вечір', 'moon', function (s) { return s >= 1020; }]];
           dh += '<div id="st-t">' + parts.map(function (pt) { var xs = curSl.filter(pt[2]); if (!xs.length) return '';
             return '<p class="part">' + ic(pt[1]) + pt[0] + '</p>' +
-              '<div class="times">' + xs.map(function (s) {
+              '<div class="times' + (dualOn ? ' is-dual' : '') + '">' + xs.map(function (s) {
                 var qt = isQuietSlot(s);
-                return '<button' + (qt ? ' class="is-quiet" aria-label="' + fm(s) + ', −10% тихий час"' : '') + ' data-a="time" data-v="' + s + '">' +
-                  (qt ? '<span class="tm-val">' + fm(s) + '</span><span class="tm-off">−10%</span>' : fm(s)) + '</button>';
+                var cls = [qt ? 'is-quiet' : '', dualOn ? 'is-dual-slot' : ''].filter(Boolean).join(' ');
+                var aria = dualOn
+                  ? (' aria-label="' + fm(s) + ', 2 крісла поруч, ' + getDualPair(fm(s)) + (qt ? ', −10% тихий час' : '') + '"')
+                  : (qt ? ' aria-label="' + fm(s) + ', −10% тихий час"' : '');
+                var inner = dualOn
+                  ? ('<span class="tm-val">' + fm(s) + '</span><span class="tm-dual">' + (qt ? '−10% · 2 крісла' : '2 крісла') + '</span>')
+                  : (qt ? '<span class="tm-val">' + fm(s) + '</span><span class="tm-off">−10%</span>' : fm(s));
+                return '<button' + (cls ? ' class="' + cls + '"' : '') + aria + ' data-a="time" data-v="' + s + '">' + inner + '</button>';
               }).join('') + '</div>'; }).join('') + '</div>';
         }
         dh += waitlistHtml();
@@ -1542,12 +1599,14 @@ function submit(paid) {
     S.busy = false;
     if (window.avTrack) avTrack(S.pay === 'online' ? 'booked_paid' : 'booked');
     var kanonExtras = isKanonBarber();
+    var isDual = kanonExtras && S.svc === 'b_dad';
+    var pairName = isDual ? getDualPair(fm(S.start)) : '';
     var bookedPayload = {
       id: (r && r.id) ? String(r.id) : ('bk-' + S.day + '-' + S.start + '-' + Date.now().toString(36)),
       serviceId: S.svc || '',
       serviceName: sv.name || '',
       masterId: S.m || '*',
-      masterName: (r && r.master) ? String(r.master) : (S.m && S.m !== '*' ? mname(S.m) : ''),
+      masterName: isDual ? pairName : ((r && r.master) ? String(r.master) : (S.m && S.m !== '*' ? mname(S.m) : '')),
       date: S.day || '',
       time: fm(S.start),
       duration: totalMin,
@@ -1556,6 +1615,8 @@ function submit(paid) {
       discountAmount: t.totalOff,
       quietDiscount: t.quietOff,
       savedAmount: t.totalOff,
+      dualChairs: isDual,
+      pairMasters: pairName,
       addons: kanonExtras ? ads.map(function (a) { return { id: a.id, name: a.name, price: a.price, min: a.min }; }) : [],
       quietChair: kanonExtras ? !!S.quietChair : false,
       drink: kanonExtras ? (S.drink || 'Без напою') : '',
@@ -1565,7 +1626,7 @@ function submit(paid) {
       createdAt: new Date().toISOString()
     };
     if (window.parent && window.parent !== window) { try { window.parent.postMessage({ type: 'av-booked', booking: bookedPayload }, location.origin); } catch (e) {} }
-    S.done = { name: sv.name, min: totalMin, day: S.day, start: S.start, master: r.master, f: fv, lines: ln,
+    S.done = { name: sv.name, min: totalMin, day: S.day, start: S.start, master: isDual ? pairName : r.master, dualChairs: isDual, pairMasters: pairName, f: fv, lines: ln,
       addons: kanonExtras ? ads : [], quietChair: kanonExtras ? !!S.quietChair : false, drink: kanonExtras ? (S.drink || 'Без напою') : '',
       photoDataUrl: kanonExtras ? (S.photoDataUrl || '') : '', quietOff: t.quietOff, off: t.off, total: t.total, paid: S.pay === 'online' && !!shop(),
       remind: /^https:\/\/t\.me\/[A-Za-z0-9_]+\?start=r_[a-z0-9]{12}$/.test(r.remind_url || '') ? r.remind_url : null };

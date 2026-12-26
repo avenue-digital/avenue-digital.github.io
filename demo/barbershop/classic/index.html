@@ -4990,6 +4990,152 @@ html.is-owner-mode .hdr.is-scrolled.is-on-dark .hdr-owner-btn {
 }
 .qb-wish-bar[hidden] { display: none; }
 
+/* Dual-chair synchronized badge («Батько і син» · 2 крісла поруч) */
+.qb-dual-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--accent);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--slot-bg);
+  color: var(--ink);
+}
+.qb-dual-bar[hidden] { display: none; }
+.qb-dual-bar svg { color: var(--accent); flex: none; margin-top: 2px; }
+.qb-dual-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.qb-dual-txt strong { font: 600 13px/1.25 var(--f-text); color: var(--ink); }
+.qb-dual-txt span { font: 400 12.5px/1.35 var(--f-text); color: var(--ink-2); }
+.qb-dual-txt b { color: var(--ink); font-weight: 600; }
+.qb-sum-price-wrap { flex: none; text-align: right; }
+.qb-sum-price-line { white-space: nowrap; }
+.qb-sum-orig, #qbSumPrice { white-space: nowrap; }
+#qbSumMeta { line-height: 1.3; min-width: 0; }
+
+.slot-btn.is-dual {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 50px;
+  padding: 5px 4px;
+  line-height: 1.05;
+  border-color: var(--accent);
+}
+.slot-btn .slot-dual {
+  font: 600 10px/1 var(--f-text);
+  color: var(--accent);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.slot-btn.is-quiet .slot-dual { color: var(--ok); }
+.slot-btn.is-active .slot-dual { color: var(--accent-ink); opacity: 0.92; }
+@media (max-width: 374px) {
+  .slot-btn.is-dual { padding: 5px 2px; }
+  .slot-btn .slot-dual { font-size: 9.5px; letter-spacing: -0.02em; }
+}
+
+.mv-style-item { display: flex; flex-direction: column; gap: 3px; }
+.mv-style-item + .mv-style-item { padding-top: 8px; border-top: 1px solid var(--line); }
+.mv-style-lbl {
+  font: 600 11.5px/1.2 var(--f-text);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.mv-style-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.mv-style-actions .mv-mini-btn { flex: 1 1 auto; }
+
+/* Style Card 9:16 PNG Export Preview Dialog (5 themes, 0 blur) */
+.se-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  background-color: var(--overlay);
+  background-image: radial-gradient(var(--overlay-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out), visibility 0s linear 200ms;
+}
+.se-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 200ms var(--ease-out), visibility 0s;
+}
+.se-dialog {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 99;
+  width: min(410px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  background: var(--bg-grad);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -47%);
+  transition: opacity 200ms var(--ease-out), transform 240ms var(--ease), visibility 0s linear 200ms;
+}
+.se-dialog.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  transition: opacity 200ms var(--ease-out), transform 240ms var(--ease), visibility 0s;
+}
+.se-dialog:focus { outline: none; }
+.se-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.se-title { margin: 0; font: 500 23px/1.1 var(--f-display); color: var(--ink); }
+.se-sub { margin: 3px 0 0; font: 400 12.5px/1.3 var(--f-text); color: var(--ink-2); }
+.se-frame {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.se-preview-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(46dvh, 420px);
+  aspect-ratio: 9 / 16;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+}
+.se-actions { display: flex; flex-direction: column; gap: 8px; }
+.se-msg {
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--ok);
+  border-radius: 4px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font: 500 13px/1.3 var(--f-text);
+  text-align: center;
+}
+.se-msg[hidden] { display: none; }
+
 .mv-sr-file {
   position: absolute;
   width: 1px;
@@ -8023,6 +8169,14 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
       <div class="cselect-menu" role="listbox" aria-labelledby="csMasterLbl"></div>
     </div>
 
+    <div class="qb-dual-bar" id="qbDualBar" role="status" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6v4H4zM6 7v6M4 17v3M10 17v3M14 13h6v4h-6zM16 7v6M14 17v3M20 17v3"/></svg>
+      <div class="qb-dual-txt">
+        <strong>2 крісла поруч · синхронно</strong>
+        <span>Пара майстрів: <b id="qbDualPair">Андрій + Максим</b></span>
+      </div>
+    </div>
+
     <div>
       <div class="qb-days" id="qbDays" role="tablist" aria-label="День візиту"></div>
       <div class="qb-slots-head">
@@ -8170,6 +8324,35 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     </button>
     <button class="mv-btn" id="certSaveBtn" type="button">Зберегти у «Мої візити»</button>
     <a class="cert-full-link" href="../../../gift/?v=barber">Відкрити повну сторінку сертифіката</a>
+  </div>
+</aside>
+
+<!-- STYLE CARD 9:16 PNG EXPORT DIALOG (5 themes, 0 phone digits, 0 blur) -->
+<div class="se-backdrop" id="styleExportBackdrop" aria-hidden="true"></div>
+<aside class="se-dialog" id="styleExportDialog" role="dialog" aria-modal="true" aria-labelledby="seHeading" aria-hidden="true" tabindex="-1">
+  <div class="se-head">
+    <div>
+      <h2 class="se-title" id="seHeading">Картка стилю · 9:16</h2>
+      <p class="se-sub">1080×1920 PNG у поточній палітрі · без номера телефону</p>
+    </div>
+    <button class="qb-close" id="seClose" type="button" aria-label="Закрити превью картки стилю">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="se-frame">
+    <img class="se-preview-img" id="sePreviewImg" alt="Превью вертикальної картки стилю 9:16 для майстра або Stories">
+  </div>
+  <p class="se-msg" id="seMsg" role="status" aria-live="polite" hidden></p>
+  <div class="se-actions">
+    <button class="mv-btn mv-btn-primary" id="seDownloadBtn" type="button">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <span>Завантажити PNG</span>
+    </button>
+    <button class="mv-btn" id="seShareBtn" type="button">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M12 3v12M7 8l5-5 5 5"/></svg>
+      <span>Поділитися у Stories / Telegram</span>
+    </button>
+    <button class="mv-btn mv-btn-ghost" id="seCloseFoot" type="button">Закрити</button>
   </div>
 </aside>
 
@@ -8663,8 +8846,17 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   ];
   var WAITLIST_KEY = "kanon-waitlist-v1";
   function isQuietTimeStr(t) { return !!QUIET_TIME_SET[String(t || "").trim()]; }
-  function slotBtnInner(t) {
-    return isQuietTimeStr(t)
+  function getDualPair(t) {
+    var m = String(t || "").match(/^(\d{1,2}):/);
+    var h = m ? parseInt(m[1], 10) : 14;
+    return h >= 17 ? "Андрій + Дмитро" : "Андрій + Максим";
+  }
+  function slotBtnInner(t, isDual) {
+    var quiet = isQuietTimeStr(t);
+    if (isDual) {
+      return '<span>' + AV.esc(t) + '</span><span class="slot-dual">' + (quiet ? '−10% · 2 крісла' : '2 крісла') + '</span>';
+    }
+    return quiet
       ? '<span>' + AV.esc(t) + '</span><span class="slot-off">−10%</span>'
       : AV.esc(t);
   }
@@ -9908,11 +10100,14 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     document.getElementById("qbSlotSub").textContent = live ? "Дані з календаря залу" : "Демо-розклад · наживо у записі";
     drawerCurrentSlots = slots.slice();
     if (slots.indexOf(drawerState.slot) === -1) drawerState.slot = slots[0];
+    var isDual = drawerState.svc === "b_dad";
     qbSlotsEl.innerHTML = slots.map(function (t) {
       var quiet = isQuietTimeStr(t);
-      var cls = "slot-btn num" + (t === drawerState.slot ? " is-active" : "") + (quiet ? " is-quiet" : "");
-      var aria = quiet ? ' aria-label="' + AV.esc(t) + ', −10% тихий час"' : '';
-      return '<button class="' + cls + '" type="button" data-qb-slot="' + t + '"' + aria + '>' + slotBtnInner(t) + '</button>';
+      var cls = "slot-btn num" + (t === drawerState.slot ? " is-active" : "") + (quiet ? " is-quiet" : "") + (isDual ? " is-dual" : "");
+      var aria = isDual
+        ? (' aria-label="' + AV.esc(t) + ', 2 крісла поруч, ' + getDualPair(t) + (quiet ? ', −10% тихий час' : '') + '"')
+        : (quiet ? ' aria-label="' + AV.esc(t) + ', −10% тихий час"' : '');
+      return '<button class="' + cls + '" type="button" data-qb-slot="' + t + '"' + aria + '>' + slotBtnInner(t, isDual) + '</button>';
     }).join("");
     [].forEach.call(qbSlotsEl.querySelectorAll("[data-qb-slot]"), function (b) {
       b.addEventListener("click", function () {
@@ -9954,11 +10149,17 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     var saved = svc.price - finalPrice;
     var origEl = document.getElementById("qbSumOrig");
     var saveEl = document.getElementById("qbSumSave");
-    document.getElementById("qbSumMeta").textContent = svc.dur + " хв · " + dayOpt.word + " · " + drawerState.slot;
-    document.getElementById("qbSumPrice").textContent = finalPrice + " грн";
+    var dualBar = document.getElementById("qbDualBar");
+    var dualPairEl = document.getElementById("qbDualPair");
+    var isDual = svc.id === "b_dad";
+    var pairName = isDual ? getDualPair(drawerState.slot) : "";
+    if (dualBar) dualBar.hidden = !isDual;
+    if (dualPairEl && isDual) dualPairEl.textContent = pairName;
+    document.getElementById("qbSumMeta").textContent = svc.dur + "\u00A0хв · " + dayOpt.word + " · " + drawerState.slot + (isDual ? " · 2\u00A0крісла" : "");
+    document.getElementById("qbSumPrice").textContent = finalPrice + "\u00A0грн";
     if (origEl) {
       origEl.hidden = !quiet;
-      origEl.textContent = svc.price + " грн";
+      origEl.textContent = svc.price + "\u00A0грн";
     }
     if (saveEl) {
       saveEl.hidden = !quiet;
@@ -9968,7 +10169,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     qbBookBtn.dataset.m = m.id;
     qbBookBtn.dataset.date = drawerState.date;
     qbBookBtn.dataset.slot = drawerState.slot;
-    qbBookBtn.dataset.title = (drawerState.title || svc.name) + (m.id ? " · " + m.name : "");
+    qbBookBtn.dataset.title = (drawerState.title || svc.name) + (isDual ? (" · " + pairName) : (m.id ? " · " + m.name : ""));
     renderDrawerQuietChart();
   }
 
@@ -10256,7 +10457,9 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     var ownerDrawerEl = document.getElementById("ownerDrawer");
     var ownerOpen = !!(ownerDrawerEl && ownerDrawerEl.classList.contains("is-open"));
     var certOpen = !!(certDialog && certDialog.classList.contains("is-open"));
-    var hideChrome = drawerOpen || mvOpen || dlgOpen || inputFocused || guideOpen || ownerOpen;
+    var seDialogEl = document.getElementById("styleExportDialog");
+    var seOpen = !!(seDialogEl && seDialogEl.classList.contains("is-open"));
+    var hideChrome = drawerOpen || mvOpen || dlgOpen || inputFocused || guideOpen || ownerOpen || seOpen;
     if (mobNav) mobNav.classList.toggle("is-hidden", hideChrome);
     if (mvDock) {
       mvDock.classList.toggle("is-hidden", hideChrome);
@@ -10267,7 +10470,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     }
     if (pwaBanner) pwaBanner.classList.toggle("is-hidden", hideChrome);
     if (typeof syncOwnerModalState === "function") {
-      syncOwnerModalState(drawerOpen || mvOpen || dlgOpen || guideOpen || certOpen || ownerOpen);
+      syncOwnerModalState(drawerOpen || mvOpen || dlgOpen || guideOpen || certOpen || ownerOpen || seOpen);
     }
     if (wasDlgOpen && !dlgOpen && typeof clearRescheduleTarget === "function") {
       clearRescheduleTarget();
@@ -10566,9 +10769,11 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   var MV_KEY = "kanon-bookings-v1";
   var MV_DEMO_DISMISSED_KEY = "kanon-demo-visits-dismissed";
   var STYLE_KEY = "kanon-style-card-v1";
+  var STYLE_SON_STORE = "kanon-style-son-v1";
   var CERT_STORE = "kanon-certs-v1";
   var WISH_STORE = "kanon-repeat-wish-v1";
   var DEFAULT_STYLE_FORMULA = "Насадки 0.5 -> 2, верх ножицями, прямі віски, матова глина";
+  var DEFAULT_SON_STYLE_FORMULA = "Верх ножицями, м'який фейд 3 мм, без стайлінгу";
   var REPEAT_WISHES = ["Як минулого разу", "Трохи коротше", "Хочу змінити форму"];
   var DEFAULT_ADDR = "пр. Дмитра Яворницького, 46, Дніпро";
   var MAPS_URL = "https://maps.google.com/?q=Dmytro+Yavornytskyi+Ave+46+Dnipro";
@@ -10689,6 +10894,18 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
 
   function saveGlobalStyle(val) {
     try { localStorage.setItem(STYLE_KEY, safeStr(val, 260)); } catch (e) {}
+  }
+
+  function loadGlobalSonStyle() {
+    try {
+      var val = localStorage.getItem(STYLE_SON_STORE);
+      if (val !== null) return val.trim().slice(0, 260);
+    } catch (e) {}
+    return DEFAULT_SON_STYLE_FORMULA;
+  }
+
+  function saveGlobalSonStyle(val) {
+    try { localStorage.setItem(STYLE_SON_STORE, safeStr(val, 260)); } catch (e) {}
   }
 
   function loadCerts() {
@@ -10885,12 +11102,17 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     var tipRaw = Number(raw.tipAmount);
     var tipAmount = (tipRaw === 50 || tipRaw === 100 || tipRaw === 150) ? tipRaw : 0;
     var id = safeStr(raw.id, 80) || ("bk-" + date + "-" + time.replace(":", "") + "-" + Date.now().toString(36));
+    var svcId = safeStr(raw.serviceId, 32) || "b_cut";
+    var dualChairs = !!raw.dualChairs || svcId === "b_dad";
+    var pairMasters = dualChairs ? (safeStr(raw.pairMasters, 60) || getDualPair(time)) : "";
     return {
       id: id,
-      serviceId: safeStr(raw.serviceId, 32) || "b_cut",
+      serviceId: svcId,
       serviceName: serviceName,
       masterId: mId,
-      masterName: safeStr(raw.masterName, 60) || "Будь-який майстер",
+      masterName: dualChairs ? pairMasters : (safeStr(raw.masterName, 60) || "Будь-який майстер"),
+      dualChairs: dualChairs,
+      pairMasters: pairMasters,
       date: date,
       time: time,
       duration: dur || 45,
@@ -10904,6 +11126,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
       drink: drink,
       photoDataUrl: sanitizePhotoDataUrl(raw.photoDataUrl),
       styleFormula: safeStr(raw.styleFormula, 260),
+      styleFormulaSon: typeof raw.styleFormulaSon === "string" ? safeStr(raw.styleFormulaSon, 260) : null,
       lateNote: !!raw.lateNote,
       rating: rating,
       privateFeedback: safeStr(raw.privateFeedback, 600),
@@ -11116,8 +11339,17 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     var startUtc = kyivToUtcStamp(b.date, b.time, 0);
     var endUtc = kyivToUtcStamp(b.date, b.time, b.duration || 45);
     var stampUtc = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-    var summary = b.serviceName + " · Канон";
-    var desc = "Майстер: " + b.masterName + "\nТривалість: " + (b.duration || 45) + " хв\nЦіна: " + fmtNum(b.price) + " грн\nАдреса: " + b.address;
+    var isDual = !!b.dualChairs || b.serviceId === "b_dad";
+    var pair = isDual ? (b.pairMasters || getDualPair(b.time)) : "";
+    var summary = isDual
+      ? ("Батько і син (2 крісла поруч: " + pair + ") · Канон")
+      : (b.serviceName + " · Канон");
+    var desc = isDual
+      ? ("Батько і син (2 крісла поруч: " + pair + ")\nМайстри: " + pair + "\nТривалість: " + (b.duration || 60) + " хв\nЦіна: " + fmtNum(b.price) + " грн\nАдреса: " + b.address)
+      : ("Майстер: " + b.masterName + "\nТривалість: " + (b.duration || 45) + " хв\nЦіна: " + fmtNum(b.price) + " грн\nАдреса: " + b.address);
+    var alarmDesc = isDual
+      ? ("Через 2 години візит у Канон: Батько і син (2 крісла поруч: " + pair + ")")
+      : ("Через 2 години візит у Канон: " + b.serviceName);
     return [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
@@ -11136,7 +11368,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
       "BEGIN:VALARM",
       "TRIGGER:-PT2H",
       "ACTION:DISPLAY",
-      "DESCRIPTION:" + escapeIcs("Через 2 години візит у Канон: " + b.serviceName),
+      "DESCRIPTION:" + escapeIcs(alarmDesc),
       "END:VALARM",
       "END:VEVENT",
       "END:VCALENDAR"
@@ -11283,6 +11515,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     } catch (e) {}
     if (!normalized.wish && pendingWish) normalized.wish = pendingWish;
     if (!normalized.styleFormula) normalized.styleFormula = loadGlobalStyle();
+    if (normalized.styleFormulaSon === null) normalized.styleFormulaSon = loadGlobalSonStyle();
     dockCollapsed = false;
     try { sessionStorage.removeItem(MV_DOCK_COLLAPSE_KEY); } catch (e) {}
     var list = loadBookings();
@@ -11293,6 +11526,8 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
         list[oldIdx].serviceName = normalized.serviceName;
         list[oldIdx].masterId = normalized.masterId;
         list[oldIdx].masterName = normalized.masterName;
+        list[oldIdx].dualChairs = normalized.dualChairs;
+        list[oldIdx].pairMasters = normalized.pairMasters;
         list[oldIdx].date = normalized.date;
         list[oldIdx].time = normalized.time;
         list[oldIdx].duration = normalized.duration;
@@ -11358,6 +11593,9 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
       : '<strong class="num">' + fmtNum(b.price) + ' грн · ' + b.duration + ' хв</strong>';
 
     var prefChips = [];
+    if (b.dualChairs) {
+      prefChips.push('<span class="mv-pref-chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 13h6v4H4zM6 7v6M4 17v3M10 17v3M14 13h6v4h-6zM16 7v6M14 17v3M20 17v3"/></svg>2 крісла поруч · ' + AV.esc(b.pairMasters || getDualPair(b.time)) + '</span>');
+    }
     if (b.quietChair) {
       prefChips.push('<span class="mv-pref-chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>Тихе крісло</span>');
     }
@@ -11377,6 +11615,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
       : '';
 
     var formulaTxt = b.styleFormula || loadGlobalStyle();
+    var sonTxt = (typeof b.styleFormulaSon === "string") ? b.styleFormulaSon : loadGlobalSonStyle();
     var editingStyle = editStyleId === b.id;
     var styleBlock =
       '<div class="mv-sub-sec">' +
@@ -11385,12 +11624,22 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
           (editingStyle ? '' : '<button class="mv-mini-btn" type="button" data-mv-style-edit="' + AV.esc(b.id) + '">Редагувати</button>') +
         '</div>' +
         (editingStyle
-          ? '<textarea class="mv-textarea" data-mv-style-input="' + AV.esc(b.id) + '" maxlength="260" aria-label="Формула стрижки">' + AV.esc(formulaTxt) + '</textarea>' +
+          ? '<div class="mv-style-item"><span class="mv-style-lbl">Тато / Основна формула</span>' +
+            '<textarea class="mv-textarea" data-mv-style-input="' + AV.esc(b.id) + '" maxlength="260" aria-label="Тато / Основна формула">' + AV.esc(formulaTxt) + '</textarea></div>' +
+            '<div class="mv-style-item"><span class="mv-style-lbl">Син (для візитів «Батько і син»)</span>' +
+            '<textarea class="mv-textarea" data-mv-son-input="' + AV.esc(b.id) + '" maxlength="260" aria-label="Формула стрижки сина" placeholder="Наприклад: верх ножицями, м\'який фейд 3 мм, без стайлінгу">' + AV.esc(sonTxt) + '</textarea></div>' +
             '<div class="mv-edit-row">' +
               '<button class="mv-mini-btn is-accent" type="button" data-mv-style-save="' + AV.esc(b.id) + '">Зберегти формулу</button>' +
               '<button class="mv-mini-btn" type="button" data-mv-style-cancel>Скасувати</button>' +
             '</div>'
-          : '<p class="mv-style-txt">' + AV.esc(formulaTxt) + '</p>'
+          : '<div class="mv-style-item"><span class="mv-style-lbl">Тато / Основна формула</span><p class="mv-style-txt">' + AV.esc(formulaTxt) + '</p></div>' +
+            '<div class="mv-style-item"><span class="mv-style-lbl">Син (для візитів «Батько і син»)</span><p class="mv-style-txt">' + AV.esc(sonTxt || "Ще не вказано") + '</p></div>' +
+            '<div class="mv-style-actions">' +
+              '<button class="mv-mini-btn" type="button" data-mv-style-export="' + AV.esc(b.id) + '">' +
+                '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9 14l2-2 4 4M9 8h6"/></svg>' +
+                '<span>Картка 9:16 (PNG)</span>' +
+              '</button>' +
+            '</div>'
         ) +
       '</div>';
 
@@ -11447,7 +11696,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
           '</div>' +
         '</div>' +
         '<div class="mv-tk-meta">' +
-          '<div class="mv-meta-cell"><span>Майстер</span><strong>' + AV.esc(b.masterName) + '</strong></div>' +
+          '<div class="mv-meta-cell"><span>' + (b.dualChairs ? 'Пара майстрів' : 'Майстер') + '</span><strong>' + AV.esc(b.dualChairs ? (b.pairMasters || getDualPair(b.time)) : b.masterName) + '</strong></div>' +
           '<div class="mv-meta-cell"><span>Ціна і тривалість</span>' + priceHtml + '</div>' +
         '</div>' +
         prefsBlock +
@@ -11979,18 +12228,28 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
       if (styleSaveBtn) {
         var sid = styleSaveBtn.dataset.mvStyleSave;
         var ta = mvPanel.querySelector('[data-mv-style-input="' + sid + '"]');
+        var taSon = mvPanel.querySelector('[data-mv-son-input="' + sid + '"]');
         var nextFormula = ta ? safeStr(ta.value, 260) : "";
+        var nextSon = taSon ? safeStr(taSon.value, 260) : "";
         if (!nextFormula) nextFormula = DEFAULT_STYLE_FORMULA;
         var sl = loadBookings();
         var srec = sl.find(function (x) { return x.id === sid; });
         if (srec) {
           srec.styleFormula = nextFormula;
+          srec.styleFormulaSon = nextSon;
           saveBookings(sl);
         }
         saveGlobalStyle(nextFormula);
+        saveGlobalSonStyle(nextSon);
         editStyleId = "";
         showMvFeedback("Картку стилю збережено.", "ok");
         renderMyVisits();
+        return;
+      }
+      var styleExportBtn = e.target.closest("[data-mv-style-export]");
+      if (styleExportBtn) {
+        var exRec = loadBookings().find(function (x) { return x.id === styleExportBtn.dataset.mvStyleExport; }) || null;
+        openStyleExportDialog(exRec, styleExportBtn);
         return;
       }
       var photoDelBtn = e.target.closest("[data-mv-photo-del]");
@@ -12284,7 +12543,329 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     });
   }
 
+  var seBackdrop = document.getElementById("styleExportBackdrop");
+  var seDialog = document.getElementById("styleExportDialog");
+  var sePreviewImg = document.getElementById("sePreviewImg");
+  var seMsg = document.getElementById("seMsg");
+  var seDownloadBtn = document.getElementById("seDownloadBtn");
+  var seShareBtn = document.getElementById("seShareBtn");
+  var seClose = document.getElementById("seClose");
+  var seCloseFoot = document.getElementById("seCloseFoot");
+  var seLastFocus = null;
+  var seCurrentCanvas = null;
+  var seFileName = "kanon-style-card-9x16.png";
+
+  function stripPhoneDigits(s) {
+    return String(s || "")
+      .replace(/\+?\d[\d\s\-()]{6,}\d/g, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
+  function wrapCanvasText(ctx, text, maxW, maxLines) {
+    var words = String(text || "").split(/\s+/).filter(Boolean);
+    var lines = [], cur = "";
+    for (var i = 0; i < words.length; i++) {
+      var test = cur ? (cur + " " + words[i]) : words[i];
+      if (ctx.measureText(test).width <= maxW) {
+        cur = test;
+      } else {
+        if (cur) lines.push(cur);
+        cur = words[i];
+        if (maxLines && lines.length >= maxLines - 1) {
+          var rest = words.slice(i + 1).join(" ");
+          if (rest) {
+            var tail = cur + " " + rest;
+            while (tail.length > 3 && ctx.measureText(tail + "...").width > maxW) tail = tail.slice(0, -1).trim();
+            cur = tail + "...";
+          }
+          break;
+        }
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function drawKanonStyleCard(booking) {
+    var cs = getComputedStyle(document.documentElement);
+    var tok = function (n, fb) { return (cs.getPropertyValue(n) || "").trim() || fb; };
+    var bg = tok("--bg", "#DED5C7");
+    var surface = tok("--surface", "#D3C8B7");
+    var ink = tok("--ink", "#1A1815");
+    var ink2 = tok("--ink-2", "#4A4339");
+    var accent = tok("--accent", "#7A5E42");
+    var line = tok("--line-strong", "rgba(26,24,21,0.28)");
+    var lineSoft = tok("--line", "rgba(26,24,21,0.14)");
+    var fDisplay = tok("--f-display", '"Playfair Display", Georgia, serif');
+    var fText = tok("--f-text", '"Inter", system-ui, sans-serif');
+    var th = getActiveTheme();
+
+    var cv = document.createElement("canvas");
+    cv.width = 1080;
+    cv.height = 1920;
+    var ctx = cv.getContext("2d");
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1080, 1920);
+
+    var g1 = ctx.createRadialGradient(880, 160, 40, 880, 160, 920);
+    g1.addColorStop(0, th === "light" ? "rgba(122,94,66,0.14)" : th === "sapphire" ? "rgba(56,98,158,0.34)" : th === "cedar" ? "rgba(44,92,74,0.34)" : th === "cognac" ? "rgba(154,103,58,0.30)" : "rgba(203,177,149,0.16)");
+    g1.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, 1080, 1920);
+
+    var g2 = ctx.createRadialGradient(140, 1740, 40, 140, 1740, 860);
+    g2.addColorStop(0, th === "light" ? "rgba(122,94,66,0.10)" : th === "sapphire" ? "rgba(34,64,108,0.26)" : "rgba(203,177,149,0.08)");
+    g2.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, 1080, 1920);
+
+    // Architectural grid & frame
+    ctx.strokeStyle = lineSoft;
+    ctx.lineWidth = 1;
+    [360, 720].forEach(function (vx) {
+      ctx.beginPath(); ctx.moveTo(vx, 68); ctx.lineTo(vx, 1852); ctx.stroke();
+    });
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(64, 64, 952, 1792);
+
+    // Corner registration ticks
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3;
+    [[64, 64, 1, 1], [1016, 64, -1, 1], [64, 1856, 1, -1], [1016, 1856, -1, -1]].forEach(function (c) {
+      ctx.beginPath();
+      ctx.moveTo(c[0], c[1] + c[3] * 32);
+      ctx.lineTo(c[0], c[1]);
+      ctx.lineTo(c[0] + c[2] * 32, c[1]);
+      ctx.stroke();
+    });
+
+    // Brand monogram (matches Kanon geometric K mark)
+    ctx.save();
+    ctx.translate(120, 130);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3.5;
+    ctx.strokeRect(0, 0, 76, 76);
+    ctx.beginPath();
+    ctx.moveTo(26, 18); ctx.lineTo(26, 58);
+    ctx.moveTo(52, 18); ctx.lineTo(31, 38); ctx.lineTo(52, 58);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = ink;
+    ctx.font = "600 30px " + fText;
+    ctx.textBaseline = "top";
+    ctx.fillText("КАНОН · ДНІПРО", 222, 134);
+    ctx.fillStyle = ink2;
+    ctx.font = "400 24px " + fText;
+    ctx.fillText(stripPhoneDigits(DEFAULT_ADDR), 222, 174);
+
+    // Hairline under header
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(120, 260); ctx.lineTo(960, 260); ctx.stroke();
+
+    // Display title
+    ctx.fillStyle = accent;
+    ctx.font = "600 22px " + fText;
+    ctx.fillText("ОСОБИСТИЙ ЛИСТ ДЛЯ МАЙСТРА", 120, 324);
+
+    ctx.fillStyle = ink;
+    ctx.font = "500 108px " + fDisplay;
+    ctx.fillText("КАРТКА", 116, 384);
+    ctx.fillStyle = accent;
+    ctx.font = "italic 500 112px " + fDisplay;
+    ctx.fillText("СТИЛЮ", 116, 502);
+
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(120, 668); ctx.lineTo(290, 668); ctx.stroke();
+
+    var mainFormula = stripPhoneDigits((booking && booking.styleFormula) ? booking.styleFormula : loadGlobalStyle()) || stripPhoneDigits(DEFAULT_STYLE_FORMULA);
+    var sonFormulaRaw = (booking && typeof booking.styleFormulaSon === "string") ? booking.styleFormulaSon : loadGlobalSonStyle();
+    var sonFormula = stripPhoneDigits(sonFormulaRaw);
+
+    var y = 738;
+    // Block 1: Main formula
+    ctx.fillStyle = surface;
+    ctx.fillRect(120, y, 840, 270);
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(120, y, 840, 270);
+    ctx.fillStyle = accent;
+    ctx.fillRect(120, y, 6, 270);
+
+    ctx.fillStyle = accent;
+    ctx.font = "600 22px " + fText;
+    ctx.fillText("ФОРМУЛА СТРИЖКИ", 160, y + 38);
+
+    ctx.fillStyle = ink;
+    ctx.font = "500 38px " + fDisplay;
+    var mainLines = wrapCanvasText(ctx, mainFormula, 758, 3);
+    mainLines.forEach(function (ln, idx) { ctx.fillText(ln, 160, y + 92 + idx * 52); });
+
+    y += 314;
+
+    // Block 2: Son formula (if filled)
+    if (sonFormula) {
+      ctx.fillStyle = surface;
+      ctx.fillRect(120, y, 840, 236);
+      ctx.strokeStyle = line;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(120, y, 840, 236);
+      ctx.fillStyle = accent;
+      ctx.fillRect(120, y, 6, 236);
+
+      ctx.fillStyle = accent;
+      ctx.font = "600 22px " + fText;
+      ctx.fillText("СИН · 2 КРІСЛА", 160, y + 36);
+
+      ctx.fillStyle = ink;
+      ctx.font = "500 34px " + fDisplay;
+      var sonLines = wrapCanvasText(ctx, sonFormula, 758, 3);
+      sonLines.forEach(function (ln, idx) { ctx.fillText(ln, 160, y + 88 + idx * 46); });
+      y += 280;
+    }
+
+    // Meta strip (no phone digits ever!)
+    var masterRaw = (booking && booking.dualChairs)
+      ? (booking.pairMasters || getDualPair(booking.time))
+      : ((booking && booking.masterName) ? booking.masterName : "Андрій");
+    var masterVal = stripPhoneDigits(masterRaw) || "Андрій";
+    var comfortParts = [];
+    if (booking && booking.quietChair) comfortParts.push("Тихе крісло");
+    if (booking && booking.drink && booking.drink !== "Без напою") comfortParts.push(booking.drink);
+    var comfortVal = stripPhoneDigits(comfortParts.join(" · ")) || "Класичний сервіс";
+
+    var metaY = Math.max(y + 18, 1368);
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(120, metaY); ctx.lineTo(960, metaY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(540, metaY); ctx.lineTo(540, metaY + 172); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(120, metaY + 172); ctx.lineTo(960, metaY + 172); ctx.stroke();
+
+    ctx.fillStyle = ink2;
+    ctx.font = "600 20px " + fText;
+    ctx.fillText((booking && booking.dualChairs) ? "ПАРА МАЙСТРІВ" : "МАЙСТЕР", 120, metaY + 34);
+    ctx.fillText("КОМФОРТ", 576, metaY + 34);
+
+    ctx.fillStyle = ink;
+    ctx.font = "600 34px " + fText;
+    ctx.fillText(wrapCanvasText(ctx, masterVal, 390, 1)[0] || masterVal, 120, metaY + 84);
+    ctx.fillText(wrapCanvasText(ctx, comfortVal, 380, 1)[0] || comfortVal, 576, metaY + 84);
+
+    // Bottom architectural signature
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(120, 1712); ctx.lineTo(960, 1712); ctx.stroke();
+
+    ctx.fillStyle = ink;
+    ctx.font = "500 26px " + fText;
+    ctx.textAlign = "center";
+    ctx.fillText("Покажіть майстру або поділіться у Stories", 540, 1762);
+    ctx.fillStyle = ink2;
+    ctx.font = "400 20px " + fText;
+    ctx.fillText("Без особистого номера телефону · 1080×1920", 540, 1802);
+    ctx.textAlign = "left";
+
+    return cv;
+  }
+
+  function triggerStylePngDownload(msgText) {
+    if (!seCurrentCanvas) return;
+    var finalize = function (url, revokeLater) {
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = seFileName;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        document.body.removeChild(a);
+        if (revokeLater) URL.revokeObjectURL(url);
+      }, 1000);
+      var txt = msgText || "Картку 9:16 збережено";
+      if (seMsg) { seMsg.textContent = txt; seMsg.hidden = false; }
+      showMvFeedback(txt, "ok");
+    };
+    if (seCurrentCanvas.toBlob) {
+      seCurrentCanvas.toBlob(function (blob) {
+        if (!blob) { finalize(seCurrentCanvas.toDataURL("image/png"), false); return; }
+        finalize(URL.createObjectURL(blob), true);
+      }, "image/png");
+    } else {
+      finalize(seCurrentCanvas.toDataURL("image/png"), false);
+    }
+  }
+
+  function openStyleExportDialog(booking, trigger) {
+    if (!seDialog || !seBackdrop || !sePreviewImg) return;
+    seLastFocus = trigger || document.activeElement;
+    if (seMsg) { seMsg.hidden = true; seMsg.textContent = ""; }
+    var renderCard = function () {
+      seCurrentCanvas = drawKanonStyleCard(booking);
+      var dataUrl = seCurrentCanvas.toDataURL("image/png");
+      sePreviewImg.src = dataUrl;
+      window.__lastKanonStyleCardMeta = { width: seCurrentCanvas.width, height: seCurrentCanvas.height, theme: getActiveTheme(), hasPhone: false };
+    };
+    seBackdrop.classList.add("is-open");
+    seDialog.classList.add("is-open");
+    seDialog.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    syncMobNavHidden();
+    renderCard();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        if (seDialog.classList.contains("is-open")) renderCard();
+      }).catch(function () {});
+    }
+    seDialog.focus({ preventScroll: true });
+  }
+
+  function closeStyleExportDialog(skipFocus) {
+    if (!seDialog || !seBackdrop) return;
+    seBackdrop.classList.remove("is-open");
+    seDialog.classList.remove("is-open");
+    seDialog.setAttribute("aria-hidden", "true");
+    if (!qbPanel.classList.contains("is-open") && (!mvPanel || !mvPanel.classList.contains("is-open")) && (!certDialog || !certDialog.classList.contains("is-open"))) {
+      document.body.style.overflow = "";
+    }
+    syncMobNavHidden();
+    if (!skipFocus && seLastFocus && typeof seLastFocus.focus === "function") seLastFocus.focus({ preventScroll: true });
+  }
+
+  if (seClose) seClose.addEventListener("click", function () { closeStyleExportDialog(false); });
+  if (seCloseFoot) seCloseFoot.addEventListener("click", function () { closeStyleExportDialog(false); });
+  if (seBackdrop) seBackdrop.addEventListener("click", function () { closeStyleExportDialog(false); });
+  if (seDownloadBtn) seDownloadBtn.addEventListener("click", function () { triggerStylePngDownload("Картку 9:16 збережено"); });
+  if (seShareBtn) {
+    seShareBtn.addEventListener("click", function () {
+      if (!seCurrentCanvas || !seCurrentCanvas.toBlob) { triggerStylePngDownload("Картку 9:16 збережено"); return; }
+      seCurrentCanvas.toBlob(function (blob) {
+        if (!blob) { triggerStylePngDownload("Картку 9:16 збережено"); return; }
+        var file;
+        try { file = new File([blob], seFileName, { type: "image/png" }); } catch (e) { file = null; }
+        if (file && navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+          navigator.share({ files: [file], title: "Картка стилю · Канон" }).then(function () {
+            if (seMsg) { seMsg.textContent = "Картку 9:16 надіслано"; seMsg.hidden = false; }
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            triggerStylePngDownload("Картку 9:16 збережено");
+          });
+        } else {
+          triggerStylePngDownload("Картку 9:16 збережено");
+        }
+      }, "image/png");
+    });
+  }
+
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && seDialog && seDialog.classList.contains("is-open")) {
+      closeStyleExportDialog(false);
+      return;
+    }
     if (e.key === "Escape" && certDialog && certDialog.classList.contains("is-open")) {
       closeCertModal(false);
       return;

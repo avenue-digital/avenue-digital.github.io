@@ -475,6 +475,15 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
 .qb-svc-card b{font:500 21px/1.1 var(--d)}
 .qb-svc-card span{font:500 13px/1 var(--t);color:var(--bone2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .qb-wish{margin-bottom:10px;padding:8px 12px;border-left:2px solid var(--brass);background:var(--soft);font:400 13px/1.35 var(--t);color:var(--bone)}
+.qb-dual{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px;padding:9px 12px;border:1px solid var(--brass-line);border-left:2.5px solid var(--brass);border-radius:4px;background:var(--soft);color:var(--bone)}
+.qb-dual svg{color:var(--brass-ink);flex:none;margin-top:2px}
+.qb-dual-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.qb-dual-txt b{font:600 13px/1.25 var(--t);color:var(--bone)}
+.qb-dual-txt span{font:400 12.5px/1.35 var(--t);color:var(--bone2)}
+.qb-dual-txt strong{color:var(--brass-ink);font-weight:600}
+.qb-slot .slot-dual{font:600 10.5px/1 var(--t);color:var(--brass-ink);white-space:nowrap}
+.qb-slot[aria-pressed="true"] .slot-dual{color:var(--cta-ink)}
+@media (max-width:374px){.qb-slot .slot-dual{font-size:10px;letter-spacing:-.02em}}
 .qb-lbl{display:block;font:500 11.5px/1.2 var(--t);letter-spacing:.09em;text-transform:uppercase;color:var(--bone2);margin:0 0 6px}
 .qb-masters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:11px}
 .qb-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:11px}
@@ -575,6 +584,23 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
 .mv-cert-code{font:600 15px/1 var(--t);letter-spacing:.09em;color:var(--brass-ink);font-variant-numeric:tabular-nums}
 .mv-cert-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .mv-cert-item:last-child{border-bottom:0}
+.mv-style-sub{display:block;font:600 11.5px/1.2 var(--t);letter-spacing:.08em;text-transform:uppercase;color:var(--brass-ink);margin:2px 0 8px}
+
+/* Превью експорту картки стилю 9:16 (0 blur, 5 тем) */
+.se-backdrop{position:fixed;inset:0;z-index:56;background:var(--scrim);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s linear .2s}
+.se-backdrop.is-open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s ease,visibility 0s}
+.se-dialog{position:fixed;left:50%;top:50%;z-index:57;width:min(410px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;background:var(--ink2);color:var(--bone);border:1px solid var(--brass-line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-47%);transition:opacity .2s ease,transform .24s cubic-bezier(.22,1,.36,1),visibility 0s linear .2s}
+.se-dialog.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%);transition:opacity .2s ease,transform .24s cubic-bezier(.22,1,.36,1),visibility 0s}
+.se-dialog:focus{outline:none}
+.se-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.se-head h2{font:500 24px/1.05 var(--d);color:var(--bone)}
+.se-head h2 em{font-style:italic;color:var(--brass-ink)}
+.se-head small{display:block;font:400 12.5px/1.3 var(--t);color:var(--bone2);margin-top:3px}
+.se-frame{display:flex;justify-content:center;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--ink)}
+.se-preview-img{display:block;width:auto;max-width:100%;height:auto;max-height:min(46dvh,420px);aspect-ratio:9/16;border-radius:4px;border:1px solid var(--brass-line)}
+.se-acts{display:flex;flex-direction:column;gap:8px}
+.se-acts .sh-btn-main,.se-acts .sh-btn-sm{width:100%;min-height:46px}
+.se-msg{margin:0;padding:8px 12px;border:1px solid var(--ok);border-radius:4px;background:var(--ok-soft);color:var(--ok);font:500 13px/1.3 var(--t);text-align:center}
 
 /* Пульт власника v2 (#ownerBar + #ownerDrawer) */
 .owner-bar{position:fixed;left:50%;top:62px;transform:translateX(-50%);z-index:38;width:min(680px,calc(100vw - 20px));min-height:48px;padding:2px 6px 2px 12px;border-radius:999px;background:var(--ink2);border:1px solid var(--brass-line);color:var(--bone);display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 16px 40px -16px rgba(0,0,0,.62)}
@@ -935,6 +961,13 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
       <span id="qbSvcMeta">75 хв · 950 грн</span>
     </div>
     <p class="qb-wish" id="qbWishBar" hidden></p>
+    <div class="qb-dual" id="qbDualBar" role="status" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6v4H4zM6 7v6M4 17v3M10 17v3M14 13h6v4h-6zM16 7v6M14 17v3M20 17v3"/></svg>
+      <div class="qb-dual-txt">
+        <b>2 крісла поруч · синхронно</b>
+        <span>Пара майстрів: <strong id="qbDualPair">Андрій + Максим</strong></span>
+      </div>
+    </div>
 
     <span class="qb-lbl">Майстер</span>
     <div class="qb-masters" id="qbMasters" role="group" aria-label="Обрати майстра"></div>
@@ -1048,6 +1081,35 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
 </aside>
 
 <div class="toast" id="appToast" role="status" aria-live="polite" hidden></div>
+
+<!-- Превью експорту картки стилю 9:16 у PNG (5 тем, 0 номера телефону, 0 blur) -->
+<div class="se-backdrop" id="styleExportBackdrop" aria-hidden="true"></div>
+<aside class="se-dialog" id="styleExportDialog" role="dialog" aria-modal="true" aria-labelledby="seHeading" aria-hidden="true" tabindex="-1">
+  <div class="se-head">
+    <div>
+      <h2 id="seHeading">Картка <em>стилю</em></h2>
+      <small>1080×1920 PNG у поточній палітрі · без номера телефону</small>
+    </div>
+    <button type="button" class="sh-x" id="seClose" aria-label="Закрити превью картки стилю">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="se-frame">
+    <img class="se-preview-img" id="sePreviewImg" alt="Превью вертикальної картки стилю 9:16 для майстра або Stories">
+  </div>
+  <p class="se-msg" id="seMsg" role="status" aria-live="polite" hidden></p>
+  <div class="se-acts">
+    <button type="button" class="sh-btn-main" id="seDownloadBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <span>Завантажити PNG</span>
+    </button>
+    <button type="button" class="sh-btn-sm" id="seShareBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M12 3v12M7 8l5-5 5 5"/></svg>
+      <span>Поділитися у Stories / Telegram</span>
+    </button>
+    <button type="button" class="sh-btn-sm" id="seCloseFoot" style="border-color:var(--line-strong);background:transparent;color:var(--bone)">Закрити</button>
+  </div>
+</aside>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
@@ -1221,7 +1283,12 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     "dad|45": { id: "b_kids", note: "Для двох потрібно 60 хв, за 45 хв запишемо дитячу стрижку." },
     "dad|75": { id: "b_dad", note: "Синхронно на 2 крісла за 60 хв із вигодою 100 грн." }
   };
-  var DEFAULT_STYLE = { sides: "Фейд 0.5 мм", top: "Кроп, ножиці", beard: "Коротка, контур бритвою", product: "Матова глина", note: "Без гучної музики", photo: "" };
+  var DEFAULT_STYLE = { sides: "Фейд 0.5 мм", top: "Кроп, ножиці", beard: "Коротка, контур бритвою", product: "Матова глина", note: "Без гучної музики", son: "Верх ножицями, м'який фейд 3 мм, без стайлінгу", photo: "" };
+  function getDualPair(timeStr) {
+    var m = String(timeStr || "").match(/^(\d{1,2}):/);
+    var h = m ? parseInt(m[1], 10) : 14;
+    return h >= 17 ? "Андрій + Дмитро" : "Андрій + Максим";
+  }
   var UK_MON_GEN = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
   var DEFAULT_ADDR = "Дніпро, вул. Короленка, 8";
   var GOOGLE_MAPS_URL = "https://www.google.com/maps/search/?api=1&query=%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE%2C%20%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%BD%D0%BA%D0%B0%208";
@@ -1427,9 +1494,11 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
   /* Розумне приховування .mob-nav при модалках / інпутах */
   var inputFocused = false;
   function anyOverlayOpen() {
+    var se = document.getElementById("styleExportDialog");
     return document.getElementById("qbPanel").classList.contains("is-open") ||
       document.getElementById("mvPanel").classList.contains("is-open") ||
       document.getElementById("ownerDrawer").classList.contains("is-open") ||
+      !!(se && se.classList.contains("is-open")) ||
       !palPop.hidden ||
       !!document.querySelector("dialog.av-dlg[open]");
   }
@@ -1484,7 +1553,9 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      if (!palPop.hidden) togglePalPop(false);
+      var se = document.getElementById("styleExportDialog");
+      if (se && se.classList.contains("is-open")) closeStyleExport();
+      else if (!palPop.hidden) togglePalPop(false);
       else if (activeSheet) closeAllSheets(false);
     }
     if (e.shiftKey && (e.key === "O" || e.key === "o")) {
@@ -1534,6 +1605,12 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
       qbWishBar.hidden = false;
     } else { qbWishBar.hidden = true; }
 
+    var isDual = sv.id === "b_dad";
+    var pairName = isDual ? getDualPair(qbState.slot) : "";
+    var dualBar = document.getElementById("qbDualBar"), dualPairEl = document.getElementById("qbDualPair");
+    if (dualBar) dualBar.hidden = !isDual;
+    if (dualPairEl && isDual) dualPairEl.textContent = pairName;
+
     qbMasters.innerHTML = MASTERS.map(function (ms) {
       return '<button type="button" class="qb-pill" data-qb-m="' + ms.id + '" aria-pressed="' + (ms.id === qbState.masterId ? "true" : "false") + '">' + esc(ms.name) + '</button>';
     }).join("");
@@ -1541,12 +1618,14 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
       return '<button type="button" class="qb-pill" role="tab" data-qb-d="' + idx + '" aria-selected="' + (idx === qbState.dayIdx ? "true" : "false") + '"><span>' + d.word + '</span><span style="font-size:11.5px;opacity:.78">' + d.dd + '</span></button>';
     }).join("");
     qbSlots.innerHTML = slots.map(function (t) {
-      var off = QUIET_TIMES[t] ? '<span class="slot-off">−10%</span>' : "";
-      return '<button type="button" class="qb-slot" data-qb-s="' + t + '" aria-pressed="' + (t === qbState.slot ? "true" : "false") + '"><span>' + t + '</span>' + off + '</button>';
+      var sub = isDual
+        ? ('<span class="slot-dual">' + (QUIET_TIMES[t] ? '−10% · 2 крісла' : '2 крісла') + '</span>')
+        : (QUIET_TIMES[t] ? '<span class="slot-off">−10%</span>' : "");
+      return '<button type="button" class="qb-slot" data-qb-s="' + t + '" aria-pressed="' + (t === qbState.slot ? "true" : "false") + '"' + (isDual ? ' aria-label="' + t + ', 2 крісла поруч, ' + getDualPair(t) + '"' : '') + '><span>' + t + '</span>' + sub + '</button>';
     }).join("");
     renderQuietChart();
 
-    document.getElementById("qbSumMeta").textContent = sv.dur + " хв · " + day.word + ", " + qbState.slot;
+    document.getElementById("qbSumMeta").textContent = sv.dur + " хв · " + day.word + ", " + qbState.slot + (isDual ? " · 2 крісла" : "");
     document.getElementById("qbSumPrice").textContent = fmt(finalPrice) + " грн";
     var origEl = document.getElementById("qbSumOrig"), saveEl = document.getElementById("qbSumSave");
     origEl.hidden = !isQuiet; origEl.textContent = fmt(sv.price) + " грн";
@@ -1556,7 +1635,7 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     qbBookBtn.setAttribute("data-m", m.id);
     qbBookBtn.setAttribute("data-date", day.iso);
     qbBookBtn.setAttribute("data-slot", qbState.slot);
-    qbBookBtn.setAttribute("data-title", sv.name + (m.id ? " · " + m.name : ""));
+    qbBookBtn.setAttribute("data-title", sv.name + (isDual ? (" · " + pairName) : (m.id ? " · " + m.name : "")));
   }
   function openQb(opts) {
     opts = opts || {};
@@ -1745,12 +1824,16 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     if (originalPrice <= price && isFinite(discAmtRaw) && discAmtRaw > 0) originalPrice = price + Math.round(discAmtRaw);
     var discountPct = originalPrice > price ? Math.round((originalPrice - price) * 100 / originalPrice) : Math.max(0, Math.min(90, Math.round(Number(raw.discountPct) || 0)));
     var id = String(raw.id || ("bk-" + date + "-" + time.replace(":", ""))).trim().slice(0, 80);
+    var dualChairs = !!raw.dualChairs || svcId === "b_dad";
+    var pairMasters = dualChairs ? (String(raw.pairMasters || "").trim().slice(0, 60) || getDualPair(time)) : "";
     return {
       id: id,
       serviceId: svcId,
       serviceName: svcName,
       masterId: mId,
-      masterName: mName,
+      masterName: dualChairs ? pairMasters : mName,
+      dualChairs: dualChairs,
+      pairMasters: pairMasters,
       date: date,
       time: time,
       dur: dur,
@@ -1771,7 +1854,7 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
         var nb = normalizeBooking(item);
         if (nb) {
           normalized.push(nb);
-          if (!item || item.status !== nb.status || item.dur !== nb.dur || item.discountPct !== nb.discountPct || item.masterName !== nb.masterName) changed = true;
+          if (!item || item.status !== nb.status || item.dur !== nb.dur || item.discountPct !== nb.discountPct || item.masterName !== nb.masterName || !!item.dualChairs !== nb.dualChairs || (item.pairMasters || "") !== nb.pairMasters) changed = true;
         } else {
           changed = true;
         }
@@ -1803,20 +1886,40 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     for (var i = 0; i < 4; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
     return out;
   }
+  function escapeIcs(s) {
+    return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  }
   function buildIcs(b) {
     var p = b.date.split("-").map(Number), t = b.time.split(":").map(Number);
     var dtStart = new Date(Date.UTC(p[0], p[1] - 1, p[2], Math.max(0, t[0] - 2), t[1]));
     var dtEnd = new Date(dtStart.getTime() + (b.dur || 45) * 60000);
     var stamp = function (d) { return d.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z"; };
+    var isDual = !!b.dualChairs || b.serviceId === "b_dad";
+    var pair = isDual ? (b.pairMasters || getDualPair(b.time)) : "";
+    var summary = isDual
+      ? ("Батько і син (2 крісла поруч: " + pair + ") · Сталь і Пара")
+      : ("Сталь і Пара: " + b.serviceName + " (" + b.masterName + ")");
+    var desc = isDual
+      ? ("Батько і син (2 крісла поруч: " + pair + ")\nМайстри: " + pair + "\nТривалість: " + (b.dur || 60) + " хв\nАдреса: " + DEFAULT_ADDR)
+      : ("Майстер: " + b.masterName + "\nТривалість: " + (b.dur || 45) + " хв\nАдреса: " + DEFAULT_ADDR);
+    var alarmDesc = isDual
+      ? ("Через 2 години візит у Сталь і Пара: Батько і син (2 крісла поруч: " + pair + ")")
+      : ("Через 2 години візит у Сталь і Пара: " + b.serviceName);
     return [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Stal i Para//UA",
       "BEGIN:VEVENT",
-      "UID:" + b.id + "@stal-i-para.demo",
+      "UID:" + escapeIcs(b.id) + "@stal-i-para.demo",
       "DTSTAMP:" + stamp(new Date()),
       "DTSTART:" + stamp(dtStart),
       "DTEND:" + stamp(dtEnd),
-      "SUMMARY:Сталь і Пара: " + b.serviceName + " (" + b.masterName + ")",
-      "LOCATION:" + DEFAULT_ADDR,
+      "SUMMARY:" + escapeIcs(summary),
+      "DESCRIPTION:" + escapeIcs(desc),
+      "LOCATION:" + escapeIcs(DEFAULT_ADDR),
+      "BEGIN:VALARM",
+      "TRIGGER:-PT2H",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:" + escapeIcs(alarmDesc),
+      "END:VALARM",
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
   }
@@ -1863,9 +1966,10 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
           '</div>';
         return '<div class="mv-card">' +
           '<div class="mv-card-top"><strong>' + esc(b.serviceName) + '</strong>' + priceHtml + '</div>' +
-          '<div class="mv-card-meta">' + formatDateShort(b.date) + ' · ' + esc(b.time) + ' · ' + esc(b.masterName) + ' · ' + b.dur + ' хв</div>' +
+          '<div class="mv-card-meta">' + formatDateShort(b.date) + ' · ' + esc(b.time) + ' · ' + esc(b.dualChairs ? (b.pairMasters || getDualPair(b.time)) : b.masterName) + ' · ' + b.dur + ' хв</div>' +
           '<div class="mv-badges">' +
             (b.demo ? '<span class="mv-badge is-demo">Демо</span>' : '') +
+            (b.dualChairs ? '<span class="mv-badge is-warn">2 крісла поруч · ' + esc(b.pairMasters || getDualPair(b.time)) + '</span>' : '') +
             (b.lateNote ? '<span class="mv-badge is-warn">Попереджено: +10 хв</span>' : '<span class="mv-badge is-ok">Підтверджено</span>') +
           '</div>' +
           '<div class="mv-acts">' +
@@ -1937,16 +2041,22 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
           '<p class="ep-hint">Ваш друг отримає 150 грн на перший візит, а ви бонус на наступну стрижку.</p>' +
           '<div class="mv-ref-row"><div class="mv-ref-code">' + esc(refUrl) + '</div><button type="button" class="sh-btn-sm" id="mvRefCopy">Копіювати</button></div></div>' +
         '<div class="mv-sec"><div class="mv-sec-h"><b>Картка стилю</b><span>Зберігається локально</span></div>' +
+          '<span class="mv-style-sub">Тато / Основна формула</span>' +
           '<div class="mv-grid-2">' +
             '<div class="mv-field"><label for="stSides">Боки</label><input class="sh-input" id="stSides" value="' + esc(st.sides) + '"></div>' +
             '<div class="mv-field"><label for="stTop">Верх</label><input class="sh-input" id="stTop" value="' + esc(st.top) + '"></div>' +
           '</div>' +
           '<div class="mv-field"><label for="stBeard">Борода</label><input class="sh-input" id="stBeard" value="' + esc(st.beard) + '"></div>' +
+          '<div class="mv-field"><label for="stSon">Син (для візитів «Батько і син»)</label><input class="sh-input" id="stSon" value="' + esc(typeof st.son === "string" ? st.son : DEFAULT_STYLE.son) + '" placeholder="Верх ножицями, м\'який фейд 3 мм, без стайлінгу"></div>' +
           '<div class="mv-field"><label for="stWish">Побажання на повтор</label><input class="sh-input" id="stWish" value="' + esc(lsGet(WISH_STORE) || st.note) + '" placeholder="Наприклад: коротше скроні"></div>' +
           '<div class="mv-field"><label for="stPhoto">Фото-референс (до 420px)</label><input class="sh-input" id="stPhoto" type="file" accept="image/*" style="padding:8px">' +
             (st.photo ? '<img class="mv-photo-prev" src="' + st.photo + '" alt="Збережений фото-референс">' : '') +
           '</div>' +
           '<div class="mv-acts"><button type="button" class="sh-btn-main" id="mvSaveStyle">Зберегти картку</button>' +
+            '<button type="button" class="sh-btn-sm" id="mvExportStyleBtn">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9 14l2-2 4 4M9 8h6"/></svg>' +
+              '<span>Картка 9:16 (PNG)</span>' +
+            '</button>' +
             (st.photo ? '<button type="button" class="sh-btn-sm" id="mvDelPhoto">Прибрати фото</button>' : '') +
           '</div></div>';
     } else {
@@ -1986,7 +2096,9 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     if (ics) {
       var bk = loadBookings().filter(function (x) { return x.id === ics.dataset.mvIcs; })[0];
       if (!bk) return;
-      var blob = new Blob([buildIcs(bk)], { type: "text/calendar;charset=utf-8" });
+      var icsText = buildIcs(bk);
+      window.__lastStalIcs = icsText;
+      var blob = new Blob([icsText], { type: "text/calendar;charset=utf-8" });
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a"); a.href = url; a.download = "stal-visit-" + bk.date + ".ics";
       document.body.appendChild(a); a.click(); a.remove();
@@ -2061,10 +2173,16 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
       st.sides = document.getElementById("stSides").value.trim();
       st.top = document.getElementById("stTop").value.trim();
       st.beard = document.getElementById("stBeard").value.trim();
+      var sonEl = document.getElementById("stSon");
+      st.son = sonEl ? sonEl.value.trim() : "";
       var wVal = document.getElementById("stWish").value.trim();
       st.note = wVal; lsSet(WISH_STORE, wVal);
       writeJson(STYLE_STORE, st);
       showToast("Картку стилю збережено");
+      return;
+    }
+    if (e.target.closest("#mvExportStyleBtn")) {
+      openStyleExport(e.target.closest("#mvExportStyleBtn"));
       return;
     }
     if (e.target.closest("#mvDelPhoto")) {
@@ -2112,6 +2230,317 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     }
   });
   syncVisitDots();
+
+  /* ===== ПРИЙОМ БРОНЮВАНЬ З book/?v=barber&ds=stal (av-booked) ===== */
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin) return;
+    if (!e.data || e.data.type !== "av-booked" || !e.data.booking || typeof e.data.booking !== "object") return;
+    var nb = normalizeBooking(e.data.booking);
+    if (!nb) return;
+    var list = loadBookings().filter(function (x) { return x.id !== nb.id; });
+    list.unshift(nb);
+    writeJson(BOOKINGS_STORE, list.slice(0, 30));
+    renderMvDock();
+    if (document.getElementById("mvPanel").classList.contains("is-open")) renderMv();
+  });
+
+  /* ===== ЕКСПОРТ «КАРТКИ СТИЛЮ» 9:16 У PNG (без номера телефону) ===== */
+  var seBackdrop = document.getElementById("styleExportBackdrop");
+  var seDialog = document.getElementById("styleExportDialog");
+  var sePreviewImg = document.getElementById("sePreviewImg");
+  var seMsg = document.getElementById("seMsg");
+  var seCanvas = null;
+  var seLastFocus = null;
+  var seFileName = "stal-style-card-9x16.png";
+
+  function stripPhoneDigits(s) {
+    return String(s || "")
+      .replace(/\+?\d[\d\s\-()]{6,}\d/g, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+  function wrapCanvasText(ctx, text, maxW, maxLines) {
+    var words = String(text || "").split(/\s+/).filter(Boolean);
+    var lines = [], cur = "";
+    for (var i = 0; i < words.length; i++) {
+      var test = cur ? (cur + " " + words[i]) : words[i];
+      if (ctx.measureText(test).width <= maxW) {
+        cur = test;
+      } else {
+        if (cur) lines.push(cur);
+        cur = words[i];
+        if (maxLines && lines.length >= maxLines - 1) {
+          var rest = words.slice(i + 1).join(" ");
+          if (rest) {
+            var tail = cur + " " + rest;
+            while (tail.length > 3 && ctx.measureText(tail + "...").width > maxW) tail = tail.slice(0, -1).trim();
+            cur = tail + "...";
+          }
+          break;
+        }
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function drawStalStyleCard() {
+    var cs = getComputedStyle(document.documentElement);
+    var tok = function (n, fb) { return (cs.getPropertyValue(n) || "").trim() || fb; };
+    var bg = tok("--ink", "#0B0A09");
+    var surface = tok("--ink2", "#14120F");
+    var textCol = tok("--bone", "#E9E2D3");
+    var muteCol = tok("--bone2", "#B5AC9A");
+    var brass = tok("--brass", "#B8925A");
+    var brassInk = tok("--brass-ink", "#CAA670");
+    var line = tok("--line-strong", "rgba(233,226,211,.28)");
+    var lineSoft = tok("--line", "rgba(233,226,211,.14)");
+    var fDisplay = tok("--d", '"Cormorant Garamond", Georgia, serif');
+    var fText = tok("--t", '"Golos Text", system-ui, sans-serif');
+    var th = getActiveTheme();
+
+    var cv = document.createElement("canvas");
+    cv.width = 1080; cv.height = 1920;
+    var ctx = cv.getContext("2d");
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1080, 1920);
+
+    var glow1 = ctx.createRadialGradient(840, 220, 40, 840, 220, 900);
+    glow1.addColorStop(0, th === "light" ? "rgba(122,91,50,0.14)" : th === "emerald" ? "rgba(42,102,80,0.34)" : th === "steel" ? "rgba(84,110,136,0.32)" : th === "bronze" ? "rgba(166,112,62,0.32)" : "rgba(184,146,90,0.22)");
+    glow1.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow1;
+    ctx.fillRect(0, 0, 1080, 1920);
+
+    var glow2 = ctx.createRadialGradient(180, 1660, 40, 180, 1660, 840);
+    glow2.addColorStop(0, th === "light" ? "rgba(122,91,50,0.10)" : "rgba(184,146,90,0.11)");
+    glow2.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow2;
+    ctx.fillRect(0, 0, 1080, 1920);
+
+    // Double brass architectural frame
+    ctx.strokeStyle = lineSoft;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(56, 56, 968, 1808);
+    ctx.strokeStyle = brass;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(72, 72, 936, 1776);
+
+    // Header diamond brass ticks
+    [[72, 72], [1008, 72], [72, 1848], [1008, 1848]].forEach(function (pt) {
+      ctx.fillStyle = brass;
+      ctx.save();
+      ctx.translate(pt[0], pt[1]);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillRect(-7, -7, 14, 14);
+      ctx.restore();
+    });
+
+    // Serif crest monogram «С&П»
+    ctx.save();
+    ctx.translate(128, 134);
+    ctx.fillStyle = surface;
+    ctx.fillRect(0, 0, 102, 76);
+    ctx.strokeStyle = brass;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(0, 0, 102, 76);
+    ctx.fillStyle = textCol;
+    ctx.font = "500 34px " + fDisplay;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("С&П", 51, 40);
+    ctx.restore();
+
+    ctx.textBaseline = "top";
+    ctx.textAlign = "left";
+    ctx.fillStyle = textCol;
+    ctx.font = "600 28px " + fText;
+    ctx.fillText("СТАЛЬ І ПАРА · ДНІПРО", 254, 138);
+    ctx.fillStyle = muteCol;
+    ctx.font = "400 24px " + fText;
+    ctx.fillText("вул. Короленка, 8", 254, 178);
+
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(128, 258); ctx.lineTo(952, 258); ctx.stroke();
+
+    // Editorial title
+    ctx.fillStyle = brassInk;
+    ctx.font = "500 22px " + fText;
+    ctx.fillText("ОСОБИСТА КАРТКА ДЛЯ МАЙСТРА", 128, 326);
+
+    ctx.fillStyle = textCol;
+    ctx.font = "500 132px " + fDisplay;
+    ctx.fillText("КАРТКА", 122, 376);
+    ctx.fillStyle = brassInk;
+    ctx.font = "italic 500 138px " + fDisplay;
+    ctx.fillText("СТИЛЮ", 122, 502);
+
+    ctx.strokeStyle = brass;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(128, 678); ctx.lineTo(312, 678); ctx.stroke();
+
+    var st = loadStyle();
+    var rawMain = [st.sides, st.top, st.beard].map(stripPhoneDigits).filter(Boolean).map(function (seg, idx) {
+      return idx === 0 ? seg : (seg.charAt(0).toLowerCase() + seg.slice(1));
+    }).join(", ");
+    var mainFormula = rawMain || "Фейд 0.5 мм, кроп, ножиці, коротка борода";
+    var sonFormula = stripPhoneDigits(typeof st.son === "string" ? st.son : DEFAULT_STYLE.son);
+    var activeBooking = loadBookings().filter(function (x) { return x.status === "upcoming"; })[0] || null;
+
+    var y = 768;
+    // Block 1
+    ctx.font = "500 42px " + fDisplay;
+    var mainLines = wrapCanvasText(ctx, mainFormula, 742, 3);
+    var mainBoxH = Math.max(216, 128 + mainLines.length * 56);
+    ctx.fillStyle = surface;
+    ctx.fillRect(128, y, 824, mainBoxH);
+    ctx.strokeStyle = brass;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(128, y, 824, mainBoxH);
+
+    ctx.fillStyle = brassInk;
+    ctx.font = "600 22px " + fText;
+    ctx.fillText("ФОРМУЛА СТРИЖКИ", 168, y + 40);
+
+    ctx.fillStyle = textCol;
+    ctx.font = "500 42px " + fDisplay;
+    mainLines.forEach(function (ln, idx) { ctx.fillText(ln, 168, y + 92 + idx * 54); });
+    y += mainBoxH + 46;
+
+    // Block 2 (Son, if filled)
+    if (sonFormula) {
+      ctx.font = "500 38px " + fDisplay;
+      var sonLines = wrapCanvasText(ctx, sonFormula, 742, 3);
+      var sonBoxH = Math.max(194, 120 + sonLines.length * 50);
+      ctx.fillStyle = surface;
+      ctx.fillRect(128, y, 824, sonBoxH);
+      ctx.strokeStyle = line;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(128, y, 824, sonBoxH);
+      ctx.fillStyle = brass;
+      ctx.fillRect(128, y, 5, sonBoxH);
+
+      ctx.fillStyle = brassInk;
+      ctx.font = "600 22px " + fText;
+      ctx.fillText("СИН · 2 КРІСЛА", 168, y + 38);
+
+      ctx.fillStyle = textCol;
+      ctx.font = "500 38px " + fDisplay;
+      sonLines.forEach(function (ln, idx) { ctx.fillText(ln, 168, y + 88 + idx * 48); });
+      y += sonBoxH + 46;
+    }
+
+    // Meta row (ZERO phone digits!)
+    var masterVal = activeBooking
+      ? (activeBooking.dualChairs ? (activeBooking.pairMasters || getDualPair(activeBooking.time)) : activeBooking.masterName)
+      : "Андрій";
+    masterVal = stripPhoneDigits(masterVal) || "Андрій";
+    var comfortVal = stripPhoneDigits(lsGet(WISH_STORE) || st.note) || "Тихий ритм";
+
+    var metaY = Math.max(y + 18, 1380);
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(128, metaY); ctx.lineTo(952, metaY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(540, metaY); ctx.lineTo(540, metaY + 168); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(128, metaY + 168); ctx.lineTo(952, metaY + 168); ctx.stroke();
+
+    ctx.fillStyle = muteCol;
+    ctx.font = "600 20px " + fText;
+    ctx.fillText((activeBooking && activeBooking.dualChairs) ? "ПАРА МАЙСТРІВ" : "МАЙСТЕР", 128, metaY + 34);
+    ctx.fillText("КОМФОРТ", 576, metaY + 34);
+
+    ctx.fillStyle = textCol;
+    ctx.font = "500 36px " + fText;
+    ctx.fillText(wrapCanvasText(ctx, masterVal, 384, 1)[0] || masterVal, 128, metaY + 84);
+    ctx.fillText(wrapCanvasText(ctx, comfortVal, 372, 1)[0] || comfortVal, 576, metaY + 84);
+
+    // Bottom signature
+    ctx.strokeStyle = brass;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(128, 1712); ctx.lineTo(952, 1712); ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = textCol;
+    ctx.font = "500 26px " + fText;
+    ctx.fillText("Покажіть майстру або поділіться у Stories", 540, 1756);
+    ctx.fillStyle = muteCol;
+    ctx.font = "400 20px " + fText;
+    ctx.fillText("Без особистого номера телефону · 1080×1920", 540, 1796);
+    ctx.textAlign = "left";
+
+    return cv;
+  }
+  function triggerStyleDownload(msgText) {
+    if (!seCanvas) return;
+    var finish = function (url, revoke) {
+      var a = document.createElement("a");
+      a.href = url; a.download = seFileName; a.style.display = "none";
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); if (revoke) URL.revokeObjectURL(url); }, 1000);
+      var txt = msgText || "Картку 9:16 збережено";
+      if (seMsg) { seMsg.textContent = txt; seMsg.hidden = false; }
+      showToast(txt);
+    };
+    if (seCanvas.toBlob) {
+      seCanvas.toBlob(function (blob) {
+        if (!blob) { finish(seCanvas.toDataURL("image/png"), false); return; }
+        finish(URL.createObjectURL(blob), true);
+      }, "image/png");
+    } else {
+      finish(seCanvas.toDataURL("image/png"), false);
+    }
+  }
+  function openStyleExport(trigger) {
+    if (!seDialog || !seBackdrop || !sePreviewImg) return;
+    hideToastNow();
+    seLastFocus = trigger || document.activeElement;
+    if (seMsg) { seMsg.hidden = true; seMsg.textContent = ""; }
+    var renderCard = function () {
+      seCanvas = drawStalStyleCard();
+      sePreviewImg.src = seCanvas.toDataURL("image/png");
+      window.__lastStalStyleCardMeta = { width: seCanvas.width, height: seCanvas.height, theme: getActiveTheme(), hasPhone: false };
+    };
+    seBackdrop.classList.add("is-open"); seBackdrop.setAttribute("aria-hidden", "false");
+    seDialog.classList.add("is-open"); seDialog.setAttribute("aria-hidden", "false");
+    stopLenis(); syncMobNavHidden();
+    renderCard();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        if (seDialog.classList.contains("is-open")) renderCard();
+      }).catch(function () {});
+    }
+    setTimeout(function () { try { seDialog.focus({ preventScroll: true }); } catch (e) {} }, 20);
+  }
+  function closeStyleExport() {
+    if (!seDialog || !seBackdrop) return;
+    seBackdrop.classList.remove("is-open"); seBackdrop.setAttribute("aria-hidden", "true");
+    seDialog.classList.remove("is-open"); seDialog.setAttribute("aria-hidden", "true");
+    if (!anyOverlayOpen()) startLenis();
+    syncMobNavHidden();
+    if (seLastFocus && typeof seLastFocus.focus === "function") seLastFocus.focus({ preventScroll: true });
+  }
+  document.getElementById("seClose").addEventListener("click", closeStyleExport);
+  document.getElementById("seCloseFoot").addEventListener("click", closeStyleExport);
+  seBackdrop.addEventListener("click", closeStyleExport);
+  document.getElementById("seDownloadBtn").addEventListener("click", function () { triggerStyleDownload("Картку 9:16 збережено"); });
+  document.getElementById("seShareBtn").addEventListener("click", function () {
+    if (!seCanvas || !seCanvas.toBlob) { triggerStyleDownload("Картку 9:16 збережено"); return; }
+    seCanvas.toBlob(function (blob) {
+      if (!blob) { triggerStyleDownload("Картку 9:16 збережено"); return; }
+      var file;
+      try { file = new File([blob], seFileName, { type: "image/png" }); } catch (e) { file = null; }
+      if (file && navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        navigator.share({ files: [file], title: "Картка стилю · Сталь і Пара" }).then(function () {
+          if (seMsg) { seMsg.textContent = "Картку 9:16 надіслано"; seMsg.hidden = false; }
+        }).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          triggerStyleDownload("Картку 9:16 збережено");
+        });
+      } else {
+        triggerStyleDownload("Картку 9:16 збережено");
+      }
+    }, "image/png");
+  });
 
   /* ===== ПУЛЬТ ВЛАСНИКА v2 ===== */
   var OWNER_MODS = [
