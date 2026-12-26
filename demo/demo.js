@@ -125,6 +125,11 @@
       var svc = opts.svc || "", m = opts.m || "";
       var date = /^\d{4}-\d{2}-\d{2}$/.test(opts.date || "") ? opts.date : "";
       var slot = /^\d{2}:\d{2}$/.test(opts.slot || "") ? opts.slot : "";
+      var addons = "";
+      if (cfg.v === "barber" && opts.addons) {
+        var rawAdd = Array.isArray(opts.addons) ? opts.addons : String(opts.addons).split(",");
+        addons = rawAdd.map(function (x) { return String(x || "").trim(); }).filter(function (x) { return /^(wax|grey|towel)$/.test(x); }).join(",");
+      }
       var th = normTheme(opts.theme !== undefined ? opts.theme : cfg.theme);
       var pal = resolvePalette(opts);
       var src = (cfg.root || "../../") + "book/?v=" + cfg.v + "&embed=1" +
@@ -132,6 +137,7 @@
         (m ? "&m=" + encodeURIComponent(m) : "") +
         (date ? "&date=" + encodeURIComponent(date) : "") +
         (slot ? "&slot=" + encodeURIComponent(slot) : "") +
+        (addons ? "&addons=" + encodeURIComponent(addons) : "") +
         (th ? "&theme=" + encodeURIComponent(th) : "") +
         (!th && cfg.acc ? "&acc=" + cfg.acc + "&font=" + encodeURIComponent(cfg.font || "") + (cfg.bg ? "&bg=" + cfg.bg : "") : (th && cfg.font ? "&font=" + encodeURIComponent(cfg.font) : "")) +
         (cfg.bn ? "&bn=" + encodeURIComponent(cfg.name) : "") +
@@ -160,6 +166,7 @@
         m: b.dataset.m || "",
         date: b.dataset.date || "",
         slot: b.dataset.slot || "",
+        addons: cfg.v === "barber" ? (b.dataset.addons || "") : "",
         title: b.dataset.title || (svc && b.dataset.name) || ""
       });
     });
