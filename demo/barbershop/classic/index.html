@@ -7331,78 +7331,49 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   }
 }
 
-/* === KANON ARCHITECTURAL MOTION & GROWTH TIMELINE (n1f) === */
-.arch-rule {
+/* === KANON STATIC ARCHITECTURAL SEAMS & GROWTH TIMELINE === */
+.seam-h {
   display: block;
   width: 100%;
   height: 1px;
   background: var(--line-strong);
-  transform-origin: left center;
-  transform: scaleX(1);
   pointer-events: none;
 }
 
-.arch-rule.is-soft {
+.seam-h.is-soft {
   background: var(--line);
 }
 
-.dark-band .arch-rule {
+.dark-band .seam-h {
   background: var(--dark-line-strong);
 }
 
-.dark-band .arch-rule.is-soft {
+.dark-band .seam-h.is-soft {
   background: var(--dark-line);
 }
 
-.arch-rule.is-accent {
+.seam-h.is-accent {
   background: var(--accent);
 }
 
-.dark-band .arch-rule.is-accent {
+.dark-band .seam-h.is-accent {
   background: var(--dark-accent);
 }
 
-.arch-vrule {
+.seam-v {
   display: none;
   pointer-events: none;
 }
 
 @media (min-width: 760px) {
-  .arch-vrule {
+  .seam-v {
     display: block;
     width: 1px;
     background: var(--line);
-    transform-origin: top center;
-    transform: scaleY(1);
   }
-  .dark-band .arch-vrule {
+  .dark-band .seam-v {
     background: var(--dark-line);
   }
-}
-
-html.has-arch-motion .hero-img {
-  top: -6%;
-  bottom: -6%;
-  height: 112%;
-  will-change: transform;
-}
-
-html.has-arch-motion .work-photo img,
-html.has-arch-motion .barber-photo img,
-html.has-arch-motion .cta-photo img {
-  position: relative;
-  top: -5%;
-  height: 110%;
-  will-change: transform;
-}
-
-html.has-arch-motion .work-photo img {
-  transition: none;
-}
-
-html.has-arch-motion .arch-rule,
-html.has-arch-motion .arch-vrule {
-  will-change: transform;
 }
 
 .arch-grow {
@@ -7499,49 +7470,6 @@ html.has-arch-motion .arch-vrule {
   background:
     linear-gradient(to bottom, rgba(16, 13, 10, 0.42) 0%, transparent 22%),
     linear-gradient(to top, rgba(16, 13, 10, 0.88) 0%, rgba(16, 13, 10, 0.34) 40%, transparent 66%);
-}
-
-.arch-blueprint {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.arch-bp-line {
-  stroke: rgba(239, 232, 220, 0.36);
-  stroke-width: 0.9;
-  fill: none;
-}
-
-.arch-bp-contour {
-  stroke: rgba(239, 232, 220, 0.44);
-  stroke-width: 1;
-  fill: none;
-}
-
-.arch-bp-drift {
-  stroke: #D5BFA4;
-  stroke-width: 1.25;
-  stroke-dasharray: 4 4;
-  fill: none;
-  transition: opacity 320ms var(--ease-out);
-}
-
-[data-theme="sapphire"] .arch-bp-drift {
-  stroke: #C6D5E6;
-}
-
-.arch-bp-needle {
-  stroke: #EFE8DC;
-  stroke-width: 1.6;
-  transition: transform 260ms var(--ease-out);
-}
-
-.arch-bp-reticle {
-  transition: transform 380ms var(--ease);
 }
 
 .arch-stage-meta {
@@ -7847,7 +7775,7 @@ html.has-arch-motion .arch-vrule {
   color: var(--ok);
 }
 
-.arch-nw {
+.nw-inline {
   white-space: nowrap;
 }
 
@@ -7888,7 +7816,7 @@ html.has-arch-motion .arch-vrule {
   .arch-spread {
     grid-template-columns: 1fr;
   }
-  .arch-spread > .arch-vrule {
+  .arch-spread > .seam-v {
     display: none;
   }
   .arch-stage-col {
@@ -7901,7 +7829,7 @@ html.has-arch-motion .arch-vrule {
 }
 
 @media (max-width: 759px) {
-  .arch-vrule {
+  .seam-v {
     display: none !important;
   }
   .arch-head {
@@ -7959,8 +7887,8 @@ html.has-arch-motion .arch-vrule {
   }
 }
 
-.is-static .arch-rule,
-.is-static .arch-vrule {
+.is-static .seam-h,
+.is-static .seam-v {
   transform: none !important;
   opacity: 1 !important;
 }
@@ -7982,8 +7910,8 @@ html.has-arch-motion .arch-vrule {
     transition: none !important;
   }
   .hover-preview { display: none !important; }
-  .arch-rule,
-  .arch-vrule {
+  .seam-h,
+  .seam-v {
     transform: none !important;
     opacity: 1 !important;
   }
@@ -8194,7 +8122,7 @@ html.has-arch-motion .arch-vrule {
   .comfort-head { grid-template-columns: 1fr; }
   .comfort-head-note { justify-self: start; }
   .comfort-spread { grid-template-columns: 1fr; }
-  .comfort-spread .arch-vrule { display: none; }
+  .comfort-spread .seam-v { display: none; }
   .comfort-plan-col { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
   .comfort-panel-col { padding-top: 16px; }
 }
@@ -9116,7 +9044,7 @@ html.has-arch-motion .arch-vrule {
   <!-- SCENE 1B: ARCHITECTURAL GROWTH TIMELINE (Day 1 · Day 14 · Day 21) -->
   <section class="arch-grow" id="growArch" aria-labelledby="growArchHeading">
     <div class="arch-grow-shell">
-      <div class="arch-rule" aria-hidden="true"></div>
+      <div class="seam-h" aria-hidden="true"></div>
       <div class="arch-head">
         <div>
           <p class="eyebrow">Як тримається форма без укладки</p>
@@ -9124,7 +9052,7 @@ html.has-arch-motion .arch-vrule {
         </div>
         <p class="arch-head-note">Оберіть день або проведіть шкалою: як поводяться скроні, потилиця й час укладки після стрижки за ростом волосся.</p>
       </div>
-      <div class="arch-rule is-soft" aria-hidden="true"></div>
+      <div class="seam-h is-soft" aria-hidden="true"></div>
 
       <div class="arch-spread">
         <div class="arch-stage-col">
@@ -9154,20 +9082,6 @@ html.has-arch-motion .arch-vrule {
             </figure>
             <div class="arch-stage-scrim" aria-hidden="true"></div>
 
-            <svg class="arch-blueprint" viewBox="0 0 400 305" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <path class="arch-bp-line" d="M22 40h14M22 40v14M378 40h-14M378 40v14M22 262h14M22 262v-14M378 262h-14M378 262v-14"/>
-              <line class="arch-bp-line" x1="200" y1="54" x2="200" y2="236" stroke-dasharray="2 6"/>
-              <line class="arch-bp-line" x1="36" y1="246" x2="364" y2="246"/>
-              <g id="archBpTicks" class="arch-bp-line"></g>
-              <line class="arch-bp-needle" id="archBpNeedle" x1="36" y1="234" x2="36" y2="254"/>
-              <line class="arch-bp-contour" x1="36" y1="226" x2="364" y2="226" stroke-opacity="0.28"/>
-              <path class="arch-bp-drift" id="archBpDrift" d="M36 228 Q195 222 364 176" style="opacity:0.18"/>
-              <g class="arch-bp-reticle" id="archBpReticle" transform="translate(36, 228)">
-                <circle r="7" class="arch-bp-line" stroke-opacity="0.8"/>
-                <circle r="2" fill="#EFE8DC"/>
-              </g>
-            </svg>
-
             <div class="arch-stage-top" aria-hidden="true">
               <span class="num" id="archTopLabel">Контур після крісла</span>
               <span class="num" id="archTopIdx">01 / 21 дн</span>
@@ -9180,19 +9094,19 @@ html.has-arch-motion .arch-vrule {
           <p class="arch-honesty">Ілюстративні кадри етапів (не фото одного гостя «до/після»). Темп залежить від густоти волосся.</p>
         </div>
 
-        <div class="arch-vrule" aria-hidden="true"></div>
+        <div class="seam-v" aria-hidden="true"></div>
 
         <div class="arch-panel-col">
           <div class="arch-tabs" id="archTabs" role="tablist" aria-label="Етапи відростання стрижки">
-            <button class="arch-tab" role="tab" type="button" aria-selected="true" data-day-idx="0" data-day-val="1" aria-controls="archSpecPanel">
+            <button class="arch-tab" role="tab" type="button" aria-selected="true" data-arch-tab data-day-idx="0" data-day-val="1" aria-controls="archSpecPanel">
               <span class="arch-tab-day num">День 1</span>
               <span class="arch-tab-sub">Чіткий контур</span>
             </button>
-            <button class="arch-tab" role="tab" type="button" aria-selected="false" data-day-idx="1" data-day-val="14" aria-controls="archSpecPanel">
+            <button class="arch-tab" role="tab" type="button" aria-selected="false" data-arch-tab data-day-idx="1" data-day-val="14" aria-controls="archSpecPanel">
               <span class="arch-tab-day num">День 14</span>
               <span class="arch-tab-sub">Природний ріст</span>
             </button>
-            <button class="arch-tab" role="tab" type="button" aria-selected="false" data-day-idx="2" data-day-val="21" aria-controls="archSpecPanel">
+            <button class="arch-tab" role="tab" type="button" aria-selected="false" data-arch-tab data-day-idx="2" data-day-val="21" aria-controls="archSpecPanel">
               <span class="arch-tab-day num">День 21</span>
               <span class="arch-tab-sub num">Оновити · −10%</span>
             </button>
@@ -9266,7 +9180,7 @@ html.has-arch-motion .arch-vrule {
         </div>
         <p class="comfort-head-note">Натисніть точку на схемі залу: майстер отримає побажання ще до вашого приходу і збереже його у «Мій візит».</p>
       </div>
-      <div class="arch-rule is-soft" aria-hidden="true"></div>
+      <div class="seam-h is-soft" aria-hidden="true"></div>
 
       <div class="comfort-spread">
         <div class="comfort-plan-col">
@@ -9309,7 +9223,7 @@ html.has-arch-motion .arch-vrule {
           </p>
         </div>
 
-        <div class="arch-vrule" aria-hidden="true"></div>
+        <div class="seam-v" aria-hidden="true"></div>
 
         <div class="comfort-panel-col">
           <div class="comfort-list" role="group" aria-label="Варіанти комфорту в залі">
@@ -9360,7 +9274,7 @@ html.has-arch-motion .arch-vrule {
   <!-- SCENE 2: EDGE-TO-EDGE PORTFOLIO (0px gap + Dual-Spring Tab Pill) -->
   <section class="portfolio" id="works" aria-labelledby="worksHeading">
     <div class="shell grid-guides">
-      <div class="arch-rule is-soft" aria-hidden="true"></div>
+      <div class="seam-h is-soft" aria-hidden="true"></div>
       <div class="sec-head">
         <div class="sec-head-copy">
           <p class="eyebrow">Портфоліо робіт</p>
@@ -9484,7 +9398,7 @@ html.has-arch-motion .arch-vrule {
   <!-- SCENE 3: DARK PRICE-BUILDER (Hover Image Reveal + Expand Card Spring + Number Ticker) -->
   <section class="dark-band builder" id="services" aria-labelledby="servicesHeading">
     <div class="shell grid-guides">
-      <div class="arch-rule" aria-hidden="true"></div>
+      <div class="seam-h" aria-hidden="true"></div>
       <div class="owner-roi owner-roi--band" data-owner-badge="addons">
         <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-addons">
           <span class="owner-roi-left">
@@ -9550,7 +9464,7 @@ html.has-arch-motion .arch-vrule {
   <!-- SCENE 4: BARBERS & STUDIO STANDARD -->
   <section class="team" id="team" aria-labelledby="teamHeading">
     <div class="shell grid-guides">
-      <div class="arch-rule is-soft" aria-hidden="true"></div>
+      <div class="seam-h is-soft" aria-hidden="true"></div>
       <div class="owner-roi owner-roi--light" data-owner-badge="repeat">
         <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-repeat">
           <span class="owner-roi-left">
@@ -9649,7 +9563,7 @@ html.has-arch-motion .arch-vrule {
   <!-- SCENE 5: 50/50 SPLIT "ЧОМУ СЮДИ ПОВЕРТАЮТЬСЯ" (Griffin + runReviews) -->
   <section class="dark-band" id="after" aria-labelledby="afterHeading">
     <div class="shell">
-      <div class="arch-rule" aria-hidden="true"></div>
+      <div class="seam-h" aria-hidden="true"></div>
       <div class="owner-roi owner-roi--band" data-owner-badge="retention">
         <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-retention">
           <span class="owner-roi-left">
@@ -9772,7 +9686,7 @@ html.has-arch-motion .arch-vrule {
   <!-- SCENE 6: GIFT & CLUB (Dual-Spring Tab Pill + 3D Tilt Card + Number Ticker) -->
   <section class="club" id="club" aria-labelledby="clubHeading">
     <div class="shell grid-guides">
-      <div class="arch-rule is-soft" aria-hidden="true"></div>
+      <div class="seam-h is-soft" aria-hidden="true"></div>
       <div class="owner-roi owner-roi--light" data-owner-badge="certs">
         <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-certs">
           <span class="owner-roi-left">
@@ -11204,9 +11118,6 @@ html.has-arch-motion .arch-vrule {
       }
     }
     worksGrid.scrollLeft = 0;
-    if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === "function") {
-      requestAnimationFrame(function () { window.ScrollTrigger.refresh(); });
-    }
   });
 
   /* 5. MAGNETIC PULL ON CONCENTRIC CTA */
@@ -16378,7 +16289,7 @@ html.has-arch-motion .arch-vrule {
       }
     } catch (e) {}
   })();
-  /* 16. ARCHITECTURAL GROWTH TIMELINE (Day 1 · Day 14 · Day 21) & GSAP MOTION */
+  /* 16. GROWTH TIMELINE (Day 1 · Day 14 · Day 21) */
   (function initArchGrowthTimeline() {
     var sec = document.getElementById("growArch");
     if (!sec) return;
@@ -16402,22 +16313,8 @@ html.has-arch-motion .arch-vrule {
     var bookLbl = document.getElementById("archBookLbl");
     var bookLblTop = document.getElementById("archBookLblTop");
     var ctaNote = document.getElementById("archCtaNote");
-    var bpDrift = document.getElementById("archBpDrift");
-    var bpReticle = document.getElementById("archBpReticle");
-    var bpNeedle = document.getElementById("archBpNeedle");
-    var bpTicks = document.getElementById("archBpTicks");
     var arrowSvg = ' <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
     var arrowSvgAria = ' <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
-
-    if (bpTicks) {
-      var ticksHtml = "";
-      for (var t = 1; t <= 21; t++) {
-        var tx = 36 + ((t - 1) / 20) * 328;
-        var major = (t === 1 || t === 7 || t === 14 || t === 21);
-        ticksHtml += '<line x1="' + tx.toFixed(1) + '" y1="' + (major ? 238 : 242) + '" x2="' + tx.toFixed(1) + '" y2="250" stroke-opacity="' + (major ? 0.85 : 0.36) + '"/>';
-      }
-      bpTicks.innerHTML = ticksHtml;
-    }
 
     var STAGES = [
       {
@@ -16425,45 +16322,39 @@ html.has-arch-motion .arch-vrule {
         title: "Чіткий контур без стайлінгу",
         desc: "Одразу після крісла форма зібрана під природний напрямок росту. Волосся лягає само після душу, без фена й воску.",
         style: "0\u00A0хв",
-        linesHtml: 'Чиста межа, <span class="arch-nw">~0-2\u00A0мм</span>',
+        linesHtml: 'Чиста межа, <span class="nw-inline">~0-2\u00A0мм</span>',
         volume: "Зібрана форма за ростом",
         actionHtml: "Звичне миття, без дій",
         actionOk: false,
         cta: "Записатися на стрижку",
         note: "600\u00A0грн · 45\u00A0хв · 0% передоплати",
-        noteQuiet: false,
-        driftOp: 0.16,
-        retY: 104
+        noteQuiet: false
       },
       {
         top: "Природне відростання",
         title: "М'яка посадка без різких переходів",
         desc: "Скроні й потилиця відростають рівномірно, без «шапки» й заломів. Уранці достатньо гребінця або 1 хвилини з водою.",
         style: "1-2\u00A0хв",
-        linesHtml: 'М\'який контур, <span class="arch-nw">~4-6\u00A0мм</span>',
+        linesHtml: 'М\'який контур, <span class="nw-inline">~4-6\u00A0мм</span>',
         volume: "Природна форма без воску",
         actionHtml: "Ще тиждень чистого силуету",
         actionOk: false,
         cta: "Запланувати повтор наперед",
         note: "Чоловіча стрижка · 600\u00A0грн · 45\u00A0хв",
-        noteQuiet: false,
-        driftOp: 0.56,
-        retY: 98
+        noteQuiet: false
       },
       {
         top: "Ритм оновлення форми",
         title: "Оптимальний момент оновити контур",
         desc: "Близько 21-го дня лінія шиї та скронь втрачає графічність. Спокійне ранкове вікно знімає питання зі знижкою −10%.",
         style: "3-5\u00A0хв",
-        linesHtml: 'Пора підчистити, <span class="arch-nw">~8-10\u00A0мм</span>',
+        linesHtml: 'Пора підчистити, <span class="nw-inline">~8-10\u00A0мм</span>',
         volume: "Розмивається пробір і силует",
-        actionHtml: 'Тихий час −10% <span class="arch-nw">(10:00-11:30)</span>',
+        actionHtml: 'Тихий час −10% <span class="nw-inline">(10:00-11:30)</span>',
         actionOk: true,
         cta: "Оновити форму · −10% ранок",
         note: "540\u00A0грн замість 600\u00A0грн · ранкові вікна",
-        noteQuiet: true,
-        driftOp: 0.94,
-        retY: 92
+        noteQuiet: true
       }
     ];
 
@@ -16503,13 +16394,6 @@ html.has-arch-motion .arch-vrule {
       if (topIdx) topIdx.textContent = pad2(d) + " / 21 дн";
       if (stamp) stamp.textContent = "Орієнтир · День " + d;
       if (growthMm) growthMm.textContent = "Приріст ~" + mm + " мм";
-      if (bpNeedle) bpNeedle.style.transform = "translateX(" + (pct * 328).toFixed(1) + "px)";
-      if (bpDrift) bpDrift.style.opacity = String((0.18 + pct * 0.78).toFixed(2));
-      if (bpReticle) {
-        var rx = 36 + pct * 328;
-        var ry = (1 - pct) * (1 - pct) * 228 + 2 * (1 - pct) * pct * 222 + pct * pct * 176;
-        bpReticle.setAttribute("transform", "translate(" + rx.toFixed(1) + ", " + ry.toFixed(1) + ")");
-      }
 
       if (stIdx !== currentStage || !stageTitle.dataset.ready) {
         currentStage = stIdx;
@@ -16594,135 +16478,10 @@ html.has-arch-motion .arch-vrule {
     }
 
     applyDay(1);
-
-    var archMotionDone = false;
-    function initArchMotion() {
-      if (archMotionDone || RM || !window.gsap || !window.ScrollTrigger) return;
-      archMotionDone = true;
-      var gsap = window.gsap;
-      var ScrollTrigger = window.ScrollTrigger;
-      gsap.registerPlugin(ScrollTrigger);
-      document.documentElement.classList.add("has-arch-motion");
-
-      var heroImg = document.querySelector(".hero-img");
-      var heroSec = document.getElementById("hero");
-      if (heroImg && heroSec) {
-        gsap.fromTo(heroImg,
-          { scale: 1.07, yPercent: -2 },
-          {
-            scale: 1.0,
-            yPercent: 4.5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: heroSec,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.45
-            }
-          }
-        );
-      }
-
-      gsap.utils.toArray(".arch-rule").forEach(function (el) {
-        gsap.fromTo(el,
-          { scaleX: 0.08 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 95%",
-              end: "top 62%",
-              scrub: 0.4
-            }
-          }
-        );
-      });
-
-      gsap.utils.toArray(".arch-vrule").forEach(function (el) {
-        if (window.innerWidth < 760) return;
-        gsap.fromTo(el,
-          { scaleY: 0.08 },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el.parentNode || el,
-              start: "top 92%",
-              end: "top 34%",
-              scrub: 0.4
-            }
-          }
-        );
-      });
-
-      gsap.utils.toArray(".work-photo img").forEach(function (img, idx) {
-        var shift = (idx % 3 === 1) ? 3.8 : 2.6;
-        gsap.fromTo(img,
-          { scale: 1.07, yPercent: -shift },
-          {
-            scale: 1.0,
-            yPercent: shift,
-            ease: "none",
-            scrollTrigger: {
-              trigger: img.closest(".work-photo") || img,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.5
-            }
-          }
-        );
-      });
-
-      gsap.utils.toArray(".barber-photo img, .cta-photo img").forEach(function (img) {
-        gsap.fromTo(img,
-          { scale: 1.06, yPercent: -3.0 },
-          {
-            scale: 1.0,
-            yPercent: 3.0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: img.parentNode || img,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.5
-            }
-          }
-        );
-      });
-
-      var growHead = sec.querySelector(".arch-head");
-      if (growHead) {
-        gsap.fromTo(growHead,
-          { y: 16, opacity: 0.92 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: growHead,
-              start: "top 92%",
-              end: "top 64%",
-              scrub: 0.35
-            }
-          }
-        );
-      }
-
-      ScrollTrigger.refresh();
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initArchMotion);
-    } else {
-      initArchMotion();
-    }
-    window.addEventListener("load", initArchMotion);
   })();
 })();
 </script>
 <script src="../../../assets/vendor/gsap.min.js" defer></script>
-<script src="../../../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
