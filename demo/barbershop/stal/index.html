@@ -653,6 +653,90 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
   *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
   .btn:hover svg,.mrow:hover .t,.mst:hover img{transform:none}
 }
+/* ===== N2B1: Камерна латунна карта ритуалу, апсели (+350 / +150) і сертифікат у #qbPanel ===== */
+.rc-sec{padding:clamp(54px,7.5vh,92px) var(--g);max-width:1300px;margin:0 auto;border-top:1px solid var(--line)}
+.rc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,36px)}
+.rc-head h2{font:500 clamp(36px,5.2vw,68px)/.95 var(--d);letter-spacing:-.025em;margin-top:8px}
+.rc-head h2 em{font-style:italic;color:var(--brass-ink)}
+.rc-head p{max-width:40ch;color:var(--bone2);font-size:15px;line-height:1.5}
+.rc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,58px);align-items:center}
+.rc-chamber{position:relative;aspect-ratio:1.18/1;min-height:270px;background:var(--ink2);border:1px solid var(--brass-line);border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.rc-svg{width:100%;height:100%;display:block}
+.rc-ring{fill:none;stroke:var(--line-strong);stroke-width:1}
+.rc-ring-brass{fill:none;stroke:var(--brass-line);stroke-width:1.2}
+.rc-cap{fill:var(--bone2);font:500 11px/1 var(--t);letter-spacing:.12em;text-transform:uppercase}
+.rc-node{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--brass-line);background:var(--ink);color:var(--bone);display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 13px/1 var(--d);letter-spacing:.03em;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.rc-node:hover{border-color:var(--brass)}
+.rc-node:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.rc-node[aria-pressed="true"]{background:var(--cta-bg);border-color:var(--cta-bg);color:var(--cta-ink);z-index:2}
+.rc-node-1{left:22%;top:62%}
+.rc-node-2{left:50%;top:30%}
+.rc-node-3{left:78%;top:62%}
+.rc-node-sub{font:500 11.5px/1 var(--t);letter-spacing:.01em}
+.rc-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.rc-opt{width:100%;min-height:66px;padding:15px 12px 15px 0;border:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;color:var(--bone);transition:border-color .2s ease,padding-left .2s ease}
+.rc-opt:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
+.rc-opt[aria-pressed="true"]{padding-left:12px;border-bottom-color:var(--brass);background:var(--soft)}
+.rc-roman{font:italic 600 22px/1 var(--d);color:var(--brass-ink);text-align:center}
+.rc-opt-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rc-opt-txt b{font:500 21px/1.15 var(--d);color:var(--bone)}
+.rc-opt-txt small{font:400 13.5px/1.35 var(--t);color:var(--bone2)}
+.rc-opt-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--brass-line);background:transparent}
+.rc-opt[aria-pressed="true"] .rc-opt-dot{border-color:var(--brass);background:var(--brass)}
+.rc-foot{margin-top:18px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.rc-sel{font:400 14.5px/1.45 var(--t);color:var(--bone2)}
+.rc-sel strong{color:var(--bone);font-weight:600}
+@media (max-width:860px){.rc-grid{grid-template-columns:1fr}.rc-chamber{aspect-ratio:4/3;min-height:240px}}
+@media (max-width:480px){.rc-node-sub{display:none}.rc-node{padding:0;width:44px;height:44px}.rc-foot .btn{width:100%;justify-content:center}}
+
+/* Перемикач режиму Запис / Сертифікат у #qbPanel */
+.qb-mode-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 20px 0;border-bottom:1px solid var(--line);background:var(--ink2);flex:none}
+.qb-mode-tab{min-height:44px;border:0;border-bottom:2px solid transparent;color:var(--bone2);font:500 13.5px/1 var(--t);transition:color .18s ease,border-color .18s ease}
+.qb-mode-tab:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
+.qb-mode-tab[aria-selected="true"]{color:var(--brass-ink);border-bottom-color:var(--brass);font-weight:600}
+.sh-body[hidden],.sh-foot[hidden]{display:none}
+
+/* Розумні допи в #qbPanel (Борода +350 та Гарячий рушник +150) */
+.qb-upsells{display:grid;gap:7px;margin-bottom:12px}
+.qb-upsells[hidden]{display:none}
+.qb-up-btn{width:100%;min-height:50px;padding:9px 12px;border-radius:6px;border:1px solid var(--line);background:var(--ink);color:var(--bone);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font-variant-numeric:tabular-nums lining-nums;transition:border-color .18s ease,background .18s ease}
+.qb-up-btn[hidden]{display:none}
+.qb-up-btn:hover{border-color:var(--brass-line)}
+.qb-up-btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.qb-up-btn[aria-pressed="true"]{border-color:var(--brass);background:var(--soft)}
+.qb-up-l{display:flex;align-items:center;gap:9px;min-width:0}
+.qb-up-dot{width:19px;height:19px;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;flex:none;color:var(--cta-ink)}
+.qb-up-dot svg{opacity:0}
+.qb-up-btn[aria-pressed="true"] .qb-up-dot{background:var(--cta-bg);border-color:var(--cta-bg)}
+.qb-up-btn[aria-pressed="true"] .qb-up-dot svg{opacity:1}
+.qb-up-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.qb-up-copy b{font:600 13.5px/1.2 var(--t);color:var(--bone)}
+.qb-up-copy small{font:400 12px/1.25 var(--t);color:var(--bone2)}
+.qb-up-copy s{text-decoration:line-through;opacity:.82}
+.qb-up-r{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
+.qb-up-tag{padding:2px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font:600 11px/1.15 var(--t);white-space:nowrap}
+.qb-up-tag.is-brass{background:var(--soft);color:var(--brass-ink)}
+.qb-up-dur{font:500 11.5px/1 var(--t);color:var(--bone2);white-space:nowrap}
+
+/* 2-кроковий подарунковий сертифікат у #qbPanel (персоналізація ДО номіналу) */
+.qbg-step{display:block;font:500 11.5px/1.2 var(--t);letter-spacing:.09em;text-transform:uppercase;color:var(--bone2);margin:0 0 8px}
+.qbg-voucher{background:var(--ink);border:1px solid var(--brass-line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.qbg-v-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.qbg-v-brand{font:600 22px/1 var(--d);color:var(--bone)}
+.qbg-v-brand i{font-style:italic;color:var(--brass-ink)}
+.qbg-v-code{font:600 12.5px/1 var(--t);color:var(--brass-ink);letter-spacing:.08em;font-variant-numeric:tabular-nums lining-nums}
+.qbg-v-amt{font:500 38px/.95 var(--d);color:var(--brass-ink);font-variant-numeric:tabular-nums lining-nums}
+.qbg-v-amt small{font:500 14px/1 var(--t);color:var(--bone2);margin-left:6px}
+.qbg-v-bot{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:3px}
+.qbg-v-bot strong{font:500 16px/1.2 var(--t);color:var(--bone)}
+.qbg-v-bot span{font:400 13px/1.35 var(--t);color:var(--bone2)}
+.qbg-denoms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.qbg-denom{min-height:46px;border-radius:6px;border:1px solid var(--line);background:var(--ink);color:var(--bone);font:600 14px/1 var(--t);font-variant-numeric:tabular-nums lining-nums}
+.qbg-denom:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.qbg-denom[aria-pressed="true"]{background:var(--cta-bg);border-color:var(--cta-bg);color:var(--cta-ink)}
+.qbg-demo{font:400 12.5px/1.35 var(--t);color:var(--bone2);margin-top:4px}
+.qbg-foot-acts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:400px){.qbg-foot-acts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -736,6 +820,64 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
       <li class="step" data-min="30"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?auto=format&fit=crop&w=1100&q=72" alt="Майстер завершує чисту окантовку"></figure><div class="txt"><span class="no">Хв 30 до 40</span><h3>Холод</h3><p>Крижаний рушник і&nbsp;галун закривають пори. Тут більшість клієнтів уперше за&nbsp;день видихає.</p></div></li>
       <li class="step" data-min="45"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1629189784191-9afdcbcb0398?auto=format&fit=crop&w=1100&q=72" alt="Доглянута борода після бальзаму та олії"></figure><div class="txt"><span class="no">Хв 40 до 45</span><h3>Олія</h3><p>Бальзам на&nbsp;кедрі і&nbsp;олія для бороди. Скажемо, що з&nbsp;цього варто мати вдома, а&nbsp;що зайве.</p></div></li>
     </ol>
+  </div>
+</section>
+
+<section class="rc-sec" id="comfortMap" aria-labelledby="rcHeading">
+  <div class="rc-head">
+    <div>
+      <span class="lbl">Карта комфорту в залі</span>
+      <h2 id="rcHeading">Атмосфера <em>вашого крісла</em></h2>
+    </div>
+    <p>Оберіть зону залу до візиту: побажання одразу з'явиться у формі запису та у картці «Мій візит».</p>
+  </div>
+  <div class="rc-grid">
+    <div class="rc-chamber">
+      <svg class="rc-svg" viewBox="0 0 460 390" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <circle class="rc-ring-brass" cx="230" cy="195" r="154" stroke-dasharray="6 6"/>
+        <circle class="rc-ring" cx="230" cy="195" r="112"/>
+        <path class="rc-ring-brass" d="M120 74 Q230 24 340 74"/>
+        <text class="rc-cap" x="230" y="54" text-anchor="middle">Віконна арка · денне світло</text>
+        <line class="rc-ring" x1="230" y1="74" x2="230" y2="334" stroke-dasharray="2 6"/>
+        <path class="rc-ring" d="M76 286 Q230 356 384 286"/>
+        <text class="rc-cap" x="230" y="360" text-anchor="middle">Латунний зал · 3 станції ритуалу</text>
+        <text class="rc-cap" x="104" y="294" text-anchor="middle">Тиша</text>
+        <text class="rc-cap" x="356" y="294" text-anchor="middle">Пара</text>
+      </svg>
+      <button type="button" class="rc-node rc-node-1" data-rc-pick="silent" aria-pressed="false" aria-label="Тихе крісло без розмов">
+        <span>I</span><span class="rc-node-sub">Тихе</span>
+      </button>
+      <button type="button" class="rc-node rc-node-2" data-rc-pick="window" aria-pressed="true" aria-label="Крісло біля вікна">
+        <span>II</span><span class="rc-node-sub">Вікно</span>
+      </button>
+      <button type="button" class="rc-node rc-node-3" data-rc-pick="towel" aria-pressed="false" aria-label="Ритуал із гарячим рушником">
+        <span>III</span><span class="rc-node-sub">Рушник</span>
+      </button>
+    </div>
+
+    <div>
+      <div class="rc-list" role="group" aria-label="Обрати зону комфорту">
+        <button type="button" class="rc-opt" data-rc-pick="silent" aria-pressed="false">
+          <span class="rc-roman">I</span>
+          <span class="rc-opt-txt"><b>Тихе крісло без розмов</b><small>Спокійний візит без зайвих балачок</small></span>
+          <span class="rc-opt-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="rc-opt" data-rc-pick="window" aria-pressed="true">
+          <span class="rc-roman">II</span>
+          <span class="rc-opt-txt"><b>Крісло біля вікна</b><small>Денне світло, чітка лінія пробору</small></span>
+          <span class="rc-opt-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="rc-opt" data-rc-pick="towel" aria-pressed="false">
+          <span class="rc-roman">III</span>
+          <span class="rc-opt-txt"><b>Ритуал із гарячим рушником</b><small>Теплий компрес і розслаблення</small></span>
+          <span class="rc-opt-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="rc-foot" aria-live="polite">
+        <p class="rc-sel" id="rcSelText">Обрано: <strong>Крісло біля вікна</strong>. Денне світло, чітка лінія пробору.</p>
+        <button type="button" class="btn mag" id="rcBookBtn">Обрати це крісло <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -955,12 +1097,44 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <div class="sh-body">
+  <div class="qb-mode-row" role="tablist" aria-label="Режим шторки">
+    <button type="button" class="qb-mode-tab" id="qbModeBook" role="tab" aria-selected="true" data-qb-mode="book">Запис</button>
+    <button type="button" class="qb-mode-tab" id="qbModeGift" role="tab" aria-selected="false" data-qb-mode="gift">Подарувати сертифікат</button>
+  </div>
+  <div class="sh-body" id="qbBookBody">
     <div class="qb-svc-card">
       <b id="qbSvcName">Стрижка + борода</b>
       <span id="qbSvcMeta">75 хв · 950 грн</span>
     </div>
     <p class="qb-wish" id="qbWishBar" hidden></p>
+    <div class="qb-upsells" id="qbUpsells">
+      <button type="button" class="qb-up-btn" id="qbBeardBtn" aria-pressed="false" hidden>
+        <span class="qb-up-l">
+          <span class="qb-up-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.4l3 3 7-7"/></svg></span>
+          <span class="qb-up-copy">
+            <b>+ Борода до стрижки</b>
+            <small>+350 грн замість <s>450</s> · разом 950 грн</small>
+          </span>
+        </span>
+        <span class="qb-up-r">
+          <span class="qb-up-tag">−100 грн</span>
+          <span class="qb-up-dur">+30 хв</span>
+        </span>
+      </button>
+      <button type="button" class="qb-up-btn" id="qbTowelBtn" aria-pressed="false">
+        <span class="qb-up-l">
+          <span class="qb-up-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.4l3 3 7-7"/></svg></span>
+          <span class="qb-up-copy">
+            <b>+ Гарячий рушник і догляд</b>
+            <small>Пара, компрес і заспокійливий бальзам</small>
+          </span>
+        </span>
+        <span class="qb-up-r">
+          <span class="qb-up-tag is-brass">+150 грн</span>
+          <span class="qb-up-dur">+15 хв</span>
+        </span>
+      </button>
+    </div>
     <div class="qb-dual" id="qbDualBar" role="status" hidden>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6v4H4zM6 7v6M4 17v3M10 17v3M14 13h6v4h-6zM16 7v6M14 17v3M20 17v3"/></svg>
       <div class="qb-dual-txt">
@@ -994,7 +1168,7 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
       </div>
     </div>
   </div>
-  <div class="sh-foot">
+  <div class="sh-foot" id="qbBookFoot">
     <div class="qb-sum">
       <small id="qbSumMeta">75 хв · 14:30</small>
       <div class="qb-sum-p">
@@ -1006,6 +1180,47 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     <button type="button" class="sh-btn-main" id="qbBookBtn" data-book="b_combo" data-m="" data-title="Стрижка + борода">
       Далі <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
+  </div>
+  <div class="sh-body" id="qbGiftBody" role="tabpanel" hidden>
+    <span class="qbg-step">Крок 1 · Персоналізація і живе прев'ю</span>
+    <div class="qbg-voucher" aria-label="Живе прев'ю сертифіката">
+      <div class="qbg-v-top">
+        <span class="qbg-v-brand">Сталь <i>і</i> Пара</span>
+        <span class="qbg-v-code" id="qbgPrevCode">SP-8K4M</span>
+      </div>
+      <div class="qbg-v-amt"><span id="qbgPrevAmt">950</span><small>грн</small></div>
+      <div class="qbg-v-bot">
+        <strong id="qbgPrevName">Для друга</strong>
+        <span id="qbgPrevNote">На чисту форму</span>
+      </div>
+    </div>
+    <div class="mv-field">
+      <label for="qbgNameIn">Ім'я отримувача</label>
+      <input class="sh-input" id="qbgNameIn" type="text" maxlength="36" placeholder="Наприклад, Олегу" autocomplete="off">
+    </div>
+    <div class="mv-field">
+      <label for="qbgNoteIn">Привітання</label>
+      <input class="sh-input" id="qbgNoteIn" type="text" maxlength="60" placeholder="На чисту форму" autocomplete="off">
+    </div>
+    <div class="chips" style="margin-bottom:16px" role="group" aria-label="Швидкі привітання">
+      <button type="button" class="chip" data-qbg-chip="На чисту форму" aria-pressed="true">На чисту форму</button>
+      <button type="button" class="chip" data-qbg-chip="З днем народження" aria-pressed="false">З днем народження</button>
+      <button type="button" class="chip" data-qbg-chip="Дякую" aria-pressed="false">Дякую</button>
+    </div>
+    <span class="qbg-step">Крок 2 · Номінал і оформлення</span>
+    <div class="qbg-denoms" role="group" aria-label="Номінал сертифіката">
+      <button type="button" class="qbg-denom" data-qbg-sum="600" aria-pressed="false">600 грн</button>
+      <button type="button" class="qbg-denom" data-qbg-sum="950" aria-pressed="true">950 грн</button>
+      <button type="button" class="qbg-denom" data-qbg-sum="1500" aria-pressed="false">1 500 грн</button>
+    </div>
+    <p class="qbg-demo">Демо-оформлення · без реального списання</p>
+    <p class="sh-msg" id="qbgMsg" role="status" hidden></p>
+  </div>
+  <div class="sh-foot" id="qbGiftFoot" hidden>
+    <div class="qbg-foot-acts">
+      <button type="button" class="sh-btn-main" id="qbgCopyBtn">Копіювати листівку</button>
+      <button type="button" class="sh-btn-sm" id="qbgSaveBtn">Зберегти у «Мій візит»</button>
+    </div>
   </div>
 </aside>
 
@@ -1565,11 +1780,126 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     }
   });
 
+  /* ===== КАРТА КОМФОРТУ РИТУАЛУ (stal-comfort-v1) ===== */
+  var COMFORT_STORE = "stal-comfort-v1";
+  var COMFORT_ITEMS = [
+    { id: "silent", label: "Тихе крісло без розмов", desc: "Спокійний візит без зайвих балачок." },
+    { id: "window", label: "Крісло біля вікна", desc: "Денне світло, чітка лінія пробору." },
+    { id: "towel", label: "Ритуал із гарячим рушником", desc: "Теплий компрес і розслаблення." }
+  ];
+  function getComfortItem(id) {
+    for (var i = 0; i < COMFORT_ITEMS.length; i++) if (COMFORT_ITEMS[i].id === id) return COMFORT_ITEMS[i];
+    return COMFORT_ITEMS[1];
+  }
+  function loadComfortItem() {
+    var id = lsGet(COMFORT_STORE);
+    return (id === "silent" || id === "window" || id === "towel") ? getComfortItem(id) : null;
+  }
+  function renderComfortMap() {
+    var active = loadComfortItem() || COMFORT_ITEMS[1];
+    document.querySelectorAll("[data-rc-pick]").forEach(function (el) {
+      el.setAttribute("aria-pressed", el.dataset.rcPick === active.id ? "true" : "false");
+    });
+    var selEl = document.getElementById("rcSelText");
+    if (selEl) selEl.innerHTML = 'Обрано: <strong>' + esc(active.label) + '</strong>. ' + esc(active.desc);
+  }
+  document.addEventListener("click", function (e) {
+    var rc = e.target.closest("[data-rc-pick]");
+    if (!rc) return;
+    lsSet(COMFORT_STORE, rc.dataset.rcPick);
+    renderComfortMap();
+    if (document.getElementById("mvPanel").classList.contains("is-open")) renderMv();
+  });
+  document.getElementById("rcBookBtn").addEventListener("click", function () {
+    var active = loadComfortItem() || COMFORT_ITEMS[1];
+    lsSet(COMFORT_STORE, active.id);
+    renderComfortMap();
+    openQb({ svc: "b_cut", wish: active.label, mode: "book" });
+  });
+  renderComfortMap();
+
   /* ===== ШТОРКА ВИБОРУ ВІКНА (#qbPanel) + ГРАФІК ТИХОГО ЧАСУ ===== */
-  var qbState = { svcId: "b_combo", masterId: "", dayIdx: 0, slot: "14:30", chartHour: 10, wish: "" };
+  var qbState = { svcId: "b_combo", masterId: "", dayIdx: 0, slot: "14:30", chartHour: 10, wish: "", beardCombo: false, towelAddon: false, mode: "book" };
+  var qbgState = { name: "", note: "На чисту форму", sum: 950, code: "SP-8K4M" };
   var qbMasters = document.getElementById("qbMasters"), qbDays = document.getElementById("qbDays"), qbSlots = document.getElementById("qbSlots");
   var qbQuietChart = document.getElementById("qbQuietChart"), qbBookBtn = document.getElementById("qbBookBtn");
   var qbWishBar = document.getElementById("qbWishBar");
+  var qbBeardBtn = document.getElementById("qbBeardBtn"), qbTowelBtn = document.getElementById("qbTowelBtn");
+
+  function setQbMode(mode) {
+    var isGift = mode === "gift";
+    qbState.mode = isGift ? "gift" : "book";
+    document.getElementById("qbModeBook").setAttribute("aria-selected", isGift ? "false" : "true");
+    document.getElementById("qbModeGift").setAttribute("aria-selected", isGift ? "true" : "false");
+    document.getElementById("qbBookBody").hidden = isGift;
+    document.getElementById("qbBookFoot").hidden = isGift;
+    document.getElementById("qbGiftBody").hidden = !isGift;
+    document.getElementById("qbGiftFoot").hidden = !isGift;
+    document.getElementById("qbHeading").innerHTML = isGift ? 'Подарунковий <em>сертифікат</em>' : 'Оберіть <em>вікно</em>';
+    var qbSub = document.getElementById("qbSub");
+    if (qbSub) qbSub.textContent = isGift ? "Миттєвий бланк для Telegram" : "Демо-розклад · наживо у записі";
+    if (isGift) syncQbgPreview();
+  }
+  function syncQbgPreview() {
+    var nEl = document.getElementById("qbgNameIn"), ntEl = document.getElementById("qbgNoteIn");
+    var rec = (nEl && nEl.value.trim()) ? nEl.value.trim() : "Для друга";
+    var note = (ntEl && ntEl.value.trim()) ? ntEl.value.trim() : qbgState.note;
+    qbgState.note = note || "На чисту форму";
+    document.getElementById("qbgPrevCode").textContent = qbgState.code;
+    document.getElementById("qbgPrevAmt").textContent = fmt(qbgState.sum);
+    document.getElementById("qbgPrevName").textContent = rec;
+    document.getElementById("qbgPrevNote").textContent = qbgState.note;
+    document.querySelectorAll("[data-qbg-chip]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.qbgChip === qbgState.note ? "true" : "false");
+    });
+    document.querySelectorAll("[data-qbg-sum]").forEach(function (b) {
+      b.setAttribute("aria-pressed", Number(b.dataset.qbgSum) === qbgState.sum ? "true" : "false");
+    });
+  }
+  function saveQbgCert() {
+    var nEl = document.getElementById("qbgNameIn");
+    var rec = (nEl && nEl.value.trim()) ? nEl.value.trim() : "Для друга";
+    var list = loadCerts();
+    var ex = list.filter(function (c) { return c.code === qbgState.code; })[0];
+    if (ex) { ex.sum = qbgState.sum; ex.to = rec; ex.note = qbgState.note; }
+    else list.unshift({ code: qbgState.code, sum: qbgState.sum, to: rec, note: qbgState.note, createdAt: new Date().toISOString() });
+    writeJson(CERT_STORE, list.slice(0, 20));
+    if (document.getElementById("mvPanel").classList.contains("is-open")) renderMv();
+  }
+  document.getElementById("qbModeBook").addEventListener("click", function () { setQbMode("book"); });
+  document.getElementById("qbModeGift").addEventListener("click", function () { setQbMode("gift"); });
+  document.getElementById("qbgNameIn").addEventListener("input", syncQbgPreview);
+  document.getElementById("qbgNoteIn").addEventListener("input", syncQbgPreview);
+  document.getElementById("qbGiftBody").addEventListener("click", function (e) {
+    var ch = e.target.closest("[data-qbg-chip]");
+    if (ch) { qbgState.note = ch.dataset.qbgChip; document.getElementById("qbgNoteIn").value = qbgState.note; syncQbgPreview(); return; }
+    var sm = e.target.closest("[data-qbg-sum]");
+    if (sm) { qbgState.sum = Number(sm.dataset.qbgSum) || 950; syncQbgPreview(); }
+  });
+  document.getElementById("qbgSaveBtn").addEventListener("click", function () {
+    saveQbgCert();
+    var m = document.getElementById("qbgMsg");
+    m.hidden = false; m.className = "sh-msg"; m.textContent = "Сертифікат " + qbgState.code + " збережено у «Мій візит» (демо).";
+    showToast("Сертифікат " + qbgState.code + " збережено");
+  });
+  document.getElementById("qbgCopyBtn").addEventListener("click", function () {
+    saveQbgCert();
+    var rec = document.getElementById("qbgNameIn").value.trim() || "Для друга";
+    var txt = "Сертифікат «Сталь і Пара» (демо-оформлення)\nДля: " + rec + "\nПривітання: " + qbgState.note + "\nНомінал: " + fmt(qbgState.sum) + " грн\nКод: " + qbgState.code;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function () {});
+    var m = document.getElementById("qbgMsg");
+    m.hidden = false; m.className = "sh-msg"; m.textContent = "Листівку та код " + qbgState.code + " скопійовано.";
+    showToast("Код " + qbgState.code + " скопійовано");
+  });
+  qbBeardBtn.addEventListener("click", function () {
+    if (qbState.svcId !== "b_cut") return;
+    qbState.beardCombo = !qbState.beardCombo;
+    renderQb();
+  });
+  qbTowelBtn.addEventListener("click", function () {
+    qbState.towelAddon = !qbState.towelAddon;
+    renderQb();
+  });
 
   function renderQuietChart() {
     var selH = qbState.chartHour;
@@ -1590,19 +1920,32 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
       '<div class="qh-note">' + info.h + ':00 · ' + info.pct + '% завантаження · ' + zoneLabel + '</div>';
   }
   function renderQb() {
-    var sv = getSvc(qbState.svcId);
+    var baseSv = getSvc(qbState.svcId);
+    var showBeard = qbState.svcId === "b_cut";
+    var beardOn = showBeard && qbState.beardCombo;
+    var sv = beardOn ? getSvc("b_combo") : baseSv;
+    var towelOn = !!qbState.towelAddon;
+    var totalDur = sv.dur + (towelOn ? 15 : 0);
+    var totalBase = sv.price + (towelOn ? 150 : 0);
     var m = getMaster(qbState.masterId);
     var day = DAY_OPTIONS[qbState.dayIdx] || DAY_OPTIONS[0];
     var slots = DEFAULT_DAY_SLOTS[qbState.dayIdx] || DEFAULT_DAY_SLOTS[0];
     if (slots.indexOf(qbState.slot) === -1) qbState.slot = slots[0];
     var isQuiet = !!QUIET_TIMES[qbState.slot];
-    var finalPrice = isQuiet ? Math.round(sv.price * 0.9) : sv.price;
-    var save = sv.price - finalPrice;
+    var finalPrice = isQuiet ? Math.round(totalBase * 0.9) : totalBase;
+    var save = totalBase - finalPrice;
+
+    qbBeardBtn.hidden = !showBeard;
+    qbBeardBtn.setAttribute("aria-pressed", beardOn ? "true" : "false");
+    qbTowelBtn.setAttribute("aria-pressed", towelOn ? "true" : "false");
 
     document.getElementById("qbSvcName").textContent = sv.name;
-    document.getElementById("qbSvcMeta").textContent = sv.dur + " хв · " + fmt(sv.price) + " грн";
-    if (qbState.wish) {
-      qbWishBar.textContent = "Побажання з минулого візиту: " + qbState.wish;
+    document.getElementById("qbSvcMeta").textContent = totalDur + " хв · " + fmt(totalBase) + " грн";
+    var wishNotes = [];
+    if (qbState.wish) wishNotes.push(qbState.wish);
+    if (towelOn) wishNotes.push("Гарячий рушник і догляд (+150 грн)");
+    if (wishNotes.length) {
+      qbWishBar.textContent = "Побажання до візиту: " + wishNotes.join(" · ");
       qbWishBar.hidden = false;
     } else { qbWishBar.hidden = true; }
 
@@ -1626,30 +1969,44 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     }).join("");
     renderQuietChart();
 
-    document.getElementById("qbSumMeta").textContent = sv.dur + " хв · " + day.word + ", " + qbState.slot + (isDual ? " · 2 крісла" : "");
+    document.getElementById("qbSumMeta").textContent = totalDur + " хв · " + day.word + ", " + qbState.slot + (isDual ? " · 2 крісла" : "");
     document.getElementById("qbSumPrice").textContent = fmt(finalPrice) + " грн";
     var origEl = document.getElementById("qbSumOrig"), saveEl = document.getElementById("qbSumSave");
-    origEl.hidden = !isQuiet; origEl.textContent = fmt(sv.price) + " грн";
+    origEl.hidden = !isQuiet; origEl.textContent = fmt(totalBase) + " грн";
     saveEl.hidden = !isQuiet; saveEl.textContent = "Тихий час: −" + fmt(save) + " грн";
 
     qbBookBtn.setAttribute("data-book", sv.id);
     qbBookBtn.setAttribute("data-m", m.id);
     qbBookBtn.setAttribute("data-date", day.iso);
     qbBookBtn.setAttribute("data-slot", qbState.slot);
-    qbBookBtn.setAttribute("data-title", sv.name + (isDual ? (" · " + pairName) : (m.id ? " · " + m.name : "")));
+    if (towelOn) qbBookBtn.setAttribute("data-addons", "towel");
+    else qbBookBtn.removeAttribute("data-addons");
+    qbBookBtn.setAttribute("data-title", sv.name + (towelOn ? " + гарячий рушник" : "") + (isDual ? (" · " + pairName) : (m.id ? " · " + m.name : "")));
   }
   function openQb(opts) {
     opts = opts || {};
-    if (opts.svc) qbState.svcId = getSvc(opts.svc).id;
+    if (opts.svc) {
+      var nextSvc = getSvc(opts.svc).id;
+      if (nextSvc !== qbState.svcId) qbState.beardCombo = false;
+      qbState.svcId = nextSvc;
+    }
     qbState.masterId = opts.m !== undefined ? opts.m : qbState.masterId;
-    qbState.wish = opts.wish || "";
+    var cItem = loadComfortItem();
+    var wList = [];
+    if (opts.wish) wList.push(opts.wish);
+    if (cItem && wList.indexOf(cItem.label) === -1) wList.push(cItem.label);
+    qbState.wish = wList.join(" · ");
     if (opts.date) {
       var found = -1;
       for (var i = 0; i < DAY_OPTIONS.length; i++) if (DAY_OPTIONS[i].iso === opts.date) found = i;
       qbState.dayIdx = found >= 0 ? found : 1;
     }
     if (opts.slot) qbState.slot = opts.slot;
+    if (opts.mode === "gift") qbgState.code = genCertCode();
+    var qm = document.getElementById("qbgMsg");
+    if (qm) { qm.hidden = true; qm.textContent = ""; }
     renderQb();
+    setQbMode(opts.mode === "gift" ? "gift" : "book");
     openSheet("qbPanel", "qbBackdrop");
   }
   qbMasters.addEventListener("click", function (e) {
@@ -1958,6 +2315,7 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
     var lastDone = history.filter(function (x) { return x.status === "completed"; })[0];
     var daysAgo = lastDone ? Math.max(0, daysBetween(lastDone.date, BASE_TODAY)) : 19;
     if (mvTab === "visits") {
+      var activeComfort = loadComfortItem();
       var upHtml = upcoming.length ? upcoming.map(function (b) {
         var hasDisc = b.originalPrice > b.price && b.discountPct > 0;
         var priceHtml = '<div class="mv-price-col">' +
@@ -1971,6 +2329,7 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
           '<div class="mv-badges">' +
             (b.demo ? '<span class="mv-badge is-demo">Демо</span>' : '') +
             (b.dualChairs ? '<span class="mv-badge is-warn">2 крісла поруч · ' + esc(b.pairMasters || getDualPair(b.time)) + '</span>' : '') +
+            (activeComfort ? '<span class="mv-badge is-ok">' + esc(activeComfort.label) + '</span>' : '') +
             (b.lateNote ? '<span class="mv-badge is-warn">Попереджено: +10 хв</span>' : '<span class="mv-badge is-ok">Підтверджено</span>') +
           '</div>' +
           '<div class="mv-acts">' +

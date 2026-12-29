@@ -1,6 +1,6 @@
 // Minimal network-first Service Worker for "Канон" demo PWA.
 // Never pins stale HTML; safely skips cross-origin and non-GET requests.
-var CACHE = "kanon-pwa-v9";
+var CACHE = "kanon-pwa-v10";
 
 self.addEventListener("install", function () {
   self.skipWaiting();
