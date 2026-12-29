@@ -91,6 +91,15 @@
     return pw;
   }
 
+  function drawPillRight(ctx, rightX, y, text, bg, fg, padX) {
+    var px = padX || 12;
+    ctx.save();
+    ctx.font = '600 12px "Onest", Arial, sans-serif';
+    var pw = ctx.measureText(text).width + px * 2;
+    ctx.restore();
+    return drawPill(ctx, rightX - pw, y, text, bg, fg, px);
+  }
+
   function wrapLines(ctx, text, maxW, maxLines) {
     var words = clean(text, 160).split(' ');
     var lines = [];
@@ -407,7 +416,7 @@
 
     /* Шапка */
     drawWordmark(ctx, 36, 30, 126, '#ECF3EE', '#7EE2AC');
-    drawPill(ctx, W - 36 - 144, 30, 'Орієнтовний розрахунок', 'rgba(216, 181, 114, 0.16)', '#E6C88B', 11);
+    drawPillRight(ctx, W - 36, 30, 'Орієнтовний розрахунок', 'rgba(216, 181, 114, 0.16)', '#E6C88B', 12);
 
     /* Заголовок бренду клієнта (безпечно через fillText) */
     var headingText = s.brand
