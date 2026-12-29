@@ -936,10 +936,40 @@ html.is-kanon .main{
 .done-photo{
   width:56px;height:56px;border-radius:4px;object-fit:cover;border:1px solid var(--line);
 }
+html.is-kanon .beard-upsell-wrap{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+html.is-kanon .beard-upsell-btn{
+  width:100%;min-height:50px;padding:9px 12px;border-radius:4px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+  border:1px solid var(--line-strong);background:var(--card-2,var(--soft));color:var(--text);
+  font-variant-numeric:tabular-nums lining-nums;cursor:pointer;
+  transition:border-color .16s ease,background-color .16s ease;
+}
+html.is-kanon .beard-upsell-btn:focus-visible{outline:2px solid var(--acc-ink,var(--acc));outline-offset:2px}
+html.is-kanon .beard-upsell-btn.on{border-color:var(--acc-ink,var(--acc));background:var(--soft)}
+html.is-kanon .beard-upsell-left{display:flex;align-items:center;gap:9px;min-width:0}
+html.is-kanon .beard-upsell-chk{
+  width:20px;height:20px;flex:none;border-radius:3px;display:grid;place-items:center;
+  border:1px solid var(--line-strong);background:var(--bg);color:var(--cta-ink,var(--acct));
+}
+html.is-kanon .beard-upsell-chk svg{width:13px;height:13px;opacity:0}
+html.is-kanon .beard-upsell-btn.on .beard-upsell-chk{background:var(--cta-bg,var(--acc));border-color:var(--cta-bg,var(--acc))}
+html.is-kanon .beard-upsell-btn.on .beard-upsell-chk svg{opacity:1}
+html.is-kanon .beard-upsell-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+html.is-kanon .beard-upsell-title{font:600 13.5px/1.25 var(--font-text);color:var(--text)}
+html.is-kanon .beard-upsell-sub{font:400 12px/1.25 var(--font-text);color:var(--mute);font-variant-numeric:tabular-nums lining-nums}
+html.is-kanon .beard-upsell-sub s{color:var(--mute);opacity:.85;text-decoration:line-through}
+html.is-kanon .beard-upsell-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+html.is-kanon .beard-upsell-badge{
+  display:inline-flex;align-items:center;padding:2px 6px;border-radius:2px;
+  background:var(--ok-soft,rgba(29,94,63,.12));color:var(--ok,#1D5E3F);
+  font:700 11px/1.15 var(--font-text);white-space:nowrap;font-variant-numeric:tabular-nums lining-nums;
+}
+html.is-kanon .beard-upsell-dur{font:500 11.5px/1 var(--font-text);color:var(--mute);white-space:nowrap}
 @media (max-width:420px){
   .drink-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wl-row{flex-direction:column}
   .wl-row button{width:100%}
+  html.is-kanon .beard-upsell-btn{padding:9px 10px;gap:8px}
 }
 </style>
 <script src="../assets/analytics.js" defer></script>
@@ -1059,7 +1089,7 @@ function saveWaitlistLocal(contact) {
 var S = { b: q.get('d') ? 'leads' : (q.get('b') || 'demo'), v: q.get('d') || q.get('v') || '', p: q.get('p') || ls('zp_p'),
   c: null, svc: null, m: '*', needM: false, mfree: {}, days: null, loading: false, day: null, start: null, wantDay: '', wantSlot: '',
   name: ls('zp_name'), phone: ls('zp_phone'), f: {}, cart: {}, pay: 'place', busy: false, err: '', done: null,
-  addons: parseInitAddons(), quietChair: false, drink: 'Без напою',
+  addons: parseInitAddons(), beardCombo: false, quietChair: false, drink: 'Без напою',
   photoDataUrl: '', photoKb: 0, photoErr: '',
   wlOpen: false, wlContact: ls('zp_phone') || '', wlSaved: '', wlErr: '', chartHour: null };
 // ?embed=1: сторінка у вікні на сайті бізнесу. ?svc=<id>: одразу вибір часу для послуги. ?m=<id>: і для майстра.
@@ -1418,6 +1448,32 @@ function prefsHtml() {
   return h + '</div>';
 }
 
+function isBarberComboEligible() {
+  if (!isKanonBarber() || !S.c || !Array.isArray(S.c.services)) return false;
+  if (S.svc !== 'b_cut' && !S.beardCombo) return false;
+  var cut = S.c.services.filter(function (x) { return x.id === 'b_cut'; })[0];
+  var combo = S.c.services.filter(function (x) { return x.id === 'b_combo'; })[0];
+  return !!(cut && combo && Number(cut.price) === 600 && Number(combo.price) === 950);
+}
+function beardUpsellHtml() {
+  if (!isBarberComboEligible()) return '';
+  var on = !!S.beardCombo;
+  return '<div class="beard-upsell-wrap">' +
+    '<button type="button" class="beard-upsell-btn' + (on ? ' on' : '') + '" data-a="beardcombo" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="beard-upsell-left">' +
+        '<span class="beard-upsell-chk" aria-hidden="true">' + ic('check', 2.4) + '</span>' +
+        '<span class="beard-upsell-copy">' +
+          '<span class="beard-upsell-title">+ Борода до стрижки</span>' +
+          '<span class="beard-upsell-sub">+350 грн замість <s>450</s> · ' + (on ? '950 грн / 75 хв' : '600 → 950 грн') + '</span>' +
+        '</span>' +
+      '</span>' +
+      '<span class="beard-upsell-right">' +
+        '<span class="beard-upsell-badge">−100 грн</span>' +
+        '<span class="beard-upsell-dur">+30 хв</span>' +
+      '</span>' +
+    '</button>' +
+  '</div>';
+}
 function microAddonsHtml() {
   if (!isKanonBarber() || !S.svc) return '';
   return '<div class="micro-addons"><p class="pref-lbl">Додати в 1 тап<small>необов\'язково</small></p><div class="addon-chips">' +
@@ -1467,7 +1523,7 @@ function render() {
     if (c.variants.length > 1 && !EMBED) h += card('st-v', '<h2>Сфера бізнесу</h2><div class="chips">' + c.variants.map(function (v) {
       return '<button data-a="var" data-v="' + esc(v.key) + '"' + (v.key === c.variant ? ' style="border-color:var(--acc);color:var(--acc)"' : '') + '>' + esc(bare(v.label)) + '</button>'; }).join('') + '</div>');
     // 1. Послуга: після вибору згортається в рядок, щоб не гортати назад.
-    if (sv) h += card('st-s', '<h2><span class="n done">' + ic('check', 3) + '</span>Послуга<span class="pick">' + esc(sv.name) + '</span><button class="edit" data-a="unsvc">Змінити</button></h2>', 'folded');
+    if (sv) h += card('st-s', '<h2><span class="n done">' + ic('check', 3) + '</span>Послуга<span class="pick">' + esc(sv.name) + '</span><button class="edit" data-a="unsvc">Змінити</button></h2>' + beardUpsellHtml(), 'folded');
     else h += card('st-s', '<h2><span class="n">' + n + '</span>Оберіть послугу</h2>' + c.services.map(function (s) {
       return '<button class="svc" data-a="svc" data-v="' + esc(s.id) + '"><span class="nm">' + esc(s.name) + '</span>' + (s.note ? '<span class="snote">' + esc(s.note) + '</span>' : '') + '<span class="dur">' + ic('clock') + s.min + ' хв</span><span class="pr">' + money(s.price) + '</span></button>'; }).join(''));
     n++;
@@ -1812,9 +1868,16 @@ document.addEventListener('click', function (e) {
   var a = el.dataset.a, v = el.dataset.v;
   if (a === 'ext' || a === 'tgl') { if (T) { e.preventDefault(); if (a === 'tgl') T.openTelegramLink(el.href); else T.openLink(el.href); } return; }
   if (a !== 'book') S.err = '';
-  if (a === 'var') { S.v = v; S.svc = null; S.days = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.needM = false; S.cart = {}; S.addons = {}; S.quietChair = false; S.drink = 'Без напою'; S.photoDataUrl = ''; S.photoKb = 0; S.photoErr = ''; S.wlOpen = false; S.wlSaved = ''; S.wlErr = ''; S.chartHour = null; seen = {}; shownLines = {}; load(); }
-  else if (a === 'svc') { S.svc = v; pruneIncludedAddons(); S.m = '*'; S.days = null; S.day = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.chartHour = null; S.needM = svc().masters.length > 1; if (S.needM) { masterFree(); render(); go('st-m'); } else slots(); }
-  else if (a === 'unsvc') { S.svc = null; S.start = null; S.needM = false; S.chartHour = null; render(); go('st-s'); }
+  if (a === 'var') { S.v = v; S.svc = null; S.beardCombo = false; S.days = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.needM = false; S.cart = {}; S.addons = {}; S.quietChair = false; S.drink = 'Без напою'; S.photoDataUrl = ''; S.photoKb = 0; S.photoErr = ''; S.wlOpen = false; S.wlSaved = ''; S.wlErr = ''; S.chartHour = null; seen = {}; shownLines = {}; load(); }
+  else if (a === 'svc') { S.svc = v; S.beardCombo = false; pruneIncludedAddons(); S.m = '*'; S.days = null; S.day = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.chartHour = null; S.needM = svc().masters.length > 1; if (S.needM) { masterFree(); render(); go('st-m'); } else slots(); }
+  else if (a === 'beardcombo') {
+    if (!isBarberComboEligible()) return;
+    if (!S.beardCombo) { S.beardCombo = true; S.svc = 'b_combo'; }
+    else { S.beardCombo = false; S.svc = 'b_cut'; }
+    pruneIncludedAddons();
+    render();
+  }
+  else if (a === 'unsvc') { S.svc = null; S.beardCombo = false; S.start = null; S.needM = false; S.chartHour = null; render(); go('st-s'); }
   else if (a === 'unm') { S.needM = true; S.start = null; S.chartHour = null; masterFree(); render(); go('st-m'); }
   else if (a === 'untime') { S.start = null; S.chartHour = null; render(); go('st-d'); }
   else if (a === 'm') { S.m = v; S.needM = false; S.chartHour = null; slots(); }
@@ -1867,7 +1930,7 @@ document.addEventListener('click', function (e) {
   else if (a === 'share') share();
   else if (a === 'book') submit();
   else if (a === 'close') { if (T) T.close(); }
-  else if (a === 'again') { S.done = null; S.svc = null; S.days = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.needM = false; S.cart = {}; S.addons = {}; S.quietChair = false; S.drink = 'Без напою'; S.photoDataUrl = ''; S.photoKb = 0; S.photoErr = ''; S.wlOpen = false; S.wlSaved = ''; S.wlErr = ''; S.chartHour = null; S.pay = 'place'; seen = {}; shownLines = {}; render(); window.scrollTo(0, 0); }
+  else if (a === 'again') { S.done = null; S.svc = null; S.beardCombo = false; S.days = null; S.start = null; S.wantDay = ''; S.wantSlot = ''; S.needM = false; S.cart = {}; S.addons = {}; S.quietChair = false; S.drink = 'Без напою'; S.photoDataUrl = ''; S.photoKb = 0; S.photoErr = ''; S.wlOpen = false; S.wlSaved = ''; S.wlErr = ''; S.chartHour = null; S.pay = 'place'; seen = {}; shownLines = {}; render(); window.scrollTo(0, 0); }
 });
 app.addEventListener('input', function (e) {
   if (e.target.id === 'nm') S.name = e.target.value;

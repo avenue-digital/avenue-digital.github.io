@@ -7941,6 +7941,489 @@ html.has-arch-motion .arch-vrule {
     transform: none !important;
   }
 }
+/* ===== N2B1: ARCHITECTURAL COMFORT MAP, COMBO UPSELL, GIFT FLOW & HONEST PEAK BADGE ===== */
+.comfort-arch {
+  background: var(--bg-grad);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  overflow-x: clip;
+  position: relative;
+}
+.comfort-arch-shell {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  position: relative;
+}
+@media (min-width: 1441px) {
+  .comfort-arch-shell { border-inline: 1px solid var(--line); }
+}
+.comfort-head {
+  padding: clamp(32px, 3.6vw, 48px) var(--pad) clamp(16px, 2vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 16px clamp(24px, 4vw, 64px);
+  align-items: end;
+}
+.comfort-head-note {
+  margin: 0;
+  max-width: 40ch;
+  justify-self: end;
+  font: 400 14.5px/1.5 var(--f-text);
+  color: var(--ink-2);
+}
+.comfort-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) 1px minmax(0, 0.92fr);
+  align-items: stretch;
+}
+.comfort-plan-col {
+  padding: clamp(18px, 2.2vw, 28px) var(--pad) clamp(26px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.comfort-plan-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 240px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-grad);
+  overflow: hidden;
+}
+.comfort-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+}
+.cf-wall { stroke: var(--line-strong); fill: none; stroke-width: 1.2; }
+.cf-wall-soft { stroke: var(--line); fill: none; stroke-width: 1; }
+.cf-accent-stroke { stroke: var(--accent); fill: none; stroke-width: 1.4; }
+.cf-label {
+  fill: var(--ink-2);
+  font: 500 10.5px/1 var(--f-text);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.cf-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--hdr-bg);
+  color: var(--ink);
+  font: 600 12px/1 var(--f-text);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums lining-nums;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+.cf-pin:hover { border-color: var(--accent); }
+.cf-pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cf-pin[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  z-index: 2;
+}
+.cf-pin-num {
+  font: 600 11px/1 var(--f-text);
+  opacity: 0.85;
+}
+.cf-pin-1 { left: 22%; top: 58%; }
+.cf-pin-2 { left: 50%; top: 34%; }
+.cf-pin-3 { left: 78%; top: 58%; }
+.comfort-caption {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font: 400 12.5px/1.4 var(--f-text);
+  color: var(--ink-2);
+}
+.comfort-panel-col {
+  padding: clamp(18px, 2.2vw, 28px) var(--pad) clamp(26px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.comfort-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+.cf-row {
+  width: 100%;
+  min-height: 58px;
+  padding: 13px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.cf-row:hover { background: var(--pill-track); }
+.cf-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cf-row[aria-pressed="true"] {
+  background: var(--slot-bg);
+  border-left-color: var(--accent);
+}
+.cf-row-idx {
+  font: 600 12px/1 var(--f-text);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.cf-row[aria-pressed="true"] .cf-row-idx { color: var(--accent); }
+.cf-row-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cf-row-title { font: 600 15px/1.25 var(--f-text); color: var(--ink); }
+.cf-row-sub { font: 400 13px/1.35 var(--f-text); color: var(--ink-2); }
+.cf-row-chk {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 160ms var(--ease-out);
+}
+.cf-row[aria-pressed="true"] .cf-row-chk { opacity: 1; }
+.comfort-detail {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.comfort-sel-line {
+  margin: 0;
+  font: 400 14px/1.45 var(--f-text);
+  color: var(--ink-2);
+}
+.comfort-sel-line strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.comfort-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.comfort-saved-note {
+  margin: 0;
+  font: 500 12.5px/1.3 var(--f-text);
+  color: var(--ok);
+}
+@media (max-width: 959px) {
+  .comfort-head { grid-template-columns: 1fr; }
+  .comfort-head-note { justify-self: start; }
+  .comfort-spread { grid-template-columns: 1fr; }
+  .comfort-spread .arch-vrule { display: none; }
+  .comfort-plan-col { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .comfort-panel-col { padding-top: 16px; }
+}
+@media (max-width: 520px) {
+  .comfort-plan-stage { aspect-ratio: 4 / 3; min-height: 220px; }
+  .cf-pin { padding: 0 9px; font-size: 11px; gap: 4px; }
+  .cf-pin-lbl { display: none; }
+  .cf-pin-1 { left: 22%; top: 62%; }
+  .cf-pin-2 { left: 50%; top: 34%; }
+  .cf-pin-3 { left: 78%; top: 62%; }
+  .comfort-cta-row .wipe-btn { width: 100%; justify-content: center; }
+}
+
+/* Drawer mode tabs (Запис / Сертифікат) */
+.qb-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+  padding: 0 24px;
+  gap: 18px;
+}
+.qb-mode-tab {
+  min-height: 44px;
+  padding: 10px 0 9px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font: 600 13.5px/1.1 var(--f-text);
+  cursor: pointer;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.qb-mode-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.qb-mode-tab[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+.qb-body[hidden], .qb-foot[hidden] { display: none; }
+
+/* Beard combo upsell (+350 instead of 450) */
+.qb-upsell-wrap { margin-top: -8px; }
+.qb-upsell-wrap[hidden] { display: none; }
+.qb-upsell-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--slot-bg);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums lining-nums;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.qb-upsell-btn:hover { border-color: var(--accent); }
+.qb-upsell-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qb-upsell-btn[aria-pressed="true"] {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.qb-upsell-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.qb-upsell-chk {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  background: var(--hdr-bg);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+}
+.qb-upsell-chk svg { opacity: 0; }
+.qb-upsell-btn[aria-pressed="true"] .qb-upsell-chk {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--hdr-bg);
+}
+.qb-upsell-btn[aria-pressed="true"] .qb-upsell-chk svg { opacity: 1; }
+.qb-upsell-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.qb-upsell-title { font: 600 13.5px/1.25 var(--f-text); color: var(--ink); }
+.qb-upsell-sub { font: 400 12.5px/1.25 var(--f-text); color: var(--ink-2); }
+.qb-upsell-sub s { opacity: 0.85; text-decoration: line-through; }
+.qb-upsell-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex: none; }
+.qb-upsell-badge {
+  padding: 2px 6px;
+  border: 1px solid var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+  font: 700 11px/1.1 var(--f-text);
+  white-space: nowrap;
+}
+.qb-upsell-dur { font: 500 11.5px/1 var(--f-text); color: var(--ink-2); white-space: nowrap; }
+
+/* Visible quiet-morning price bar & honest evening last-slot badge */
+.qb-quiet-bar {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border-left: 2px solid var(--ok);
+  background: var(--ok-soft);
+  color: var(--ink);
+  font: 500 13px/1.35 var(--f-text);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.qb-quiet-bar[hidden] { display: none; }
+.qb-quiet-bar strong { color: var(--ok); font-weight: 700; }
+.qb-quiet-bar s { color: var(--ink-2); text-decoration: line-through; margin: 0 2px; }
+.slot-btn.is-last {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 5px 4px;
+  line-height: 1.05;
+  border-color: var(--accent);
+}
+.slot-btn .slot-last {
+  font: 600 9.5px/1 var(--f-text);
+  color: var(--muted-em);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+[data-theme="dark"] .slot-btn .slot-last,
+[data-theme="cognac"] .slot-btn .slot-last,
+[data-theme="cedar"] .slot-btn .slot-last,
+[data-theme="sapphire"] .slot-btn .slot-last {
+  color: var(--dark-accent);
+}
+.slot-btn.is-active .slot-last {
+  color: var(--accent-ink);
+  opacity: 0.9;
+}
+
+/* 2-step gift certificate pane inside #qbPanel (personalization BEFORE denomination) */
+.qb-gift-pane { gap: 18px; }
+.qb-gift-step-k {
+  margin: 0 0 8px;
+  font: 600 11.5px/1.2 var(--f-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.qb-gift-card {
+  background: var(--card-bg);
+  color: var(--card-ink);
+  border: 1px solid var(--card-border);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 156px;
+  justify-content: space-between;
+}
+.qb-gift-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.qb-gift-brand {
+  font: 500 22px/1 var(--f-display);
+  letter-spacing: -0.01em;
+}
+.qb-gift-code {
+  font: 600 12.5px/1 var(--f-text);
+  color: var(--card-accent);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.qb-gift-amt {
+  font: 500 clamp(30px, 5vw, 38px)/1 var(--f-display);
+  color: var(--card-accent);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.qb-gift-amt small {
+  font: 500 14px/1 var(--f-text);
+  color: var(--card-ink-2);
+  margin-left: 6px;
+}
+.qb-gift-card-bot {
+  padding-top: 10px;
+  border-top: 1px solid var(--card-line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.qb-gift-for-lbl { font: 500 11.5px/1.2 var(--f-text); color: var(--card-ink-2); }
+.qb-gift-for-name { font: 600 15px/1.25 var(--f-text); color: var(--card-ink); }
+.qb-gift-for-note { font: 400 13px/1.35 var(--f-text); color: var(--card-ink-2); }
+.qb-gift-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: 500 12.5px/1.2 var(--f-text);
+  color: var(--ink-2);
+}
+.qb-gift-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--slot-bg);
+  color: var(--ink);
+  font: 400 16px/1.25 var(--f-text);
+}
+.qb-gift-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.qb-gift-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.qb-gift-chip {
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font: 500 12.5px/1.1 var(--f-text);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+.qb-gift-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qb-gift-chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.qb-gift-denoms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.qb-gift-denom {
+  min-height: 46px;
+  padding: 0 8px;
+  border: 1px solid var(--slot-border);
+  background: var(--slot-bg);
+  color: var(--ink);
+  font: 600 14px/1 var(--f-text);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums lining-nums;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+.qb-gift-denom:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qb-gift-denom[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.qb-gift-demo-note {
+  margin: 10px 0 0;
+  font: 500 12.5px/1.35 var(--f-text);
+  color: var(--ink-2);
+}
+.qb-gift-msg {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 2px solid var(--ok);
+  background: var(--ok-soft);
+  color: var(--ink);
+  font: 500 13px/1.35 var(--f-text);
+}
+.qb-gift-msg[hidden] { display: none; }
+.qb-gift-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.qb-gift-actions .mv-btn {
+  grid-column: auto;
+  width: 100%;
+  min-height: 46px;
+}
+.qb-gift-pane {
+  padding: 18px 24px 20px;
+  gap: 16px;
+}
+@media (max-width: 400px) {
+  .qb-gift-actions { grid-template-columns: 1fr; }
+}
 </style>
 <script src="../../../assets/analytics.js" defer></script>
 </head>
@@ -8267,6 +8750,107 @@ html.has-arch-motion .arch-vrule {
               </span>
             </button>
             <p class="arch-cta-note num" id="archCtaNote">600 грн · 45 хв · 0% передоплати</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 1C: ARCHITECTURAL COMFORT MAP (1px floorplan, 3 interactive seats) -->
+  <section class="comfort-arch" id="comfortMap" aria-labelledby="comfortMapHeading">
+    <div class="comfort-arch-shell">
+      <div class="comfort-head">
+        <div>
+          <p class="eyebrow">Карта комфорту в залі</p>
+          <h2 class="sec-h2" id="comfortMapHeading">Оберіть <em>своє крісло</em></h2>
+        </div>
+        <p class="comfort-head-note">Натисніть точку на схемі залу: майстер отримає побажання ще до вашого приходу і збереже його у «Мій візит».</p>
+      </div>
+      <div class="arch-rule is-soft" aria-hidden="true"></div>
+
+      <div class="comfort-spread">
+        <div class="comfort-plan-col">
+          <div class="comfort-plan-stage">
+            <svg class="comfort-svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <rect class="cf-wall" x="28" y="28" width="584" height="344"/>
+              <rect fill="var(--surface-grad)" stroke="none" x="150" y="24" width="340" height="8"/>
+              <line class="cf-accent-stroke" x1="150" y1="25" x2="490" y2="25"/>
+              <line class="cf-accent-stroke" x1="150" y1="31" x2="490" y2="31"/>
+              <text class="cf-label" x="320" y="54" text-anchor="middle">Панорамне вікно · денне світло</text>
+              <line class="cf-wall-soft" x1="28" y1="168" x2="612" y2="168" stroke-dasharray="3 6"/>
+              <line class="cf-wall-soft" x1="224" y1="90" x2="224" y2="322"/>
+              <line class="cf-wall-soft" x1="416" y1="90" x2="416" y2="322"/>
+              <rect class="cf-wall" x="116" y="198" width="50" height="72"/>
+              <circle class="cf-wall-soft" cx="141" cy="234" r="14"/>
+              <rect class="cf-wall" x="295" y="102" width="50" height="72"/>
+              <circle class="cf-wall-soft" cx="320" cy="138" r="14"/>
+              <rect class="cf-wall" x="474" y="198" width="50" height="72"/>
+              <circle class="cf-wall-soft" cx="499" cy="234" r="14"/>
+              <line class="cf-wall" x1="274" y1="372" x2="366" y2="372" stroke-width="2"/>
+              <path class="cf-wall-soft" d="M274 372 A46 46 0 0 1 320 326"/>
+              <line class="cf-wall" x1="320" y1="372" x2="320" y2="326"/>
+              <text class="cf-label" x="320" y="308" text-anchor="middle">Вхід до залу</text>
+              <text class="cf-label" x="141" y="302" text-anchor="middle">Акустичний кут</text>
+              <text class="cf-label" x="499" y="302" text-anchor="middle">Паровий стіл</text>
+            </svg>
+            <button type="button" class="cf-pin cf-pin-1" data-cf-pick="silent" aria-pressed="false" aria-label="Тихе крісло без розмов">
+              <span class="cf-pin-num">01</span><span class="cf-pin-lbl">Тихе</span>
+            </button>
+            <button type="button" class="cf-pin cf-pin-2" data-cf-pick="window" aria-pressed="true" aria-label="Крісло біля вікна">
+              <span class="cf-pin-num">02</span><span class="cf-pin-lbl">Біля вікна</span>
+            </button>
+            <button type="button" class="cf-pin cf-pin-3" data-cf-pick="towel" aria-pressed="false" aria-label="Ритуал із гарячим рушником">
+              <span class="cf-pin-num">03</span><span class="cf-pin-lbl">Рушник</span>
+            </button>
+          </div>
+          <p class="comfort-caption">
+            <span>Масштаб умовний · архітектурний план на 3 крісла</span>
+            <span class="num">0% доплати за комфорт</span>
+          </p>
+        </div>
+
+        <div class="arch-vrule" aria-hidden="true"></div>
+
+        <div class="comfort-panel-col">
+          <div class="comfort-list" role="group" aria-label="Варіанти комфорту в залі">
+            <button type="button" class="cf-row" data-cf-pick="silent" aria-pressed="false">
+              <span class="cf-row-idx">01</span>
+              <span class="cf-row-txt">
+                <span class="cf-row-title">Тихе крісло без розмов</span>
+                <span class="cf-row-sub">Спокійний візит без зайвих балачок</span>
+              </span>
+              <svg class="cf-row-chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.4l3 3 7-7"/></svg>
+            </button>
+            <button type="button" class="cf-row" data-cf-pick="window" aria-pressed="true">
+              <span class="cf-row-idx">02</span>
+              <span class="cf-row-txt">
+                <span class="cf-row-title">Крісло біля вікна</span>
+                <span class="cf-row-sub">Денне світло, чітка лінія пробору</span>
+              </span>
+              <svg class="cf-row-chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.4l3 3 7-7"/></svg>
+            </button>
+            <button type="button" class="cf-row" data-cf-pick="towel" aria-pressed="false">
+              <span class="cf-row-idx">03</span>
+              <span class="cf-row-txt">
+                <span class="cf-row-title">Ритуал із гарячим рушником</span>
+                <span class="cf-row-sub">Теплий компрес і розслаблення</span>
+              </span>
+              <svg class="cf-row-chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.4l3 3 7-7"/></svg>
+            </button>
+          </div>
+
+          <div class="comfort-detail" aria-live="polite">
+            <p class="comfort-sel-line" id="comfortSelText">Обрано: <strong>Крісло біля вікна</strong>. Денне світло, чітка лінія пробору.</p>
+            <div class="comfort-cta-row">
+              <button class="wipe-btn" id="cfBookBtn" type="button">
+                <span class="wipe-fill" aria-hidden="true"></span>
+                <span class="lbl-stack">
+                  <span class="lbl-base">Обрати це крісло <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                  <span class="lbl-top" aria-hidden="true">Обрати це крісло <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                </span>
+              </button>
+              <p class="comfort-saved-note" id="cfSavedNote">Збережеться у записі та «Мій візит»</p>
+            </div>
           </div>
         </div>
       </div>
@@ -8953,7 +9537,12 @@ html.has-arch-motion .arch-vrule {
     </button>
   </div>
 
-  <div class="qb-body">
+  <div class="qb-mode-tabs" role="tablist" aria-label="Режим панелі">
+    <button class="qb-mode-tab" id="qbModeBook" type="button" role="tab" aria-selected="true" aria-controls="qbBookBody" data-qb-mode="book">Запис на час</button>
+    <button class="qb-mode-tab" id="qbModeGift" type="button" role="tab" aria-selected="false" aria-controls="qbGiftBody" data-qb-mode="gift">Подарувати сертифікат</button>
+  </div>
+
+  <div class="qb-body" id="qbBookBody">
     <p class="qb-wish-bar" id="qbWishBar" hidden></p>
     <div class="cselect" id="csSvc">
       <span class="cselect-lbl" id="csSvcLbl">Послуга</span>
@@ -8965,6 +9554,22 @@ html.has-arch-motion .arch-vrule {
         <svg class="cselect-chev" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
       </button>
       <div class="cselect-menu" role="listbox" aria-labelledby="csSvcLbl"></div>
+    </div>
+
+    <div class="qb-upsell-wrap" id="qbBeardUpsellWrap" hidden>
+      <button class="qb-upsell-btn" id="qbBeardUpsellBtn" type="button" aria-pressed="false">
+        <span class="qb-upsell-left">
+          <span class="qb-upsell-chk" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.4l3 3 7-7"/></svg></span>
+          <span class="qb-upsell-copy">
+            <span class="qb-upsell-title">+ Борода до стрижки</span>
+            <span class="qb-upsell-sub">+350 грн замість <s>450</s> · разом 950 грн / 75 хв</span>
+          </span>
+        </span>
+        <span class="qb-upsell-right">
+          <span class="qb-upsell-badge">−100 грн</span>
+          <span class="qb-upsell-dur">+30 хв</span>
+        </span>
+      </button>
     </div>
 
     <div class="cselect" id="csMaster">
@@ -8994,6 +9599,7 @@ html.has-arch-motion .arch-vrule {
         <span id="qbSlotSub">Демо-розклад · наживо у записі</span>
       </div>
       <div class="qb-slots-grid" id="qbSlots" role="group" aria-label="Час візиту"></div>
+      <div class="qb-quiet-bar num" id="qbQuietBar" role="status" aria-live="polite" hidden></div>
       <div class="qh-card" id="qbQuietChart" role="region" aria-label="Завантаженість залу по годинах"></div>
       <div class="qb-wl" id="qbWaitlist">
         <button class="qb-wl-toggle" id="qbWlToggle" type="button" aria-expanded="false" aria-controls="qbWlBox">
@@ -9012,7 +9618,7 @@ html.has-arch-motion .arch-vrule {
     </div>
   </div>
 
-  <div class="qb-foot">
+  <div class="qb-foot" id="qbBookFoot">
     <div class="qb-summary">
       <span class="num" id="qbSumMeta">75 хв · 14:30</span>
       <div class="qb-sum-price-wrap">
@@ -9031,6 +9637,61 @@ html.has-arch-motion .arch-vrule {
       </span>
     </button>
     <p class="qb-note">Оплата у залі після візиту. Без реєстрації.</p>
+  </div>
+
+  <div class="qb-body qb-gift-pane" id="qbGiftBody" role="tabpanel" aria-labelledby="qbModeGift" hidden>
+    <div>
+      <p class="qb-gift-step-k">Крок 1 · Персоналізація і живе прев'ю</p>
+      <div class="qb-gift-card" aria-label="Живе прев'ю сертифіката">
+        <div class="qb-gift-card-top">
+          <span class="qb-gift-brand">Канон</span>
+          <span class="qb-gift-code num" id="qbGiftPrevCode">KN-7M4K</span>
+        </div>
+        <div class="qb-gift-amt num"><span id="qbGiftPrevAmt">950</span><small>грн</small></div>
+        <div class="qb-gift-card-bot">
+          <span class="qb-gift-for-lbl">Для кого</span>
+          <strong class="qb-gift-for-name" id="qbGiftPrevName">Олександра</strong>
+          <span class="qb-gift-for-note" id="qbGiftPrevNote">На чисту форму</span>
+        </div>
+      </div>
+    </div>
+
+    <label class="qb-gift-field" for="qbGiftName">
+      <span>Ім'я отримувача</span>
+      <input class="qb-gift-input" id="qbGiftName" type="text" maxlength="36" placeholder="Наприклад, Андрію" autocomplete="off">
+    </label>
+
+    <div>
+      <label class="qb-gift-field" for="qbGiftNote">
+        <span>Привітання (1 рядок)</span>
+        <input class="qb-gift-input" id="qbGiftNote" type="text" maxlength="60" placeholder="На чисту форму" autocomplete="off">
+      </label>
+      <div class="qb-gift-chips" role="group" aria-label="Швидкі привітання">
+        <button class="qb-gift-chip" type="button" data-qbg-chip="На чисту форму" aria-pressed="true">На чисту форму</button>
+        <button class="qb-gift-chip" type="button" data-qbg-chip="З днем народження" aria-pressed="false">З днем народження</button>
+        <button class="qb-gift-chip" type="button" data-qbg-chip="Дякую" aria-pressed="false">Дякую</button>
+      </div>
+    </div>
+
+    <div>
+      <p class="qb-gift-step-k">Крок 2 · Номінал і оформлення</p>
+      <div class="qb-gift-denoms" role="group" aria-label="Номінал сертифіката">
+        <button class="qb-gift-denom num" type="button" data-qbg-amt="600" aria-pressed="false">600 грн</button>
+        <button class="qb-gift-denom num" type="button" data-qbg-amt="950" aria-pressed="true">950 грн</button>
+        <button class="qb-gift-denom num" type="button" data-qbg-amt="1500" aria-pressed="false">1 500 грн</button>
+      </div>
+      <p class="qb-gift-demo-note">Демо-оформлення · без реального списання</p>
+    </div>
+
+    <p class="qb-gift-msg" id="qbGiftMsg" role="status" aria-live="polite" hidden></p>
+  </div>
+
+  <div class="qb-foot" id="qbGiftFoot" hidden>
+    <div class="qb-gift-actions">
+      <button class="mv-btn mv-btn-primary" id="qbGiftCopyBtn" type="button">Копіювати листівку</button>
+      <button class="mv-btn" id="qbGiftSaveBtn" type="button">Зберегти у «Мій візит»</button>
+    </div>
+    <p class="qb-note">Код зберігається на пристрої у розділі «Історія візитів · Сертифікати».</p>
   </div>
 </aside>
 
@@ -9656,19 +10317,25 @@ html.has-arch-motion .arch-vrule {
   ];
   var WAITLIST_KEY = "kanon-waitlist-v1";
   function isQuietTimeStr(t) { return !!QUIET_TIME_SET[String(t || "").trim()]; }
+  function isPeakEveningStr(t) {
+    var m = String(t || "").trim().match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return false;
+    var mins = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    return mins >= 1080 && mins <= 1170;
+  }
   function getDualPair(t) {
     var m = String(t || "").match(/^(\d{1,2}):/);
     var h = m ? parseInt(m[1], 10) : 14;
     return h >= 17 ? "Андрій + Дмитро" : "Андрій + Максим";
   }
-  function slotBtnInner(t, isDual) {
+  function slotBtnInner(t, isDual, isLast) {
     var quiet = isQuietTimeStr(t);
     if (isDual) {
-      return '<span>' + AV.esc(t) + '</span><span class="slot-dual">' + (quiet ? '−10% · 2 крісла' : '2 крісла') + '</span>';
+      return '<span>' + AV.esc(t) + '</span><span class="slot-dual">' + (quiet ? '−10% · 2 крісла' : (isLast ? 'останнє · 2 кр.' : '2 крісла')) + '</span>';
     }
-    return quiet
-      ? '<span>' + AV.esc(t) + '</span><span class="slot-off">−10%</span>'
-      : AV.esc(t);
+    if (quiet) return '<span>' + AV.esc(t) + '</span><span class="slot-off">−10%</span>';
+    if (isLast) return '<span>' + AV.esc(t) + '</span><span class="slot-last">останнє вікно</span>';
+    return AV.esc(t);
   }
   var DEFAULT_DAY_SLOTS = [
     ["14:30", "15:15", "16:00", "17:30", "18:30", "19:30"],
@@ -10643,7 +11310,188 @@ html.has-arch-motion .arch-vrule {
   var qbDaysEl = document.getElementById("qbDays");
   var qbSlotsEl = document.getElementById("qbSlots");
   var qbBookBtn = document.getElementById("qbBookBtn");
-  var drawerState = { svc: "b_combo", master: "", date: DAY_OPTIONS[0].iso, slot: "14:30", title: "", wish: "" };
+  var COMFORT_STORE = "kanon-comfort-v1";
+  var COMFORT_ITEMS = [
+    { id: "silent", label: "Тихе крісло без розмов", desc: "Спокійний візит без зайвих балачок." },
+    { id: "window", label: "Крісло біля вікна", desc: "Денне світло, чітка лінія пробору." },
+    { id: "towel", label: "Ритуал із гарячим рушником", desc: "Теплий компрес і розслаблення." }
+  ];
+  function getComfortItem(id) {
+    for (var i = 0; i < COMFORT_ITEMS.length; i++) if (COMFORT_ITEMS[i].id === id) return COMFORT_ITEMS[i];
+    return COMFORT_ITEMS[1];
+  }
+  function loadComfortId() {
+    try {
+      var v = localStorage.getItem(COMFORT_STORE) || "";
+      if (v === "silent" || v === "window" || v === "towel") return v;
+    } catch (e) {}
+    return "";
+  }
+  function loadComfortItem() {
+    var id = loadComfortId();
+    return id ? getComfortItem(id) : null;
+  }
+  function saveComfortId(id) {
+    try { localStorage.setItem(COMFORT_STORE, id); } catch (e) {}
+  }
+  var comfortSelTextEl = document.getElementById("comfortSelText");
+  var cfBookBtn = document.getElementById("cfBookBtn");
+  var cfSavedNote = document.getElementById("cfSavedNote");
+  function renderComfortMap(justSaved) {
+    var active = loadComfortItem() || COMFORT_ITEMS[1];
+    document.querySelectorAll("[data-cf-pick]").forEach(function (el) {
+      el.setAttribute("aria-pressed", el.dataset.cfPick === active.id ? "true" : "false");
+    });
+    if (comfortSelTextEl) {
+      comfortSelTextEl.innerHTML = 'Обрано: <strong>' + AV.esc(active.label) + '</strong>. ' + AV.esc(active.desc);
+    }
+    if (cfSavedNote) {
+      cfSavedNote.textContent = justSaved ? "Збережено для наступного запису" : "Збережеться у записі та «Мій візит»";
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var cf = e.target.closest("[data-cf-pick]");
+    if (!cf) return;
+    saveComfortId(cf.dataset.cfPick);
+    renderComfortMap(true);
+    if (typeof renderMyVisits === "function") renderMyVisits();
+  });
+  if (cfBookBtn) {
+    cfBookBtn.addEventListener("click", function () {
+      var picked = loadComfortItem() || COMFORT_ITEMS[1];
+      saveComfortId(picked.id);
+      renderComfortMap(true);
+      openDrawer({ svc: "b_cut", title: "", wish: picked.label, mode: "book" });
+    });
+  }
+  renderComfortMap(false);
+
+  var drawerState = { svc: "b_combo", master: "", date: DAY_OPTIONS[0].iso, slot: "14:30", title: "", wish: "", beardCombo: false, mode: "book" };
+  var qbModeBookBtn = document.getElementById("qbModeBook");
+  var qbModeGiftBtn = document.getElementById("qbModeGift");
+  var qbBookBody = document.getElementById("qbBookBody");
+  var qbBookFoot = document.getElementById("qbBookFoot");
+  var qbGiftBody = document.getElementById("qbGiftBody");
+  var qbGiftFoot = document.getElementById("qbGiftFoot");
+  var qbBeardUpsellWrap = document.getElementById("qbBeardUpsellWrap");
+  var qbBeardUpsellBtn = document.getElementById("qbBeardUpsellBtn");
+  var qbQuietBar = document.getElementById("qbQuietBar");
+  var qbGiftState = { name: "", note: "На чисту форму", amount: 950, code: "KN-7M4K" };
+  var qbGiftNameEl = document.getElementById("qbGiftName");
+  var qbGiftNoteEl = document.getElementById("qbGiftNote");
+  var qbGiftPrevCodeEl = document.getElementById("qbGiftPrevCode");
+  var qbGiftPrevAmtEl = document.getElementById("qbGiftPrevAmt");
+  var qbGiftPrevNameEl = document.getElementById("qbGiftPrevName");
+  var qbGiftPrevNoteEl = document.getElementById("qbGiftPrevNote");
+  var qbGiftMsgEl = document.getElementById("qbGiftMsg");
+  var qbGiftCopyBtn = document.getElementById("qbGiftCopyBtn");
+  var qbGiftSaveBtn = document.getElementById("qbGiftSaveBtn");
+
+  function setQbMode(mode) {
+    var isGift = mode === "gift";
+    drawerState.mode = isGift ? "gift" : "book";
+    if (qbModeBookBtn) qbModeBookBtn.setAttribute("aria-selected", isGift ? "false" : "true");
+    if (qbModeGiftBtn) qbModeGiftBtn.setAttribute("aria-selected", isGift ? "true" : "false");
+    if (qbBookBody) qbBookBody.hidden = isGift;
+    if (qbBookFoot) qbBookFoot.hidden = isGift;
+    if (qbGiftBody) qbGiftBody.hidden = !isGift;
+    if (qbGiftFoot) qbGiftFoot.hidden = !isGift;
+    var heading = document.getElementById("qbHeading");
+    if (heading) heading.innerHTML = isGift ? 'Подарунковий <em>сертифікат</em>' : 'Оберіть <em>вікно</em>';
+    var qbSub = qbPanel ? qbPanel.querySelector(".qb-sub") : null;
+    if (qbSub) qbSub.textContent = isGift ? "Демо-оформлення · без реального списання" : "0% передоплати · підтвердження без дзвінків";
+    if (isGift) syncQbGiftPreview();
+  }
+  function syncQbGiftPreview() {
+    var recName = (qbGiftNameEl && qbGiftNameEl.value.trim()) ? qbGiftNameEl.value.trim() : "Олександра";
+    var noteTxt = (qbGiftNoteEl && qbGiftNoteEl.value.trim()) ? qbGiftNoteEl.value.trim() : qbGiftState.note;
+    qbGiftState.name = qbGiftNameEl ? qbGiftNameEl.value : "";
+    qbGiftState.note = noteTxt || "На чисту форму";
+    if (qbGiftPrevCodeEl) qbGiftPrevCodeEl.textContent = qbGiftState.code;
+    if (qbGiftPrevAmtEl) qbGiftPrevAmtEl.textContent = fmtNum(qbGiftState.amount);
+    if (qbGiftPrevNameEl) qbGiftPrevNameEl.textContent = recName;
+    if (qbGiftPrevNoteEl) qbGiftPrevNoteEl.textContent = qbGiftState.note;
+    document.querySelectorAll("[data-qbg-amt]").forEach(function (b) {
+      b.setAttribute("aria-pressed", Number(b.dataset.qbgAmt) === qbGiftState.amount ? "true" : "false");
+    });
+    document.querySelectorAll("[data-qbg-chip]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.qbgChip === qbGiftState.note ? "true" : "false");
+    });
+  }
+  function saveQbGiftToStore() {
+    var recName = (qbGiftNameEl && qbGiftNameEl.value.trim()) ? qbGiftNameEl.value.trim() : "Олександра";
+    var list = loadCerts();
+    var found = list.find(function (c) { return c.code === qbGiftState.code; });
+    if (found) {
+      found.recipient = recName;
+      found.amount = qbGiftState.amount;
+      found.note = qbGiftState.note;
+    } else {
+      list.unshift({
+        id: "cert-" + qbGiftState.code + "-" + Date.now().toString(36),
+        code: qbGiftState.code,
+        recipient: recName,
+        amount: qbGiftState.amount,
+        note: qbGiftState.note,
+        createdAt: new Date().toISOString(),
+        demo: true
+      });
+    }
+    var ok = saveCerts(list);
+    if (typeof renderMyVisits === "function") renderMyVisits();
+    return ok;
+  }
+  if (qbModeBookBtn) qbModeBookBtn.addEventListener("click", function () { setQbMode("book"); });
+  if (qbModeGiftBtn) qbModeGiftBtn.addEventListener("click", function () { setQbMode("gift"); });
+  if (qbGiftNameEl) qbGiftNameEl.addEventListener("input", syncQbGiftPreview);
+  if (qbGiftNoteEl) qbGiftNoteEl.addEventListener("input", syncQbGiftPreview);
+  if (qbGiftBody) {
+    qbGiftBody.addEventListener("click", function (e) {
+      var ch = e.target.closest("[data-qbg-chip]");
+      if (ch) {
+        qbGiftState.note = ch.dataset.qbgChip;
+        if (qbGiftNoteEl) qbGiftNoteEl.value = qbGiftState.note;
+        syncQbGiftPreview();
+        return;
+      }
+      var am = e.target.closest("[data-qbg-amt]");
+      if (am) {
+        qbGiftState.amount = Number(am.dataset.qbgAmt) || 950;
+        syncQbGiftPreview();
+      }
+    });
+  }
+  if (qbGiftSaveBtn) {
+    qbGiftSaveBtn.addEventListener("click", function () {
+      var ok = saveQbGiftToStore();
+      if (qbGiftMsgEl) {
+        qbGiftMsgEl.textContent = ok
+          ? ("Сертифікат " + qbGiftState.code + " збережено у «Мій візит» (демо).")
+          : "Пам'ять браузера заповнена.";
+        qbGiftMsgEl.hidden = false;
+      }
+    });
+  }
+  if (qbGiftCopyBtn) {
+    qbGiftCopyBtn.addEventListener("click", function () {
+      saveQbGiftToStore();
+      var recName = (qbGiftNameEl && qbGiftNameEl.value.trim()) ? qbGiftNameEl.value.trim() : "Олександра";
+      var txt = "Сертифікат «Канон» (демо-оформлення)\nДля: " + recName + "\nПривітання: " + qbGiftState.note + "\nНомінал: " + fmtNum(qbGiftState.amount) + " грн\nКод: " + qbGiftState.code;
+      copyTextFallback(txt).then(function () {
+        if (qbGiftMsgEl) {
+          qbGiftMsgEl.textContent = "Листівку та код " + qbGiftState.code + " скопійовано.";
+          qbGiftMsgEl.hidden = false;
+        }
+      });
+    });
+  }
+  if (qbBeardUpsellBtn) {
+    qbBeardUpsellBtn.addEventListener("click", function () {
+      if (drawerState.svc !== "b_cut") return;
+      drawerState.beardCombo = !drawerState.beardCombo;
+      syncDrawerSummary();
+    });
+  }
   var drawerExtraDay = null;
   var drawerCurrentSlots = DEFAULT_DAY_SLOTS[0].slice();
   var drawerDaysByDate = {};
@@ -10767,6 +11615,7 @@ html.has-arch-motion .arch-vrule {
     },
     function (id) {
       drawerState.svc = id;
+      drawerState.beardCombo = false;
       drawerState.title = "";
       refreshDrawerSlots();
       syncDrawerSummary();
@@ -10850,9 +11699,14 @@ html.has-arch-motion .arch-vrule {
     return null;
   }
 
+  function getEffectiveDrawerSvc() {
+    if (drawerState.svc === "b_cut" && drawerState.beardCombo) return getSvc("b_combo");
+    return getSvc(drawerState.svc);
+  }
+
   function renderDrawerQuietChart() {
     if (!qbQuietChartEl) return;
-    var svc = getSvc(drawerState.svc);
+    var svc = getEffectiveDrawerSvc();
     var savedAmt = svc.price - Math.round(svc.price * 0.9);
     var activeHour = drawerPreviewHour != null ? drawerPreviewHour : parseHourStr(drawerState.slot);
     var activeMeta = hourLoadMeta(activeHour);
@@ -10914,13 +11768,15 @@ html.has-arch-motion .arch-vrule {
     drawerCurrentSlots = slots.slice();
     if (slots.indexOf(drawerState.slot) === -1) drawerState.slot = slots[0];
     var isDual = drawerState.svc === "b_dad";
+    var peakCount = slots.filter(isPeakEveningStr).length;
     qbSlotsEl.innerHTML = slots.map(function (t) {
       var quiet = isQuietTimeStr(t);
-      var cls = "slot-btn num" + (t === drawerState.slot ? " is-active" : "") + (quiet ? " is-quiet" : "") + (isDual ? " is-dual" : "");
+      var isLast = peakCount === 1 && isPeakEveningStr(t);
+      var cls = "slot-btn num" + (t === drawerState.slot ? " is-active" : "") + (quiet ? " is-quiet" : "") + (isDual ? " is-dual" : "") + (isLast ? " is-last" : "");
       var aria = isDual
-        ? (' aria-label="' + AV.esc(t) + ', 2 крісла поруч, ' + getDualPair(t) + (quiet ? ', −10% тихий час' : '') + '"')
-        : (quiet ? ' aria-label="' + AV.esc(t) + ', −10% тихий час"' : '');
-      return '<button class="' + cls + '" type="button" data-qb-slot="' + t + '"' + aria + '>' + slotBtnInner(t, isDual) + '</button>';
+        ? (' aria-label="' + AV.esc(t) + ', 2 крісла поруч, ' + getDualPair(t) + (quiet ? ', −10% тихий час' : '') + (isLast ? ', останнє вікно' : '') + '"')
+        : ((quiet || isLast) ? (' aria-label="' + AV.esc(t) + (quiet ? ', −10% тихий час' : '') + (isLast ? ', останнє вікно у вечірньому піку' : '') + '"') : '');
+      return '<button class="' + cls + '" type="button" data-qb-slot="' + t + '"' + aria + '>' + slotBtnInner(t, isDual, isLast) + '</button>';
     }).join("");
     [].forEach.call(qbSlotsEl.querySelectorAll("[data-qb-slot]"), function (b) {
       b.addEventListener("click", function () {
@@ -10954,7 +11810,10 @@ html.has-arch-motion .arch-vrule {
   }
 
   function syncDrawerSummary() {
-    var svc = getSvc(drawerState.svc);
+    var showBeardUpsell = drawerState.svc === "b_cut";
+    if (qbBeardUpsellWrap) qbBeardUpsellWrap.hidden = !showBeardUpsell;
+    if (qbBeardUpsellBtn) qbBeardUpsellBtn.setAttribute("aria-pressed", (showBeardUpsell && drawerState.beardCombo) ? "true" : "false");
+    var svc = getEffectiveDrawerSvc();
     var m = getMaster(drawerState.master);
     var dayOpt = getDrawerDayOpt(drawerState.date);
     var quiet = isQuietTimeStr(drawerState.slot);
@@ -10968,6 +11827,15 @@ html.has-arch-motion .arch-vrule {
     var pairName = isDual ? getDualPair(drawerState.slot) : "";
     if (dualBar) dualBar.hidden = !isDual;
     if (dualPairEl && isDual) dualPairEl.textContent = pairName;
+    if (qbQuietBar) {
+      if (quiet) {
+        qbQuietBar.innerHTML = 'Тихий ранок −10%: <strong>' + fmtNum(finalPrice) + ' грн</strong> замість <s>' + fmtNum(svc.price) + '</s> (економія ' + fmtNum(saved) + ' грн)';
+        qbQuietBar.hidden = false;
+      } else {
+        qbQuietBar.textContent = "";
+        qbQuietBar.hidden = true;
+      }
+    }
     document.getElementById("qbSumMeta").textContent = svc.dur + "\u00A0хв · " + dayOpt.word + " · " + drawerState.slot + (isDual ? " · 2\u00A0крісла" : "");
     document.getElementById("qbSumPrice").textContent = finalPrice + "\u00A0грн";
     if (origEl) {
@@ -10976,13 +11844,13 @@ html.has-arch-motion .arch-vrule {
     }
     if (saveEl) {
       saveEl.hidden = !quiet;
-      saveEl.textContent = quiet ? ("−10% · економія " + saved + "\u00A0грн") : "";
+      saveEl.textContent = quiet ? ("−10% · " + finalPrice + "\u00A0грн замість " + svc.price) : "";
     }
     qbBookBtn.dataset.book = svc.id;
     qbBookBtn.dataset.m = m.id;
     qbBookBtn.dataset.date = drawerState.date;
     qbBookBtn.dataset.slot = drawerState.slot;
-    qbBookBtn.dataset.title = (drawerState.title || svc.name) + (isDual ? (" · " + pairName) : (m.id ? " · " + m.name : ""));
+    qbBookBtn.dataset.title = ((drawerState.svc === "b_cut" && drawerState.beardCombo) ? svc.name : (drawerState.title || svc.name)) + (isDual ? (" · " + pairName) : (m.id ? " · " + m.name : ""));
     renderDrawerQuietChart();
   }
 
@@ -11110,7 +11978,10 @@ html.has-arch-motion .arch-vrule {
     opts = opts || {};
     if (typeof setThemeMenuOpen === "function" && themeMenuOpen) setThemeMenuOpen(false, null);
     lastFocused = document.activeElement;
-    if (opts.svc) drawerState.svc = opts.svc;
+    if (opts.svc) {
+      if (opts.svc !== drawerState.svc) drawerState.beardCombo = false;
+      drawerState.svc = opts.svc;
+    }
     if (opts.master !== undefined) drawerState.master = opts.master;
     if (opts.date) {
       drawerState.date = opts.date;
@@ -11125,7 +11996,11 @@ html.has-arch-motion .arch-vrule {
     if (opts.slot) drawerState.slot = opts.slot;
     drawerPreviewHour = null;
     drawerState.title = opts.title || "";
-    drawerState.wish = opts.wish || "";
+    var savedComfort = loadComfortItem();
+    var wishParts = [];
+    if (opts.wish) wishParts.push(opts.wish);
+    if (savedComfort && wishParts.indexOf(savedComfort.label) === -1) wishParts.push(savedComfort.label);
+    drawerState.wish = wishParts.join(" · ");
     if (qbWishBar) {
       if (drawerState.wish) {
         qbWishBar.textContent = "Побажання до візиту: " + drawerState.wish;
@@ -11135,10 +12010,13 @@ html.has-arch-motion .arch-vrule {
         qbWishBar.hidden = true;
       }
     }
+    if (qbGiftMsgEl) { qbGiftMsgEl.hidden = true; qbGiftMsgEl.textContent = ""; }
+    if (opts.mode === "gift") qbGiftState.code = genCertCode();
     svcSelect.setValue(drawerState.svc);
     masterSelect.setValue(drawerState.master);
     renderDrawerDays();
     refreshDrawerSlots();
+    setQbMode(opts.mode === "gift" ? "gift" : "book");
     qbBackdrop.classList.add("is-open");
     qbPanel.classList.add("is-open");
     qbPanel.setAttribute("aria-hidden", "false");
@@ -11193,9 +12071,9 @@ html.has-arch-motion .arch-vrule {
     e.preventDefault();
     e.stopPropagation();
     syncDrawerSummary();
-    var svc = getSvc(drawerState.svc);
+    var svc = getEffectiveDrawerSvc();
     var m = getMaster(drawerState.master);
-    var title = (drawerState.title || svc.name) + (m.id ? " · " + m.name : "");
+    var title = ((drawerState.svc === "b_cut" && drawerState.beardCombo) ? svc.name : (drawerState.title || svc.name)) + (m.id ? " · " + m.name : "");
     closeDrawer(true);
     AV.openBook({
       svc: svc.id,
@@ -12326,7 +13204,13 @@ html.has-arch-motion .arch-vrule {
       pendingWish = safeStr(localStorage.getItem(WISH_STORE) || "", 80);
       if (pendingWish) localStorage.removeItem(WISH_STORE);
     } catch (e) {}
+    var comfortSaved = loadComfortItem();
     if (!normalized.wish && pendingWish) normalized.wish = pendingWish;
+    if (comfortSaved) {
+      if (!normalized.wish) normalized.wish = comfortSaved.label;
+      else if (normalized.wish.indexOf(comfortSaved.label) === -1) normalized.wish = (normalized.wish + " · " + comfortSaved.label).slice(0, 100);
+      if (comfortSaved.id === "silent") normalized.quietChair = true;
+    }
     if (!normalized.styleFormula) normalized.styleFormula = loadGlobalStyle();
     if (normalized.styleFormulaSon === null) normalized.styleFormulaSon = loadGlobalSonStyle();
     dockCollapsed = false;
@@ -12417,6 +13301,10 @@ html.has-arch-motion .arch-vrule {
     }
     if (b.wish) {
       prefChips.push('<span class="mv-pref-chip is-ok"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.4l3 3 7-7"/></svg>' + AV.esc(b.wish) + '</span>');
+    }
+    var activeComfort = loadComfortItem();
+    if (activeComfort && (!b.wish || b.wish.indexOf(activeComfort.label) === -1)) {
+      prefChips.push('<span class="mv-pref-chip is-ok"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.4l3 3 7-7"/></svg>' + AV.esc(activeComfort.label) + '</span>');
     }
     var addonsHtml = (b.addons && b.addons.length)
       ? '<div class="mv-addon-list">' + b.addons.map(function (a) {
