@@ -25,7 +25,9 @@
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500;1,7..72,600&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500;1,7..72,600&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500;1,7..72,600&family=Onest:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500;1,7..72,600&family=Onest:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="assets/avenue.css">
 <link rel="stylesheet" href="assets/nav.css">
 <script src="assets/brand-init.js"></script>
@@ -37,9 +39,14 @@
 <script src="assets/v5-app.js" defer></script>
 <style>
 /* ===== Avenue Digital v5 Atelier ===== */
+@font-face{font-family:"Literata-fb";src:local("Georgia Bold"),local("Georgia");font-weight:600 700;font-style:normal;size-adjust:95.3%;ascent-override:124%;descent-override:33.4%;line-gap-override:0%}
+@font-face{font-family:"Literata-fb";src:local("Georgia Bold Italic"),local("Georgia Italic"),local("Georgia");font-weight:500 700;font-style:italic;size-adjust:95.3%;ascent-override:124%;descent-override:33.4%;line-gap-override:0%}
+@font-face{font-family:"Literata-fb";src:local("Georgia");font-weight:400 500;font-style:normal;size-adjust:95.3%;ascent-override:124%;descent-override:33.4%;line-gap-override:0%}
+@font-face{font-family:"Onest-fb";src:local("Arial"),local("Liberation Sans");font-weight:400 500;size-adjust:103.8%;ascent-override:96.3%;descent-override:30.1%;line-gap-override:0%}
+@font-face{font-family:"Onest-fb";src:local("Arial Bold"),local("Liberation Sans Bold"),local("Arial");font-weight:600 700;size-adjust:103.8%;ascent-override:96.3%;descent-override:30.1%;line-gap-override:0%}
 :root{
-  --f-d:"Literata",Georgia,serif;
-  --f-t:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-d:"Literata","Literata-fb",Georgia,serif;
+  --f-t:"Onest","Onest-fb",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --ease-spring:cubic-bezier(.2,.9,.3,1.15);
   --ease-io:cubic-bezier(.65,0,.35,1);
@@ -156,6 +163,11 @@ h1 em{font-style:italic;font-weight:500;color:var(--acc-ink)}
 .niche-cap{font:500 13px/1 var(--f-t);color:var(--mute);white-space:nowrap}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 20px 2px 0;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%)}
 .chips::-webkit-scrollbar{display:none}
+@media (min-width:720px) and (max-width:959px){
+  .hero-niche-bar{gap:8px}
+  .hero-niche-bar .chips{gap:4px;overflow:visible;padding-right:0;-webkit-mask-image:none;mask-image:none}
+  .hero-niche-bar .chip{padding:0 9px;font-size:13px}
+}
 @media (min-width:960px){
   .chips{flex-wrap:nowrap;overflow:visible;padding-right:0;-webkit-mask-image:none;mask-image:none}
 }
@@ -260,8 +272,8 @@ h1 em{font-style:italic;font-weight:500;color:var(--acc-ink)}
 .rows li{display:grid;grid-template-columns:38px 1fr auto;gap:2px 8px;align-items:center;padding:7px 8px;border-radius:12px;font-size:14px;transition:background-color .4s var(--ease-out)}
 .rows li time{grid-row:span 2;font:600 13px/1 var(--f-t);font-variant-numeric:tabular-nums}
 .rows li b{font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rows li span{grid-column:2;color:var(--mute);font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rows li em{grid-row:1/3;grid-column:3;font-style:normal;font-size:12px;padding:3px 7px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.rows li span{grid-column:2;color:var(--mute);font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rows li em{grid-row:1/3;grid-column:3;font-style:normal;font-size:13px;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
 .rows li.new{background:var(--acc-wash);animation:rowIn .42s var(--ease-out)}
 .rows li.new em{background:var(--acc);color:#fff}
 @keyframes rowIn{from{opacity:0;transform:translateX(-12px)}}
@@ -505,6 +517,8 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
 .ios-notif[data-idx="0"]{z-index:3}
 .ios-notif[data-idx="1"]{z-index:2}
 .ios-notif[data-idx="2"]{z-index:1;margin-top:-76px;transform:scale(.945);opacity:.62;cursor:pointer}
+.ios-notif[data-idx="2"] > *{transition:opacity .18s var(--ease-out)}
+.ios-stack:not(.is-expanded) .ios-notif[data-idx="2"] > *{opacity:0;pointer-events:none}
 .ios-stack.is-expanded .ios-notif[data-idx="2"]{margin-top:0;transform:scale(1);opacity:1;cursor:default}
 .ios-n-head{display:flex;align-items:center;gap:9px;font-size:13px}
 .ios-tg-ico{flex:none;width:28px;height:28px;display:block}
@@ -659,11 +673,19 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 
 .plans{display:grid;gap:18px;margin-top:20px}
 @media (min-width:700px) and (max-width:999px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.plans > .plan:last-child{grid-column:1 / -1}}
-@media (min-width:1000px){.plans{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+@media (min-width:1000px){
+  .plans{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(9,auto);align-items:stretch}
+}
 .plan{position:relative;display:flex;flex-direction:column;padding:26px 24px 24px;border-radius:24px;background:var(--card);box-shadow:var(--shadow-soft);transition:box-shadow .24s,transform .24s var(--ease-out)}
+@media (min-width:1000px){
+  .plan{display:grid;grid-row:span 9;grid-template-rows:subgrid;row-gap:0}
+  .plan > *{align-self:start}
+  .plan .btn{align-self:end}
+  .plan .was-slot,.plan .who{min-height:0}
+}
 .plan.main{background:linear-gradient(165deg,#0E2118 0%,#060E0A 100%);color:#ECF3EE;--text:#ECF3EE;--mute:#98AEA2;--line:rgba(236,243,238,.14);--acc:#247B4E;--acc-ink:#7EE2AC;--acc-wash:rgba(126,226,172,.14);box-shadow:0 0 0 1.5px rgba(126,226,172,.35),0 28px 56px -22px rgba(6,22,13,.65)}
-.plan.picked:not(.main){box-shadow:0 0 0 2px var(--acc-ink),0 22px 44px -22px rgba(18,84,53,.24);transform:translateY(-2px)}
-.plan.picked.main{transform:translateY(-3px)}
+.plan.picked:not(.main){box-shadow:0 0 0 2px var(--acc-ink),0 22px 44px -22px rgba(18,84,53,.24)}
+.plan.picked.main{box-shadow:0 0 0 2px rgba(126,226,172,.58),0 30px 60px -22px rgba(6,22,13,.72)}
 .plan-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
 .plan h3{font:600 16px/1.2 var(--f-t);color:var(--mute)}
 .plan .pin{font:600 13px/1 var(--f-t);padding:6px 11px;border-radius:999px;background:var(--acc-wash);color:var(--acc-ink);white-space:nowrap}
@@ -876,13 +898,11 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
 .sx .form{margin-top:4px}.sx .form .btn{width:100%}
 
 @media (prefers-reduced-motion:no-preference){
-  html:not(.static) h1 .l > span{animation:rise .75s var(--ease-out) both;animation-delay:calc(.08s + var(--n,0)*.08s)}
-  html:not(.static) [data-in]{animation:up .6s var(--ease-out) both;animation-delay:var(--d,.25s)}
-  html:not(.static) .dev-client{animation:up .7s var(--ease-out) both .28s}
-  html:not(.static) .dev-owner{animation:up .7s var(--ease-out) both .4s}
+  html:not(.static) h1 .l > span{animation:rise .55s var(--ease-out) both;animation-delay:calc(var(--n,0)*.05s)}
+  html:not(.static) [data-in]{animation:shiftIn .42s var(--ease-out) both;animation-delay:calc(var(--d,.12s) * .45)}
 }
 @keyframes rise{from{transform:translateY(108%)}}
-@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes shiftIn{from{transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .static *,.static *::before,.static *::after{animation:none!important;transition:none!important}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
@@ -1167,7 +1187,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <div class="ret-stats">
           <div class="ret-owner-line">
             <small>Стан у&nbsp;Пульті власника</small>
-            <b id="retOwnerStatus" aria-live="polite">Натисніть кнопку на&nbsp;сповіщенні справа</b>
+            <b id="retOwnerStatus" aria-live="polite">Натисніть кнопку у&nbsp;сповіщенні</b>
           </div>
           <div class="ret-counter">
             <small>Повернуто за&nbsp;місяць</small>
@@ -1449,7 +1469,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <a class="btn btn-line" href="#zayavka" data-interest="Пакет Преміум">Обрати Преміум</a>
       </article>
     </div>
-    <p class="niche-line rv" id="nicheLine"><b>Для&nbsp;барбершопу:</b> «Батько і&nbsp;син» одним записом, цикл стрижки 3&nbsp;тижні, абонемент на&nbsp;5 стрижок.</p>
+    <p class="niche-line rv" id="nicheLine"><b>Для&nbsp;барбершопу:</b> запис 24/7, нагадування за&nbsp;2&nbsp;год і&nbsp;15&nbsp;хв, цикл повернення «Пора знову» кожні 3&nbsp;тижні, сертифікати онлайн (абонементи й&nbsp;запис «Батько і&nbsp;син» у&nbsp;наступній хвилі).</p>
 
     <details class="inside rv">
       <summary>Що&nbsp;всередині кожного пакета <i aria-hidden="true">+</i></summary>
@@ -1739,7 +1759,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     id: 'barber', name: 'Барбершоп', phrase: 'вашого барбершопу', biz: 'Сталь і Пара', city: 'Барбершоп · Дніпро',
     check: 550, demoKey: 'barber', previewNeutralTone: '#0F1C16',
     examples: ['Борода і Ко', 'Крій Дніпро', 'Бритва на Соборній'],
-    nicheLine: 'Для барбершопу: «Батько і син» одним записом, цикл стрижки 3 тижні, абонемент на 5 стрижок.',
+    nicheLine: 'Для барбершопу: запис 24/7, нагадування за 2 год і 15 хв, цикл повернення «Пора знову» кожні 3 тижні, сертифікати онлайн (абонементи й запис «Батько і син» у наступній хвилі).',
     sim: {
       svcs: [
         { id: 'cut', name: 'Чоловіча стрижка', dur: '45 хв', price: 550 },
@@ -2038,7 +2058,9 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     var x = e.detail;
     if (!x) return;
     cur = x;
-    $('nicheLine').innerHTML = '<b>Для\u00a0' + esc(x.name.toLowerCase()) + ':</b> ' + esc((x.nicheLine || '').replace(/^Для [^:]+:\s*/, ''));
+    var nl = String(x.nicheLine || '');
+    var nlm = nl.match(/^([^:]+:)\s*(.*)$/);
+    $('nicheLine').innerHTML = nlm ? '<b>' + esc(nlm[1]) + '</b> ' + esc(nlm[2]) : esc(nl);
     [].forEach.call(document.querySelectorAll('[data-href="bot"]'), function (a) { a.href = 'https://t.me/zapysua_demo_bot?start=' + x.demoKey; });
     [].forEach.call(document.querySelectorAll('[data-href="book"]'), function (a) { a.href = 'book/?v=' + x.demoKey; });
     [].forEach.call(document.querySelectorAll('[data-href="gift"]'), function (a) { a.href = 'gift/?v=' + x.demoKey; });

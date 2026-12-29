@@ -209,7 +209,7 @@
         retention: { cycleLabel: '21 день', remTime: '13:00', remText: 'Стрижка і борода · Андрій', retText: 'Минув 21 день після останньої стрижки. Є зручні вікна на цьому тижні.', revText: 'Як вам візит до Андрія? Оцініть у 1 тап: 4-5 ведемо на Google Maps, 1-3 тихо власнику.', ownerOk: 'Андрій бачить: клієнт буде вчасно о 13:00', ownerLate: 'Андрій бачить: запізнення +10 хв, кінець візиту зсунуто' },
         check: 550, slotsCount: 18, demoKey: 'barber', extraUrl: 'demo/barbershop/', extraLabel: 'Ще 4 живих барбершопи',
         previewNeutralTone: '#0F1C16', examples: ['Борода і Ко', 'Крій Дніпро', 'Бритва на Соборній'],
-        nicheLine: 'Для барбершопу: «Батько і син» одним записом, цикл стрижки 3 тижні, абонемент на 5 стрижок.',
+        nicheLine: 'Для барбершопу: запис 24/7, нагадування за 2 год і 15 хв, цикл повернення «Пора знову» кожні 3 тижні, сертифікати онлайн (абонементи й запис «Батько і син» у наступній хвилі).',
         sim: {
           svcs: [
             { id: 'cut', name: 'Чоловіча стрижка', dur: '45 хв', price: 550 },
@@ -234,7 +234,7 @@
         retention: { cycleLabel: 'сезон +7 °C', remTime: '11:00', remText: 'Заміна оливи й фільтрів · Бокс 1', retText: 'Вночі +7 °C. Пора на сезонне переобування: записатись у свій бокс за 2 тапи.', revText: 'Як пройшов сервіс у Боксі 1? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо власнику.', ownerOk: 'Бокс 1 бачить: авто заїде вчасно об 11:00', ownerLate: 'Бокс 1 бачить: запізнення +10 хв, чергу зсунуто' },
         check: 1100, slotsCount: 16, demoKey: 'sto', extraUrl: '', extraLabel: '',
         previewNeutralTone: '#111A22', examples: ['Шина Плюс', 'Гараж №7', 'Ходова Центр'],
-        nicheLine: 'Для СТО: бокси як ресурс, нагадування про переобування за правилом +7 °C, держномер у картці.',
+        nicheLine: 'Для СТО: бокси як окремі ресурси, держномер, марка й пробіг у картці запису, нагадування «Пора знову» за циклом послуги (трекер боксу й кошторис у TG у наступній хвилі).',
         sim: {
           svcs: [
             { id: 'tires', name: 'Переобування R16-R17', dur: '40 хв', price: 900 },
@@ -259,7 +259,7 @@
         retention: { cycleLabel: '21 день', remTime: '12:30', remText: 'Манікюр + гель-лак · Олена', retText: 'Минув 21 день після покриття. Пора на корекцію: вільні вікна вже відкриті.', revText: 'Як тримається манікюр від Олени? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо власниці.', ownerOk: 'Олена бачить: клієнтка буде вчасно о 12:30', ownerLate: 'Олена бачить: запізнення +10 хв, кінець візиту зсунуто' },
         check: 650, slotsCount: 12, demoKey: 'nails', extraUrl: '', extraLabel: '',
         previewNeutralTone: '#1B1418', examples: ['Мигдаль Studio', 'Ательє Нігтів', 'Френч Бар'],
-        nicheLine: 'Для манікюру: корекція за циклом 3 тижні, підбір відтінку до запису, картка роботи.',
+        nicheLine: 'Для манікюру: запис 24/7 до майстра, нагадування за 2 год і 15 хв, «Пора знову» кожні 3 тижні й лист очікування в боті (підбір відтінку у демо, картка роботи у наступній хвилі).',
         sim: {
           svcs: [
             { id: 'gel', name: 'Манікюр + гель-лак', dur: '90 хв', price: 650 },
@@ -284,7 +284,7 @@
         retention: { cycleLabel: '6 місяців', remTime: '11:30', remText: 'Чистка AirFlow · Сергій', retText: 'Минуло 6 місяців після гігієни. Пора на плановий огляд і чистку без черги.', revText: 'Як пройшов прийом у лікаря Сергія? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо керівнику.', ownerOk: 'Лікар бачить: пацієнт буде вчасно об 11:30', ownerLate: 'Лікар бачить: запізнення +10 хв, адміністратор попереджений' },
         check: 1500, slotsCount: 14, demoKey: 'dental', extraUrl: '', extraLabel: '',
         previewNeutralTone: '#0E1A1C', examples: ['Посмішка Клінік', 'Біла Емаль', 'Дента Центр'],
-        nicheLine: 'Для стоматології: анкета до візиту, прозорий план лікування і нагадування про чистку.',
+        nicheLine: 'Для стоматології: запис до конкретного лікаря, нагадування за 2 год і 15 хв (24 год за запитом), «Пора знову» на плановий огляд і збір відгуків (кошторис у демо, план лікування у наступній хвилі).',
         sim: {
           svcs: [
             { id: 'exam', name: 'Огляд і план лікування', dur: '30 хв', price: 500 },
@@ -309,7 +309,7 @@
         retention: { cycleLabel: '21 день', remTime: '12:30', remText: 'Нарощення вій 2D · Аліна', retText: 'Минув 21 день після нарощення. Пора на корекцію, поки є вечірні вікна.', revText: 'Як вам ефект від Аліни? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо власниці.', ownerOk: 'Аліна бачить: гостя буде вчасно о 12:30', ownerLate: 'Аліна бачить: запізнення +10 хв, графік оновлено' },
         check: 750, slotsCount: 10, demoKey: 'lash', extraUrl: '', extraLabel: '',
         previewNeutralTone: '#19151B', examples: ['Погляд Бюро', 'Лінія Брів', 'Вії Центр'],
-        nicheLine: 'Для брів і вій: вибір ефекту до візиту, нагадування на корекцію за 3 тижні.',
+        nicheLine: 'Для брів і вій: запис 24/7, нагадування за 2 год і 15 хв із «Запізнююсь», повернення на корекцію кожні 3 тижні й відгуки (вибір ефекту у демо).',
         sim: {
           svcs: [
             { id: 'lash2d', name: 'Нарощення вій 2D', dur: '110 хв', price: 850 },
@@ -334,7 +334,7 @@
         retention: { cycleLabel: '6 тижнів', remTime: '13:00', remText: 'Комплекс для шпіца · Ірина', retText: 'Минуло 6 тижнів після грумінгу Бакса. Запишіть улюбленця на комплекс у 2 тапи.', revText: 'Як Бакс почувається після комплексу? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо власниці.', ownerOk: 'Ірина бачить: Бакс буде вчасно о 13:00', ownerLate: 'Ірина бачить: запізнення +10 хв, стіл чекає' },
         check: 800, slotsCount: 8, demoKey: 'groom', extraUrl: '', extraLabel: '',
         previewNeutralTone: '#141A15', examples: ['Хвостик', 'Пудель Клуб', 'Лапка Грум'],
-        nicheLine: 'Для грумінгу: картка улюбленця, порода й вага одразу в записі, нагадування за 6 тижнів.',
+        nicheLine: 'Для грумінгу: кличка, порода й розмір улюбленця одразу в записі, нагадування за 2 год і 15 хв та повернення кожні 6 тижнів.',
         sim: {
           svcs: [
             { id: 'spitz', name: 'Комплекс для шпіца', dur: '90 хв', price: 900 },
@@ -359,7 +359,7 @@
         retention: { cycleLabel: '14 днів', remTime: '13:30', remText: 'Масаж спини · Марина', retText: 'Минуло 14 днів після останнього сеансу. Зручний час для продовження курсу є завтра.', revText: 'Як самопочуття після сеансу у Марини? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо власнику.', ownerOk: 'Марина бачить: клієнт буде вчасно о 13:30', ownerLate: 'Марина бачить: запізнення +10 хв, сеанс зсунуто' },
         check: 800, slotsCount: 7, demoKey: 'massage', extraUrl: '', extraLabel: '',
         previewNeutralTone: '#121A17', examples: ['Тиша Простір', 'Студія Спина', 'Релакс 60'],
-        nicheLine: 'Для масажу: анкета до візиту, абонемент і нагадування про наступний сеанс курсу.',
+        nicheLine: 'Для масажу: запис 24/7, нагадування за 2 год і 15 хв із «Запізнююсь», повернення «Пора знову» за циклом послуги й сертифікати онлайн (абонемент і анкета у наступній хвилі).',
         sim: {
           svcs: [
             { id: 'back', name: 'Масаж спини', dur: '60 хв', price: 800 },
@@ -397,6 +397,13 @@
   var simConnAnim = null;
   var simRefs = null;
   var simLastChatKey = '';
+  var simRenderedChatCount = 0;
+  var simRenderedChatNiche = '';
+  var simChatOverflowTimer = 0;
+  var simPultDeferTimer = 0;
+  var simAnnounceTimer = 0;
+  var nicheDeferTimer = 0;
+  var nicheEventTimer = 0;
   var simLastRowsKey = '';
   var simLastStep = '';
   var simLastRenderNiche = '';
@@ -676,8 +683,11 @@
   }
 
   function simAnnounce(text) {
-    var el = document.querySelector('[data-sim-announce]');
-    if (el) el.textContent = text;
+    clearTimeout(simAnnounceTimer);
+    simAnnounceTimer = setTimeout(function () {
+      var el = (simRefs && simRefs.announce) || document.querySelector('[data-sim-announce]');
+      if (el) el.textContent = text;
+    }, 0);
   }
 
   function simDispatch(action) {
@@ -946,7 +956,8 @@
       countEl: root.querySelector('[data-sim-count]'),
       revEl: root.querySelector('[data-sim-rev]'),
       pendEl: root.querySelector('[data-sim-pending]'),
-      rowsEl: root.querySelector('[data-sim-rows]')
+      rowsEl: root.querySelector('[data-sim-rows]'),
+      announce: document.querySelector('[data-sim-announce]')
     };
     return simRefs;
   }
@@ -985,19 +996,37 @@
       if (R.nLbl) R.nLbl.textContent = niche.city || niche.name;
     }
 
-    /* 3. Чат бота (інкрементальне оновлення + fade-маска лише коли є скрол) */
+    /* 3. Чат бота (додаємо лише нові бульбашки, вимір скролу відкладаємо поза кадром кліку) */
     if (R.chat) {
-      var chatKey = niche.id + '|' + simState.messages.length + '|' + (simState.messages[simState.messages.length - 1] ? simState.messages[simState.messages.length - 1].text : '');
+      var lastMsg = simState.messages[simState.messages.length - 1];
+      var chatKey = niche.id + '|' + simState.messages.length + '|' + (lastMsg ? lastMsg.text : '');
       if (chatKey !== simLastChatKey) {
-        R.chat.innerHTML = simState.messages.map(function (m) {
-          return '<div class="sim-bubble ' + (m.who === 'user' ? 'is-user' : 'is-bot') + '">' + esc(m.text) + '</div>';
-        }).join('');
+        if (simRenderedChatNiche !== niche.id || simState.messages.length < simRenderedChatCount || simState.messages.length === 1) {
+          R.chat.innerHTML = simState.messages.map(function (m) {
+            return '<div class="sim-bubble ' + (m.who === 'user' ? 'is-user' : 'is-bot') + '">' + esc(m.text) + '</div>';
+          }).join('');
+        } else {
+          var frag = document.createDocumentFragment();
+          for (var mi = simRenderedChatCount; mi < simState.messages.length; mi++) {
+            var m = simState.messages[mi];
+            var div = document.createElement('div');
+            div.className = 'sim-bubble ' + (m.who === 'user' ? 'is-user' : 'is-bot');
+            div.textContent = m.text;
+            frag.appendChild(div);
+          }
+          R.chat.appendChild(frag);
+        }
+        simRenderedChatCount = simState.messages.length;
+        simRenderedChatNiche = niche.id;
         simLastChatKey = chatKey;
-        requestAnimationFrame(function () {
-          var ov = R.chat.scrollHeight > R.chat.clientHeight + 4;
-          R.chat.classList.toggle('has-overflow', ov);
-          if (ov) R.chat.scrollTop = R.chat.scrollHeight;
-        });
+        clearTimeout(simChatOverflowTimer);
+        simChatOverflowTimer = setTimeout(function () {
+          requestAnimationFrame(function () {
+            var ov = R.chat.scrollHeight > R.chat.clientHeight + 4;
+            R.chat.classList.toggle('has-overflow', ov);
+            if (ov) R.chat.scrollTop = R.chat.scrollHeight;
+          });
+        }, 0);
       }
     }
 
@@ -1042,7 +1071,7 @@
       }
     }
 
-    if (R.timesEl) {
+    if (R.timesEl && (nicheChanged || simState.botStep === 'slot')) {
       R.timesEl.innerHTML = (sim.times || []).map(function (t, idx) {
         var taken = isSlotOccupied(curMaster, t);
         var pressed = !taken && idx === simState.selectedTimeIdx;
@@ -1052,7 +1081,7 @@
     }
 
     if (R.confirmPrice) R.confirmPrice.textContent = fmt(curSvc.price) + ' грн';
-    if (R.confirmBox && (simState.botStep === 'confirm' || nicheChanged || simLastStep !== simState.botStep)) {
+    if (R.confirmBox && (nicheChanged || simState.botStep === 'confirm')) {
       R.confirmBox.innerHTML =
         '<div><span>Послуга</span><b>' + esc(curSvc.name) + ' (' + esc(curSvc.dur) + ')</b></div>' +
         '<div><span>' + (niche.id === 'sto' ? 'Бокс' : 'Майстер') + '</span><b>' + esc(curMaster) + '</b></div>' +
@@ -1081,26 +1110,34 @@
     if (R.rowsEl) {
       var rowsKey = niche.id + '|' + totals.activeCount + '|' + totals.confirmedRev + '|' + totals.pendingRev + '|' + simState.pultRows.map(function (r) { return r.id + ':' + r.status + ':' + (r.isFresh ? 1 : 0); }).join(',');
       if (rowsKey !== simLastRowsKey) {
-        R.rowsEl.innerHTML = simState.pultRows.map(function (r) {
-          var stClass = r.status === 'pending' ? 'pend' : r.status === 'cancelled' ? 'canc' : 'ok';
-          var stLabel = r.status === 'pending' ? 'Очікує' : r.status === 'cancelled' ? 'Скасовано' : fmt(r.price) + ' грн';
-          var actsHtml = r.status === 'pending'
-            ? '<div class="sim-row-acts">' +
-                '<button type="button" class="sim-act confirm" data-sim-action="confirm" data-row-id="' + esc(r.id) + '">Підтвердити</button>' +
-                '<button type="button" class="sim-act cancel" data-sim-action="cancel" data-row-id="' + esc(r.id) + '">Скасувати</button>' +
-              '</div>'
-            : '';
-          return '<li class="sim-row' + (r.isFresh ? ' is-fresh' : '') + '">' +
-            '<div class="sim-row-top">' +
-              '<time>' + esc(r.time) + '</time>' +
-              '<b>' + esc(r.client) + '</b>' +
-              '<span class="sim-sub"><span>' + esc(r.service) + '</span><span>· ' + esc(r.master) + '</span></span>' +
-              '<em class="' + stClass + '">' + esc(stLabel) + '</em>' +
-            '</div>' +
-            actsHtml +
-          '</li>';
-        }).join('');
+        var paintRows = function () {
+          R.rowsEl.innerHTML = simState.pultRows.map(function (r) {
+            var stClass = r.status === 'pending' ? 'pend' : r.status === 'cancelled' ? 'canc' : 'ok';
+            var stLabel = r.status === 'pending' ? 'Очікує' : r.status === 'cancelled' ? 'Скасовано' : fmt(r.price) + ' грн';
+            var actsHtml = r.status === 'pending'
+              ? '<div class="sim-row-acts">' +
+                  '<button type="button" class="sim-act confirm" data-sim-action="confirm" data-row-id="' + esc(r.id) + '">Підтвердити</button>' +
+                  '<button type="button" class="sim-act cancel" data-sim-action="cancel" data-row-id="' + esc(r.id) + '">Скасувати</button>' +
+                '</div>'
+              : '';
+            return '<li class="sim-row' + (r.isFresh ? ' is-fresh' : '') + '">' +
+              '<div class="sim-row-top">' +
+                '<time>' + esc(r.time) + '</time>' +
+                '<b>' + esc(r.client) + '</b>' +
+                '<span class="sim-sub"><span>' + esc(r.service) + '</span><span>· ' + esc(r.master) + '</span></span>' +
+                '<em class="' + stClass + '">' + esc(stLabel) + '</em>' +
+              '</div>' +
+              actsHtml +
+            '</li>';
+          }).join('');
+        };
         simLastRowsKey = rowsKey;
+        clearTimeout(simPultDeferTimer);
+        if (simState.mobilePane !== 'pult' && window.innerWidth < 960 && simState.botStep === 'sent') {
+          simPultDeferTimer = setTimeout(paintRows, 0);
+        } else {
+          paintRows();
+        }
       }
     }
     simLastStep = simState.botStep;
@@ -1216,7 +1253,7 @@
     if (statusEl) {
       if (retState.reply === 'ok') statusEl.textContent = r.ownerOk;
       else if (retState.reply === 'late') statusEl.textContent = r.ownerLate;
-      else statusEl.textContent = 'Натисніть кнопку на сповіщенні справа';
+      else statusEl.textContent = 'Натисніть кнопку у\u00a0сповіщенні';
     }
     var okBtn = $('retBtnOk'), lateBtn = $('retBtnLate');
     if (okBtn) okBtn.setAttribute('aria-pressed', String(retState.reply === 'ok'));
@@ -1395,35 +1432,49 @@
         img.alt = 'Демо-сайт «' + x.biz + '» на телефоні';
         img.width = 390;
         img.height = 844;
+        img.decoding = 'async';
         img.src = demoImg;
-        if (!isReduced() && !quiet) img.className = 'wipe';
-        scr.insertBefore(img, $('sheet'));
-        phoneImgTimer = setTimeout(function () {
-          [].forEach.call(scr.querySelectorAll('img'), function (node) {
-            if (node !== img) node.remove();
-          });
-        }, isReduced() || quiet ? 0 : 600);
+        var swapImg = function () {
+          if (cur.id !== x.id) return;
+          if (!isReduced() && !quiet) img.className = 'wipe';
+          scr.insertBefore(img, $('sheet'));
+          phoneImgTimer = setTimeout(function () {
+            [].forEach.call(scr.querySelectorAll('img'), function (node) {
+              if (node !== img) node.remove();
+            });
+          }, isReduced() || quiet ? 0 : 600);
+        };
+        if (img.decode && !quiet) {
+          img.decode().then(swapImg, swapImg);
+        } else {
+          swapImg();
+        }
       }
     }
     if ($('sheet')) $('sheet').classList.remove('on');
 
-    renderHeroRows();
+    clearTimeout(nicheDeferTimer);
+    clearTimeout(nicheEventTimer);
     if (quiet) {
+      renderHeroRows();
       renderFlagships();
       retState.reply = '';
       renderRetention(x);
       simDispatch({ type: 'SELECT_NICHE', niche: x });
       document.dispatchEvent(new CustomEvent('av:niche', { detail: x }));
     } else {
-      requestAnimationFrame(function () {
-        setTimeout(function () {
-          renderFlagships();
+      nicheDeferTimer = setTimeout(function () {
+        if (cur.id !== x.id) return;
+        renderHeroRows();
+        renderFlagships();
+        nicheEventTimer = setTimeout(function () {
+          if (cur.id !== x.id) return;
           retState.reply = '';
           renderRetention(x);
           simDispatch({ type: 'SELECT_NICHE', niche: x });
           document.dispatchEvent(new CustomEvent('av:niche', { detail: x }));
-        }, 0);
-      });
+        }, 16);
+      }, 0);
     }
   }
 
