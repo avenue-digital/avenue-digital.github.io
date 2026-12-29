@@ -1855,7 +1855,8 @@
       if (Number(range.value) !== v) range.value = String(v);
       snaps.forEach(function (b) {
         var sv = Number(b.getAttribute('data-vs-snap'));
-        b.setAttribute('aria-pressed', String(Math.abs(v - sv) <= 4));
+        var active = sv === 0 ? v <= 12 : sv === 100 ? v >= 88 : Math.abs(v - sv) <= 6;
+        b.setAttribute('aria-pressed', String(active));
       });
     }
 
@@ -1887,7 +1888,9 @@
       renderVsSplit(e.detail || cur);
     });
 
-    applyPos(50);
+    /* Дефолтний старт показує чисту цілу картку «Після» без розрізаного тексту. */
+    var defaultPct = window.innerWidth < 760 ? 3 : 12;
+    applyPos(defaultPct);
     renderVsSplit(cur);
   }
 
