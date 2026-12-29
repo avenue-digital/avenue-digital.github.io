@@ -146,4 +146,92 @@ if (!bad) {
   ok("demo/barbershop/index.html: classic/, stal/, svoi/ присутні, без застарілих фраз і тире");
 }
 
+// 5. Хвиля C: єдина цифра живих демо, 3 характери, /audit/, av-track.js, 0 blur, 0 XSS-патернів
+const stale13Re = /13\s*(?:&nbsp;|\u00a0|\s)*(?:жив|готов|сайт)/i;
+if (stale13Re.test(home) || stale13Re.test(v5)) {
+  fail("index.html або assets/v5-app.js містить застаріле «13 живих/готових сайтів»");
+} else {
+  ok("єдина цифра живих сайтів: застарілого «13 живих» немає");
+}
+
+const catalogBarberCount = [...catalog.matchAll(/<a class="it" href="[^"]+">/g)].length;
+const totalUniqueDemos = liveCount + Math.max(0, catalogBarberCount - 3);
+if (!norm(home).includes(`${totalUniqueDemos} живих демо`)) {
+  fail(`index.html: очікується чесна сума «${totalUniqueDemos} живих демо» (${liveCount} флагманів + ${catalogBarberCount - 3} дод. барбершопів)`);
+} else {
+  ok(`index.html: чесна сума ${totalUniqueDemos} живих демо (${liveCount} флагманів у 3×7)`);
+}
+
+if (/backdrop-filter|blur\(/i.test(home) || /backdrop-filter|blur\(/i.test(read("assets/nav.css"))) {
+  fail("index.html або assets/nav.css містить заборонений backdrop-filter / blur()");
+} else {
+  ok("index.html та assets/nav.css: 0 backdrop-filter / blur()");
+}
+
+const avTrackPath = path.join(root, "assets/av-track.js");
+if (!fs.existsSync(avTrackPath)) {
+  fail("assets/av-track.js відсутній");
+} else {
+  const avTrackSrc = read("assets/av-track.js");
+  if (!avTrackSrc.includes("window.avTrack") || !avTrackSrc.includes("window.avBuildUrl") || !avTrackSrc.includes("av:track")) {
+    fail("assets/av-track.js: бракує avTrack, avBuildUrl або CustomEvent av:track");
+  } else {
+    ok("assets/av-track.js: privacy-safe буфер, avBuildUrl та av:track присутні");
+  }
+}
+
+const auditPath = path.join(root, "audit/index.html");
+if (!fs.existsSync(auditPath)) {
+  fail("audit/index.html відсутній");
+} else {
+  const auditHtml = read("audit/index.html");
+  const auditErrors = [];
+  if (/[\u2013\u2014]/.test(auditHtml)) auditErrors.push("містить тире U+2013/U+2014");
+  if (/backdrop-filter|blur\(/i.test(auditHtml)) auditErrors.push("містить backdrop-filter/blur()");
+  if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/i.test(auditHtml)) auditErrors.push("використовує небезпечний HTML-sink");
+  if (stale13Re.test(auditHtml)) auditErrors.push("містить застаріле «13 живих»");
+  for (const slug of ["classic/", "stal/", "svoi/"]) {
+    if (!auditHtml.includes(`../demo/barbershop/${slug}`)) auditErrors.push(`відсутнє посилання ../demo/barbershop/${slug}`);
+  }
+  if (!auditHtml.includes("../assets/av-track.js")) auditErrors.push("не підключено ../assets/av-track.js");
+  if (auditErrors.length) {
+    fail(`audit/index.html: ${auditErrors.join("; ")}`);
+  } else {
+    ok("audit/index.html: присутній, 0 innerHTML, 0 blur, 0 тире, 3 лінки на флагмани");
+  }
+}
+
+const barberChars = (data.niches?.[0]?.flagships || []).map((f) => f.character || "");
+const expectedChars = ["Тихий люкс", "Кіно-ритуал", "Сусідський клуб"];
+if (JSON.stringify(barberChars) !== JSON.stringify(expectedChars)) {
+  fail(`data/flagships.json: характери barber (${barberChars.join(" / ")}) не збігаються з «${expectedChars.join(" / ")}»`);
+} else if (!expectedChars.every((c) => home.includes(c) && v5.includes(c))) {
+  fail("index.html або assets/v5-app.js: не всі 3 характери барбершопу синхронізовані");
+} else {
+  ok(`3 характери барбершопу синхронізовані: ${expectedChars.join(" · ")}`);
+}
+
+for (const slug of ["classic", "stal", "svoi"]) {
+  const html = read(`demo/barbershop/${slug}/index.html`);
+  const fitBlock = html.match(/function applyBrandFit\(\)[\s\S]*?<\/script>/)?.[0] || "";
+  if (!fitBlock) {
+    fail(`demo/barbershop/${slug}/index.html: відсутній безпечний блок applyBrandFit`);
+  } else if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/i.test(fitBlock)) {
+    fail(`demo/barbershop/${slug}/index.html: applyBrandFit містить небезпечний HTML-sink`);
+  } else if (!html.includes("../../../assets/av-track.js")) {
+    fail(`demo/barbershop/${slug}/index.html: не підключено av-track.js`);
+  } else {
+    ok(`demo/barbershop/${slug}: applyBrandFit без innerHTML + av-track.js підключено`);
+  }
+}
+
+const bfBrandBlock = home.match(/id="brandFitter"[\s\S]*?<\/div>\s*<\/div>/)?.[0] || "";
+if (!bfBrandBlock || !home.includes('id="bfBrand"') || !home.includes('id="bfCity"') || !home.includes('id="bfCopy"')) {
+  fail("index.html #spotlight: відсутній UI приміряльника бренду (bfBrand/bfCity/bfCopy)");
+} else if (!/id="c-chairs"/.test(home) || !/id="c-morning"/.test(home) || !/id="vs"/.test(home)) {
+  fail("index.html: відсутній split-екран #vs або розширений калькулятор (#c-chairs/#c-morning)");
+} else {
+  ok("index.html: #brandFitter, split-екран #vs та розширений калькулятор присутні");
+}
+
 process.exit(bad ? 1 : 0);

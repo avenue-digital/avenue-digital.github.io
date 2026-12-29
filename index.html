@@ -397,7 +397,7 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
 .char-tab{min-height:44px;padding:0 15px;border:0;border-radius:10px;background:transparent;color:var(--mute);font:600 13.5px/1 var(--f-t);cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s,transform .16s var(--ease-out)}
 .char-tab:active{transform:scale(.97)}
 .char-tab[aria-selected="true"]{background:var(--card);color:var(--text);box-shadow:0 2px 8px -3px rgba(0,0,0,.2)}
-@media (max-width:520px){.char-tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.char-tab{padding:0 8px;font-size:13px}}
+@media (max-width:520px){.char-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.char-tab{padding:6px 4px;font-size:12px;line-height:1.15;white-space:normal;text-align:center;min-height:44px;display:grid;place-items:center}}
 .char-stage{padding:24px 22px;display:grid;gap:18px;align-items:center;transition:background-color .28s var(--ease-out),color .28s var(--ease-out)}
 @media (min-width:860px){.char-stage{grid-template-columns:1fr auto;gap:32px;padding:28px}}
 .char-stage.is-swap .char-copy{animation:charSwap .28s var(--ease-out)}
