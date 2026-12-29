@@ -1461,7 +1461,7 @@ html.is-owner-mode .hdr.is-scrolled.is-on-dark .hdr-owner-btn {
     padding: 14px 0 calc(74px + env(safe-area-inset-bottom));
   }
   body.has-mv-dock .hero-belt {
-    padding-bottom: calc(124px + env(safe-area-inset-bottom));
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
   }
   .hero-slots-belt {
     flex-direction: column;
@@ -1499,7 +1499,7 @@ html.is-owner-mode .hdr.is-scrolled.is-on-dark .hdr-owner-btn {
   .hero-h1 { font-size: 36px; }
   .hero-main { padding-bottom: 14px; }
   .hero-belt { gap: 10px; padding: 12px 0 calc(72px + env(safe-area-inset-bottom)); }
-  body.has-mv-dock .hero-belt { padding-bottom: calc(122px + env(safe-area-inset-bottom)); }
+  body.has-mv-dock .hero-belt { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .hero-slot-head { flex-wrap: wrap; row-gap: 2px; }
 }
 
@@ -4348,20 +4348,183 @@ html.is-owner-mode .hdr.is-scrolled.is-on-dark .hdr-owner-btn {
 
 @media (max-width: 759px) {
   .mv-dock {
-    left: 10px;
-    right: 10px;
-    max-width: none;
-    bottom: calc(58px + env(safe-area-inset-bottom) + 8px);
-    z-index: 64;
-  }
-  .mv-dock.is-empty {
     display: none;
   }
-  .mv-dock-main {
-    padding: 0 10px 0 11px;
-    gap: 7px;
-    font-size: 12.5px;
-  }
+}
+
+/* [13] Compact first-screen visit bar (zero fixed overlap on scroll, 0 blur) */
+.hero-visit-bar {
+  margin: 0 0 14px;
+  padding: 8px 10px 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-left: 3px solid var(--dark-accent);
+  border-radius: 4px;
+  background: rgba(18, 16, 13, 0.92);
+  color: var(--dark-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.hero-visit-bar[hidden] { display: none; }
+.hvb-copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 180px;
+  font: 500 13px/1.3 var(--f-text);
+  color: var(--dark-ink);
+}
+.hvb-copy svg { color: var(--dark-accent); flex: none; }
+.hvb-tag {
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 3px;
+  font: 600 11px/1.1 var(--f-text);
+  color: var(--dark-ink-2);
+  flex: none;
+}
+.hvb-tag[hidden] { display: none; }
+.hvb-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.hvb-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dark-ink);
+  font: 600 13px/1 var(--f-text);
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.hvb-btn:hover { border-color: var(--dark-accent); }
+.hvb-btn--accent {
+  background: var(--dark-accent);
+  border-color: var(--dark-accent);
+  color: var(--dark-accent-ink);
+}
+@media (max-width: 480px) {
+  .hero-visit-bar { padding: 8px 10px; gap: 6px; }
+  .hvb-copy { flex: 1 1 100%; font-size: 12.5px; }
+  .hvb-acts { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .hvb-btn { width: 100%; justify-content: center; }
+}
+
+/* [5] Extra 1-tap addons & [6] gift boxes & [11] ref code & [12] quick repeat */
+.qb-addons-wrap {
+  display: grid;
+  gap: 7px;
+  margin-top: -6px;
+}
+.qb-sum-addons {
+  margin: 0 0 6px;
+  font: 500 12.5px/1.35 var(--f-text);
+  color: var(--ok);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.qb-sum-addons[hidden] { display: none; }
+.qb-demo-link {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 13px/1 var(--f-text);
+  cursor: pointer;
+}
+.qb-demo-link:hover { border-color: var(--accent); }
+.qb-gift-boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.qb-gift-box-btn {
+  min-height: 54px;
+  padding: 8px 10px;
+  border: 1px solid var(--slot-border);
+  border-radius: 4px;
+  background: var(--slot-bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  text-align: left;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.qb-gift-box-btn strong { font: 600 13.5px/1.15 var(--f-text); }
+.qb-gift-box-btn span { font: 500 12px/1.15 var(--f-text); color: var(--ink-2); }
+.qb-gift-box-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.qb-gift-box-btn[aria-pressed="true"] span { color: var(--accent-ink); opacity: 0.88; }
+.qb-gift-png-btn {
+  grid-column: 1 / -1;
+}
+.mv-ref-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mv-ref-code {
+  padding: 8px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--accent);
+  font: 700 16px/1.1 "Consolas", "SFMono-Regular", Menlo, monospace;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.mv-ref-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.mv-qrep-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.mv-qrep-slot {
+  min-height: 46px;
+  padding: 6px 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 12.5px/1.15 var(--f-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.mv-qrep-slot:hover { border-color: var(--accent); }
+.mv-qrep-slot small { font: 600 11px/1 var(--f-text); color: var(--ok); }
+@media (max-width: 390px) {
+  .mv-qrep-slots { grid-template-columns: 1fr; }
+  .mv-ref-btns { grid-template-columns: 1fr; }
 }
 
 .mv-foot-badge {
@@ -9322,6 +9485,18 @@ html.is-static .chrono-fallback {
         <p class="hero-lead">Підбираємо форму під ріст волосся. Тримається три тижні без фена й воску.</p>
       </div>
 
+      <div class="hero-visit-bar" id="heroVisitBar" role="region" aria-label="Ваш найближчий візит" hidden>
+        <div class="hvb-copy">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <span class="hvb-tag" id="hvbDemoTag" hidden>Демо</span>
+          <span class="num" id="hvbText">Ваш візит завтра о 10:00</span>
+        </div>
+        <div class="hvb-acts">
+          <button class="hvb-btn hvb-btn--accent num" id="hvbShiftBtn" type="button">+10 хв</button>
+          <button class="hvb-btn" id="hvbMoveBtn" type="button">Перенести</button>
+        </div>
+      </div>
+
       <div class="hero-belt">
         <div class="concentric-wrap" data-magnet>
           <button class="wipe-btn" type="button" data-open-drawer>
@@ -10300,6 +10475,33 @@ html.is-static .chrono-fallback {
       </button>
     </div>
 
+    <div class="qb-addons-wrap" id="qbAddonsWrap" role="group" aria-label="Додаткові послуги в один тап">
+      <button class="qb-upsell-btn" id="qbAddonTowel" type="button" data-qb-addon="towel" aria-pressed="false">
+        <span class="qb-upsell-left">
+          <span class="qb-upsell-chk" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.4l3 3 7-7"/></svg></span>
+          <span class="qb-upsell-copy">
+            <span class="qb-upsell-title">Гарячий рушник · +150 грн</span>
+            <span class="qb-upsell-sub">Компрес з евкаліптом і бальзам</span>
+          </span>
+        </span>
+        <span class="qb-upsell-right">
+          <span class="qb-upsell-dur num">+10 хв</span>
+        </span>
+      </button>
+      <button class="qb-upsell-btn" id="qbAddonGrey" type="button" data-qb-addon="grey" aria-pressed="false">
+        <span class="qb-upsell-left">
+          <span class="qb-upsell-chk" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.4l3 3 7-7"/></svg></span>
+          <span class="qb-upsell-copy">
+            <span class="qb-upsell-title">Камуфляж сивини · +250 грн</span>
+            <span class="qb-upsell-sub">Природний тон без різкої межі</span>
+          </span>
+        </span>
+        <span class="qb-upsell-right">
+          <span class="qb-upsell-dur num">+15 хв</span>
+        </span>
+      </button>
+    </div>
+
     <div class="cselect" id="csMaster">
       <span class="cselect-lbl" id="csMasterLbl">Майстер</span>
       <button class="cselect-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="csMasterLbl csMasterVal">
@@ -10347,6 +10549,7 @@ html.is-static .chrono-fallback {
   </div>
 
   <div class="qb-foot" id="qbBookFoot">
+    <p class="qb-sum-addons" id="qbSumAddons" role="status" aria-live="polite" hidden></p>
     <div class="qb-summary">
       <span class="num" id="qbSumMeta">75 хв · 14:30</span>
       <div class="qb-sum-price-wrap">
@@ -10364,6 +10567,7 @@ html.is-static .chrono-fallback {
         <span class="lbl-top" aria-hidden="true">Перейти до запису <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
       </span>
     </button>
+    <button class="qb-demo-link" id="qbSaveDemoBtn" type="button">Зберегти у «Мій візит» (демо)</button>
     <p class="qb-note">Оплата у залі після візиту. Без реєстрації.</p>
   </div>
 
@@ -10372,7 +10576,7 @@ html.is-static .chrono-fallback {
       <p class="qb-gift-step-k">Персоналізація і живе прев'ю</p>
       <div class="qb-gift-card" aria-label="Живе прев'ю сертифіката">
         <div class="qb-gift-card-top">
-          <span class="qb-gift-brand">Канон</span>
+          <span class="qb-gift-brand" id="qbGiftPrevBox">Канон</span>
           <span class="qb-gift-code num" id="qbGiftPrevCode">KN-7M4K</span>
         </div>
         <div class="qb-gift-amt num"><span id="qbGiftPrevAmt">950</span><small>грн</small></div>
@@ -10402,11 +10606,21 @@ html.is-static .chrono-fallback {
     </div>
 
     <div>
-      <p class="qb-gift-step-k">Номінал і оформлення</p>
+      <p class="qb-gift-step-k">Номінал або подарунковий бокс</p>
       <div class="qb-gift-denoms" role="group" aria-label="Номінал сертифіката">
         <button class="qb-gift-denom num" type="button" data-qbg-amt="600" aria-pressed="false">600 грн</button>
         <button class="qb-gift-denom num" type="button" data-qbg-amt="950" aria-pressed="true">950 грн</button>
         <button class="qb-gift-denom num" type="button" data-qbg-amt="1500" aria-pressed="false">1 500 грн</button>
+      </div>
+      <div class="qb-gift-boxes" role="group" aria-label="Готові подарункові бокси">
+        <button class="qb-gift-box-btn" type="button" data-qbg-box="dad_son" aria-pressed="false">
+          <strong>Батько + Син</strong>
+          <span class="num">950 грн · 2 крісла поруч</span>
+        </button>
+        <button class="qb-gift-box-btn" type="button" data-qbg-box="pack_3" aria-pressed="false">
+          <strong>3 візити</strong>
+          <span class="num">1 620 грн · 3 × 600 −10%</span>
+        </button>
       </div>
       <p class="qb-gift-demo-note">Демо-оформлення · без реального списання</p>
     </div>
@@ -10418,6 +10632,7 @@ html.is-static .chrono-fallback {
     <div class="qb-gift-actions">
       <button class="mv-btn mv-btn-primary" id="qbGiftCopyBtn" type="button">Копіювати листівку</button>
       <button class="mv-btn" id="qbGiftSaveBtn" type="button">Зберегти у «Мій візит»</button>
+      <button class="mv-btn qb-gift-png-btn" id="qbGiftPngBtn" type="button">Завантажити листівку 9:16 (PNG)</button>
     </div>
     <p class="qb-note">Код зберігається на пристрої у розділі «Історія візитів · Сертифікати».</p>
   </div>
@@ -10486,7 +10701,7 @@ html.is-static .chrono-fallback {
 
   <div class="cert-preview" aria-label="Попередній перегляд сертифіката">
     <div class="cert-prev-top">
-      <span class="cert-prev-brand">Канон</span>
+      <span class="cert-prev-brand" id="certPrevBox">Канон</span>
       <span class="cert-prev-badge">Демо-бланк</span>
     </div>
     <div class="cert-prev-amt num"><span id="certPrevAmt">1 500</span><small>грн</small></div>
@@ -10505,12 +10720,22 @@ html.is-static .chrono-fallback {
   </label>
 
   <div>
-    <span class="ctrl-label" style="display:block;margin-bottom:8px">Сума сертифіката</span>
+    <span class="ctrl-label" style="display:block;margin-bottom:8px">Сума або готовий бокс</span>
     <div class="cert-denoms" role="group" aria-label="Сума цифрового сертифіката">
       <button class="cert-denom num" type="button" data-cert-amt="600" aria-pressed="false">600 грн</button>
       <button class="cert-denom num" type="button" data-cert-amt="950" aria-pressed="false">950 грн</button>
       <button class="cert-denom num" type="button" data-cert-amt="1500" aria-pressed="true">1 500 грн</button>
       <button class="cert-denom num" type="button" data-cert-amt="3000" aria-pressed="false">3 000 грн</button>
+    </div>
+    <div class="qb-gift-boxes" role="group" aria-label="Готові подарункові бокси">
+      <button class="qb-gift-box-btn" type="button" data-cert-box="dad_son" aria-pressed="false">
+        <strong>Батько + Син</strong>
+        <span class="num">950 грн · 2 крісла поруч</span>
+      </button>
+      <button class="qb-gift-box-btn" type="button" data-cert-box="pack_3" aria-pressed="false">
+        <strong>3 візити</strong>
+        <span class="num">1 620 грн · 3 × 600 −10%</span>
+      </button>
     </div>
   </div>
 
@@ -10521,6 +10746,7 @@ html.is-static .chrono-fallback {
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l7 2.5L19 6l-6 9.5V20l3.2-3.2L19 19z"/></svg>
       <span>Поділитися в Telegram</span>
     </button>
+    <button class="mv-btn" id="certPngBtn" type="button">Завантажити листівку 9:16 (PNG)</button>
     <button class="mv-btn" id="certSaveBtn" type="button">Зберегти у «Мої візити»</button>
     <a class="cert-full-link" href="../../../gift/?v=barber">Відкрити повну сторінку сертифіката</a>
   </div>
@@ -12186,7 +12412,17 @@ html.is-static .chrono-fallback {
   }
   renderComfortMap(false);
 
-  var drawerState = { svc: "b_combo", master: "", date: DAY_OPTIONS[0].iso, slot: "14:30", title: "", wish: "", beardCombo: false, mode: "book", preferQuiet: false };
+  var BOOK_ADDONS = {
+    towel: { id: "towel", name: "Гарячий рушник", price: 150, min: 10 },
+    grey: { id: "grey", name: "Камуфляж сивини", price: 250, min: 15 }
+  };
+  var GIFT_BOXES = {
+    dad_son: { id: "dad_son", label: "Бокс «Батько + Син»", short: "Батько + Син", price: 950, note: "2 крісла поруч · 60 хв" },
+    pack_3: { id: "pack_3", label: "Бокс «3 візити»", short: "3 візити", price: 1620, note: "3 × 600 грн · вигода 180 грн" }
+  };
+  var PENDING_ADDONS_KEY = "kanon-pending-addons-v1";
+  var REF_CODE_KEY = "kanon-ref-code-v1";
+  var drawerState = { svc: "b_combo", master: "", date: DAY_OPTIONS[0].iso, slot: "14:30", title: "", wish: "", beardCombo: false, addons: [], mode: "book", preferQuiet: false };
   var qbModeBookBtn = document.getElementById("qbModeBook");
   var qbModeGiftBtn = document.getElementById("qbModeGift");
   var qbBookBody = document.getElementById("qbBookBody");
@@ -12195,10 +12431,14 @@ html.is-static .chrono-fallback {
   var qbGiftFoot = document.getElementById("qbGiftFoot");
   var qbBeardUpsellWrap = document.getElementById("qbBeardUpsellWrap");
   var qbBeardUpsellBtn = document.getElementById("qbBeardUpsellBtn");
+  var qbAddonsWrap = document.getElementById("qbAddonsWrap");
+  var qbSumAddonsEl = document.getElementById("qbSumAddons");
+  var qbSaveDemoBtn = document.getElementById("qbSaveDemoBtn");
   var qbQuietBar = document.getElementById("qbQuietBar");
-  var qbGiftState = { name: "", note: "На чисту форму", amount: 950, code: "KN-7M4K" };
+  var qbGiftState = { name: "", note: "На чисту форму", amount: 950, box: "", code: "KN-7M4K" };
   var qbGiftNameEl = document.getElementById("qbGiftName");
   var qbGiftNoteEl = document.getElementById("qbGiftNote");
+  var qbGiftPrevBoxEl = document.getElementById("qbGiftPrevBox");
   var qbGiftPrevCodeEl = document.getElementById("qbGiftPrevCode");
   var qbGiftPrevAmtEl = document.getElementById("qbGiftPrevAmt");
   var qbGiftPrevNameEl = document.getElementById("qbGiftPrevName");
@@ -12206,6 +12446,153 @@ html.is-static .chrono-fallback {
   var qbGiftMsgEl = document.getElementById("qbGiftMsg");
   var qbGiftCopyBtn = document.getElementById("qbGiftCopyBtn");
   var qbGiftSaveBtn = document.getElementById("qbGiftSaveBtn");
+  var qbGiftPngBtn = document.getElementById("qbGiftPngBtn");
+
+  function selectedAddonObjs() {
+    return (drawerState.addons || []).map(function (id) { return BOOK_ADDONS[id]; }).filter(Boolean);
+  }
+  function syncDrawerAddonsUi() {
+    if (!qbAddonsWrap) return;
+    qbAddonsWrap.querySelectorAll("[data-qb-addon]").forEach(function (b) {
+      b.setAttribute("aria-pressed", drawerState.addons.indexOf(b.dataset.qbAddon) >= 0 ? "true" : "false");
+    });
+  }
+  function buildSafeCode(prefix) {
+    var chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+    var bytes = new Uint8Array(8);
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (var j = 0; j < 8; j++) bytes[j] = Math.floor(Math.random() * 256);
+    }
+    var out = "";
+    for (var i = 0; i < 8; i++) {
+      out += chars.charAt(bytes[i] & 31);
+      if (i === 3) out += "-";
+    }
+    return prefix ? (prefix + "-" + out.slice(0, 4)) : out;
+  }
+  function getRefCode() {
+    try {
+      var saved = localStorage.getItem(REF_CODE_KEY) || "";
+      if (/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{4}-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{4}$/.test(saved)) return saved;
+    } catch (e) {}
+    var fresh = buildSafeCode("");
+    try { localStorage.setItem(REF_CODE_KEY, fresh); } catch (e) {}
+    return fresh;
+  }
+  function downloadCertCard9x16(opts) {
+    opts = opts || {};
+    var cs = getComputedStyle(document.documentElement);
+    var tok = function (n, fb) { return (cs.getPropertyValue(n) || "").trim() || fb; };
+    var bg = tok("--bg", "#DED5C7");
+    var card = tok("--surface", "#EAE3D7");
+    var ink = tok("--ink", "#141414");
+    var ink2 = tok("--ink-2", "#4B463E");
+    var accent = tok("--accent", "#8B5E34");
+    var line = tok("--line-strong", "rgba(20,20,20,0.22)");
+    var fD = tok("--f-display", '"Playfair Display", Georgia, serif');
+    var fT = tok("--f-text", '"Inter", system-ui, sans-serif');
+    var recRaw = String(opts.name || "Олександра").replace(/[\u2013\u2014]/g, " ").trim().slice(0, 40) || "Олександра";
+    var noteRaw = String(opts.note || "На чисту форму").replace(/[\u2013\u2014]/g, " ").trim().slice(0, 64) || "На чисту форму";
+    var boxLbl = String(opts.boxLabel || "").replace(/[\u2013\u2014]/g, " ").trim();
+    var codeStr = String(opts.code || "KN-7M4K").trim().slice(0, 16);
+    var amtVal = Math.max(0, Math.round(Number(opts.amount) || 950));
+    var now = new Date();
+    var dateStr = String(now.getDate()).padStart(2, "0") + "." + String(now.getMonth() + 1).padStart(2, "0") + "." + now.getFullYear();
+
+    var cv = document.createElement("canvas");
+    cv.width = 1080;
+    cv.height = 1920;
+    var x = cv.getContext("2d");
+    x.fillStyle = bg;
+    x.fillRect(0, 0, 1080, 1920);
+    x.fillStyle = card;
+    x.fillRect(72, 96, 936, 1728);
+    x.strokeStyle = line;
+    x.lineWidth = 3;
+    x.strokeRect(72, 96, 936, 1728);
+    x.strokeStyle = accent;
+    x.lineWidth = 4;
+    [[96, 120, 1, 1], [984, 120, -1, 1], [96, 1800, 1, -1], [984, 1800, -1, -1]].forEach(function (pt) {
+      x.beginPath();
+      x.moveTo(pt[0], pt[1] + pt[3] * 48);
+      x.lineTo(pt[0], pt[1]);
+      x.lineTo(pt[0] + pt[2] * 48, pt[1]);
+      x.stroke();
+    });
+
+    x.textAlign = "center";
+    x.textBaseline = "top";
+    x.fillStyle = accent;
+    x.font = "600 28px " + fT;
+    x.fillText("КАНОН · ДНІПРО", 540, 210);
+
+    x.fillStyle = ink;
+    x.font = "600 66px " + fD;
+    x.fillText(boxLbl ? "Подарунковий бокс" : "Подарунковий", 540, 320);
+    x.font = "italic 500 62px " + fD;
+    x.fillStyle = accent;
+    x.fillText(boxLbl || "сертифікат", 540, 412);
+
+    x.strokeStyle = line;
+    x.lineWidth = 2;
+    x.beginPath(); x.moveTo(190, 560); x.lineTo(890, 560); x.stroke();
+
+    x.fillStyle = ink;
+    x.font = "600 132px " + fD;
+    x.fillText(fmtNum(amtVal) + " грн", 540, 640);
+
+    if (opts.boxNote) {
+      x.fillStyle = ink2;
+      x.font = "500 32px " + fT;
+      x.fillText(String(opts.boxNote).replace(/[\u2013\u2014]/g, " "), 540, 818);
+    }
+
+    x.fillStyle = ink2;
+    x.font = "500 26px " + fT;
+    x.fillText("ДЛЯ КОГО", 540, 960);
+
+    x.fillStyle = ink;
+    x.font = "600 46px " + fD;
+    wrapCanvasText(x, recRaw, 780, 2).forEach(function (ln, idx) {
+      x.fillText(ln, 540, 1020 + idx * 60);
+    });
+
+    x.fillStyle = ink2;
+    x.font = "italic 400 34px " + fD;
+    wrapCanvasText(x, noteRaw, 760, 2).forEach(function (ln, idx) {
+      x.fillText(ln, 540, 1185 + idx * 46);
+    });
+
+    x.fillStyle = bg;
+    x.fillRect(210, 1360, 660, 160);
+    x.strokeStyle = accent;
+    x.lineWidth = 2;
+    x.strokeRect(210, 1360, 660, 160);
+    x.fillStyle = ink2;
+    x.font = "600 22px " + fT;
+    x.fillText("КОД ДЕМО-СЕРТИФІКАТА", 540, 1392);
+    x.fillStyle = ink;
+    x.font = '700 54px "Consolas", "SFMono-Regular", Menlo, monospace';
+    x.fillText(codeStr, 540, 1438);
+
+    x.fillStyle = ink2;
+    x.font = "500 26px " + fT;
+    x.fillText("Дата: " + dateStr + " · Діє 6 місяців", 540, 1600);
+    x.fillText("Демо-бланк без реального списання", 540, 1660);
+    x.fillStyle = ink;
+    x.font = "500 24px " + fT;
+    x.fillText("пр. Дмитра Яворницького, 46, Дніпро", 540, 1730);
+
+    var a = document.createElement("a");
+    a.href = cv.toDataURL("image/png");
+    a.download = "kanon-cert-9x16.png";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { document.body.removeChild(a); }, 800);
+  }
 
   function setQbMode(mode) {
     var isGift = mode === "gift";
@@ -12225,14 +12612,19 @@ html.is-static .chrono-fallback {
   function syncQbGiftPreview() {
     var recName = (qbGiftNameEl && qbGiftNameEl.value.trim()) ? qbGiftNameEl.value.trim() : "Олександра";
     var noteTxt = (qbGiftNoteEl && qbGiftNoteEl.value.trim()) ? qbGiftNoteEl.value.trim() : qbGiftState.note;
+    var boxObj = qbGiftState.box ? GIFT_BOXES[qbGiftState.box] : null;
     qbGiftState.name = qbGiftNameEl ? qbGiftNameEl.value : "";
     qbGiftState.note = noteTxt || "На чисту форму";
+    if (qbGiftPrevBoxEl) qbGiftPrevBoxEl.textContent = boxObj ? ("Канон · " + boxObj.short) : "Канон";
     if (qbGiftPrevCodeEl) qbGiftPrevCodeEl.textContent = qbGiftState.code;
     if (qbGiftPrevAmtEl) qbGiftPrevAmtEl.textContent = fmtNum(qbGiftState.amount);
     if (qbGiftPrevNameEl) qbGiftPrevNameEl.textContent = recName;
-    if (qbGiftPrevNoteEl) qbGiftPrevNoteEl.textContent = qbGiftState.note;
+    if (qbGiftPrevNoteEl) qbGiftPrevNoteEl.textContent = boxObj ? (boxObj.note + " · " + qbGiftState.note) : qbGiftState.note;
     document.querySelectorAll("[data-qbg-amt]").forEach(function (b) {
-      b.setAttribute("aria-pressed", Number(b.dataset.qbgAmt) === qbGiftState.amount ? "true" : "false");
+      b.setAttribute("aria-pressed", (!qbGiftState.box && Number(b.dataset.qbgAmt) === qbGiftState.amount) ? "true" : "false");
+    });
+    document.querySelectorAll("[data-qbg-box]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.qbgBox === qbGiftState.box ? "true" : "false");
     });
     document.querySelectorAll("[data-qbg-chip]").forEach(function (b) {
       b.setAttribute("aria-pressed", b.dataset.qbgChip === qbGiftState.note ? "true" : "false");
@@ -12240,12 +12632,14 @@ html.is-static .chrono-fallback {
   }
   function saveQbGiftToStore() {
     var recName = (qbGiftNameEl && qbGiftNameEl.value.trim()) ? qbGiftNameEl.value.trim() : "Олександра";
+    var boxObj = qbGiftState.box ? GIFT_BOXES[qbGiftState.box] : null;
     var list = loadCerts();
     var found = list.find(function (c) { return c.code === qbGiftState.code; });
     if (found) {
       found.recipient = recName;
       found.amount = qbGiftState.amount;
       found.note = qbGiftState.note;
+      found.boxLabel = boxObj ? boxObj.label : "";
     } else {
       list.unshift({
         id: "cert-" + qbGiftState.code + "-" + Date.now().toString(36),
@@ -12253,6 +12647,7 @@ html.is-static .chrono-fallback {
         recipient: recName,
         amount: qbGiftState.amount,
         note: qbGiftState.note,
+        boxLabel: boxObj ? boxObj.label : "",
         createdAt: new Date().toISOString(),
         demo: true
       });
@@ -12274,8 +12669,16 @@ html.is-static .chrono-fallback {
         syncQbGiftPreview();
         return;
       }
+      var bx = e.target.closest("[data-qbg-box]");
+      if (bx && GIFT_BOXES[bx.dataset.qbgBox]) {
+        qbGiftState.box = bx.dataset.qbgBox;
+        qbGiftState.amount = GIFT_BOXES[bx.dataset.qbgBox].price;
+        syncQbGiftPreview();
+        return;
+      }
       var am = e.target.closest("[data-qbg-amt]");
       if (am) {
+        qbGiftState.box = "";
         qbGiftState.amount = Number(am.dataset.qbgAmt) || 950;
         syncQbGiftPreview();
       }
@@ -12296,7 +12699,8 @@ html.is-static .chrono-fallback {
     qbGiftCopyBtn.addEventListener("click", function () {
       saveQbGiftToStore();
       var recName = (qbGiftNameEl && qbGiftNameEl.value.trim()) ? qbGiftNameEl.value.trim() : "Олександра";
-      var txt = "Сертифікат «Канон» (демо-оформлення)\nДля: " + recName + "\nПривітання: " + qbGiftState.note + "\nНомінал: " + fmtNum(qbGiftState.amount) + " грн\nКод: " + qbGiftState.code;
+      var boxObj = qbGiftState.box ? GIFT_BOXES[qbGiftState.box] : null;
+      var txt = "Сертифікат «Канон» (демо-оформлення)\n" + (boxObj ? (boxObj.label + "\n") : "") + "Для: " + recName + "\nПривітання: " + qbGiftState.note + "\nНомінал: " + fmtNum(qbGiftState.amount) + " грн\nКод: " + qbGiftState.code;
       copyTextFallback(txt).then(function () {
         if (qbGiftMsgEl) {
           qbGiftMsgEl.textContent = "Листівку та код " + qbGiftState.code + " скопійовано.";
@@ -12305,10 +12709,41 @@ html.is-static .chrono-fallback {
       });
     });
   }
+  if (qbGiftPngBtn) {
+    qbGiftPngBtn.addEventListener("click", function () {
+      saveQbGiftToStore();
+      var recName = (qbGiftNameEl && qbGiftNameEl.value.trim()) ? qbGiftNameEl.value.trim() : "Олександра";
+      var boxObj = qbGiftState.box ? GIFT_BOXES[qbGiftState.box] : null;
+      downloadCertCard9x16({
+        name: recName,
+        note: qbGiftState.note,
+        amount: qbGiftState.amount,
+        boxLabel: boxObj ? boxObj.label : "",
+        boxNote: boxObj ? boxObj.note : "",
+        code: qbGiftState.code
+      });
+      if (qbGiftMsgEl) {
+        qbGiftMsgEl.textContent = "Листівку 9:16 PNG (1080×1920) завантажено.";
+        qbGiftMsgEl.hidden = false;
+      }
+    });
+  }
   if (qbBeardUpsellBtn) {
     qbBeardUpsellBtn.addEventListener("click", function () {
       if (drawerState.svc !== "b_cut") return;
       drawerState.beardCombo = !drawerState.beardCombo;
+      syncDrawerSummary();
+    });
+  }
+  if (qbAddonsWrap) {
+    qbAddonsWrap.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-qb-addon]");
+      if (!btn) return;
+      var id = btn.dataset.qbAddon;
+      if (!BOOK_ADDONS[id]) return;
+      var idx = drawerState.addons.indexOf(id);
+      if (idx >= 0) drawerState.addons.splice(idx, 1);
+      else drawerState.addons.push(id);
       syncDrawerSummary();
     });
   }
@@ -12658,12 +13093,19 @@ html.is-static .chrono-fallback {
     var showBeardUpsell = drawerState.svc === "b_cut";
     if (qbBeardUpsellWrap) qbBeardUpsellWrap.hidden = !showBeardUpsell;
     if (qbBeardUpsellBtn) qbBeardUpsellBtn.setAttribute("aria-pressed", (showBeardUpsell && drawerState.beardCombo) ? "true" : "false");
+    syncDrawerAddonsUi();
     var svc = getEffectiveDrawerSvc();
     var m = getMaster(drawerState.master);
     var dayOpt = getDrawerDayOpt(drawerState.date);
     var quiet = isQuietTimeStr(drawerState.slot);
-    var finalPrice = quiet ? Math.round(svc.price * 0.9) : svc.price;
-    var saved = svc.price - finalPrice;
+    var addonList = selectedAddonObjs();
+    var addonPrice = addonList.reduce(function (s, a) { return s + a.price; }, 0);
+    var addonMin = addonList.reduce(function (s, a) { return s + a.min; }, 0);
+    var svcFinal = quiet ? Math.round(svc.price * 0.9) : svc.price;
+    var finalPrice = svcFinal + addonPrice;
+    var baseTotal = svc.price + addonPrice;
+    var saved = svc.price - svcFinal;
+    var totalDur = svc.dur + addonMin;
     var origEl = document.getElementById("qbSumOrig");
     var saveEl = document.getElementById("qbSumSave");
     var dualBar = document.getElementById("qbDualBar");
@@ -12674,27 +13116,37 @@ html.is-static .chrono-fallback {
     if (dualPairEl && isDual) dualPairEl.textContent = pairName;
     if (qbQuietBar) {
       if (quiet) {
-        qbQuietBar.innerHTML = 'Тихий ранок −10%: <strong>' + fmtNum(finalPrice) + ' грн</strong> замість <s>' + fmtNum(svc.price) + '</s> (економія ' + fmtNum(saved) + ' грн)';
+        qbQuietBar.innerHTML = 'Тихий ранок −10% на послугу: <strong>' + fmtNum(finalPrice) + ' грн</strong> замість <s>' + fmtNum(baseTotal) + '</s> (економія ' + fmtNum(saved) + ' грн)';
         qbQuietBar.hidden = false;
       } else {
         qbQuietBar.textContent = "";
         qbQuietBar.hidden = true;
       }
     }
-    document.getElementById("qbSumMeta").textContent = svc.dur + "\u00A0хв · " + dayOpt.word + " · " + drawerState.slot + (isDual ? " · 2\u00A0крісла" : "");
-    document.getElementById("qbSumPrice").textContent = finalPrice + "\u00A0грн";
+    if (qbSumAddonsEl) {
+      if (addonList.length) {
+        qbSumAddonsEl.textContent = "Обрані допи: " + addonList.map(function (a) { return a.name + " (+" + a.price + " грн)"; }).join(" · ");
+        qbSumAddonsEl.hidden = false;
+      } else {
+        qbSumAddonsEl.textContent = "";
+        qbSumAddonsEl.hidden = true;
+      }
+    }
+    document.getElementById("qbSumMeta").textContent = totalDur + "\u00A0хв · " + dayOpt.word + " · " + drawerState.slot + (isDual ? " · 2\u00A0крісла" : "");
+    document.getElementById("qbSumPrice").textContent = fmtNum(finalPrice) + "\u00A0грн";
     if (origEl) {
       origEl.hidden = !quiet;
-      origEl.textContent = svc.price + "\u00A0грн";
+      origEl.textContent = fmtNum(baseTotal) + "\u00A0грн";
     }
     if (saveEl) {
       saveEl.hidden = !quiet;
-      saveEl.textContent = quiet ? ("−10% · " + finalPrice + "\u00A0грн замість " + svc.price) : "";
+      saveEl.textContent = quiet ? ("−10% · " + fmtNum(finalPrice) + "\u00A0грн замість " + fmtNum(baseTotal)) : "";
     }
     qbBookBtn.dataset.book = svc.id;
     qbBookBtn.dataset.m = m.id;
     qbBookBtn.dataset.date = drawerState.date;
     qbBookBtn.dataset.slot = drawerState.slot;
+    qbBookBtn.dataset.addons = addonList.map(function (a) { return a.id; }).join(",");
     qbBookBtn.dataset.title = ((drawerState.svc === "b_cut" && drawerState.beardCombo) ? svc.name : (drawerState.title || svc.name)) + (isDual ? (" · " + pairName) : (m.id ? " · " + m.name : ""));
     renderDrawerQuietChart();
   }
@@ -12827,7 +13279,17 @@ html.is-static .chrono-fallback {
       if (opts.svc !== drawerState.svc) drawerState.beardCombo = false;
       drawerState.svc = opts.svc;
     }
-    if (opts.master !== undefined) drawerState.master = opts.master;
+    drawerState.addons = Array.isArray(opts.addons) ? opts.addons.filter(function (id) { return !!BOOK_ADDONS[id]; }) : [];
+    var ppAuto = (typeof loadPassport === "function") ? loadPassport() : null;
+    if (opts.master) {
+      drawerState.master = opts.master;
+    } else if (opts.master === "" && opts.explicitMaster) {
+      drawerState.master = "";
+    } else if (ppAuto && ppAuto.masterId) {
+      drawerState.master = ppAuto.masterId;
+    } else if (opts.master !== undefined) {
+      drawerState.master = opts.master;
+    }
     if (opts.date) {
       drawerState.date = opts.date;
       if (!DAY_OPTIONS.some(function (x) { return x.iso === opts.date; })) {
@@ -12843,13 +13305,15 @@ html.is-static .chrono-fallback {
     drawerPreviewHour = null;
     drawerState.title = opts.title || "";
     var savedComfort = loadComfortItem();
+    var ppShort = (ppAuto && typeof formatPassportShort === "function") ? formatPassportShort(ppAuto) : "";
     var wishParts = [];
-    if (opts.wish) wishParts.push(opts.wish);
-    if (savedComfort && wishParts.indexOf(savedComfort.label) === -1) wishParts.push(savedComfort.label);
+    if (ppShort) wishParts.push("Для майстра: " + ppShort);
+    if (opts.wish && wishParts.indexOf(opts.wish) === -1 && (!ppShort || opts.wish.indexOf(ppShort) === -1)) wishParts.push(opts.wish);
+    if (savedComfort && wishParts.join(" · ").indexOf(savedComfort.label) === -1) wishParts.push(savedComfort.label);
     drawerState.wish = wishParts.join(" · ");
     if (qbWishBar) {
       if (drawerState.wish) {
-        qbWishBar.textContent = "Побажання до візиту: " + drawerState.wish;
+        qbWishBar.textContent = drawerState.wish;
         qbWishBar.hidden = false;
       } else {
         qbWishBar.textContent = "";
@@ -12860,6 +13324,7 @@ html.is-static .chrono-fallback {
     if (opts.mode === "gift") qbGiftState.code = genCertCode();
     svcSelect.setValue(drawerState.svc);
     masterSelect.setValue(drawerState.master);
+    syncDrawerAddonsUi();
     renderDrawerDays();
     refreshDrawerSlots();
     setQbMode(opts.mode === "gift" ? "gift" : "book");
@@ -12919,6 +13384,8 @@ html.is-static .chrono-fallback {
     syncDrawerSummary();
     var svc = getEffectiveDrawerSvc();
     var m = getMaster(drawerState.master);
+    var addonList = selectedAddonObjs();
+    try { localStorage.setItem(PENDING_ADDONS_KEY, JSON.stringify(addonList)); } catch (err) {}
     var title = ((drawerState.svc === "b_cut" && drawerState.beardCombo) ? svc.name : (drawerState.title || svc.name)) + (m.id ? " · " + m.name : "");
     closeDrawer(true);
     AV.openBook({
@@ -12926,11 +13393,45 @@ html.is-static .chrono-fallback {
       m: m.id,
       date: drawerState.date,
       slot: drawerState.slot,
+      addons: addonList.map(function (a) { return a.id; }),
       title: title,
       theme: getActiveTheme(),
       palette: getActivePalette()
     });
   });
+  if (qbSaveDemoBtn) {
+    qbSaveDemoBtn.addEventListener("click", function () {
+      var svc = getEffectiveDrawerSvc();
+      var m = getMaster(drawerState.master);
+      var addonList = selectedAddonObjs();
+      var quiet = isQuietTimeStr(drawerState.slot);
+      var addonPrice = addonList.reduce(function (s, a) { return s + a.price; }, 0);
+      var addonMin = addonList.reduce(function (s, a) { return s + a.min; }, 0);
+      var svcFinal = quiet ? Math.round(svc.price * 0.9) : svc.price;
+      var saved = svc.price - svcFinal;
+      saveIncomingBooking({
+        id: "demo-" + Date.now().toString(36),
+        serviceId: svc.id,
+        serviceName: svc.name,
+        masterId: m.id || "b_andr",
+        masterName: m.id ? m.name : "Андрій",
+        date: drawerState.date,
+        time: drawerState.slot,
+        duration: svc.dur + addonMin,
+        price: svcFinal + addonPrice,
+        originalPrice: svc.price + addonPrice,
+        discountAmount: saved,
+        quietDiscount: saved,
+        addons: addonList,
+        wish: drawerState.wish,
+        status: "active",
+        demo: true
+      });
+      closeDrawer(true);
+      openMyVisits("active", qbSaveDemoBtn);
+      showMvFeedback("Демо-візит збережено: " + svc.name + " · " + fmtNum(svcFinal + addonPrice) + " грн.", "ok");
+    });
+  }
   renderDrawerDays();
 
   document.addEventListener("keydown", function (e) {
@@ -13315,11 +13816,16 @@ html.is-static .chrono-fallback {
   var WISH_STORE = "kanon-repeat-wish-v1";
   var DEFAULT_STYLE_FORMULA = "Насадки 0.5 -> 2, верх ножицями, прямі віски, матова глина";
   var DEFAULT_SON_STYLE_FORMULA = "Верх ножицями, м'який фейд 3 мм, без стайлінгу";
-  var PP_SIDES_OPTS = ["0.5 мм", "1.5 мм", "3 мм", "ножиці"];
-  var PP_TOP_OPTS = ["ножицями, текстура", "класичний пробір", "кроп"];
+  var PP_SIDES_OPTS = ["0.5 мм", "3 мм", "6 мм", "ножиці"];
+  var PP_TOP_OPTS = ["лівий пробір", "класичний пробір", "текстура, кроп"];
   var PP_STYLING_OPTS = ["без фена й воску", "легка глина"];
-  var PP_DRINK_OPTS = ["еспресо без цукру", "фільтр-кава", "без напою"];
-  var DEFAULT_PASSPORT = { sides: "0.5 мм", top: "ножицями, текстура", styling: "без фена й воску", drink: "еспресо без цукру", quietChair: true, son: DEFAULT_SON_STYLE_FORMULA };
+  var PP_DRINK_OPTS = ["еспресо", "фільтр", "вода", "без напою"];
+  var PP_MASTER_OPTS = [
+    { id: "", name: "Будь-який" },
+    { id: "b_andr", name: "Андрій" },
+    { id: "b_max", name: "Максим" }
+  ];
+  var DEFAULT_PASSPORT = { sides: "3 мм", top: "лівий пробір", styling: "без фена й воску", drink: "фільтр", masterId: "b_andr", quietChair: true, son: DEFAULT_SON_STYLE_FORMULA };
   var OWNER_MORNING_SLOTS = [
     { time: "10:00", svc: "Чоловіча стрижка", master: "Андрій", basePrice: 600 },
     { time: "11:30", svc: "Чоловіча стрижка", master: "Максим", basePrice: 600 }
@@ -13477,12 +13983,20 @@ html.is-static .chrono-fallback {
           if (typeof p.top === "string" && p.top.trim()) base.top = p.top.trim().slice(0, 64);
           if (typeof p.styling === "string" && p.styling.trim()) base.styling = p.styling.trim().slice(0, 64);
           if (typeof p.drink === "string" && p.drink.trim()) base.drink = p.drink.trim().slice(0, 64);
+          if (typeof p.masterId === "string" && (p.masterId === "" || p.masterId === "b_andr" || p.masterId === "b_max")) base.masterId = p.masterId;
           if (typeof p.quietChair === "boolean") base.quietChair = p.quietChair;
           if (typeof p.son === "string") base.son = p.son.trim().slice(0, 200);
         }
       }
     } catch (e) {}
     return base;
+  }
+
+  function formatPassportShort(pp) {
+    var p = pp || loadPassport();
+    var parts = [p.sides, p.top];
+    if (p.drink && p.drink !== "без напою") parts.push(p.drink);
+    return parts.filter(Boolean).join(", ");
   }
 
   function formatPassportFormula(pp) {
@@ -13648,11 +14162,13 @@ html.is-static .chrono-fallback {
     ppFsLastFocus = trigger || document.activeElement;
     var pp = loadPassport();
     var ctx = getMirrorContext();
+    var prefM = getMaster(pp.masterId || "");
     var comfortTxt = (pp.drink && pp.drink !== "без напою" ? pp.drink : "без напою") + (pp.quietChair ? " · тихе крісло" : "");
     var rows = [
-      { lbl: "Боки (насадка)", val: pp.sides },
-      { lbl: "Верх", val: pp.top },
-      { lbl: "Укладка", val: pp.styling },
+      { lbl: "Насадка / боки", val: pp.sides },
+      { lbl: "Пробір / укладка", val: pp.top },
+      { lbl: "Фіксація", val: pp.styling },
+      { lbl: "Улюблений майстер", val: prefM.id ? prefM.name : "Будь-який" },
       { lbl: "Напій і формат", val: comfortTxt }
     ];
     if (pp.son) rows.push({ lbl: "Син (2 крісла поруч)", val: pp.son });
@@ -13695,14 +14211,20 @@ html.is-static .chrono-fallback {
     return (
       '<div class="mv-sub-sec">' +
         '<div class="mv-sub-head">' +
-          '<h4 class="mv-sub-title"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5L20 19M20 5L8.5 15.5"/></svg>Паспорт майстра</h4>' +
-          '<span class="mv-sub-tag">1 тап · локально</span>' +
+          '<h4 class="mv-sub-title"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5L20 19M20 5L8.5 15.5"/></svg>Паспорт стрижки</h4>' +
+          '<span class="mv-sub-tag">Автопідстановка</span>' +
         '</div>' +
         '<div class="pp-grid">' +
-          '<div class="pp-field"><span class="pp-lbl">Боки (насадка)</span>' + renderPassportChips("sides", PP_SIDES_OPTS, pp.sides) + '</div>' +
-          '<div class="pp-field"><span class="pp-lbl">Верх</span>' + renderPassportChips("top", PP_TOP_OPTS, pp.top) + '</div>' +
-          '<div class="pp-field"><span class="pp-lbl">Укладка</span>' + renderPassportChips("styling", PP_STYLING_OPTS, pp.styling) + '</div>' +
-          '<div class="pp-field"><span class="pp-lbl">Напій і формат</span>' +
+          '<div class="pp-field"><span class="pp-lbl">Насадка / боки</span>' + renderPassportChips("sides", PP_SIDES_OPTS, pp.sides) + '</div>' +
+          '<div class="pp-field"><span class="pp-lbl">Пробір / укладка</span>' + renderPassportChips("top", PP_TOP_OPTS, pp.top) + '</div>' +
+          '<div class="pp-field"><span class="pp-lbl">Улюблений майстер</span>' +
+            '<div class="pp-chips" role="group">' +
+              PP_MASTER_OPTS.map(function (m) {
+                return '<button type="button" class="pp-chip" data-pp-field="masterId" data-pp-val="' + AV.esc(m.id) + '" aria-pressed="' + (m.id === (pp.masterId || "") ? "true" : "false") + '">' + AV.esc(m.name) + '</button>';
+              }).join("") +
+            '</div>' +
+          '</div>' +
+          '<div class="pp-field"><span class="pp-lbl">Напій</span>' +
             '<div class="pp-chips" role="group">' +
               PP_DRINK_OPTS.map(function (val) {
                 return '<button type="button" class="pp-chip" data-pp-field="drink" data-pp-val="' + AV.esc(val) + '" aria-pressed="' + (val === pp.drink ? "true" : "false") + '">' + AV.esc(val) + '</button>';
@@ -13713,7 +14235,7 @@ html.is-static .chrono-fallback {
           '<label class="pp-field"><span class="pp-lbl">Син (для 2 крісел поруч)</span>' +
             '<input class="pp-son-inp" type="text" data-pp-son="1" maxlength="160" value="' + AV.esc(pp.son || "") + '" placeholder="Верх ножицями, м\'який фейд 3 мм">' +
           '</label>' +
-          '<p class="pp-note">Формула автопідставляється у побажання при повторному записі та в картку 9:16.</p>' +
+          '<p class="pp-note">Зберігається на цьому пристрої · синхронізація в демо</p>' +
           '<div class="pp-actions">' +
             '<button class="mv-btn mv-btn-primary" type="button" data-pp-fullscreen="1">Показати майстру на весь екран</button>' +
             '<button class="mv-btn" type="button" data-mv-style-export="' + AV.esc(bookingId || "") + '">Картка стилю 9:16 (PNG)</button>' +
@@ -13737,7 +14259,7 @@ html.is-static .chrono-fallback {
         var rec = safeStr(c.recipient, 48);
         var amt = Math.max(0, Math.min(50000, Math.round(Number(c.amount) || 0)));
         if (!code || !amt) continue;
-        out.push({ id: safeStr(c.id, 48) || ("cert-" + code), code: code, recipient: rec || "Вашого гостя", amount: amt, createdAt: safeStr(c.createdAt, 40) || "", demo: true });
+        out.push({ id: safeStr(c.id, 48) || ("cert-" + code), code: code, recipient: rec || "Вашого гостя", amount: amt, note: safeStr(c.note, 80), boxLabel: safeStr(c.boxLabel, 48), createdAt: safeStr(c.createdAt, 40) || "", demo: true });
       }
       return out;
     } catch (e) {
@@ -13833,7 +14355,69 @@ html.is-static .chrono-fallback {
     reader.readAsDataURL(file);
   }
 
+  var heroVisitBar = document.getElementById("heroVisitBar");
+  var hvbDemoTag = document.getElementById("hvbDemoTag");
+  var hvbText = document.getElementById("hvbText");
+  var hvbShiftBtn = document.getElementById("hvbShiftBtn");
+  var hvbMoveBtn = document.getElementById("hvbMoveBtn");
+  var quickRepeatOpen = false;
+
+  function shiftTimePlus10(timeStr) {
+    var m = String(timeStr || "").match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return "10:10";
+    var mins = parseInt(m[1], 10) * 60 + parseInt(m[2], 10) + 10;
+    if (mins > 20 * 60 + 50) mins = 20 * 60 + 50;
+    return fmtMin(mins);
+  }
+
+  function updateHeroVisitBar() {
+    if (!heroVisitBar || !hvbText) return;
+    if (!latestActiveBooking) {
+      heroVisitBar.hidden = true;
+      return;
+    }
+    var b = latestActiveBooking;
+    heroVisitBar.hidden = false;
+    if (hvbDemoTag) hvbDemoTag.hidden = !b.demo;
+    var whenWord = formatVisitDateShort(b.date).toLowerCase();
+    hvbText.textContent = "Ваш візит " + whenWord + " о " + b.time + " · " + (b.dualChairs ? (b.pairMasters || getDualPair(b.time)) : b.masterName);
+  }
+
+  if (hvbShiftBtn) {
+    hvbShiftBtn.addEventListener("click", function () {
+      var list = loadBookings();
+      var rec = list.find(function (x) { return x.status === "active"; });
+      if (!rec) return;
+      var nextT = shiftTimePlus10(rec.time);
+      rec.time = nextT;
+      rec.lateNote = true;
+      saveBookings(list);
+      renderMyVisits();
+      if (typeof renderOwnerToday === "function") renderOwnerToday();
+      showMvFeedback("Час візиту зсунуто на +10 хв: " + nextT + " (демо).", "ok");
+      var liveToast = document.getElementById("appHeroToast");
+      if (!liveToast) {
+        liveToast = document.createElement("div");
+        liveToast.id = "appHeroToast";
+        liveToast.setAttribute("role", "status");
+        liveToast.setAttribute("aria-live", "polite");
+        liveToast.style.cssText = "position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:96;padding:10px 14px;border-radius:4px;background:#1A1815;color:#F3EDE2;border:1px solid #C8A46C;font:600 13px/1.25 var(--f-text);max-width:calc(100vw - 24px);text-align:center;";
+        document.body.appendChild(liveToast);
+      }
+      liveToast.textContent = "Час візиту зсунуто на +10 хв: " + nextT + " (демо)";
+      liveToast.hidden = false;
+      clearTimeout(window.__hvbToastTimer);
+      window.__hvbToastTimer = setTimeout(function () { liveToast.hidden = true; }, 2600);
+    });
+  }
+  if (hvbMoveBtn) {
+    hvbMoveBtn.addEventListener("click", function () {
+      openMyVisits("active", hvbMoveBtn);
+    });
+  }
+
   function updateDockLayoutState() {
+    updateHeroVisitBar();
     if (!mvDock || !mvDockTxt || !mvDockOpen) return;
     var isMob = window.innerWidth <= 759;
     if (latestActiveBooking) {
@@ -13853,7 +14437,7 @@ html.is-static .chrono-fallback {
       mvDockOpen.setAttribute("aria-label", "Відкрити мої візити та історію");
     }
     mvDock.classList.toggle("is-collapsed", dockCollapsed);
-    var dockVisible = !dockCollapsed && (!isMob || !!latestActiveBooking);
+    var dockVisible = !dockCollapsed && !isMob;
     var dockHidden = !dockVisible || mvDock.classList.contains("is-hidden");
     mvDock.setAttribute("aria-hidden", dockHidden ? "true" : "false");
     mvDockOpen.tabIndex = dockHidden ? -1 : 0;
@@ -14328,6 +14912,16 @@ html.is-static .chrono-fallback {
       pendingWish = safeStr(localStorage.getItem(WISH_STORE) || "", 80);
       if (pendingWish) localStorage.removeItem(WISH_STORE);
     } catch (e) {}
+    if (!normalized.addons || !normalized.addons.length) {
+      try {
+        var paRaw = localStorage.getItem(PENDING_ADDONS_KEY);
+        if (paRaw) {
+          var paParsed = JSON.parse(paRaw);
+          if (Array.isArray(paParsed) && paParsed.length) normalized.addons = sanitizeAddons(paParsed);
+          localStorage.removeItem(PENDING_ADDONS_KEY);
+        }
+      } catch (e) {}
+    }
     var comfortSaved = loadComfortItem();
     if (!normalized.wish && pendingWish) normalized.wish = pendingWish;
     if (comfortSaved) {
@@ -14537,6 +15131,32 @@ html.is-static .chrono-fallback {
     );
   }
 
+  function getQuickRepeatContext(history) {
+    var pp = loadPassport();
+    var last = (history && history.find(function (x) { return x.status === "completed"; })) || latestActiveBooking || null;
+    var svc = getSvc(last ? last.serviceId : "b_cut");
+    var mId = (last && last.masterId && !last.dualChairs) ? last.masterId : (pp.masterId || "b_andr");
+    var m = getMaster(mId);
+    var addons = (last && Array.isArray(last.addons) && last.addons.length) ? last.addons.map(function (a) { return BOOK_ADDONS[a.id] || a; }) : [];
+    var addonPrice = addons.reduce(function (s, a) { return s + (Number(a.price) || 0); }, 0);
+    return {
+      svc: svc,
+      masterId: m.id || "b_andr",
+      masterName: m.id ? m.name : "Андрій",
+      addons: addons,
+      addonPrice: addonPrice,
+      formula: formatPassportFormula(pp)
+    };
+  }
+
+  function getNearestThreeSlots() {
+    return [
+      { date: DAY_OPTIONS[1].iso, word: "Завтра", time: "10:00", quiet: true },
+      { date: DAY_OPTIONS[1].iso, word: "Завтра", time: "11:30", quiet: true },
+      { date: DAY_OPTIONS[0].iso, word: "Сьогодні", time: "15:15", quiet: false }
+    ];
+  }
+
   function renderActiveUtilities(history) {
     var lastComp = history.find(function (x) { return x.status === "completed"; }) || null;
     var daysSince = lastComp ? Math.max(0, daysBetweenIso(lastComp.date, BASE_TODAY)) : 0;
@@ -14551,6 +15171,30 @@ html.is-static .chrono-fallback {
               : "Минуло " + daysSince + " " + ukDays(daysSince) + " після попередньої стрижки · час закріпити нове вікно"))
       : "Оптимальний ритм стрижки кожні 21 день";
 
+    var qCtx = getQuickRepeatContext(history);
+    var qSlots = getNearestThreeSlots();
+    var qAddTxt = qCtx.addons.length ? (" · + " + qCtx.addons.map(function (a) { return a.name; }).join(", ")) : "";
+    var quickRepCard =
+      '<div class="mv-util-card">' +
+        '<div class="mv-util-head">' +
+          '<h4 class="mv-util-title"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5"/></svg>Повтор у 2 тапи</h4>' +
+          '<span class="mv-demo-note">Демо</span>' +
+        '</div>' +
+        '<p class="mv-util-desc">' + AV.esc(qCtx.svc.name + " · " + qCtx.masterName + qAddTxt) + '</p>' +
+        '<button class="mv-btn mv-btn-primary" type="button" data-mv-qrep-toggle="1" aria-expanded="' + (quickRepeatOpen ? "true" : "false") + '">Повторити останній візит у 2 тапи</button>' +
+        (quickRepeatOpen
+          ? '<div class="mv-qrep-slots" role="group" aria-label="3 найближчих вільних вікна">' +
+              qSlots.map(function (sl) {
+                var p = (sl.quiet ? Math.round(qCtx.svc.price * 0.9) : qCtx.svc.price) + qCtx.addonPrice;
+                return '<button class="mv-qrep-slot num" type="button" data-mv-qrep-date="' + AV.esc(sl.date) + '" data-mv-qrep-time="' + AV.esc(sl.time) + '">' +
+                  '<span>' + AV.esc(sl.word + ", " + sl.time) + '</span>' +
+                  '<small>' + fmtNum(p) + ' грн' + (sl.quiet ? ' (−10%)' : '') + '</small>' +
+                '</button>';
+              }).join("") +
+            '</div>'
+          : '') +
+      '</div>';
+
     var rhythmCard =
       '<div class="mv-util-card">' +
         '<div class="mv-util-head">' +
@@ -14564,22 +15208,24 @@ html.is-static .chrono-fallback {
 
     var clubCard = '<div data-pass-share-mount="classic"></div>';
 
+    var refCode = getRefCode();
     var refCard =
       '<div class="mv-util-card">' +
         '<div class="mv-util-head">' +
-          '<h4 class="mv-util-title"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Запросити друга · −100 грн обом</h4>' +
+          '<h4 class="mv-util-title"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Другу -100 грн, тобі -100 грн</h4>' +
           '<span class="mv-demo-note">Демо-бонус клубу</span>' +
         '</div>' +
-        '<div class="mv-ref-row">' +
-          '<p class="mv-util-desc" style="flex:1;min-width:160px">Поділіться особистим посиланням з другом: бонус −100 грн після першого візиту.</p>' +
-          '<button class="mv-mini-btn is-accent" type="button" data-mv-ref-share>' +
-            '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M12 3v12M7 8l5-5 5 5"/></svg>' +
-            '<span>Поділитися з другом</span>' +
-          '</button>' +
+        '<div class="mv-ref-code-row">' +
+          '<span class="mv-ref-code num" id="mvRefCodeVal" data-mv-ref-code="' + AV.esc(refCode) + '">' + AV.esc(refCode) + '</span>' +
+          '<span class="mv-sub-tag">Особистий купон</span>' +
+        '</div>' +
+        '<div class="mv-ref-btns">' +
+          '<button class="mv-mini-btn" type="button" data-mv-ref-copy="' + AV.esc(refCode) + '">Копіювати код</button>' +
+          '<button class="mv-mini-btn is-accent" type="button" data-mv-ref-share="' + AV.esc(refCode) + '">Поділитися</button>' +
         '</div>' +
       '</div>';
 
-    return renderMirrorQrCardHtml() + rhythmCard + clubCard + refCard;
+    return quickRepCard + renderMirrorQrCardHtml() + rhythmCard + clubCard + refCard;
   }
 
   function renderHistoryCard(b, latestCompletedId) {
@@ -14704,8 +15350,9 @@ html.is-static .chrono-fallback {
     var certs = loadCerts();
     var bodyHtml = certs.length
       ? certs.map(function (c) {
-          return '<div class="mv-cert-item">' +
-            '<div class="mv-cert-top"><strong>Для: ' + AV.esc(c.recipient) + '</strong><span class="mv-cert-amt num">' + fmtNum(c.amount) + ' грн</span></div>' +
+          var boxTag = c.boxLabel ? (' · ' + AV.esc(c.boxLabel)) : '';
+      return '<div class="mv-cert-item">' +
+            '<div class="mv-cert-top"><strong>Для: ' + AV.esc(c.recipient) + boxTag + '</strong><span class="mv-cert-amt num">' + fmtNum(c.amount) + ' грн</span></div>' +
             '<div class="mv-cert-meta">' +
               '<span class="mv-cert-code num">' + AV.esc(c.code) + '</span>' +
               '<span class="mv-demo-note">Демо-бланк</span>' +
@@ -15115,14 +15762,60 @@ html.is-static .chrono-fallback {
         openDrawer({ svc: "b_cut", master: "", date: getNextWeekendIso(), slot: "12:00" });
         return;
       }
+      if (e.target.closest("[data-mv-qrep-toggle]")) {
+        quickRepeatOpen = !quickRepeatOpen;
+        renderMyVisits();
+        return;
+      }
+      var qrSlotBtn = e.target.closest("[data-mv-qrep-date]");
+      if (qrSlotBtn) {
+        var histOnly = splitBookings(loadBookings()).history;
+        var qc = getQuickRepeatContext(histOnly);
+        var qDate = qrSlotBtn.dataset.mvQrepDate;
+        var qTime = qrSlotBtn.dataset.mvQrepTime;
+        var isQ = isQuietTimeStr(qTime);
+        var svcFin = isQ ? Math.round(qc.svc.price * 0.9) : qc.svc.price;
+        var qSaved = qc.svc.price - svcFin;
+        var addMin = qc.addons.reduce(function (s, a) { return s + (Number(a.min) || 0); }, 0);
+        quickRepeatOpen = false;
+        saveIncomingBooking({
+          id: "qrep-" + Date.now().toString(36),
+          serviceId: qc.svc.id,
+          serviceName: qc.svc.name,
+          masterId: qc.masterId,
+          masterName: qc.masterName,
+          date: qDate,
+          time: qTime,
+          duration: qc.svc.dur + addMin,
+          price: svcFin + qc.addonPrice,
+          originalPrice: qc.svc.price + qc.addonPrice,
+          discountAmount: qSaved,
+          quietDiscount: qSaved,
+          addons: qc.addons,
+          wish: qc.formula,
+          status: "active",
+          demo: true
+        });
+        showMvFeedback("Повтор записано (демо): " + formatVisitDateShort(qDate) + ", " + qTime + " · " + qc.masterName + ".", "ok");
+        return;
+      }
+      var refCopyBtn = e.target.closest("[data-mv-ref-copy]");
+      if (refCopyBtn) {
+        var rc = refCopyBtn.dataset.mvRefCopy || getRefCode();
+        copyTextFallback(rc).then(function () {
+          showMvFeedback("Код " + rc + " скопійовано.", "ok");
+        });
+        return;
+      }
       if (e.target.closest("[data-mv-ref-share]")) {
-        var refUrl = location.origin + location.pathname + "?ref=kanon";
+        var rCode = getRefCode();
+        var refUrl = location.origin + location.pathname + "?ref=" + encodeURIComponent(rCode);
         shareOrCopyText(
           "Барбершоп Канон",
-          "Спробуй «Канон» з бонусом −100 грн обом (демо-бонус клубу):",
+          "Другу -100 грн, тобі -100 грн (демо-бонус клубу). Код: " + rCode,
           refUrl,
           function () {
-            showMvFeedback("Посилання скопійовано", "ok");
+            showMvFeedback("Код " + rCode + " і посилання скопійовано.", "ok");
           }
         );
         return;
@@ -15234,31 +15927,41 @@ html.is-static .chrono-fallback {
   }
 
   /* Digital Certificate Modal controller (Scene 6) */
+  var certPrevBox = document.getElementById("certPrevBox");
+  var certPngBtn = document.getElementById("certPngBtn");
   function syncCertPreview() {
     var nm = (certNameIn && certNameIn.value.trim()) ? certNameIn.value.trim() : "Вашого гостя";
+    var boxObj = certState.box ? GIFT_BOXES[certState.box] : null;
+    if (certPrevBox) certPrevBox.textContent = boxObj ? ("Канон · " + boxObj.short) : "Канон";
     if (certPrevAmt) certPrevAmt.textContent = fmtNum(certState.amount);
     if (certPrevName) certPrevName.textContent = nm;
     if (certPrevCode) certPrevCode.textContent = certState.code;
     if (certDialog) {
       certDialog.querySelectorAll("[data-cert-amt]").forEach(function (b) {
-        b.setAttribute("aria-pressed", Number(b.dataset.certAmt) === certState.amount ? "true" : "false");
+        b.setAttribute("aria-pressed", (!certState.box && Number(b.dataset.certAmt) === certState.amount) ? "true" : "false");
+      });
+      certDialog.querySelectorAll("[data-cert-box]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.dataset.certBox === certState.box ? "true" : "false");
       });
     }
   }
 
   function persistCurrentCert() {
     var nm = (certNameIn && certNameIn.value.trim()) ? certNameIn.value.trim() : "Вашого гостя";
+    var boxObj = certState.box ? GIFT_BOXES[certState.box] : null;
     var list = loadCerts();
     var existing = list.find(function (c) { return c.code === certState.code; });
     if (existing) {
       existing.recipient = nm;
       existing.amount = certState.amount;
+      existing.boxLabel = boxObj ? boxObj.label : "";
     } else {
       list.unshift({
         id: "cert-" + certState.code + "-" + Date.now().toString(36),
         code: certState.code,
         recipient: nm,
         amount: certState.amount,
+        boxLabel: boxObj ? boxObj.label : "",
         createdAt: new Date().toISOString(),
         demo: true
       });
@@ -15311,9 +16014,37 @@ html.is-static .chrono-fallback {
   if (certDialog) {
     certDialog.querySelectorAll("[data-cert-amt]").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        certState.box = "";
         certState.amount = Number(btn.dataset.certAmt) || 1500;
         syncCertPreview();
       });
+    });
+    certDialog.querySelectorAll("[data-cert-box]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var bx = GIFT_BOXES[btn.dataset.certBox];
+        if (!bx) return;
+        certState.box = bx.id;
+        certState.amount = bx.price;
+        syncCertPreview();
+      });
+    });
+  }
+  if (certPngBtn) {
+    certPngBtn.addEventListener("click", function () {
+      persistCurrentCert();
+      var nm = (certNameIn && certNameIn.value.trim()) ? certNameIn.value.trim() : "Вашого гостя";
+      var boxObj = certState.box ? GIFT_BOXES[certState.box] : null;
+      downloadCertCard9x16({
+        name: nm,
+        amount: certState.amount,
+        boxLabel: boxObj ? boxObj.label : "",
+        boxNote: boxObj ? boxObj.note : "",
+        code: certState.code
+      });
+      if (certMsg) {
+        certMsg.textContent = "Листівку 9:16 PNG (1080×1920) завантажено.";
+        certMsg.hidden = false;
+      }
     });
   }
   if (certSaveBtn) {
