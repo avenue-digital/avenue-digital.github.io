@@ -1526,6 +1526,7 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
 .od-due-item .btn.is-done{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
 </style>
 <script src="../../../assets/analytics.js" defer></script>
+<script src="../../../assets/av-track.js" defer></script>
 </head>
 <body>
 
@@ -4491,6 +4492,55 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootSvoi);
   else bootSvoi();
+})();
+</script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  function clean(raw, maxLen) {
+    var s = String(raw == null ? "" : raw).replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim();
+    return s.length > maxLen ? s.slice(0, maxLen).trim() : s;
+  }
+  var brand = clean(q.get("brand") || q.get("b") || q.get("name") || "", 48);
+  var city = clean(q.get("city") || "", 36);
+  function applyBrandFit() {
+    if (brand || city) {
+      var showBrand = brand || "Свої";
+      document.title = showBrand + " · барбершоп" + (city ? " (" + city + ")" : "");
+      var br = document.querySelector(".hdr .brand");
+      var brSpan = document.querySelector(".hdr .brand span");
+      if (br && brSpan && brand) {
+        brSpan.textContent = brand;
+        brSpan.style.maxWidth = "132px";
+        brSpan.style.overflow = "hidden";
+        brSpan.style.textOverflow = "ellipsis";
+        brSpan.style.whiteSpace = "nowrap";
+        br.setAttribute("aria-label", brand + ", на початок");
+      }
+      var loc = document.querySelector(".hero-loc span");
+      if (loc && city) loc.textContent = city + " · онлайн-запис 24/7";
+      var cp = document.querySelector(".cp-top b");
+      if (cp && brand) cp.textContent = brand;
+      var fwSpan = document.querySelector("#footerWordmark span");
+      if (fwSpan && brand) fwSpan.textContent = brand;
+    }
+    if (typeof window.avTrack === "function") {
+      window.avTrack("demo_view", "svoi");
+      if (brand) window.avTrack("brand_fit_view", "svoi");
+    }
+    document.addEventListener("click", function (e) {
+      if (typeof window.avTrack !== "function" || !e.target || !e.target.closest) return;
+      if (e.target.closest("#hdrOwnerBtn, #ownerEntryStripBtn")) window.avTrack("owner_mode_click", "svoi");
+      else if (e.target.closest(".pal-opt, [data-pal]")) window.avTrack("theme_toggle", "svoi");
+      else if (e.target.closest("a[href='#duoStage'], [data-duo], #duoBookBtn")) window.avTrack("duo_chairs_click", "svoi");
+      else if (e.target.closest(".svc-row, #hdrBookBtn, #heroBookBtn")) window.avTrack("service_click", "svoi");
+    }, true);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(applyBrandFit, 0); });
+  } else {
+    setTimeout(applyBrandFit, 0);
+  }
 })();
 </script>
 </body>

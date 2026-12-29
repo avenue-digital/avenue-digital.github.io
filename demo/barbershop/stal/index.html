@@ -1446,6 +1446,7 @@ body:has(.sh-panel.is-open) .toast.is-open{transform:translate(-50%,0)}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
 <script src="../fx.js" defer></script>
 <script src="../../../assets/analytics.js" defer></script>
+<script src="../../../assets/av-track.js" defer></script>
 <script src="../../demo.js" defer></script>
 <script>
 (function () {
@@ -3567,6 +3568,59 @@ body:has(.sh-panel.is-open) .toast.is-open{transform:translate(-50%,0)}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootStal);
   else bootStal();
+})();
+</script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  function clean(raw, maxLen) {
+    var s = String(raw == null ? "" : raw).replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim();
+    return s.length > maxLen ? s.slice(0, maxLen).trim() : s;
+  }
+  var brand = clean(q.get("brand") || q.get("b") || q.get("name") || "", 48);
+  var city = clean(q.get("city") || "", 36);
+  function applyBrandFit() {
+    if (brand || city) {
+      var showBrand = brand || "Сталь і Пара";
+      var showCity = city || "Дніпро";
+      document.title = showBrand + " · барбершоп" + (city ? " (" + city + ")" : "");
+      var mk = document.querySelector(".top .mark");
+      if (mk && brand) {
+        mk.textContent = brand;
+        mk.setAttribute("aria-label", brand + ", на початок");
+        mk.style.fontSize = brand.length > 10 ? "17px" : "20px";
+        mk.style.maxWidth = "148px";
+        mk.style.overflow = "hidden";
+        mk.style.textOverflow = "ellipsis";
+      }
+      var heroLbl = document.querySelector(".hero > .lbl");
+      if (heroLbl) heroLbl.textContent = "Барбершоп · " + showCity + (city ? "" : " · вул. Короленка, 8");
+      var h1 = document.querySelector(".hero h1.h1");
+      if (h1 && brand) {
+        h1.textContent = brand;
+        if (brand.length > 14) h1.style.fontSize = "clamp(32px, 7.5vw, 76px)";
+      }
+      var vb = document.querySelector(".voucher-brand");
+      if (vb && brand) vb.textContent = brand;
+      var fw = document.getElementById("footerWordmark");
+      if (fw && brand) fw.textContent = brand;
+    }
+    if (typeof window.avTrack === "function") {
+      window.avTrack("demo_view", "stal");
+      if (brand) window.avTrack("brand_fit_view", "stal");
+    }
+    document.addEventListener("click", function (e) {
+      if (typeof window.avTrack !== "function" || !e.target || !e.target.closest) return;
+      if (e.target.closest("#hdrOwnerBtn, #ownerEntryStripBtn")) window.avTrack("owner_mode_click", "stal");
+      else if (e.target.closest("[data-pal-opt], .pal-opt")) window.avTrack("theme_toggle", "stal");
+      else if (e.target.closest(".mrow, [data-open-qb]")) window.avTrack("service_click", "stal");
+    }, true);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(applyBrandFit, 0); });
+  } else {
+    setTimeout(applyBrandFit, 0);
+  }
 })();
 </script>
 </body>

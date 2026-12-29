@@ -8864,6 +8864,7 @@ html.has-arch-motion .arch-vrule {
 .od-reset-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 <script src="../../../assets/analytics.js" defer></script>
+<script src="../../../assets/av-track.js" defer></script>
 </head>
 <body id="top">
 
@@ -16664,5 +16665,56 @@ html.has-arch-motion .arch-vrule {
 </script>
 <script src="../../../assets/vendor/gsap.min.js" defer></script>
 <script src="../../../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  function clean(raw, maxLen) {
+    var s = String(raw == null ? "" : raw).replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim();
+    return s.length > maxLen ? s.slice(0, maxLen).trim() : s;
+  }
+  var brand = clean(q.get("brand") || q.get("b") || q.get("name") || "", 48);
+  var city = clean(q.get("city") || "", 36);
+  function applyBrandFit() {
+    if (brand || city) {
+      var showBrand = brand || "Канон";
+      var showCity = city || "Дніпро";
+      document.title = showBrand + " · чоловічий клуб і барбершоп" + (city ? " (" + city + ")" : "");
+      var brEl = document.querySelector(".hdr .brand");
+      if (brEl && brand) {
+        brEl.textContent = brand;
+        brEl.setAttribute("aria-label", brand);
+        brEl.style.maxWidth = "170px";
+        brEl.style.overflow = "hidden";
+        brEl.style.textOverflow = "ellipsis";
+        brEl.style.whiteSpace = "nowrap";
+      }
+      var eye = document.querySelector(".hero-eyebrow");
+      if (eye) eye.textContent = showBrand + " · " + showCity;
+      var vh = document.querySelector(".visit-h2");
+      if (vh && brand) vh.textContent = "Зайдіть у «" + brand + "» сьогодні";
+      var fw = document.querySelector(".footer-wordmark");
+      if (fw && brand) fw.textContent = brand;
+      var tc = document.querySelector(".tc-brand");
+      if (tc && brand) tc.textContent = brand;
+    }
+    if (typeof window.avTrack === "function") {
+      window.avTrack("demo_view", "classic");
+      if (brand) window.avTrack("brand_fit_view", "classic");
+    }
+    document.addEventListener("click", function (e) {
+      if (typeof window.avTrack !== "function" || !e.target || !e.target.closest) return;
+      if (e.target.closest("#hdrOwnerBtn, #ownerEntryStripBtn")) window.avTrack("owner_mode_click", "classic");
+      else if (e.target.closest("[data-theme-opt]")) window.avTrack("theme_toggle", e.target.closest("[data-theme-opt]").getAttribute("data-theme-opt") || "theme");
+      else if (e.target.closest("[data-arch-tab], [data-day-step], a[href='#club']")) window.avTrack("day21_click", "classic");
+      else if (e.target.closest(".svc-row, [data-open-drawer]")) window.avTrack("service_click", "classic");
+    }, true);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(applyBrandFit, 0); });
+  } else {
+    setTimeout(applyBrandFit, 0);
+  }
+})();
+</script>
 </body>
 </html>
