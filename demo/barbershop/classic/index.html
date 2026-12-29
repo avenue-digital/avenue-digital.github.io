@@ -7331,78 +7331,49 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   }
 }
 
-/* === KANON ARCHITECTURAL MOTION & GROWTH TIMELINE (n1f) === */
-.arch-rule {
+/* === KANON STATIC ARCHITECTURAL SEAMS & GROWTH TIMELINE === */
+.seam-h {
   display: block;
   width: 100%;
   height: 1px;
   background: var(--line-strong);
-  transform-origin: left center;
-  transform: scaleX(1);
   pointer-events: none;
 }
 
-.arch-rule.is-soft {
+.seam-h.is-soft {
   background: var(--line);
 }
 
-.dark-band .arch-rule {
+.dark-band .seam-h {
   background: var(--dark-line-strong);
 }
 
-.dark-band .arch-rule.is-soft {
+.dark-band .seam-h.is-soft {
   background: var(--dark-line);
 }
 
-.arch-rule.is-accent {
+.seam-h.is-accent {
   background: var(--accent);
 }
 
-.dark-band .arch-rule.is-accent {
+.dark-band .seam-h.is-accent {
   background: var(--dark-accent);
 }
 
-.arch-vrule {
+.seam-v {
   display: none;
   pointer-events: none;
 }
 
 @media (min-width: 760px) {
-  .arch-vrule {
+  .seam-v {
     display: block;
     width: 1px;
     background: var(--line);
-    transform-origin: top center;
-    transform: scaleY(1);
   }
-  .dark-band .arch-vrule {
+  .dark-band .seam-v {
     background: var(--dark-line);
   }
-}
-
-html.has-arch-motion .hero-img {
-  top: -6%;
-  bottom: -6%;
-  height: 112%;
-  will-change: transform;
-}
-
-html.has-arch-motion .work-photo img,
-html.has-arch-motion .barber-photo img,
-html.has-arch-motion .cta-photo img {
-  position: relative;
-  top: -5%;
-  height: 110%;
-  will-change: transform;
-}
-
-html.has-arch-motion .work-photo img {
-  transition: none;
-}
-
-html.has-arch-motion .arch-rule,
-html.has-arch-motion .arch-vrule {
-  will-change: transform;
 }
 
 .arch-grow {
@@ -7456,133 +7427,356 @@ html.has-arch-motion .arch-vrule {
   gap: 10px;
 }
 
-.arch-stage {
+.chrono-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 2.85;
+  aspect-ratio: 4 / 3;
+  min-height: 360px;
+  max-height: 520px;
   overflow: hidden;
-  background: var(--img-ph);
+  background: var(--chrono-bg, #141210);
   border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
 }
 
-.arch-plate {
+[data-theme="dark"] .chrono-stage { --chrono-bg: #141210; }
+[data-theme="light"] .chrono-stage { --chrono-bg: #D5CAB9; }
+[data-theme="cognac"] .chrono-stage { --chrono-bg: #140F0B; }
+[data-theme="cedar"] .chrono-stage { --chrono-bg: #0A120F; }
+[data-theme="sapphire"] .chrono-stage { --chrono-bg: #080E18; }
+
+.chrono-canvas {
   position: absolute;
   inset: 0;
-  margin: 0;
-  opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 420ms var(--ease-out), transform 620ms var(--ease);
-  pointer-events: none;
-}
-
-.arch-plate.is-active {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.arch-plate img {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  touch-action: pan-y;
+  cursor: grab;
+  z-index: 1;
 }
 
-.arch-plate[data-plate="0"] img { object-position: 56% 14%; }
-.arch-plate[data-plate="1"] img { object-position: 50% 24%; }
-.arch-plate[data-plate="2"] img { object-position: 50% 20%; }
-
-.arch-stage-scrim {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  background:
-    linear-gradient(to bottom, rgba(16, 13, 10, 0.42) 0%, transparent 22%),
-    linear-gradient(to top, rgba(16, 13, 10, 0.88) 0%, rgba(16, 13, 10, 0.34) 40%, transparent 66%);
+.chrono-canvas.is-dragging {
+  cursor: grabbing;
 }
 
-.arch-blueprint {
+.chrono-fallback {
+  display: none;
+  width: min(332px, 76%);
+  height: auto;
+  color: var(--accent);
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="light"] .chrono-fallback #chronoFbHand,
+[data-theme="light"] .chrono-fallback .chrono-fb-cap {
+  color: #D5BFA4;
+}
+
+/* === SDF OPTICAL GLASS INSPECTION MIRROR (in #works) === */
+.optics-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: clamp(20px, 3vw, 44px);
+  padding: clamp(28px, 3.6vw, 48px) var(--pad) clamp(24px, 3vw, 40px);
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.optics-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--img-ph);
+  border: 1px solid var(--line-strong);
+  isolation: isolate;
+}
+
+.optics-fb-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 3;
+  object-fit: cover;
+  object-position: center 32%;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out);
   pointer-events: none;
+  z-index: 0;
 }
 
-.arch-bp-line {
-  stroke: rgba(239, 232, 220, 0.36);
-  stroke-width: 0.9;
-  fill: none;
+.optics-fb-img.is-active {
+  opacity: 1;
 }
 
-.arch-bp-contour {
-  stroke: rgba(239, 232, 220, 0.44);
-  stroke-width: 1;
-  fill: none;
-}
-
-.arch-bp-drift {
-  stroke: #D5BFA4;
-  stroke-width: 1.25;
-  stroke-dasharray: 4 4;
-  fill: none;
-  transition: opacity 320ms var(--ease-out);
-}
-
-[data-theme="sapphire"] .arch-bp-drift {
-  stroke: #C6D5E6;
-}
-
-.arch-bp-needle {
-  stroke: #EFE8DC;
-  stroke-width: 1.6;
-  transition: transform 260ms var(--ease-out);
-}
-
-.arch-bp-reticle {
-  transition: transform 380ms var(--ease);
-}
-
-.arch-stage-meta {
+.optics-canvas {
   position: absolute;
-  inset: auto 0 0 0;
-  z-index: 4;
-  padding: 16px 18px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+  cursor: crosshair;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+}
+
+.optics-stage.is-gl-ready .optics-canvas {
+  opacity: 1;
+}
+
+.optics-stage.is-nowebgl .optics-canvas,
+html.is-static .optics-canvas {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .optics-canvas { display: none !important; }
+}
+
+.optics-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.optics-title {
+  margin: 0;
+  font: 500 clamp(26px, 2.8vw, 38px)/1.08 var(--f-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.optics-title em {
+  font-style: italic;
+  color: var(--muted-em);
+}
+
+.optics-desc {
+  margin: 0;
+  font: 400 14.5px/1.52 var(--f-text);
+  color: var(--ink-2);
+  max-width: 38ch;
+}
+
+.optics-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.optics-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink-2);
+  font: 600 13px/1 var(--f-text);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.optics-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.optics-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.optics-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.optics-note {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font: 400 12.5px/1.45 var(--f-text);
+  color: var(--ink-2);
+}
+
+@media (max-width: 959px) {
+  .optics-band {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .optics-desc { max-width: 58ch; }
+}
+
+@media (max-width: 759px) {
+  .optics-band {
+    padding: 24px 16px 22px;
+    gap: 16px;
+  }
+  .optics-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .optics-btn {
+    padding: 0 10px;
+    font-size: 12.5px;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+  }
+}
+
+/* === 3D METALLIC CLUB PASS CARD IN #mvPanel === */
+#mvPanel [data-pass-share-mount="classic"] {
+  perspective: 1100px;
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-card {
+  position: relative;
+  border-radius: 12px;
+  padding: 18px 18px 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 220ms var(--ease);
+  will-change: transform;
+  --ink: var(--card-ink);
+  --ink-2: var(--card-ink-2);
+  --muted-em: var(--card-accent);
+  --line: var(--card-line);
+  --line-strong: var(--card-border);
+  --accent: var(--card-accent);
+  --accent-ink: #1A1815;
+  --bg: rgba(10, 9, 8, 0.56);
+  --slot-bg: rgba(10, 9, 8, 0.38);
+  --ok: #6FD09C;
+  --ok-soft: rgba(111, 208, 156, 0.16);
+  --mv-danger: #F29B92;
+  color: var(--card-ink);
+}
+
+[data-theme="cognac"] #mvPanel [data-pass-share-mount="classic"] .ps-card { --accent-ink: #1A130E; }
+[data-theme="cedar"] #mvPanel [data-pass-share-mount="classic"] .ps-card { --accent-ink: #0D1814; }
+[data-theme="sapphire"] #mvPanel [data-pass-share-mount="classic"] .ps-card { --accent-ink: #0B1220; }
+
+#mvPanel [data-pass-share-mount="classic"] .ps-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(260px circle at var(--foil-x, 72%) var(--foil-y, 24%), var(--card-sheen) 0%, transparent 62%),
+    linear-gradient(118deg, transparent 16%, rgba(255, 255, 255, 0.11) 45%, transparent 65%);
+  transition: background 140ms linear;
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-seg:not(.is-left):not(.is-reserved) {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-seg.is-left {
+  border-color: var(--card-accent);
+  background: linear-gradient(135deg, var(--card-accent) 0%, rgba(255, 255, 255, 0.45) 140%);
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-seg.is-reserved {
+  border-color: var(--card-accent);
+  background: repeating-linear-gradient(135deg, var(--card-accent) 0 4px, transparent 4px 8px);
+  opacity: 0.78;
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-badge {
+  border-color: var(--card-border);
+  color: var(--card-accent);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-btn-ghost {
+  border-color: rgba(255, 255, 255, 0.26);
+  color: var(--card-ink);
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-honest {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.chrono-stage.is-nowebgl .chrono-canvas,
+html.is-static .chrono-canvas {
+  display: none;
+}
+
+.chrono-stage.is-nowebgl .chrono-fallback,
+html.is-static .chrono-fallback {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrono-canvas { display: none !important; }
+  .chrono-fallback { display: block !important; }
+}
+
+.chrono-meta-bar {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  color: #EFE8DC;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding-top: 2px;
   font-size: 13px;
-  line-height: 1.3;
-  pointer-events: none;
+  line-height: 1.35;
+  color: var(--ink-2);
 }
 
-.arch-stage-stamp {
+.chrono-meta-main {
+  color: var(--ink);
   font-weight: 600;
-  letter-spacing: 0.01em;
 }
 
-.arch-stage-mm {
-  font-weight: 500;
-  color: rgba(239, 232, 220, 0.86);
-  white-space: nowrap;
+.chrono-meta-hint {
+  color: var(--ink-2);
+  font-size: 12.5px;
 }
 
-.arch-stage-top {
-  position: absolute;
-  inset: 0 0 auto 0;
-  z-index: 4;
-  padding: 14px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  color: rgba(239, 232, 220, 0.88);
-  font-size: 13px;
-  line-height: 1.2;
-  pointer-events: none;
+.chrono-meta-deg {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.arch-stage-col .arch-honesty {
+  max-width: none;
+}
+
+@media (max-width: 759px) {
+  .chrono-stage {
+    aspect-ratio: 1 / 0.88;
+    min-height: 270px;
+    max-height: 340px;
+  }
+  .chrono-fallback {
+    width: min(240px, 78%);
+  }
 }
 
 .arch-honesty {
@@ -7847,7 +8041,7 @@ html.has-arch-motion .arch-vrule {
   color: var(--ok);
 }
 
-.arch-nw {
+.nw-inline {
   white-space: nowrap;
 }
 
@@ -7888,7 +8082,7 @@ html.has-arch-motion .arch-vrule {
   .arch-spread {
     grid-template-columns: 1fr;
   }
-  .arch-spread > .arch-vrule {
+  .arch-spread > .seam-v {
     display: none;
   }
   .arch-stage-col {
@@ -7901,7 +8095,7 @@ html.has-arch-motion .arch-vrule {
 }
 
 @media (max-width: 759px) {
-  .arch-vrule {
+  .seam-v {
     display: none !important;
   }
   .arch-head {
@@ -7959,8 +8153,8 @@ html.has-arch-motion .arch-vrule {
   }
 }
 
-.is-static .arch-rule,
-.is-static .arch-vrule {
+.is-static .seam-h,
+.is-static .seam-v {
   transform: none !important;
   opacity: 1 !important;
 }
@@ -7982,8 +8176,8 @@ html.has-arch-motion .arch-vrule {
     transition: none !important;
   }
   .hover-preview { display: none !important; }
-  .arch-rule,
-  .arch-vrule {
+  .seam-h,
+  .seam-v {
     transform: none !important;
     opacity: 1 !important;
   }
@@ -8051,12 +8245,52 @@ html.has-arch-motion .arch-vrule {
   border: 1px solid var(--line-strong);
   background: var(--surface-grad);
   overflow: hidden;
+  --cf-spot-core: rgba(203, 177, 149, 0.34);
+  --cf-spot-mid: rgba(203, 177, 149, 0.13);
+}
+[data-theme="light"] .comfort-plan-stage {
+  --cf-spot-core: rgba(122, 94, 66, 0.28);
+  --cf-spot-mid: rgba(122, 94, 66, 0.11);
+}
+[data-theme="cognac"] .comfort-plan-stage {
+  --cf-spot-core: rgba(218, 185, 145, 0.36);
+  --cf-spot-mid: rgba(218, 185, 145, 0.14);
+}
+[data-theme="cedar"] .comfort-plan-stage {
+  --cf-spot-core: rgba(212, 190, 152, 0.34);
+  --cf-spot-mid: rgba(76, 143, 117, 0.16);
+}
+[data-theme="sapphire"] .comfort-plan-stage {
+  --cf-spot-core: rgba(198, 213, 230, 0.34);
+  --cf-spot-mid: rgba(79, 132, 201, 0.16);
+}
+.cf-spotlight {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  left: -50%;
+  top: -50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle at 50% 50%, var(--cf-spot-core) 0%, var(--cf-spot-mid) 13%, transparent 32%);
+  transform: translate3d(0%, -7.75%, 0);
+  transition: transform 620ms var(--ease);
+  will-change: transform;
 }
 .comfort-svg {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
   color: var(--ink);
+}
+.cf-seat-rect {
+  transition: stroke 260ms var(--ease-out), stroke-width 260ms var(--ease-out);
+}
+.cf-seat-rect.is-lit {
+  stroke: var(--accent);
+  stroke-width: 1.9;
 }
 .cf-wall { stroke: var(--line-strong); fill: none; stroke-width: 1.2; }
 .cf-wall-soft { stroke: var(--line); fill: none; stroke-width: 1; }
@@ -8069,6 +8303,7 @@ html.has-arch-motion .arch-vrule {
 }
 .cf-pin {
   position: absolute;
+  z-index: 2;
   transform: translate(-50%, -50%);
   min-width: 44px;
   min-height: 44px;
@@ -8093,7 +8328,7 @@ html.has-arch-motion .arch-vrule {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
-  z-index: 2;
+  z-index: 3;
 }
 .cf-pin-num {
   font: 600 11px/1 var(--f-text);
@@ -8194,7 +8429,7 @@ html.has-arch-motion .arch-vrule {
   .comfort-head { grid-template-columns: 1fr; }
   .comfort-head-note { justify-self: start; }
   .comfort-spread { grid-template-columns: 1fr; }
-  .comfort-spread .arch-vrule { display: none; }
+  .comfort-spread .seam-v { display: none; }
   .comfort-plan-col { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
   .comfort-panel-col { padding-top: 16px; }
 }
@@ -9116,7 +9351,7 @@ html.has-arch-motion .arch-vrule {
   <!-- SCENE 1B: ARCHITECTURAL GROWTH TIMELINE (Day 1 · Day 14 · Day 21) -->
   <section class="arch-grow" id="growArch" aria-labelledby="growArchHeading">
     <div class="arch-grow-shell">
-      <div class="arch-rule" aria-hidden="true"></div>
+      <div class="seam-h" aria-hidden="true"></div>
       <div class="arch-head">
         <div>
           <p class="eyebrow">Як тримається форма без укладки</p>
@@ -9124,75 +9359,50 @@ html.has-arch-motion .arch-vrule {
         </div>
         <p class="arch-head-note">Оберіть день або проведіть шкалою: як поводяться скроні, потилиця й час укладки після стрижки за ростом волосся.</p>
       </div>
-      <div class="arch-rule is-soft" aria-hidden="true"></div>
+      <div class="seam-h is-soft" aria-hidden="true"></div>
 
       <div class="arch-spread">
         <div class="arch-stage-col">
-          <div class="arch-stage" id="archStage">
-            <figure class="arch-plate is-active" data-plate="0">
-              <img
-                src="../../../assets/hero/barber-classic-1440.webp"
-                srcset="../../../assets/hero/barber-classic-800.webp 800w, ../../../assets/hero/barber-classic-1440.webp 1440w"
-                sizes="(max-width: 959px) 100vw, 52vw"
-                width="1440" height="960"
-                loading="lazy" decoding="async"
-                alt="Ілюстративний кадр першого дня: точна робота ножицями над чистим контуром">
-            </figure>
-            <figure class="arch-plate" data-plate="1">
-              <img
-                src="../../../assets/hero/barber-grey-640.webp"
-                width="640" height="800"
-                loading="lazy" decoding="async"
-                alt="Ілюстративний кадр природної посадки форми на середині циклу">
-            </figure>
-            <figure class="arch-plate" data-plate="2">
-              <img
-                src="../../../assets/hero/barber-wax-640.webp"
-                width="640" height="800"
-                loading="lazy" decoding="async"
-                alt="Ілюстративний кадр спокійного оновлення та догляду на третьому тижні">
-            </figure>
-            <div class="arch-stage-scrim" aria-hidden="true"></div>
-
-            <svg class="arch-blueprint" viewBox="0 0 400 305" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <path class="arch-bp-line" d="M22 40h14M22 40v14M378 40h-14M378 40v14M22 262h14M22 262v-14M378 262h-14M378 262v-14"/>
-              <line class="arch-bp-line" x1="200" y1="54" x2="200" y2="236" stroke-dasharray="2 6"/>
-              <line class="arch-bp-line" x1="36" y1="246" x2="364" y2="246"/>
-              <g id="archBpTicks" class="arch-bp-line"></g>
-              <line class="arch-bp-needle" id="archBpNeedle" x1="36" y1="234" x2="36" y2="254"/>
-              <line class="arch-bp-contour" x1="36" y1="226" x2="364" y2="226" stroke-opacity="0.28"/>
-              <path class="arch-bp-drift" id="archBpDrift" d="M36 228 Q195 222 364 176" style="opacity:0.18"/>
-              <g class="arch-bp-reticle" id="archBpReticle" transform="translate(36, 228)">
-                <circle r="7" class="arch-bp-line" stroke-opacity="0.8"/>
-                <circle r="2" fill="#EFE8DC"/>
+          <div class="chrono-stage" id="chronoStage">
+            <canvas class="chrono-canvas" id="chronoCanvas" role="img" aria-label="Інтерактивний 3D-хронограф циклу форми 21 день. Потягніть для огляду фасок та шкали."></canvas>
+            <svg class="chrono-fallback" id="chronoFallback" viewBox="0 0 240 240" aria-hidden="true">
+              <circle cx="120" cy="120" r="102" fill="none" stroke="currentColor" stroke-opacity="0.32" stroke-width="1"/>
+              <circle cx="120" cy="120" r="95" fill="none" stroke="currentColor" stroke-opacity="0.62" stroke-width="1.4"/>
+              <circle cx="120" cy="120" r="76" fill="none" stroke="currentColor" stroke-opacity="0.42" stroke-width="1"/>
+              <rect x="214" y="109" width="12" height="22" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4"/>
+              <line x1="220" y1="112" x2="220" y2="128" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+              <circle cx="120" cy="120" r="68" fill="#181512" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+              <circle cx="120" cy="120" r="46" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="0.8"/>
+              <g id="chronoFbTicks" stroke="currentColor"></g>
+              <g id="chronoFbHand" transform="rotate(0 120 120)">
+                <polygon points="120,56 123.5,122 120,136 116.5,122" fill="currentColor"/>
+                <circle cx="120" cy="136" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
               </g>
+              <circle class="chrono-fb-cap" cx="120" cy="120" r="7.5" fill="currentColor"/>
+              <circle cx="120" cy="120" r="3" fill="#181512"/>
             </svg>
-
-            <div class="arch-stage-top" aria-hidden="true">
-              <span class="num" id="archTopLabel">Контур після крісла</span>
-              <span class="num" id="archTopIdx">01 / 21 дн</span>
-            </div>
-            <div class="arch-stage-meta" aria-hidden="true">
-              <span class="arch-stage-stamp num" id="archStamp">Орієнтир · День 1</span>
-              <span class="arch-stage-mm num" id="archGrowthMm">Приріст ~0 мм</span>
-            </div>
           </div>
-          <p class="arch-honesty">Ілюстративні кадри етапів (не фото одного гостя «до/після»). Темп залежить від густоти волосся.</p>
+          <div class="chrono-meta-bar">
+            <span class="chrono-meta-main num" id="archStamp">Орієнтир · День 1 · <span id="archTopIdx">01 / 21 дн</span></span>
+            <span class="chrono-meta-hint num"><span id="archGrowthMm">Приріст ~0 мм</span> · <span id="archTopLabel">Контур після крісла</span></span>
+            <span class="chrono-meta-deg num" id="chronoDegReadout">000°</span>
+          </div>
+          <p class="arch-honesty">Ілюстративна 3D-модель циклу (не фото одного гостя «до/після»). Потягніть безель, щоб оглянути фаски та гравірування. Темп росту залежить від густоти волосся.</p>
         </div>
 
-        <div class="arch-vrule" aria-hidden="true"></div>
+        <div class="seam-v" aria-hidden="true"></div>
 
         <div class="arch-panel-col">
           <div class="arch-tabs" id="archTabs" role="tablist" aria-label="Етапи відростання стрижки">
-            <button class="arch-tab" role="tab" type="button" aria-selected="true" data-day-idx="0" data-day-val="1" aria-controls="archSpecPanel">
+            <button class="arch-tab" role="tab" type="button" aria-selected="true" data-arch-tab data-day-idx="0" data-day-val="1" aria-controls="archSpecPanel">
               <span class="arch-tab-day num">День 1</span>
               <span class="arch-tab-sub">Чіткий контур</span>
             </button>
-            <button class="arch-tab" role="tab" type="button" aria-selected="false" data-day-idx="1" data-day-val="14" aria-controls="archSpecPanel">
+            <button class="arch-tab" role="tab" type="button" aria-selected="false" data-arch-tab data-day-idx="1" data-day-val="14" aria-controls="archSpecPanel">
               <span class="arch-tab-day num">День 14</span>
               <span class="arch-tab-sub">Природний ріст</span>
             </button>
-            <button class="arch-tab" role="tab" type="button" aria-selected="false" data-day-idx="2" data-day-val="21" aria-controls="archSpecPanel">
+            <button class="arch-tab" role="tab" type="button" aria-selected="false" data-arch-tab data-day-idx="2" data-day-val="21" aria-controls="archSpecPanel">
               <span class="arch-tab-day num">День 21</span>
               <span class="arch-tab-sub num">Оновити · −10%</span>
             </button>
@@ -9266,11 +9476,12 @@ html.has-arch-motion .arch-vrule {
         </div>
         <p class="comfort-head-note">Натисніть точку на схемі залу: майстер отримає побажання ще до вашого приходу і збереже його у «Мій візит».</p>
       </div>
-      <div class="arch-rule is-soft" aria-hidden="true"></div>
+      <div class="seam-h is-soft" aria-hidden="true"></div>
 
       <div class="comfort-spread">
         <div class="comfort-plan-col">
           <div class="comfort-plan-stage">
+            <div class="cf-spotlight" id="cfSpotlight" aria-hidden="true"></div>
             <svg class="comfort-svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <rect class="cf-wall" x="28" y="28" width="584" height="344"/>
               <rect fill="var(--surface-grad)" stroke="none" x="150" y="24" width="340" height="8"/>
@@ -9280,11 +9491,11 @@ html.has-arch-motion .arch-vrule {
               <line class="cf-wall-soft" x1="28" y1="168" x2="612" y2="168" stroke-dasharray="3 6"/>
               <line class="cf-wall-soft" x1="224" y1="90" x2="224" y2="322"/>
               <line class="cf-wall-soft" x1="416" y1="90" x2="416" y2="322"/>
-              <rect class="cf-wall" x="116" y="198" width="50" height="72"/>
+              <rect class="cf-wall cf-seat-rect" data-cf-seat="silent" x="116" y="198" width="50" height="72"/>
               <circle class="cf-wall-soft" cx="141" cy="234" r="14"/>
-              <rect class="cf-wall" x="295" y="102" width="50" height="72"/>
+              <rect class="cf-wall cf-seat-rect is-lit" data-cf-seat="window" x="295" y="102" width="50" height="72"/>
               <circle class="cf-wall-soft" cx="320" cy="138" r="14"/>
-              <rect class="cf-wall" x="474" y="198" width="50" height="72"/>
+              <rect class="cf-wall cf-seat-rect" data-cf-seat="towel" x="474" y="198" width="50" height="72"/>
               <circle class="cf-wall-soft" cx="499" cy="234" r="14"/>
               <line class="cf-wall" x1="274" y1="372" x2="366" y2="372" stroke-width="2"/>
               <path class="cf-wall-soft" d="M274 372 A46 46 0 0 1 320 326"/>
@@ -9309,7 +9520,7 @@ html.has-arch-motion .arch-vrule {
           </p>
         </div>
 
-        <div class="arch-vrule" aria-hidden="true"></div>
+        <div class="seam-v" aria-hidden="true"></div>
 
         <div class="comfort-panel-col">
           <div class="comfort-list" role="group" aria-label="Варіанти комфорту в залі">
@@ -9357,10 +9568,27 @@ html.has-arch-motion .arch-vrule {
     </div>
   </section>
 
-  <!-- SCENE 2: EDGE-TO-EDGE PORTFOLIO (0px gap + Dual-Spring Tab Pill) -->
+  <!-- SCENE 2: OPTICAL INSPECTION + EDGE-TO-EDGE PORTFOLIO (FLIP + Dual-Spring Tab Pill) -->
   <section class="portfolio" id="works" aria-labelledby="worksHeading">
     <div class="shell grid-guides">
-      <div class="arch-rule is-soft" aria-hidden="true"></div>
+      <div class="seam-h is-soft" aria-hidden="true"></div>
+      <div class="optics-band" id="opticsBand">
+        <div class="optics-stage" id="opticsStage">
+          <img class="optics-fb-img is-active" data-optics-fb="0" src="../../../assets/hero/barber-stal-1440.webp" width="1440" height="960" loading="lazy" decoding="async" alt="Ілюстративний кадр роботи небезпечною бритвою та гарячою парою">
+          <img class="optics-fb-img" data-optics-fb="1" src="../../../assets/hero/barber-classic-1440.webp" width="1440" height="960" loading="lazy" decoding="async" alt="Ілюстративний кадр точного зрізу ножицями по лінії бороди">
+          <canvas class="optics-canvas" id="opticsCanvas" role="img" aria-label="Інтерактивна оптична лінза: проведіть курсором або пальцем для огляду фактури леза та контуру"></canvas>
+        </div>
+        <div class="optics-copy">
+          <p class="eyebrow">Оптичний огляд майстерності</p>
+          <h2 class="optics-title">Деталь під <em>збільшенням</em></h2>
+          <p class="optics-desc">Проведіть курсором або пальцем по кадру: оптичне скло показує роботу леза, фактуру шкіри та лінію контуру без зайвих рамок на обличчях.</p>
+          <div class="optics-switch" role="group" aria-label="Вибір сцени для огляду">
+            <button class="optics-btn" type="button" data-optics-scene="0" aria-pressed="true">Небезпечна бритва</button>
+            <button class="optics-btn" type="button" data-optics-scene="1" aria-pressed="false">Зріз ножицями</button>
+          </div>
+          <p class="optics-note">Ілюстративні студійні кадри 1440px. Без WebGL відображається чітке статичне фото з плавною зміною.</p>
+        </div>
+      </div>
       <div class="sec-head">
         <div class="sec-head-copy">
           <p class="eyebrow">Портфоліо робіт</p>
@@ -9484,7 +9712,7 @@ html.has-arch-motion .arch-vrule {
   <!-- SCENE 3: DARK PRICE-BUILDER (Hover Image Reveal + Expand Card Spring + Number Ticker) -->
   <section class="dark-band builder" id="services" aria-labelledby="servicesHeading">
     <div class="shell grid-guides">
-      <div class="arch-rule" aria-hidden="true"></div>
+      <div class="seam-h" aria-hidden="true"></div>
       <div class="owner-roi owner-roi--band" data-owner-badge="addons">
         <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-addons">
           <span class="owner-roi-left">
@@ -9550,7 +9778,7 @@ html.has-arch-motion .arch-vrule {
   <!-- SCENE 4: BARBERS & STUDIO STANDARD -->
   <section class="team" id="team" aria-labelledby="teamHeading">
     <div class="shell grid-guides">
-      <div class="arch-rule is-soft" aria-hidden="true"></div>
+      <div class="seam-h is-soft" aria-hidden="true"></div>
       <div class="owner-roi owner-roi--light" data-owner-badge="repeat">
         <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-repeat">
           <span class="owner-roi-left">
@@ -9649,7 +9877,7 @@ html.has-arch-motion .arch-vrule {
   <!-- SCENE 5: 50/50 SPLIT "ЧОМУ СЮДИ ПОВЕРТАЮТЬСЯ" (Griffin + runReviews) -->
   <section class="dark-band" id="after" aria-labelledby="afterHeading">
     <div class="shell">
-      <div class="arch-rule" aria-hidden="true"></div>
+      <div class="seam-h" aria-hidden="true"></div>
       <div class="owner-roi owner-roi--band" data-owner-badge="retention">
         <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-retention">
           <span class="owner-roi-left">
@@ -9772,7 +10000,7 @@ html.has-arch-motion .arch-vrule {
   <!-- SCENE 6: GIFT & CLUB (Dual-Spring Tab Pill + 3D Tilt Card + Number Ticker) -->
   <section class="club" id="club" aria-labelledby="clubHeading">
     <div class="shell grid-guides">
-      <div class="arch-rule is-soft" aria-hidden="true"></div>
+      <div class="seam-h is-soft" aria-hidden="true"></div>
       <div class="owner-roi owner-roi--light" data-owner-badge="certs">
         <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-certs">
           <span class="owner-roi-left">
@@ -11188,6 +11416,18 @@ html.has-arch-motion .arch-vrule {
 
   initDualSpringTabs(document.getElementById("worksTabs"), function (btn) {
     var f = btn.dataset.filter;
+    var useFlip = !RM && !!window.gsap && window.innerWidth >= 760;
+    var firstRects = [];
+    if (useFlip) {
+      window.gsap.killTweensOf(workItems);
+      workItems.forEach(function (item, idx) {
+        if (!item.classList.contains("is-hidden")) {
+          firstRects[idx] = item.getBoundingClientRect();
+        }
+        item.style.transform = "";
+        item.style.opacity = "";
+      });
+    }
     var vis = 0;
     workItems.forEach(function (item) {
       var show = f === "all" || item.dataset.cat === f;
@@ -11203,10 +11443,35 @@ html.has-arch-motion .arch-vrule {
         }
       }
     }
-    worksGrid.scrollLeft = 0;
-    if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === "function") {
-      requestAnimationFrame(function () { window.ScrollTrigger.refresh(); });
+    if (useFlip) {
+      workItems.forEach(function (item, idx) {
+        if (item.classList.contains("is-hidden")) return;
+        var last = item.getBoundingClientRect();
+        var prev = firstRects[idx];
+        if (prev) {
+          var dx = prev.left - last.left;
+          var dy = prev.top - last.top;
+          if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+            window.gsap.fromTo(item,
+              { x: dx, y: dy },
+              { x: 0, y: 0, duration: 0.48, ease: "power3.out", clearProps: "transform" }
+            );
+          }
+        } else {
+          window.gsap.fromTo(item,
+            { opacity: 0, y: 14, scale: 0.96 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power2.out", clearProps: "transform,opacity" }
+          );
+        }
+      });
+    } else if (!RM && window.gsap) {
+      var visItems = workItems.filter(function (el) { return !el.classList.contains("is-hidden"); });
+      window.gsap.fromTo(visItems,
+        { opacity: 0.35, y: 8 },
+        { opacity: 1, y: 0, duration: 0.28, stagger: 0.03, ease: "power2.out", clearProps: "transform,opacity" }
+      );
     }
+    worksGrid.scrollLeft = 0;
   });
 
   /* 5. MAGNETIC PULL ON CONCENTRIC CTA */
@@ -11875,11 +12140,23 @@ html.has-arch-motion .arch-vrule {
   var comfortSelTextEl = document.getElementById("comfortSelText");
   var cfBookBtn = document.getElementById("cfBookBtn");
   var cfSavedNote = document.getElementById("cfSavedNote");
+  var cfSpotlight = document.getElementById("cfSpotlight");
+  var CF_SPOT_POS = {
+    silent: "translate3d(-14%, 4.25%, 0)",
+    window: "translate3d(0%, -7.75%, 0)",
+    towel: "translate3d(14%, 4.25%, 0)"
+  };
   function renderComfortMap(justSaved) {
     var active = loadComfortItem() || COMFORT_ITEMS[1];
     document.querySelectorAll("[data-cf-pick]").forEach(function (el) {
       el.setAttribute("aria-pressed", el.dataset.cfPick === active.id ? "true" : "false");
     });
+    document.querySelectorAll("[data-cf-seat]").forEach(function (rect) {
+      rect.classList.toggle("is-lit", rect.getAttribute("data-cf-seat") === active.id);
+    });
+    if (cfSpotlight) {
+      cfSpotlight.style.transform = CF_SPOT_POS[active.id] || CF_SPOT_POS.window;
+    }
     if (comfortSelTextEl) {
       comfortSelTextEl.innerHTML = 'Обрано: <strong>' + AV.esc(active.label) + '</strong>. ' + AV.esc(active.desc);
     }
@@ -16378,13 +16655,12 @@ html.has-arch-motion .arch-vrule {
       }
     } catch (e) {}
   })();
-  /* 16. ARCHITECTURAL GROWTH TIMELINE (Day 1 · Day 14 · Day 21) & GSAP MOTION */
+  /* 16. GROWTH TIMELINE (Day 1 · Day 14 · Day 21) */
   (function initArchGrowthTimeline() {
     var sec = document.getElementById("growArch");
     if (!sec) return;
     var tabs = [].slice.call(sec.querySelectorAll("[data-day-idx]"));
     var tabInd = document.getElementById("archTabInd");
-    var plates = [].slice.call(sec.querySelectorAll("[data-plate]"));
     var range = document.getElementById("archDayRange");
     var rangeFill = document.getElementById("archRangeFill");
     var dayReadout = document.getElementById("archDayReadout");
@@ -16392,6 +16668,9 @@ html.has-arch-motion .arch-vrule {
     var topIdx = document.getElementById("archTopIdx");
     var stamp = document.getElementById("archStamp");
     var growthMm = document.getElementById("archGrowthMm");
+    var degReadout = document.getElementById("chronoDegReadout");
+    var fbTicks = document.getElementById("chronoFbTicks");
+    var fbHand = document.getElementById("chronoFbHand");
     var stageTitle = document.getElementById("archStageTitle");
     var stageDesc = document.getElementById("archStageDesc");
     var valStyle = document.getElementById("archValStyle");
@@ -16402,22 +16681,47 @@ html.has-arch-motion .arch-vrule {
     var bookLbl = document.getElementById("archBookLbl");
     var bookLblTop = document.getElementById("archBookLblTop");
     var ctaNote = document.getElementById("archCtaNote");
-    var bpDrift = document.getElementById("archBpDrift");
-    var bpReticle = document.getElementById("archBpReticle");
-    var bpNeedle = document.getElementById("archBpNeedle");
-    var bpTicks = document.getElementById("archBpTicks");
     var arrowSvg = ' <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
     var arrowSvgAria = ' <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 
-    if (bpTicks) {
-      var ticksHtml = "";
-      for (var t = 1; t <= 21; t++) {
-        var tx = 36 + ((t - 1) / 20) * 328;
-        var major = (t === 1 || t === 7 || t === 14 || t === 21);
-        ticksHtml += '<line x1="' + tx.toFixed(1) + '" y1="' + (major ? 238 : 242) + '" x2="' + tx.toFixed(1) + '" y2="250" stroke-opacity="' + (major ? 0.85 : 0.36) + '"/>';
+    if (fbTicks) {
+      var NS = "http://www.w3.org/2000/svg";
+      for (var ti = 0; ti < 21; ti++) {
+        var angDeg = (ti / 21) * 360;
+        var isMajor = (ti === 0 || ti === 14);
+        var mkLine = function (xShift, len, sw, op) {
+          var ln = document.createElementNS(NS, "line");
+          ln.setAttribute("x1", String(120 + xShift));
+          ln.setAttribute("y1", String(29));
+          ln.setAttribute("x2", String(120 + xShift));
+          ln.setAttribute("y2", String(29 + len));
+          ln.setAttribute("stroke-width", String(sw));
+          ln.setAttribute("stroke-opacity", String(op));
+          ln.setAttribute("transform", "rotate(" + angDeg.toFixed(2) + " 120 120)");
+          fbTicks.appendChild(ln);
+        };
+        if (ti === 0) {
+          mkLine(-2.2, 11.5, 1.8, 0.96);
+          mkLine(2.2, 11.5, 1.8, 0.96);
+        } else {
+          mkLine(0, isMajor ? 11.5 : 7, isMajor ? 1.8 : 1.0, isMajor ? 0.96 : 0.48);
+        }
       }
-      bpTicks.innerHTML = ticksHtml;
     }
+
+    function dayToDeg(d) {
+      if (d <= 1) return 0;
+      if (d >= 21) return 360;
+      return Math.round((d / 21) * 360);
+    }
+
+    function pad3(n) {
+      var s = String(Math.round(n));
+      while (s.length < 3) s = "0" + s;
+      return s;
+    }
+
+    var chronoCtrl = null;
 
     var STAGES = [
       {
@@ -16425,45 +16729,39 @@ html.has-arch-motion .arch-vrule {
         title: "Чіткий контур без стайлінгу",
         desc: "Одразу після крісла форма зібрана під природний напрямок росту. Волосся лягає само після душу, без фена й воску.",
         style: "0\u00A0хв",
-        linesHtml: 'Чиста межа, <span class="arch-nw">~0-2\u00A0мм</span>',
+        linesHtml: 'Чиста межа, <span class="nw-inline">~0-2\u00A0мм</span>',
         volume: "Зібрана форма за ростом",
         actionHtml: "Звичне миття, без дій",
         actionOk: false,
         cta: "Записатися на стрижку",
         note: "600\u00A0грн · 45\u00A0хв · 0% передоплати",
-        noteQuiet: false,
-        driftOp: 0.16,
-        retY: 104
+        noteQuiet: false
       },
       {
         top: "Природне відростання",
         title: "М'яка посадка без різких переходів",
         desc: "Скроні й потилиця відростають рівномірно, без «шапки» й заломів. Уранці достатньо гребінця або 1 хвилини з водою.",
         style: "1-2\u00A0хв",
-        linesHtml: 'М\'який контур, <span class="arch-nw">~4-6\u00A0мм</span>',
+        linesHtml: 'М\'який контур, <span class="nw-inline">~4-6\u00A0мм</span>',
         volume: "Природна форма без воску",
         actionHtml: "Ще тиждень чистого силуету",
         actionOk: false,
         cta: "Запланувати повтор наперед",
         note: "Чоловіча стрижка · 600\u00A0грн · 45\u00A0хв",
-        noteQuiet: false,
-        driftOp: 0.56,
-        retY: 98
+        noteQuiet: false
       },
       {
         top: "Ритм оновлення форми",
         title: "Оптимальний момент оновити контур",
         desc: "Близько 21-го дня лінія шиї та скронь втрачає графічність. Спокійне ранкове вікно знімає питання зі знижкою −10%.",
         style: "3-5\u00A0хв",
-        linesHtml: 'Пора підчистити, <span class="arch-nw">~8-10\u00A0мм</span>',
+        linesHtml: 'Пора підчистити, <span class="nw-inline">~8-10\u00A0мм</span>',
         volume: "Розмивається пробір і силует",
-        actionHtml: 'Тихий час −10% <span class="arch-nw">(10:00-11:30)</span>',
+        actionHtml: 'Тихий час −10% <span class="nw-inline">(10:00-11:30)</span>',
         actionOk: true,
         cta: "Оновити форму · −10% ранок",
         note: "540\u00A0грн замість 600\u00A0грн · ранкові вікна",
-        noteQuiet: true,
-        driftOp: 0.94,
-        retY: 92
+        noteQuiet: true
       }
     ];
 
@@ -16496,20 +16794,17 @@ html.has-arch-motion .arch-vrule {
       var stIdx = dayToStage(d);
       var st = STAGES[stIdx];
       var mm = (pct * 9).toFixed(1).replace(/\.0$/, "");
+      var deg = dayToDeg(d);
 
       if (range && Number(range.value) !== d) range.value = String(d);
       if (rangeFill) rangeFill.style.transform = "translateY(-50%) scaleX(" + pct.toFixed(4) + ")";
       if (dayReadout) dayReadout.textContent = "День " + d;
+      if (stamp && stamp.firstChild) stamp.firstChild.nodeValue = "Орієнтир · День " + d + " · ";
       if (topIdx) topIdx.textContent = pad2(d) + " / 21 дн";
-      if (stamp) stamp.textContent = "Орієнтир · День " + d;
       if (growthMm) growthMm.textContent = "Приріст ~" + mm + " мм";
-      if (bpNeedle) bpNeedle.style.transform = "translateX(" + (pct * 328).toFixed(1) + "px)";
-      if (bpDrift) bpDrift.style.opacity = String((0.18 + pct * 0.78).toFixed(2));
-      if (bpReticle) {
-        var rx = 36 + pct * 328;
-        var ry = (1 - pct) * (1 - pct) * 228 + 2 * (1 - pct) * pct * 222 + pct * pct * 176;
-        bpReticle.setAttribute("transform", "translate(" + rx.toFixed(1) + ", " + ry.toFixed(1) + ")");
-      }
+      if (degReadout) degReadout.textContent = pad3(deg) + "°";
+      if (fbHand) fbHand.setAttribute("transform", "rotate(" + deg + " 120 120)");
+      if (chronoCtrl) chronoCtrl.setDay(d, stIdx !== currentStage);
 
       if (stIdx !== currentStage || !stageTitle.dataset.ready) {
         currentStage = stIdx;
@@ -16519,9 +16814,6 @@ html.has-arch-motion .arch-vrule {
           btn.tabIndex = i === stIdx ? 0 : -1;
         });
         if (tabInd) tabInd.style.transform = "translate3d(" + (stIdx * 100) + "%, 0, 0)";
-        plates.forEach(function (pl, i) {
-          pl.classList.toggle("is-active", i === stIdx);
-        });
         if (topLabel) topLabel.textContent = st.top;
         if (stageTitle) stageTitle.textContent = st.title;
         if (stageDesc) stageDesc.textContent = st.desc;
@@ -16595,134 +16887,1086 @@ html.has-arch-motion .arch-vrule {
 
     applyDay(1);
 
-    var archMotionDone = false;
-    function initArchMotion() {
-      if (archMotionDone || RM || !window.gsap || !window.ScrollTrigger) return;
-      archMotionDone = true;
-      var gsap = window.gsap;
-      var ScrollTrigger = window.ScrollTrigger;
-      gsap.registerPlugin(ScrollTrigger);
-      document.documentElement.classList.add("has-arch-motion");
+    /* 16B. 3D PBR RAYMARCHED CHRONOGRAPH BEZEL (lazy, idle-sleep, 5-theme sync) */
+    (function initChrono3D() {
+      var cStage = document.getElementById("chronoStage");
+      var cv = document.getElementById("chronoCanvas");
+      if (!cStage || !cv) return;
 
-      var heroImg = document.querySelector(".hero-img");
-      var heroSec = document.getElementById("hero");
-      if (heroImg && heroSec) {
-        gsap.fromTo(heroImg,
-          { scale: 1.07, yPercent: -2 },
-          {
-            scale: 1.0,
-            yPercent: 4.5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: heroSec,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.45
-            }
-          }
-        );
+      var THEMES_RGB = {
+        dark: {
+          bg: [0.095, 0.088, 0.078],
+          bgHi: [0.175, 0.158, 0.138],
+          accent: [0.796, 0.694, 0.584],
+          accentHi: [0.920, 0.840, 0.740],
+          rim: [0.560, 0.660, 0.780],
+          metal: [0.760, 0.730, 0.690],
+          dial: [0.082, 0.074, 0.064],
+          isLight: 0.0
+        },
+        light: {
+          bg: [0.855, 0.816, 0.757],
+          bgHi: [0.915, 0.882, 0.832],
+          accent: [0.478, 0.369, 0.259],
+          accentHi: [0.690, 0.545, 0.390],
+          rim: [0.350, 0.430, 0.520],
+          metal: [0.780, 0.722, 0.635],
+          dial: [0.068, 0.058, 0.050],
+          isLight: 1.0
+        },
+        cognac: {
+          bg: [0.095, 0.066, 0.048],
+          bgHi: [0.220, 0.145, 0.098],
+          accent: [0.855, 0.725, 0.568],
+          accentHi: [0.960, 0.845, 0.690],
+          rim: [0.740, 0.500, 0.300],
+          metal: [0.835, 0.680, 0.515],
+          dial: [0.095, 0.062, 0.042],
+          isLight: 0.0
+        },
+        cedar: {
+          bg: [0.048, 0.090, 0.075],
+          bgHi: [0.105, 0.195, 0.160],
+          accent: [0.831, 0.745, 0.596],
+          accentHi: [0.930, 0.860, 0.730],
+          rim: [0.310, 0.610, 0.495],
+          metal: [0.760, 0.770, 0.710],
+          dial: [0.048, 0.088, 0.072],
+          isLight: 0.0
+        },
+        sapphire: {
+          bg: [0.042, 0.072, 0.128],
+          bgHi: [0.102, 0.172, 0.285],
+          accent: [0.776, 0.835, 0.902],
+          accentHi: [0.920, 0.955, 1.000],
+          rim: [0.330, 0.560, 0.855],
+          metal: [0.795, 0.835, 0.890],
+          dial: [0.044, 0.075, 0.135],
+          isLight: 0.0
+        }
+      };
+
+      function cloneT(k) {
+        var s = THEMES_RGB[k] || THEMES_RGB.dark;
+        return {
+          bg: s.bg.slice(), bgHi: s.bgHi.slice(), accent: s.accent.slice(),
+          accentHi: s.accentHi.slice(), rim: s.rim.slice(), metal: s.metal.slice(),
+          dial: s.dial.slice(), isLight: s.isLight
+        };
+      }
+      function lerp3(a, b, k) {
+        a[0] += (b[0] - a[0]) * k;
+        a[1] += (b[1] - a[1]) * k;
+        a[2] += (b[2] - a[2]) * k;
+      }
+      function diff3(a, b) {
+        return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
+      }
+      function dayToRad(d) {
+        if (d <= 1) return 0;
+        if (d >= 21) return Math.PI * 2;
+        return (d / 21) * Math.PI * 2;
       }
 
-      gsap.utils.toArray(".arch-rule").forEach(function (el) {
-        gsap.fromTo(el,
-          { scaleX: 0.08 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 95%",
-              end: "top 62%",
-              scrub: 0.4
-            }
-          }
-        );
-      });
+      var themeKey = document.documentElement.getAttribute("data-theme") || "dark";
+      if (!THEMES_RGB[themeKey]) themeKey = "dark";
 
-      gsap.utils.toArray(".arch-vrule").forEach(function (el) {
-        if (window.innerWidth < 760) return;
-        gsap.fromTo(el,
-          { scaleY: 0.08 },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el.parentNode || el,
-              start: "top 92%",
-              end: "top 34%",
-              scrub: 0.4
-            }
-          }
-        );
-      });
+      var cs = {
+        theme: themeKey,
+        cur: cloneT(themeKey),
+        day: currentDay,
+        yaw: -0.30,
+        pitch: 0.28,
+        targetYaw: -0.30,
+        targetPitch: 0.28,
+        velYaw: 0,
+        velPitch: 0,
+        dragging: false,
+        dragId: null,
+        dragX: 0,
+        dragY: 0,
+        handAngle: dayToRad(currentDay),
+        handTarget: dayToRad(currentDay),
+        pulse: 0,
+        inView: false,
+        initialized: false,
+        failed: false,
+        rafId: 0,
+        lastFrame: 0,
+        lastActive: 0
+      };
 
-      gsap.utils.toArray(".work-photo img").forEach(function (img, idx) {
-        var shift = (idx % 3 === 1) ? 3.8 : 2.6;
-        gsap.fromTo(img,
-          { scale: 1.07, yPercent: -shift },
-          {
-            scale: 1.0,
-            yPercent: shift,
-            ease: "none",
-            scrollTrigger: {
-              trigger: img.closest(".work-photo") || img,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.5
-            }
-          }
-        );
-      });
+      var gl = null, prog = null, quadBuf = null, locs = null;
+      var VERT = "attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}";
+      var FRAG = [
+        "precision highp float;",
+        "varying vec2 vUv;",
+        "uniform vec2 uRes;",
+        "uniform float uYaw;",
+        "uniform float uPitch;",
+        "uniform float uHandAngle;",
+        "uniform float uActiveDay;",
+        "uniform float uPulse;",
+        "uniform vec3 uBg;",
+        "uniform vec3 uBgHi;",
+        "uniform vec3 uAccent;",
+        "uniform vec3 uAccentHi;",
+        "uniform vec3 uRim;",
+        "uniform vec3 uMetal;",
+        "uniform vec3 uDial;",
+        "uniform float uIsLight;",
+        "const float PI = 3.14159265359;",
+        "const float TAU = 6.28318530718;",
+        "mat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}",
+        "float smin(float a,float b,float k){float h=clamp(0.5+0.5*(b-a)/k,0.0,1.0);return mix(b,a,h)-k*h*(1.0-h);}",
+        "float sdCappedCyl(vec3 p,float h,float r){vec2 d=abs(vec2(length(p.xy),p.z))-vec2(r,h);return min(max(d.x,d.y),0.0)+length(max(d,0.0));}",
+        "float sdRing(vec3 p,float rIn,float rOut,float h,float bevel){float r=length(p.xy);vec2 q=vec2(abs(r-(rIn+rOut)*0.5)-(rOut-rIn)*0.5,abs(p.z)-h);return length(max(q+bevel,0.0))+min(max(q.x+bevel,q.y+bevel),0.0)-bevel;}",
+        "float sdBox2(vec2 p,vec2 b){vec2 d=abs(p)-b;return length(max(d,0.0))+min(max(d.x,d.y),0.0);}",
+        "float sdTaperedHand(vec2 p,float len,float w0,float w1){float t=clamp(p.y/len,0.0,1.0);float w=mix(w0,w1,t);float dx=abs(p.x)-w;float dy=max(-p.y-0.14,p.y-len);return length(max(vec2(dx,dy),0.0))+min(max(dx,dy),0.0);}",
+        "vec2 mapScene(vec3 p){",
+        "  float bound = length(p) - 1.38;",
+        "  if (bound > 0.25) return vec2(bound, 0.0);",
+        "  float r = length(p.xy);",
+        "  float ang = atan(p.y, p.x);",
+        "  float cwAng = mod(PI * 0.5 - ang, TAU);",
+        "  float fluteMask = smoothstep(0.090, 0.048, abs(p.z));",
+        "  float flute = cos(ang * 72.0) * 0.012 * fluteMask;",
+        "  float dOuterRaw = sdRing(p, 0.72, 1.02 + flute, 0.125, 0.018);",
+        "  float dOuter = max(dOuterRaw, -(length(vec2(r - 1.022, p.z + 0.015)) - 0.016));",
+        "  vec2 res = vec2(dOuter, 1.0);",
+        "  vec3 pb = p - vec3(0.0, 0.0, 0.102);",
+        "  float dBezelMain = sdRing(pb, 0.70, 0.945, 0.044, 0.020);",
+        "  float dOuterLip = sdRing(p - vec3(0.0, 0.0, 0.088), 0.925, 0.978, 0.028, 0.014);",
+        "  float dRehaut = sdRing(p - vec3(0.0, 0.0, 0.042), 0.655, 0.718, 0.082, 0.010);",
+        "  float stepA = TAU / 21.0;",
+        "  float sector = floor(cwAng / stepA + 0.5);",
+        "  float modSector = mod(sector, 21.0);",
+        "  float localA = cwAng - sector * stepA;",
+        "  bool isMajor = (modSector < 0.5 || abs(modSector - 14.0) < 0.5);",
+        "  bool isDouble = (modSector < 0.5);",
+        "  float batLen = isMajor ? 0.095 : 0.056;",
+        "  float batW = isMajor ? 0.011 : 0.0055;",
+        "  vec2 bp = vec2(r - (0.822 - (isMajor ? 0.010 : 0.0)), localA * r);",
+        "  float dBat;",
+        "  if (isDouble) {",
+        "    float dL = sdBox2(bp - vec2(0.0, -0.020), vec2(batLen, 0.009));",
+        "    float dR = sdBox2(bp - vec2(0.0, 0.020), vec2(batLen, 0.009));",
+        "    dBat = min(dL, dR);",
+        "  } else {",
+        "    dBat = sdBox2(bp, vec2(batLen, batW));",
+        "  }",
+        "  float dEngrave = max(dBat, abs(p.z - 0.145) - 0.014);",
+        "  float dBezelCarved = max(dBezelMain, -dEngrave);",
+        "  float dInlay = max(dBat + 0.001, abs(p.z - 0.136) - 0.007);",
+        "  float activeIdx = (uActiveDay < 2.0 || uActiveDay > 20.0) ? 0.0 : floor(uActiveDay + 0.5);",
+        "  float isAct = step(abs(modSector - mod(activeIdx, 21.0)), 0.5);",
+        "  if (dOuterLip < res.x) res = vec2(dOuterLip, 3.0);",
+        "  if (dBezelCarved < res.x) res = vec2(dBezelCarved, 2.0);",
+        "  if (dRehaut < res.x) res = vec2(dRehaut, 3.0);",
+        "  if (dInlay < res.x) res = vec2(dInlay, mix(5.0, 6.0, isAct));",
+        "  float dDial = sdCappedCyl(p - vec3(0.0, 0.0, -0.045), 0.055, 0.680);",
+        "  if (dDial < res.x) res = vec2(dDial, 4.0);",
+        "  float dTrack = sdRing(p - vec3(0.0, 0.0, 0.012), 0.442, 0.456, 0.007, 0.003);",
+        "  if (dTrack < res.x) res = vec2(dTrack, 3.0);",
+        "  vec2 pipP = vec2(r - 0.585, localA * r);",
+        "  float dPip = max(length(pipP) - (isMajor ? 0.017 : 0.009), abs(p.z - 0.012) - 0.009);",
+        "  if (dPip < res.x) res = vec2(dPip, mix(5.0, 6.0, isAct));",
+        "  vec2 hp = rot(-uHandAngle) * p.xy;",
+        "  float dHand2 = sdTaperedHand(hp, 0.645, 0.036, 0.006);",
+        "  float ridge = abs(hp.x) * 0.48;",
+        "  float dHand = max(dHand2, abs(p.z - 0.060) - (0.018 - min(ridge, 0.013)));",
+        "  float dTail = sdRing(vec3(hp + vec2(0.0, 0.148), p.z - 0.060), 0.022, 0.044, 0.012, 0.004);",
+        "  float dBlade = min(dHand, dTail);",
+        "  if (dBlade < res.x) res = vec2(dBlade, 7.0);",
+        "  float dCapBase = sdCappedCyl(p - vec3(0.0, 0.0, 0.068), 0.026, 0.092);",
+        "  float dCapTop = sdCappedCyl(p - vec3(0.0, 0.0, 0.088), 0.014, 0.056);",
+        "  float dCap = smin(dCapBase, dCapTop, 0.006);",
+        "  if (dCap < res.x) res = vec2(dCap, 3.0);",
+        "  float dBack = sdCappedCyl(p - vec3(0.0, 0.0, -0.095), 0.040, 0.99);",
+        "  if (dBack < res.x) res = vec2(dBack, 1.0);",
+        "  vec3 pc = p - vec3(1.06, 0.0, -0.012);",
+        "  pc = vec3(pc.z, pc.y, pc.x);",
+        "  float cAng = atan(pc.y, pc.x);",
+        "  float cFlute = cos(cAng * 22.0) * 0.008 * smoothstep(0.075, 0.035, abs(pc.z));",
+        "  float dCrown = sdCappedCyl(pc - vec3(0.0, 0.0, 0.055), 0.058, 0.112 + cFlute);",
+        "  float dCrownTip = sdCappedCyl(pc - vec3(0.0, 0.0, 0.112), 0.014, 0.082);",
+        "  float dCrownNeck = sdCappedCyl(pc, 0.055, 0.054);",
+        "  float dCrownAll = min(min(dCrown, dCrownTip), dCrownNeck);",
+        "  if (dCrownAll < res.x) res = vec2(dCrownAll, 8.0);",
+        "  return res;",
+        "}",
+        "vec3 calcNormal(vec3 p){",
+        "  vec2 e = vec2(0.0012, -0.0012);",
+        "  return normalize(e.xyy*mapScene(p+e.xyy).x + e.yyx*mapScene(p+e.yyx).x + e.yxy*mapScene(p+e.yxy).x + e.xxx*mapScene(p+e.xxx).x);",
+        "}",
+        "float calcAO(vec3 p, vec3 n){",
+        "  float occ=0.0, sca=1.0;",
+        "  for(int i=0;i<5;i++){float h=0.018+0.042*float(i);float d=mapScene(p+n*h).x;occ+=(h-d)*sca;sca*=0.72;}",
+        "  return clamp(1.0-2.6*occ,0.12,1.0);",
+        "}",
+        "float calcShadow(vec3 ro, vec3 rd){",
+        "  float res=1.0, t=0.03;",
+        "  for(int i=0;i<16;i++){float h=mapScene(ro+rd*t).x;res=min(res,10.0*h/t);t+=clamp(h,0.02,0.12);if(res<0.02||t>1.4)break;}",
+        "  return clamp(res,0.18,1.0);",
+        "}",
+        "vec3 evalStudioEnv(vec3 R){",
+        "  vec3 base = mix(vec3(0.018, 0.019, 0.022), mix(uBg, vec3(0.75), 0.12) * 0.28, uIsLight);",
+        "  float s1 = smoothstep(0.46, 0.94, dot(R, normalize(vec3(-0.66, 0.64, 0.38))));",
+        "  float s1Strip = smoothstep(0.945, 0.992, 1.0 - abs(dot(R, normalize(vec3(0.56, 0.62, -0.55)))));",
+        "  float s2 = smoothstep(0.58, 0.97, dot(R, normalize(vec3(0.86, 0.14, 0.48))));",
+        "  float s3 = smoothstep(0.32, 0.90, dot(R, normalize(vec3(-0.34, -0.84, 0.44))));",
+        "  float blade = exp(-pow((R.y - 0.54) * 9.5, 2.0)) * smoothstep(-0.1, 0.85, R.z);",
+        "  float flagA = smoothstep(0.06, 0.24, abs(R.x - 0.12));",
+        "  float flagB = smoothstep(0.05, 0.20, abs(R.y + 0.16));",
+        "  float envScale = mix(1.0, 0.72, uIsLight);",
+        "  vec3 env = base;",
+        "  env += mix(vec3(1.0, 0.96, 0.90), uAccentHi, 0.30) * s1 * 2.55 * envScale;",
+        "  env += vec3(1.0, 0.98, 0.94) * s1Strip * 1.40 * envScale;",
+        "  env += mix(uRim, vec3(0.90, 0.95, 1.0), 0.40) * s2 * 1.95 * envScale;",
+        "  env += mix(uAccent, uBgHi, 0.35) * s3 * 0.68;",
+        "  env += vec3(1.0, 0.96, 0.90) * blade * 1.75 * envScale;",
+        "  env *= mix(0.16, 1.0, flagA) * mix(0.34, 1.0, flagB);",
+        "  return env;",
+        "}",
+        "float D_GGX(float NdotH, float r){float a=r*r;float a2=a*a;float d=NdotH*NdotH*(a2-1.0)+1.0;return a2/max(PI*d*d,0.0001);}",
+        "vec3 F_Schlick(float cosT, vec3 F0){return F0 + (1.0 - F0) * pow(clamp(1.0 - cosT, 0.0, 1.0), 5.0);}",
+        "vec3 aces(vec3 x){return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);}",
+        "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
+        "void main(){",
+        "  float aspect = uRes.x / max(1.0, uRes.y);",
+        "  vec2 p = (gl_FragCoord.xy - 0.5 * uRes.xy) / max(1.0, uRes.y);",
+        "  float bgDist = length(p * vec2(0.88, 1.08));",
+        "  vec3 bgCol = mix(uBgHi * mix(1.18, 0.99, uIsLight), uBg * mix(0.72, 0.90, uIsLight), smoothstep(0.0, 0.92, bgDist));",
+        "  float halo = exp(-bgDist * bgDist * 5.2);",
+        "  bgCol += mix(uAccent, uRim, 0.25) * halo * mix(0.24, 0.07, uIsLight);",
+        "  vec2 shP = (p - vec2(0.04, -0.36)) / vec2(0.34, 0.068);",
+        "  float floorShadow = exp(-dot(shP, shP)) * mix(0.55, 0.30, uIsLight);",
+        "  bgCol *= (1.0 - floorShadow);",
+        "  float camDist = 4.18 / clamp(aspect * 1.15, 0.68, 1.0);",
+        "  vec3 ro = vec3(0.0, 0.0, camDist);",
+        "  vec3 rd = normalize(vec3(p, -1.62));",
+        "  mat2 ry = rot(-uYaw); mat2 rx = rot(uPitch);",
+        "  ro.yz = rx * ro.yz; ro.xz = ry * ro.xz;",
+        "  rd.yz = rx * rd.yz; rd.xz = ry * rd.xz;",
+        "  float b = dot(ro, rd);",
+        "  float c = dot(ro, ro) - 1.98;",
+        "  float disc = b * b - c;",
+        "  vec3 col = bgCol;",
+        "  if (disc > 0.0) {",
+        "    float t = max(0.0, -b - sqrt(disc));",
+        "    float tMax = -b + sqrt(disc) + 0.1;",
+        "    float matId = 0.0; bool hit = false;",
+        "    for (int i = 0; i < 68; i++) {",
+        "      vec3 pos = ro + rd * t;",
+        "      vec2 h = mapScene(pos);",
+        "      if (h.x < 0.0014) { matId = h.y; hit = true; break; }",
+        "      t += h.x * 0.86;",
+        "      if (t > tMax) break;",
+        "    }",
+        "    if (hit) {",
+        "      vec3 pos = ro + rd * t;",
+        "      vec3 N = calcNormal(pos);",
+        "      vec3 V = -rd;",
+        "      float rRad = length(pos.xy);",
+        "      vec3 tang = normalize(vec3(-pos.y, pos.x, 0.0) + vec3(0.0001));",
+        "      vec3 albedo = uMetal; float rough = 0.18; float metal = 1.0; vec3 emissive = vec3(0.0);",
+        "      if (matId < 1.5) {",
+        "        albedo = mix(uMetal, uAccent, 0.28) * mix(0.82, 0.72, uIsLight);",
+        "        rough = 0.20;",
+        "      } else if (matId < 2.5) {",
+        "        float brush = sin(rRad * 115.0) * 0.010;",
+        "        N = normalize(N + vec3(pos.x, pos.y, 0.0) / max(0.05, rRad) * brush);",
+        "        albedo = mix(uMetal, uAccentHi, 0.14) * mix(0.92, 0.79, uIsLight);",
+        "        rough = mix(0.25, 0.28, uIsLight);",
+        "      } else if (matId < 3.5) {",
+        "        albedo = mix(uMetal, vec3(0.98, 0.97, 0.95), mix(0.36, 0.12, uIsLight));",
+        "        rough = mix(0.038, 0.075, uIsLight);",
+        "      } else if (matId < 4.5) {",
+        "        float sunLobe = pow(abs(dot(normalize(pos.xy + 0.0001), normalize(vec2(0.72, 0.68)))), 6.0);",
+        "        float sunLobe2 = pow(abs(dot(normalize(pos.xy + 0.0001), normalize(vec2(-0.68, 0.72)))), 14.0);",
+        "        vec3 dialHi = mix(uDial * 0.95, uAccent, mix(0.42, 0.22, uIsLight));",
+        "        albedo = mix(uDial * mix(0.60, 0.42, uIsLight), dialHi, (sunLobe * 0.62 + sunLobe2 * 0.28) * mix(1.0, 0.56, uIsLight));",
+        "        rough = mix(0.30, 0.38, uIsLight);",
+        "        metal = mix(0.88, 0.68, uIsLight);",
+        "      } else if (matId < 5.5) {",
+        "        albedo = mix(uMetal, uAccent, 0.42) * mix(0.56, 0.28, uIsLight);",
+        "        rough = 0.32;",
+        "      } else if (matId < 6.5) {",
+        "        vec3 actLight = mix(uAccentHi, vec3(0.78, 0.58, 0.34), 0.55);",
+        "        albedo = mix(uAccentHi, actLight, uIsLight);",
+        "        rough = mix(0.12, 0.18, uIsLight);",
+        "        emissive = albedo * (mix(0.52, 0.22, uIsLight) + 0.42 * uPulse);",
+        "      } else if (matId < 7.5) {",
+        "        vec3 handDark = mix(uAccentHi, vec3(0.99, 0.97, 0.94), 0.52);",
+        "        vec3 handLight = mix(vec3(0.78, 0.62, 0.42), uAccentHi, 0.34);",
+        "        albedo = mix(handDark, handLight, uIsLight);",
+        "        rough = mix(0.055, 0.145, uIsLight);",
+        "        metal = mix(1.0, 0.92, uIsLight);",
+        "      } else {",
+        "        albedo = mix(uMetal, uAccent, 0.35) * mix(0.92, 0.78, uIsLight);",
+        "        rough = 0.18;",
+        "      }",
+        "      vec3 F0 = mix(vec3(0.04), albedo, metal);",
+        "      float NdotV = max(dot(N, V), 0.001);",
+        "      vec3 R = reflect(-V, N);",
+        "      vec3 F = F_Schlick(NdotV, F0);",
+        "      vec3 env = evalStudioEnv(R);",
+        "      float ao = calcAO(pos, N);",
+        "      vec3 L1 = normalize(vec3(-0.62, 0.68, 0.82));",
+        "      vec3 H1 = normalize(L1 + V);",
+        "      float NdotL1 = max(dot(N, L1), 0.0);",
+        "      float NdotH1 = max(dot(N, H1), 0.0);",
+        "      float sh1 = (matId > 3.5 && matId < 5.0) ? calcShadow(pos + N * 0.015, L1) : 1.0;",
+        "      vec3 colL1 = mix(vec3(1.0, 0.96, 0.90), uAccentHi, 0.28) * mix(2.1, 1.48, uIsLight);",
+        "      float spec1 = D_GGX(NdotH1, rough) * 0.32;",
+        "      float TdotH1 = dot(tang, H1);",
+        "      float anisoLobe = ((matId > 1.5 && matId < 2.6) || (matId > 3.5 && matId < 4.5))",
+        "        ? pow(max(0.0, 1.0 - abs(TdotH1)), 12.0) * mix(0.55, 0.34, uIsLight) * NdotL1 : 0.0;",
+        "      vec3 L2 = normalize(vec3(0.84, 0.24, 0.48));",
+        "      vec3 H2 = normalize(L2 + V);",
+        "      float NdotL2 = max(dot(N, L2), 0.0);",
+        "      float NdotH2 = max(dot(N, H2), 0.0);",
+        "      vec3 colL2 = mix(uRim, vec3(0.88, 0.94, 1.0), 0.42) * mix(1.45, 0.95, uIsLight);",
+        "      float spec2 = D_GGX(NdotH2, rough) * 0.24;",
+        "      vec3 direct = colL1 * sh1 * (F * spec1 + (1.0 - metal) * albedo * 0.32) * NdotL1",
+        "                  + colL2 * (F * spec2) * NdotL2",
+        "                  + mix(uAccentHi, vec3(1.0), mix(0.35, 0.10, uIsLight)) * albedo * anisoLobe;",
+        "      vec3 glassSpec = vec3(0.0);",
+        "      if (rRad < 0.675 && pos.z < 0.095) {",
+        "        vec3 glassN = normalize(vec3(pos.xy * 0.28, 1.0));",
+        "        float gF = 0.04 + 0.14 * pow(1.0 - max(dot(glassN, V), 0.0), 4.0);",
+        "        float gArc = smoothstep(0.65, 0.96, dot(reflect(-V, glassN), normalize(vec3(-0.55, 0.60, 0.58))));",
+        "        glassSpec = mix(uRim, vec3(1.0), 0.72) * (gF * 0.42 + gArc * 0.11) * mix(1.0, 0.42, uIsLight);",
+        "      }",
+        "      vec3 ibl = env * F * mix(0.68, 1.0, 1.0 - rough * 0.55) * ao;",
+        "      vec3 diffFill = albedo * (1.0 - metal * 0.85) * mix(0.26, 0.30, uIsLight) * ao;",
+        "      col = direct + ibl + diffFill + emissive + glassSpec;",
+        "      if (matId > 6.5 && matId < 7.5 && uIsLight > 0.01) {",
+        "        col = mix(col, col * 0.88 + vec3(0.055, 0.038, 0.020), 0.38 * uIsLight);",
+        "      }",
+        "      float rimGlow = pow(1.0 - NdotV, 3.8);",
+        "      col += mix(uRim, uAccentHi, 0.45) * rimGlow * mix(0.22, 0.10, uIsLight) * ao;",
+        "      col = aces(col * mix(0.96, 0.88, uIsLight));",
+        "      col = pow(max(col, 0.0), vec3(1.0 / 2.2));",
+        "    }",
+        "  }",
+        "  col += (hash(gl_FragCoord.xy) - 0.5) * 0.008;",
+        "  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);",
+        "}"
+      ].join("\n");
 
-      gsap.utils.toArray(".barber-photo img, .cta-photo img").forEach(function (img) {
-        gsap.fromTo(img,
-          { scale: 1.06, yPercent: -3.0 },
-          {
-            scale: 1.0,
-            yPercent: 3.0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: img.parentNode || img,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.5
-            }
-          }
-        );
-      });
-
-      var growHead = sec.querySelector(".arch-head");
-      if (growHead) {
-        gsap.fromTo(growHead,
-          { y: 16, opacity: 0.92 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: growHead,
-              start: "top 92%",
-              end: "top 64%",
-              scrub: 0.35
-            }
-          }
-        );
+      function failFallback() {
+        cs.failed = true;
+        cStage.classList.add("is-nowebgl");
+        if (cs.rafId) { cancelAnimationFrame(cs.rafId); cs.rafId = 0; }
       }
 
-      ScrollTrigger.refresh();
-    }
+      function compile(type, src) {
+        var sh = gl.createShader(type);
+        if (!sh) return null;
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+        return sh;
+      }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initArchMotion);
-    } else {
-      initArchMotion();
-    }
-    window.addEventListener("load", initArchMotion);
+      function initGL() {
+        if (cs.initialized || cs.failed) return;
+        if (RM) { failFallback(); return; }
+        cs.initialized = true;
+        try {
+          var opts = { antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true };
+          gl = cv.getContext("webgl", opts) || cv.getContext("experimental-webgl", opts);
+        } catch (e) { gl = null; }
+        if (!gl) { failFallback(); return; }
+        var vs = compile(gl.VERTEX_SHADER, VERT);
+        var fs = compile(gl.FRAGMENT_SHADER, FRAG);
+        if (!vs || !fs) { failFallback(); return; }
+        prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { failFallback(); return; }
+        quadBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        locs = { pos: gl.getAttribLocation(prog, "aPos") };
+        ["uRes", "uYaw", "uPitch", "uHandAngle", "uActiveDay", "uPulse", "uBg", "uBgHi", "uAccent", "uAccentHi", "uRim", "uMetal", "uDial", "uIsLight"].forEach(function (n) {
+          locs[n] = gl.getUniformLocation(prog, n);
+        });
+        resizeGL();
+        renderFrame();
+      }
+
+      function resizeGL() {
+        if (!gl || cs.failed) return;
+        var rect = cStage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        var w = Math.max(1, Math.round(rect.width * dpr));
+        var h = Math.max(1, Math.round(rect.height * dpr));
+        if (cv.width !== w || cv.height !== h) {
+          cv.width = w;
+          cv.height = h;
+          gl.viewport(0, 0, w, h);
+          renderFrame();
+        }
+      }
+
+      function renderFrame() {
+        if (!gl || !prog || cs.failed) return;
+        gl.clearColor(cs.cur.bg[0], cs.cur.bg[1], cs.cur.bg[2], 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.useProgram(prog);
+        gl.enableVertexAttribArray(locs.pos);
+        gl.vertexAttribPointer(locs.pos, 2, gl.FLOAT, false, 0, 0);
+        gl.uniform2f(locs.uRes, cv.width, cv.height);
+        gl.uniform1f(locs.uYaw, cs.yaw);
+        gl.uniform1f(locs.uPitch, cs.pitch);
+        gl.uniform1f(locs.uHandAngle, cs.handAngle);
+        gl.uniform1f(locs.uActiveDay, cs.day);
+        gl.uniform1f(locs.uPulse, cs.pulse);
+        gl.uniform3fv(locs.uBg, cs.cur.bg);
+        gl.uniform3fv(locs.uBgHi, cs.cur.bgHi);
+        gl.uniform3fv(locs.uAccent, cs.cur.accent);
+        gl.uniform3fv(locs.uAccentHi, cs.cur.accentHi);
+        gl.uniform3fv(locs.uRim, cs.cur.rim);
+        gl.uniform3fv(locs.uMetal, cs.cur.metal);
+        gl.uniform3fv(locs.uDial, cs.cur.dial);
+        gl.uniform1f(locs.uIsLight, cs.cur.isLight);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      function loop(now) {
+        cs.rafId = 0;
+        if (!gl || cs.failed || document.hidden || !cs.inView) return;
+        var dt = cs.lastFrame ? Math.min(0.05, Math.max(0.001, (now - cs.lastFrame) / 1000)) : 0.016;
+        cs.lastFrame = now;
+
+        var tgt = THEMES_RGB[cs.theme] || THEMES_RGB.dark;
+        var tk = Math.min(1, dt * 8.0);
+        lerp3(cs.cur.bg, tgt.bg, tk);
+        lerp3(cs.cur.bgHi, tgt.bgHi, tk);
+        lerp3(cs.cur.accent, tgt.accent, tk);
+        lerp3(cs.cur.accentHi, tgt.accentHi, tk);
+        lerp3(cs.cur.rim, tgt.rim, tk);
+        lerp3(cs.cur.metal, tgt.metal, tk);
+        lerp3(cs.cur.dial, tgt.dial, tk);
+        cs.cur.isLight += (tgt.isLight - cs.cur.isLight) * tk;
+
+        if (!cs.dragging) {
+          cs.targetYaw += cs.velYaw;
+          cs.targetPitch = Math.max(-0.52, Math.min(0.84, cs.targetPitch + cs.velPitch));
+          cs.velYaw *= Math.pow(0.06, dt);
+          cs.velPitch *= Math.pow(0.06, dt);
+          if (Math.abs(cs.velYaw) < 0.0002) cs.velYaw = 0;
+          if (Math.abs(cs.velPitch) < 0.0002) cs.velPitch = 0;
+        }
+        cs.yaw += (cs.targetYaw - cs.yaw) * Math.min(1, dt * 8.0);
+        cs.pitch += (cs.targetPitch - cs.pitch) * Math.min(1, dt * 8.0);
+        cs.handAngle += (cs.handTarget - cs.handAngle) * Math.min(1, dt * 7.2);
+        cs.pulse = Math.max(0, cs.pulse - dt * 1.4);
+
+        renderFrame();
+
+        var settled = !cs.dragging &&
+          Math.abs(cs.targetYaw - cs.yaw) < 0.0012 &&
+          Math.abs(cs.targetPitch - cs.pitch) < 0.0012 &&
+          Math.abs(cs.velYaw) < 0.0002 &&
+          Math.abs(cs.velPitch) < 0.0002 &&
+          Math.abs(cs.handTarget - cs.handAngle) < 0.002 &&
+          cs.pulse < 0.005 &&
+          diff3(cs.cur.bg, tgt.bg) < 0.004 &&
+          diff3(cs.cur.accent, tgt.accent) < 0.004 &&
+          Math.abs(cs.cur.isLight - tgt.isLight) < 0.005;
+
+        if (settled && (now - cs.lastActive > 850)) {
+          cs.cur = cloneT(cs.theme);
+          cs.yaw = cs.targetYaw;
+          cs.pitch = cs.targetPitch;
+          cs.handAngle = cs.handTarget;
+          cs.pulse = 0;
+          renderFrame();
+          return;
+        }
+        cs.rafId = requestAnimationFrame(loop);
+      }
+
+      function wake() {
+        cs.lastActive = performance.now();
+        if (!cs.initialized) { if (cs.inView) initGL(); else return; }
+        if (cs.failed || document.hidden || !cs.inView) return;
+        if (!cs.rafId) {
+          cs.lastFrame = 0;
+          cs.rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      function syncThemeFromDoc() {
+        var next = document.documentElement.getAttribute("data-theme") || "dark";
+        if (!THEMES_RGB[next]) next = "dark";
+        if (cs.theme !== next) {
+          cs.theme = next;
+          wake();
+        }
+      }
+
+      if (window.MutationObserver) {
+        new MutationObserver(syncThemeFromDoc).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          if (cs.rafId) { cancelAnimationFrame(cs.rafId); cs.rafId = 0; }
+        } else if (cs.inView) {
+          wake();
+        }
+      });
+      window.addEventListener("resize", function () {
+        if (cs.initialized && !cs.failed) { resizeGL(); wake(); }
+      }, { passive: true });
+
+      cv.addEventListener("pointerdown", function (e) {
+        if (cs.failed || RM) return;
+        cs.dragging = true;
+        cs.dragId = e.pointerId;
+        cs.dragX = e.clientX;
+        cs.dragY = e.clientY;
+        cv.classList.add("is-dragging");
+        try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+        wake();
+      });
+      cv.addEventListener("pointermove", function (e) {
+        if (!cs.dragging || e.pointerId !== cs.dragId) return;
+        var dx = e.clientX - cs.dragX;
+        var dy = e.clientY - cs.dragY;
+        cs.dragX = e.clientX;
+        cs.dragY = e.clientY;
+        cs.velYaw = dx * 0.0072;
+        cs.velPitch = dy * 0.0052;
+        cs.targetYaw += cs.velYaw;
+        cs.targetPitch = Math.max(-0.52, Math.min(0.84, cs.targetPitch + cs.velPitch));
+        wake();
+      });
+      function endDrag(e) {
+        if (!cs.dragging) return;
+        if (e && e.pointerId != null && cs.dragId != null && e.pointerId !== cs.dragId) return;
+        cs.dragging = false;
+        cs.dragId = null;
+        cv.classList.remove("is-dragging");
+        cs.lastActive = performance.now();
+      }
+      cv.addEventListener("pointerup", endDrag);
+      cv.addEventListener("pointercancel", endDrag);
+      window.addEventListener("pointerup", endDrag);
+
+      if (window.IntersectionObserver) {
+        var io = new IntersectionObserver(function (entries) {
+          var vis = entries.some(function (en) { return en.isIntersecting; });
+          cs.inView = vis;
+          if (vis) {
+            if (!cs.initialized) initGL();
+            else { resizeGL(); wake(); }
+          } else if (cs.rafId) {
+            cancelAnimationFrame(cs.rafId);
+            cs.rafId = 0;
+          }
+        }, { rootMargin: "320px 0px" });
+        io.observe(cStage);
+      } else {
+        cs.inView = true;
+        setTimeout(initGL, 250);
+      }
+
+      chronoCtrl = {
+        setDay: function (d, stageChanged) {
+          cs.day = d;
+          cs.handTarget = dayToRad(d);
+          cs.pulse = 1.0;
+          if (stageChanged) {
+            if (d <= 7) { cs.targetYaw = -0.30; cs.targetPitch = 0.28; }
+            else if (d <= 17) { cs.targetYaw = 0.24; cs.targetPitch = 0.34; }
+            else { cs.targetYaw = -0.10; cs.targetPitch = 0.24; }
+          }
+          wake();
+        },
+        isActive: function () { return !!cs.rafId; },
+        snapForTest: function (d) {
+          syncThemeFromDoc();
+          cs.cur = cloneT(cs.theme);
+          cs.day = d;
+          cs.handAngle = dayToRad(d);
+          cs.handTarget = dayToRad(d);
+          cs.pulse = 0.35;
+          if (d <= 7) { cs.targetYaw = -0.30; cs.yaw = -0.30; cs.targetPitch = 0.28; cs.pitch = 0.28; }
+          else if (d <= 17) { cs.targetYaw = 0.24; cs.yaw = 0.24; cs.targetPitch = 0.34; cs.pitch = 0.34; }
+          else { cs.targetYaw = -0.10; cs.yaw = -0.10; cs.targetPitch = 0.24; cs.pitch = 0.24; }
+          if (!cs.initialized) { cs.inView = true; initGL(); }
+          if (gl && !cs.failed) { resizeGL(); renderFrame(); }
+        }
+      };
+      window.__kanonChrono = chronoCtrl;
+    })();
+
+    /* 16C. SDF OPTICAL GLASS MIRROR (lazy, idle-sleep, 5-theme sync, 0 faces cut) */
+    (function initOpticsLens() {
+      var stage = document.getElementById("opticsStage");
+      var cv = document.getElementById("opticsCanvas");
+      var fbImgs = [].slice.call(document.querySelectorAll("[data-optics-fb]"));
+      var sceneBtns = [].slice.call(document.querySelectorAll("[data-optics-scene]"));
+      if (!stage || !cv || !fbImgs.length) return;
+
+      var SCENES = [
+        { src: "../../../assets/hero/barber-stal-1440.webp", restX: 0.61, restY: 0.56, mobX: 0.58, mobY: 0.58 },
+        { src: "../../../assets/hero/barber-classic-1440.webp", restX: 0.47, restY: 0.28, mobX: 0.49, mobY: 0.30 }
+      ];
+
+      var THEMES_OPT = {
+        dark: { bg: [0.102, 0.094, 0.082], accent: [0.796, 0.694, 0.584], rim: [0.560, 0.660, 0.780], isLight: 0.0 },
+        light: { bg: [0.870, 0.835, 0.780], accent: [0.478, 0.369, 0.259], rim: [0.350, 0.430, 0.520], isLight: 1.0 },
+        cognac: { bg: [0.118, 0.086, 0.067], accent: [0.855, 0.725, 0.568], rim: [0.740, 0.500, 0.300], isLight: 0.0 },
+        cedar: { bg: [0.051, 0.094, 0.078], accent: [0.831, 0.745, 0.596], rim: [0.310, 0.610, 0.495], isLight: 0.0 },
+        sapphire: { bg: [0.051, 0.082, 0.141], accent: [0.776, 0.835, 0.902], rim: [0.330, 0.560, 0.855], isLight: 0.0 }
+      };
+
+      function cloneO(k) {
+        var s = THEMES_OPT[k] || THEMES_OPT.dark;
+        return { bg: s.bg.slice(), accent: s.accent.slice(), rim: s.rim.slice(), isLight: s.isLight };
+      }
+      function lerpO3(a, b, k) {
+        a[0] += (b[0] - a[0]) * k;
+        a[1] += (b[1] - a[1]) * k;
+        a[2] += (b[2] - a[2]) * k;
+      }
+
+      var curThemeKey = document.documentElement.getAttribute("data-theme") || "dark";
+      if (!THEMES_OPT[curThemeKey]) curThemeKey = "dark";
+      var isMob = window.innerWidth <= 759;
+
+      var os = {
+        theme: curThemeKey,
+        cur: cloneO(curThemeKey),
+        fromIdx: 0,
+        toIdx: 0,
+        mix: 1.0,
+        lensX: isMob ? SCENES[0].mobX : SCENES[0].restX,
+        lensY: isMob ? SCENES[0].mobY : SCENES[0].restY,
+        goalX: isMob ? SCENES[0].mobX : SCENES[0].restX,
+        goalY: isMob ? SCENES[0].mobY : SCENES[0].restY,
+        velX: 0,
+        velY: 0,
+        pointerActive: false,
+        inView: false,
+        initialized: false,
+        failed: false,
+        texReady: [false, false],
+        rafId: 0,
+        lastFrame: 0,
+        lastActive: 0
+      };
+
+      var gl = null, prog = null, quadBuf = null, locs = null, textures = [], texAsp = [1.5, 1.5];
+
+      var VERT = "attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}";
+      var FRAG = [
+        "precision highp float;",
+        "varying vec2 vUv;",
+        "uniform vec2 uRes;",
+        "uniform vec2 uLensPos;",
+        "uniform vec2 uLensVel;",
+        "uniform float uMix;",
+        "uniform float uFromIdx;",
+        "uniform float uToIdx;",
+        "uniform float uTexAsp0;",
+        "uniform float uTexAsp1;",
+        "uniform sampler2D uTex0;",
+        "uniform sampler2D uTex1;",
+        "uniform vec3 uBg;",
+        "uniform vec3 uAccent;",
+        "uniform vec3 uRim;",
+        "uniform float uIsLight;",
+        "vec2 coverUv(vec2 uv, float cAsp, float tAsp){",
+        "  vec2 s = vec2(1.0);",
+        "  if (cAsp > tAsp) { s.y = tAsp / cAsp; } else { s.x = cAsp / tAsp; }",
+        "  return clamp((uv - 0.5) * s * 0.98 + 0.5, 0.002, 0.998);",
+        "}",
+        "vec3 sampleIdx(float idx, vec2 uv, float cAsp){",
+        "  vec3 c0 = texture2D(uTex0, coverUv(uv, cAsp, uTexAsp0)).rgb;",
+        "  vec3 c1 = texture2D(uTex1, coverUv(uv, cAsp, uTexAsp1)).rgb;",
+        "  return mix(c0, c1, step(0.5, idx));",
+        "}",
+        "vec3 sampleMix(vec2 uv, float cAsp){",
+        "  return mix(sampleIdx(uFromIdx, uv, cAsp), sampleIdx(uToIdx, uv, cAsp), smoothstep(0.0, 1.0, uMix));",
+        "}",
+        "float sdRoundBox(vec2 p, vec2 b, float r){",
+        "  vec2 q = abs(p) - b + r;",
+        "  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;",
+        "}",
+        "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }",
+        "void main(){",
+        "  float cAsp = uRes.x / max(1.0, uRes.y);",
+        "  vec2 uv = vUv;",
+        "  vec2 texUv = vec2(uv.x, 1.0 - uv.y);",
+        "  float pull = sin(clamp(uMix, 0.0, 1.0) * 3.14159) * 0.007;",
+        "  vec3 bgCol = sampleMix(texUv, cAsp);",
+        "  if (pull > 0.0005) {",
+        "    bgCol = bgCol * 0.44",
+        "      + sampleMix(texUv + vec2(pull, 0.0), cAsp) * 0.14",
+        "      + sampleMix(texUv - vec2(pull, 0.0), cAsp) * 0.14",
+        "      + sampleMix(texUv + vec2(0.0, pull * cAsp), cAsp) * 0.14",
+        "      + sampleMix(texUv - vec2(0.0, pull * cAsp), cAsp) * 0.14;",
+        "  }",
+        "  bgCol = mix(bgCol * 0.80, mix(uBg * 0.90, bgCol, 0.82), uIsLight);",
+        "  vec2 lCenter = vec2(uLensPos.x, 1.0 - uLensPos.y);",
+        "  vec2 p = (uv - lCenter) * vec2(cAsp, 1.0);",
+        "  float vMag = clamp(length(uLensVel) * 2.8, 0.0, 0.036);",
+        "  float baseW = min(0.24, cAsp * 0.22);",
+        "  float baseH = min(0.28, 0.30);",
+        "  vec2 halfSize = vec2(baseW + vMag * 0.35, baseH - vMag * 0.22);",
+        "  float corner = min(baseW, baseH) * 0.46;",
+        "  float d = sdRoundBox(p, halfSize, corner);",
+        "  float eps = 0.003;",
+        "  vec2 grad = normalize(vec2(",
+        "    sdRoundBox(p + vec2(eps, 0.0), halfSize, corner) - sdRoundBox(p - vec2(eps, 0.0), halfSize, corner),",
+        "    sdRoundBox(p + vec2(0.0, eps), halfSize, corner) - sdRoundBox(p - vec2(0.0, eps), halfSize, corner)",
+        "  ) + vec2(0.00001));",
+        "  float sdSh = sdRoundBox(p - vec2(0.018, -0.024), halfSize, corner);",
+        "  float shadow = smoothstep(0.088, -0.018, sdSh) * smoothstep(-0.005, 0.016, d);",
+        "  bgCol *= (1.0 - shadow * mix(0.42, 0.20, uIsLight));",
+        "  vec3 col = bgCol;",
+        "  float mask = smoothstep(0.003, -0.003, d);",
+        "  if (mask > 0.001) {",
+        "    float edgeDist = clamp(-d, 0.0, 0.062);",
+        "    float bevelZone = pow(1.0 - clamp(edgeDist / 0.050, 0.0, 1.0), 2.8);",
+        "    vec2 magnOffset = vec2(p.x / max(0.3, cAsp), -p.y) * 0.17;",
+        "    vec2 refractVec = vec2(grad.x / max(0.3, cAsp), -grad.y) * bevelZone * 0.036;",
+        "    vec2 uvR = texUv - magnOffset + refractVec * 1.04;",
+        "    vec2 uvG = texUv - magnOffset + refractVec * 1.00;",
+        "    vec2 uvB = texUv - magnOffset + refractVec * 0.96;",
+        "    vec3 glassImg = vec3(sampleMix(uvR, cAsp).r, sampleMix(uvG, cAsp).g, sampleMix(uvB, cAsp).b);",
+        "    glassImg *= 1.15;",
+        "    glassImg = mix(glassImg, mix(glassImg, uAccent, 0.07), 0.22);",
+        "    vec2 keyDir = normalize(vec2(-0.65, 0.76));",
+        "    float keySpec = pow(max(dot(-grad, keyDir), 0.0), 5.0) * bevelZone;",
+        "    float rimSpec = pow(max(dot(grad, keyDir), 0.0), 5.0) * bevelZone;",
+        "    float innerRing = exp(-pow((d + 0.008) * 330.0, 2.0));",
+        "    float diagRefl = exp(-pow((p.x * 0.9 + p.y * 0.65 - 0.10) * 9.5, 2.0)) * 0.06;",
+        "    glassImg += mix(vec3(1.0, 0.97, 0.92), uAccent, 0.35) * (keySpec * 0.44 + innerRing * 0.20);",
+        "    glassImg += mix(uRim, vec3(0.92, 0.96, 1.0), 0.40) * rimSpec * 0.24;",
+        "    glassImg += vec3(1.0, 0.98, 0.95) * diagRefl * (1.0 - 0.42 * uIsLight);",
+        "    col = mix(col, glassImg, mask);",
+        "  }",
+        "  float outline = exp(-pow(d * 780.0, 2.0));",
+        "  col += mix(uAccent, vec3(1.0), 0.50) * outline * 0.40;",
+        "  col += (hash(gl_FragCoord.xy) - 0.5) * 0.009;",
+        "  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);",
+        "}"
+      ].join("\n");
+
+      function failOptics() {
+        os.failed = true;
+        stage.classList.add("is-nowebgl");
+        stage.classList.remove("is-gl-ready");
+        if (os.rafId) { cancelAnimationFrame(os.rafId); os.rafId = 0; }
+      }
+
+      function compileO(type, src) {
+        var sh = gl.createShader(type);
+        if (!sh) return null;
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+        return sh;
+      }
+
+      function makeTex(idx) {
+        var t = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([26, 24, 21, 255]));
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        var img = new Image();
+        img.onload = function () {
+          if (os.failed || !gl) return;
+          texAsp[idx] = img.naturalWidth / Math.max(1, img.naturalHeight);
+          gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          os.texReady[idx] = true;
+          if (idx === os.toIdx) stage.classList.add("is-gl-ready");
+          renderOptics();
+          wakeOptics();
+        };
+        img.onerror = function () {
+          if (idx === os.toIdx) failOptics();
+        };
+        img.src = SCENES[idx].src;
+        return t;
+      }
+
+      function initGL() {
+        if (os.initialized || os.failed) return;
+        if (RM) { failOptics(); return; }
+        os.initialized = true;
+        try {
+          var opts = { antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true };
+          gl = cv.getContext("webgl", opts) || cv.getContext("experimental-webgl", opts);
+        } catch (e) { gl = null; }
+        if (!gl) { failOptics(); return; }
+        var vs = compileO(gl.VERTEX_SHADER, VERT);
+        var fs = compileO(gl.FRAGMENT_SHADER, FRAG);
+        if (!vs || !fs) { failOptics(); return; }
+        prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { failOptics(); return; }
+        quadBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        locs = { pos: gl.getAttribLocation(prog, "aPos") };
+        ["uRes", "uLensPos", "uLensVel", "uMix", "uFromIdx", "uToIdx", "uTexAsp0", "uTexAsp1", "uTex0", "uTex1", "uBg", "uAccent", "uRim", "uIsLight"].forEach(function (n) {
+          locs[n] = gl.getUniformLocation(prog, n);
+        });
+        textures = [makeTex(0), makeTex(1)];
+        resizeOptics();
+      }
+
+      function resizeOptics() {
+        if (!gl || os.failed) return;
+        var rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        var w = Math.max(1, Math.round(rect.width * dpr));
+        var h = Math.max(1, Math.round(rect.height * dpr));
+        if (cv.width !== w || cv.height !== h) {
+          cv.width = w;
+          cv.height = h;
+          gl.viewport(0, 0, w, h);
+          renderOptics();
+        }
+      }
+
+      function renderOptics() {
+        if (!gl || !prog || os.failed || !os.texReady[os.toIdx]) return;
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[0]);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, textures[1]);
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.useProgram(prog);
+        gl.enableVertexAttribArray(locs.pos);
+        gl.vertexAttribPointer(locs.pos, 2, gl.FLOAT, false, 0, 0);
+        gl.uniform2f(locs.uRes, cv.width, cv.height);
+        gl.uniform2f(locs.uLensPos, os.lensX, os.lensY);
+        gl.uniform2f(locs.uLensVel, os.velX, os.velY);
+        gl.uniform1f(locs.uMix, os.mix);
+        gl.uniform1f(locs.uFromIdx, os.fromIdx);
+        gl.uniform1f(locs.uToIdx, os.toIdx);
+        gl.uniform1f(locs.uTexAsp0, texAsp[0]);
+        gl.uniform1f(locs.uTexAsp1, texAsp[1]);
+        gl.uniform1i(locs.uTex0, 0);
+        gl.uniform1i(locs.uTex1, 1);
+        gl.uniform3fv(locs.uBg, os.cur.bg);
+        gl.uniform3fv(locs.uAccent, os.cur.accent);
+        gl.uniform3fv(locs.uRim, os.cur.rim);
+        gl.uniform1f(locs.uIsLight, os.cur.isLight);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      function loopOptics(now) {
+        os.rafId = 0;
+        if (!gl || os.failed || document.hidden || !os.inView) return;
+        var dt = os.lastFrame ? Math.min(0.05, Math.max(0.001, (now - os.lastFrame) / 1000)) : 0.016;
+        os.lastFrame = now;
+
+        var tgt = THEMES_OPT[os.theme] || THEMES_OPT.dark;
+        var tk = Math.min(1, dt * 8.0);
+        lerpO3(os.cur.bg, tgt.bg, tk);
+        lerpO3(os.cur.accent, tgt.accent, tk);
+        lerpO3(os.cur.rim, tgt.rim, tk);
+        os.cur.isLight += (tgt.isLight - os.cur.isLight) * tk;
+
+        var prevX = os.lensX, prevY = os.lensY;
+        os.lensX += (os.goalX - os.lensX) * Math.min(1, dt * 8.2);
+        os.lensY += (os.goalY - os.lensY) * Math.min(1, dt * 8.2);
+        os.velX = (os.lensX - prevX) / dt;
+        os.velY = (os.lensY - prevY) / dt;
+        if (os.mix < 1.0) os.mix = Math.min(1.0, os.mix + dt * 1.4);
+
+        renderOptics();
+
+        var settled =
+          Math.abs(os.goalX - os.lensX) < 0.0015 &&
+          Math.abs(os.goalY - os.lensY) < 0.0015 &&
+          os.mix >= 0.999 &&
+          Math.abs(os.cur.isLight - tgt.isLight) < 0.005 &&
+          Math.max(Math.abs(os.cur.bg[0] - tgt.bg[0]), Math.abs(os.cur.accent[0] - tgt.accent[0])) < 0.004;
+
+        if (settled && (now - os.lastActive > 850)) {
+          os.cur = cloneO(os.theme);
+          os.lensX = os.goalX; os.lensY = os.goalY;
+          os.velX = 0; os.velY = 0; os.mix = 1.0;
+          renderOptics();
+          return;
+        }
+        os.rafId = requestAnimationFrame(loopOptics);
+      }
+
+      function wakeOptics() {
+        os.lastActive = performance.now();
+        if (!os.initialized) { if (os.inView) initGL(); else return; }
+        if (os.failed || document.hidden || !os.inView) return;
+        if (!os.rafId) {
+          os.lastFrame = 0;
+          os.rafId = requestAnimationFrame(loopOptics);
+        }
+      }
+
+      function selectScene(idx) {
+        if (idx !== 0 && idx !== 1) return;
+        sceneBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", Number(b.dataset.opticsScene) === idx ? "true" : "false");
+        });
+        fbImgs.forEach(function (im) {
+          im.classList.toggle("is-active", Number(im.dataset.opticsFb) === idx);
+        });
+        if (os.toIdx === idx) return;
+        os.fromIdx = os.toIdx;
+        os.toIdx = idx;
+        os.mix = 0.0;
+        var sc = SCENES[idx];
+        var mob = window.innerWidth <= 759;
+        os.goalX = mob ? sc.mobX : sc.restX;
+        os.goalY = mob ? sc.mobY : sc.restY;
+        if (os.texReady[idx]) stage.classList.add("is-gl-ready");
+        wakeOptics();
+      }
+
+      sceneBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          selectScene(Number(b.dataset.opticsScene));
+        });
+      });
+
+      function moveLensFromEvent(e) {
+        var r = stage.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        os.pointerActive = true;
+        os.goalX = Math.max(0.08, Math.min(0.92, (e.clientX - r.left) / r.width));
+        os.goalY = Math.max(0.10, Math.min(0.90, (e.clientY - r.top) / r.height));
+        wakeOptics();
+      }
+
+      cv.addEventListener("pointermove", moveLensFromEvent);
+      cv.addEventListener("pointerdown", moveLensFromEvent);
+      stage.addEventListener("pointerleave", function () {
+        os.pointerActive = false;
+        var sc = SCENES[os.toIdx];
+        var mob = window.innerWidth <= 759;
+        os.goalX = mob ? sc.mobX : sc.restX;
+        os.goalY = mob ? sc.mobY : sc.restY;
+        wakeOptics();
+      });
+
+      function syncOptTheme() {
+        var next = document.documentElement.getAttribute("data-theme") || "dark";
+        if (!THEMES_OPT[next]) next = "dark";
+        if (os.theme !== next) { os.theme = next; wakeOptics(); }
+      }
+      if (window.MutationObserver) {
+        new MutationObserver(syncOptTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          if (os.rafId) { cancelAnimationFrame(os.rafId); os.rafId = 0; }
+        } else if (os.inView) {
+          wakeOptics();
+        }
+      });
+      window.addEventListener("resize", function () {
+        if (os.initialized && !os.failed) { resizeOptics(); wakeOptics(); }
+      }, { passive: true });
+
+      if (window.IntersectionObserver) {
+        var oio = new IntersectionObserver(function (entries) {
+          var vis = entries.some(function (en) { return en.isIntersecting; });
+          os.inView = vis;
+          if (vis) {
+            if (!os.initialized) initGL();
+            else { resizeOptics(); wakeOptics(); }
+          } else if (os.rafId) {
+            cancelAnimationFrame(os.rafId);
+            os.rafId = 0;
+          }
+        }, { rootMargin: "340px 0px" });
+        oio.observe(stage);
+      } else {
+        os.inView = true;
+        setTimeout(initGL, 300);
+      }
+
+      window.__kanonOptics = {
+        isActive: function () { return !!os.rafId; },
+        setScene: selectScene,
+        snapLens: function (x, y) {
+          syncOptTheme();
+          os.cur = cloneO(os.theme);
+          os.lensX = x; os.lensY = y; os.goalX = x; os.goalY = y;
+          os.velX = 0; os.velY = 0; os.mix = 1.0;
+          if (!os.initialized) { os.inView = true; initGL(); }
+          if (gl && !os.failed) { resizeOptics(); renderOptics(); }
+        }
+      };
+    })();
+
+    /* 16D. 3D METALLIC CLUB PASS TILT & FOIL SHEEN IN #mvPanel */
+    (function initMvCardTilt() {
+      var panel = document.getElementById("mvPanel");
+      if (!panel || RM) return;
+      var body = panel.querySelector(".mv-body");
+      panel.addEventListener("pointermove", function (e) {
+        var card = e.target.closest ? e.target.closest('[data-pass-share-mount="classic"] .ps-card') : null;
+        if (!card) return;
+        var r = card.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        var ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        var rx = (0.5 - ny) * 9;
+        var ry = (nx - 0.5) * 11;
+        card.style.setProperty("--tilt-x", rx.toFixed(2) + "deg");
+        card.style.setProperty("--tilt-y", ry.toFixed(2) + "deg");
+        card.style.setProperty("--foil-x", (nx * 100).toFixed(1) + "%");
+        card.style.setProperty("--foil-y", (ny * 100).toFixed(1) + "%");
+      });
+      panel.addEventListener("pointerout", function (e) {
+        var card = e.target.closest ? e.target.closest('[data-pass-share-mount="classic"] .ps-card') : null;
+        if (!card) return;
+        if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+        card.style.setProperty("--tilt-x", "0deg");
+        card.style.setProperty("--tilt-y", "0deg");
+      });
+      if (body) {
+        body.addEventListener("scroll", function () {
+          var card = panel.querySelector('[data-pass-share-mount="classic"] .ps-card');
+          if (!card) return;
+          var sh = Math.max(1, body.scrollHeight - body.clientHeight);
+          var t = Math.max(0, Math.min(1, body.scrollTop / sh));
+          card.style.setProperty("--foil-x", (24 + t * 56).toFixed(1) + "%");
+          card.style.setProperty("--foil-y", (18 + t * 54).toFixed(1) + "%");
+          card.style.setProperty("--tilt-x", ((0.5 - t) * 4.5).toFixed(2) + "deg");
+        }, { passive: true });
+      }
+    })();
   })();
 })();
 </script>
 <script src="../../../assets/vendor/gsap.min.js" defer></script>
-<script src="../../../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
