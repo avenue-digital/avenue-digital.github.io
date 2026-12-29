@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EEF2EF">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/phone/barber-stal.jpg" fetchpriority="high">
 <script>
 (function () {
   var q = new URLSearchParams(location.search), t = q.get('theme'), h = document.documentElement;
@@ -46,6 +47,7 @@
   --tap:44px;
   --pult-bezel:#E8EEEA;
 }
+@media (min-width:1500px){:root{--w:1360px}}
 [data-theme="dark"]{--pult-bezel:#0C1410}
 html{-webkit-text-size-adjust:100%;color-scheme:light;scroll-behavior:smooth}
 html[data-theme="dark"]{color-scheme:dark}
@@ -58,23 +60,28 @@ img{display:block;max-width:100%}
 button,.btn,.chip,input[type=range]{font-family:var(--f-t);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 input,textarea,select{font-size:16px}
 :focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px;border-radius:8px}
-section[id]{scroll-margin-top:88px}
+section[id],#retention,#pultMode{scroll-margin-top:104px}
+.inside table,.cmp,.sim-pane,.sim-row-top em,.proof-grid,.terms,#ptCountOut,.pult,.ret-stage,.loss,.plan,.mods,.ln-panel,.ln-cmp,.pt-panel,.facts,.faq,.ios-screen,.ios-n-time{font-variant-numeric:tabular-nums lining-nums}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
 @media (min-width:760px){.wrap{padding:0 40px}}
 .skip{position:absolute;left:-999px;display:inline-flex;align-items:center;min-height:var(--tap)}.skip:focus{left:12px;top:12px;z-index:99;background:var(--card);padding:10px 14px;border-radius:10px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .num{font-variant-numeric:tabular-nums lining-nums}
 
-/* ===== Щільна шапка (>= 96% opacity на скролі) ===== */
-.top{position:relative;z-index:40;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+/* ===== Щільна шапка (>= 96% opacity на скролі, темна над обсидіановим Hero) ===== */
+.top{position:relative;z-index:40;background:var(--bg);color:var(--text);box-shadow:0 1px 0 var(--line);transition:background-color .25s,color .25s,box-shadow .25s}
 .top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+@media (max-width:420px){.top .wrap{height:52px}}
+.top.over-dark{background:rgba(6,13,10,.95);color:#ECF3EE;box-shadow:0 1px 0 rgba(236,243,238,.1);--text:#ECF3EE;--mute:#A7BCB0;--line:rgba(236,243,238,.18);--soft:rgba(236,243,238,.1);--acc-ink:#7EE2AC;--av-brass:#D8B572;--av-brass-wash:rgba(216,181,114,.16)}
 @media (min-width:1020px){
-  .top{position:sticky;top:10px;background:transparent;box-shadow:none;padding:0 24px;pointer-events:none}
-  .top .wrap{pointer-events:auto;max-width:calc(var(--w) - 48px);height:64px;padding:0 20px;border-radius:18px;background:var(--card);box-shadow:var(--shadow-soft);transition:box-shadow .25s,background-color .25s}
+  .top,.top.over-dark{position:sticky;top:10px;background:transparent;box-shadow:none;padding:0 24px;pointer-events:none}
+  .top .wrap{pointer-events:auto;max-width:calc(var(--w) - 48px);height:64px;padding:0 20px;border-radius:18px;background:var(--card);color:var(--text);box-shadow:var(--shadow-soft);transition:box-shadow .25s,background-color .25s,color .25s}
   @supports (backdrop-filter:blur(1px)){
     .top .wrap{background:color-mix(in srgb,var(--card) 96%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
   }
   .top.scrolled .wrap{background:color-mix(in srgb,var(--card) 97%,transparent);box-shadow:0 0 0 1px var(--line),0 18px 40px -22px rgba(0,0,0,.32)}
+  .top.over-dark .wrap,.top.over-dark.scrolled .wrap{background:rgba(12,23,18,.88);color:#ECF3EE;box-shadow:0 0 0 1px rgba(236,243,238,.13),0 18px 40px -22px rgba(0,0,0,.62);--text:#ECF3EE;--mute:#A7BCB0;--line:rgba(236,243,238,.18);--soft:rgba(236,243,238,.1);--acc-ink:#7EE2AC;--av-brass:#D8B572;--av-brass-wash:rgba(216,181,114,.16)}
+  .top.over-dark .nav a.nav-pt:hover{background:rgba(216,181,114,.24)}
 }
 .logo{display:inline-flex;align-items:center;text-decoration:none;min-height:var(--tap);min-width:130px;width:130px;flex:none}
 .logo svg{display:block;width:100%;height:26px}
@@ -121,6 +128,7 @@ section[id]{scroll-margin-top:88px}
   background-size:100% 100%,56px 56px,56px 56px;
 }
 @media (min-width:1020px){.hero-studio{margin-top:-74px;padding-top:100px}}
+@media (min-width:1080px){.hero-studio{min-height:755px}}
 .hero-grid{display:grid;gap:24px;position:relative;z-index:2}
 .hero-grid > *{min-width:0}
 @media (min-width:1080px){
@@ -159,13 +167,16 @@ h1 em{font-style:italic;font-weight:500;color:var(--acc-ink)}
 /* Подвійна сцена Hero: телефон + просторий Пульт (без обрізання вкладок) */
 .stage{position:relative;display:grid;justify-items:center;row-gap:28px;padding:6px 0 4px}
 @media (min-width:1080px){
-  .stage{grid-template-columns:auto minmax(340px,1fr);column-gap:14px;align-items:center;justify-items:stretch;padding:0}
+  .stage{grid-template-columns:auto minmax(340px,1fr);column-gap:14px;align-items:stretch;justify-items:stretch;padding:0}
+  .dev{grid-template-rows:1fr auto;height:100%}
+  .dev-visual{display:grid;place-items:center;align-self:center;width:100%}
 }
 .dev{position:relative;display:grid;justify-items:center;gap:12px;width:100%;min-width:0}
-.cap{display:flex;align-items:center;gap:10px;font:500 13.5px/1.35 var(--f-t);color:var(--mute);text-align:left;max-width:300px}
+.dev-visual{display:grid;justify-items:center;width:100%}
+.cap{display:flex;align-items:center;gap:10px;font:500 13.5px/1.35 var(--f-t);color:var(--mute);text-align:left;max-width:300px;min-height:36px}
 .cap .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--f-t);background:var(--soft);color:var(--acc-ink);font-variant-numeric:tabular-nums}
 .cap b{color:var(--text);font-weight:600}
-@media (min-width:1080px){.dev-owner .cap{justify-self:start}}
+@media (min-width:1080px){.dev-owner .cap{justify-self:start}.dev-client .cap{justify-self:center}}
 
 .phone{
   --k:.54;position:relative;display:block;
@@ -178,15 +189,34 @@ h1 em{font-style:italic;font-weight:500;color:var(--acc-ink)}
 }
 @media (min-width:1080px){.phone{--k:.44}}
 @media (min-width:1200px){.phone{--k:.48}}
-@media (max-width:420px){
-  .hero-studio{padding:12px 0 0}
+@media (min-width:680px) and (max-width:1079px){
+  .hero-studio{padding-top:18px}
   .hero-grid{gap:16px}
-  .lead{margin-top:8px;font-size:15px;line-height:1.42}
-  .cta{margin-top:12px;gap:8px}
-  .hero .cta .btn{min-height:44px;padding:0 13px;font-size:14px}
-  .terms{margin-top:10px;gap:5px 12px;font-size:13px}
-  .stage{padding:0;row-gap:18px}
-  .phone{--k:.45}
+  .hero-niche-bar{order:1;flex-direction:row;align-items:center;gap:12px}
+  .stage{order:2;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:stretch;padding:4px 0 0}
+  .dev{grid-template-rows:1fr auto;height:100%}
+  .dev-visual{display:grid;place-items:center;align-self:center;width:100%}
+  .phone{--k:.43}
+}
+@media (max-width:420px){
+  .hero-studio{padding:10px 0 0}
+  .hero-grid{gap:11px}
+  h1{font-size:27px;line-height:1.05}
+  .lead{margin-top:6px;font-size:14px;line-height:1.36}
+  .cta{margin-top:10px;gap:8px}
+  .hero .cta .btn{min-height:44px;padding:0 13px;font-size:13.5px}
+  .terms{margin-top:8px;gap:4px 10px;font-size:13px}
+  .stage{padding:0;row-gap:16px}
+  .dev{gap:8px}
+  .phone{--k:.42;border-radius:36px;padding:8px;width:calc(390px * var(--k) + 16px);height:calc(844px * var(--k) + 16px)}
+  .phone .scr{border-radius:28px}
+}
+@media (max-width:370px){
+  h1{font-size:25px}
+  .hero-grid{gap:10px}
+  .lead{font-size:13.5px;line-height:1.32}
+  .terms{gap:3px 8px}
+  .phone{--k:.385}
 }
 .scr{position:relative;display:block;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#0C1611;isolation:isolate}
 .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
@@ -282,6 +312,7 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
 .sites-summary{margin-top:8px;font:500 14px/1.4 var(--f-t);color:var(--acc-ink);font-variant-numeric:tabular-nums}
 
 .flagship-grid{display:grid;gap:14px;margin-top:26px}
+@media (min-width:680px) and (max-width:859px){.flagship-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.flagship-grid > .fs-card:last-child{grid-column:1 / -1}}
 @media (min-width:860px){.flagship-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 .fs-card{
   display:flex;flex-direction:column;gap:12px;padding:12px;border-radius:22px;
@@ -320,8 +351,9 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
 .sr-bar{display:flex;flex-direction:column;gap:10px;padding:12px 14px;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(236,243,238,.09)}
 @media (min-width:580px){.sr-bar{flex-direction:row;align-items:center;justify-content:space-between}}
 .sr-url{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.seg-sm{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);flex:none}
-.seg-sm button{flex:1 0 auto;min-height:var(--tap);padding:0 13px;border-radius:999px;border:0;background:transparent;color:var(--mute);font:600 13px/1 var(--f-t);cursor:pointer;white-space:nowrap;transition:background-color .18s,color .18s}
+.seg-sm{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);flex:none;max-width:100%}
+.seg-sm button{flex:1 1 auto;min-height:var(--tap);padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--mute);font:600 13px/1 var(--f-t);cursor:pointer;white-space:nowrap;transition:background-color .18s,color .18s}
+@media (max-width:420px){.seg-sm{width:100%}.seg-sm button{padding:0 12px}}
 .seg-sm button[aria-pressed="true"]{background:var(--text);color:#060D0A}
 .seg-sm button:disabled{opacity:.42;cursor:not-allowed}
 
@@ -353,7 +385,7 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
   .sim-split{grid-template-columns:minmax(0,1fr) 44px minmax(0,1.08fr);margin-top:30px}
 }
 .sim-pane{
-  display:flex;flex-direction:column;gap:14px;height:596px;min-height:596px;padding:20px;border-radius:26px;
+  display:flex;flex-direction:column;gap:12px;height:536px;min-height:536px;padding:20px;border-radius:26px;
   background:var(--card);box-shadow:var(--shadow-card);min-width:0;
   transition:opacity .2s var(--ease-out),transform .2s var(--ease-out);
 }
@@ -371,13 +403,15 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
 .sim-pane-head small{display:block;font-size:13px;color:var(--mute)}
 .sim-demo-pill{margin-left:auto;font:500 13px/1 var(--f-t);padding:6px 10px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
 
-.sim-chat{flex:1 1 0;display:flex;flex-direction:column;gap:8px;min-height:96px;overflow-y:auto;padding:18px 2px 2px 0;margin-top:-10px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22px,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 22px,#000 100%)}
-.sim-bubble{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.4;background:var(--card2);color:var(--text)}
+.sim-chat{flex:1 1 0;display:flex;flex-direction:column;gap:8px;min-height:80px;overflow-y:auto;padding:4px 2px 2px 0}
+.sim-chat.has-overflow{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 100%)}
+.sim-bubble{max-width:88%;padding:9px 13px;border-radius:14px;font-size:14px;line-height:1.38;background:var(--card2);color:var(--text)}
 .sim-bubble.is-user{align-self:flex-end;background:var(--acc-wash);color:var(--text)}
 .sim-bubble.is-bot{align-self:flex-start}
 .sim-controls{display:grid;gap:10px;margin-top:auto}
-.sim-step{display:grid;gap:8px}
-.sim-step[hidden]{display:none}
+.sim-steps-stack{display:grid;align-items:end}
+.sim-step{grid-area:1/1;display:grid;gap:8px;opacity:0;transform:translateY(6px) scale(.97);visibility:hidden;pointer-events:none;transition:opacity .22s var(--ease-out),transform .22s var(--ease-out),visibility .22s}
+.sim-step.is-active{opacity:1;transform:translateY(0) scale(1);visibility:visible;pointer-events:auto}
 .sim-step-label{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 13.5px/1.2 var(--f-t);color:var(--mute)}
 .sim-step-label span:last-child{color:var(--acc-ink);font-variant-numeric:tabular-nums}
 .sim-list{display:grid;gap:6px}
@@ -421,7 +455,7 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
 .sim-row-top .sim-sub{grid-column:2;display:flex;flex-wrap:wrap;gap:1px 5px;font-size:13px;line-height:1.3;color:var(--mute);min-width:0}
 .sim-row-top em{grid-row:1/3;grid-column:3;font-style:normal;font-size:13px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
 .sim-row-top em.ok{background:var(--acc-wash);color:var(--acc-ink)}
-.sim-row-top em.pend{background:var(--acc);color:#fff}
+.sim-row-top em.pend{background:var(--av-brass-wash);color:var(--av-brass)}
 .sim-row-top em.canc{background:rgba(180,35,24,.12);color:var(--err)}
 .sim-row-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sim-act{min-height:var(--tap);padding:0 12px;border-radius:10px;border:0;font:600 13.5px/1 var(--f-t);cursor:pointer;white-space:nowrap}
@@ -429,10 +463,73 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
 .sim-act.cancel{background:var(--soft);color:var(--text)}
 .sim-note{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--mute)}
 
+/* ===== 3b. Сцена утримання: iOS Lock-Screen + стек сповіщень (Kokonut UI) ===== */
+.ret-stage{margin-top:26px;padding:26px;border-radius:28px;display:grid;gap:28px;align-items:center;box-shadow:var(--shadow-card)}
+@media (min-width:940px){.ret-stage{grid-template-columns:1.05fr .95fr;gap:42px;padding:34px 36px}}
+.ret-copy h3{font:600 clamp(24px,3vw,32px)/1.12 var(--f-d);letter-spacing:-.02em}
+.ret-copy h3 em{font-style:italic;font-weight:500;color:var(--acc-ink)}
+.ret-copy > p{margin-top:10px;color:var(--mute);font-size:15px;line-height:1.52;max-width:44ch}
+.ret-modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ret-mode{min-height:var(--tap);padding:0 14px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.03);color:var(--mute);font:500 13.5px/1 var(--f-t);cursor:pointer;white-space:nowrap;transition:background-color .18s,color .18s,box-shadow .18s,transform .16s var(--ease-out)}
+.ret-mode:active{transform:scale(.97)}
+.ret-mode[aria-pressed="true"]{background:var(--text);color:#060D0A;box-shadow:none;font-weight:600}
+.ret-stats{display:grid;grid-template-columns:1fr auto;gap:12px 16px;align-items:center;margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--card2)}
+.ret-owner-line small{display:block;font-size:13px;color:var(--mute)}
+.ret-owner-line b{display:block;margin-top:2px;font:500 14px/1.35 var(--f-t);color:var(--text)}
+.ret-counter{text-align:right;padding-left:14px;border-left:1px solid var(--line)}
+.ret-counter small{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.ret-counter strong{display:block;font:600 22px/1.1 var(--f-d);font-variant-numeric:tabular-nums lining-nums;color:var(--acc-ink)}
+.ret-foot-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px}
+.ret-expand{min-height:var(--tap);padding:0 14px;border-radius:999px;border:0;background:var(--soft);color:var(--text);font:500 13.5px/1 var(--f-t);cursor:pointer;transition:background-color .18s,transform .16s var(--ease-out)}
+.ret-expand:active{transform:scale(.97)}
+.ret-honest{font-size:13px;color:var(--mute)}
+
+.ios-lock{
+  position:relative;border-radius:32px;padding:16px 14px 16px;
+  background:radial-gradient(ellipse 85% 55% at 50% 0%,rgba(36,123,78,.36),transparent 70%),linear-gradient(180deg,#0C1712 0%,#060B09 100%);
+  box-shadow:inset 0 1px 0 rgba(236,243,238,.14),0 0 0 1px rgba(236,243,238,.12),0 26px 52px -22px rgba(0,0,0,.85);
+  overflow:hidden;
+}
+.ios-screen{display:grid;gap:10px}
+.ios-head{text-align:center;padding:2px 0 4px}
+.ios-date{font:500 13px/1.2 var(--f-t);color:rgba(236,243,238,.74)}
+.ios-time{font:600 40px/1 var(--f-t);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.03em;color:#ECF3EE;margin-top:2px}
+.ios-stack{position:relative;display:grid;gap:10px}
+.ios-notif{
+  position:relative;display:grid;gap:8px;padding:12px 13px;border-radius:18px;
+  background:rgba(22,36,29,.97);color:#ECF3EE;
+  box-shadow:inset 0 1px 0 rgba(236,243,238,.12),0 0 0 1px rgba(236,243,238,.1),0 14px 28px -12px rgba(0,0,0,.72);
+  transform-origin:center top;
+  transition:transform .24s var(--ease-out),opacity .22s var(--ease-out),box-shadow .2s var(--ease-out),margin-top .24s var(--ease-out);
+}
+.ios-notif[data-idx="0"]{z-index:3}
+.ios-notif[data-idx="1"]{z-index:2}
+.ios-notif[data-idx="2"]{z-index:1;margin-top:-76px;transform:scale(.945);opacity:.62;cursor:pointer}
+.ios-stack.is-expanded .ios-notif[data-idx="2"]{margin-top:0;transform:scale(1);opacity:1;cursor:default}
+.ios-n-head{display:flex;align-items:center;gap:9px;font-size:13px}
+.ios-tg-ico{flex:none;width:28px;height:28px;display:block}
+.ios-n-head b{font:600 13.5px/1.2 var(--f-t);color:#ECF3EE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ios-n-time{margin-left:auto;font:500 12.5px/1 var(--f-t);font-variant-numeric:tabular-nums lining-nums;color:rgba(236,243,238,.66);white-space:nowrap}
+.ios-n-text{font-size:13.5px;line-height:1.4;color:rgba(236,243,238,.88)}
+.ios-n-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.ios-n-acts.single{grid-template-columns:1fr}
+.ios-btn{min-height:44px;padding:0 12px;border-radius:11px;border:0;background:rgba(236,243,238,.11);color:#ECF3EE;font:600 13px/1.15 var(--f-t);cursor:pointer;transition:background-color .18s,color .18s,transform .15s var(--ease-out)}
+.ios-btn:active{transform:scale(.97)}
+.ios-btn.primary{background:#247B4E;color:#FFFFFF}
+.ios-btn[aria-pressed="true"],.ios-btn.is-done{background:#7EE2AC;color:#060D0A}
+@media (max-width:420px){
+  .ret-stage{padding:20px 16px}
+  .ret-stats{grid-template-columns:1fr}
+  .ret-counter{text-align:left;padding-left:0;padding-top:10px;border-left:0;border-top:1px solid var(--line)}
+  .ios-n-acts{grid-template-columns:1fr}
+}
+
 /* ===== 4. Ательє персонального демо (#zayavka, без зашитого barber-stal.jpg!) ===== */
+.namer > *,.atelier-card,.ret-stage > *,.calc > *,.pult-sec .split > *,.pt-grid > *,.showroom > *{min-width:0}
 .namer{display:grid;gap:34px;align-items:center}
 @media (min-width:960px){.namer{grid-template-columns:1.02fr .98fr;gap:52px}}
 .ex-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+@media (max-width:639px){.ex-row,.pv-styles{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.ex-row::-webkit-scrollbar,.pv-styles::-webkit-scrollbar{display:none}.ex-chip,.pv-style{flex:none;white-space:nowrap}}
 .ex-chip{min-height:var(--tap);padding:0 14px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.03);color:var(--mute);font:500 13.5px/1 var(--f-t);cursor:pointer;transition:box-shadow .18s,color .18s}
 @media (hover:hover) and (pointer:fine){.ex-chip:hover{box-shadow:inset 0 0 0 1px var(--acc-ink);color:var(--text)}}
 .form{display:grid;gap:14px;margin-top:16px;max-width:520px}
@@ -481,13 +578,23 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
 .ln-tab[aria-selected="false"] b{color:var(--mute)}
 
 .ln-panel{position:relative;display:grid;padding:24px 26px;border-radius:24px;background:var(--card);box-shadow:var(--shadow-soft)}
-.ln-pane{grid-area:1/1;display:grid;gap:10px;align-content:center;opacity:1;transform:translateY(0);visibility:visible;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+.ln-pane{grid-area:1/1;display:grid;gap:14px;align-content:center;opacity:1;transform:translateY(0);visibility:visible;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+@media (min-width:860px){.ln-pane{grid-template-columns:1.25fr .75fr;align-items:center;gap:26px}}
 .ln-pane[hidden]{display:grid;opacity:0;transform:translateY(6px);visibility:hidden;pointer-events:none}
+.ln-pane-copy{display:grid;gap:10px}
 .ln-pane-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
 .ln-pane h3{font:600 clamp(22px,2.4vw,28px)/1.15 var(--f-d)}
 .ln-pane p{color:var(--mute);font-size:15.5px;line-height:1.52;max-width:58ch}
 .ln-out{font:500 14.5px/1.4 var(--f-t);color:var(--text);padding-top:10px;border-top:1px dashed var(--line)}
 .ln-out b{color:var(--acc-ink);font-weight:600}
+.ln-art{padding:14px 16px;border-radius:16px;background:var(--card2);display:grid;gap:8px;font-size:13.5px;color:var(--text)}
+.ln-art-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mute);font-size:13px}
+.ln-art-top b{color:var(--acc-ink);font-weight:600}
+.ln-art-row{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:10px;background:var(--card);font-size:13px}
+.ln-art-url{padding:9px 12px;border-radius:999px;background:var(--card);font-size:13px;color:var(--acc-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ln-art-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.ln-art-flow span{padding:6px 10px;border-radius:999px;background:var(--card);color:var(--text)}
+.ln-art-flow span.ok{background:var(--acc-wash);color:var(--acc-ink)}
 
 .ln-cmp{display:grid;border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--shadow-soft)}
 @media (min-width:760px){.ln-cmp{grid-template-columns:1fr 1fr}}
@@ -512,7 +619,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 
 .loss{padding:26px;border-radius:26px;background:var(--card);box-shadow:var(--shadow-card)}
 .loss-kpis{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:14px;align-items:end}
-@media (max-width:560px){.loss-kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.loss-kpis{grid-template-columns:1fr 1fr;gap:12px 16px}.loss-kpis > div:first-child{grid-column:1 / -1;padding-bottom:10px;border-bottom:1px dashed var(--line)}}
 .loss small{display:block;font-size:13px;color:var(--mute)}
 .loss-n{margin-top:4px;font:600 clamp(32px,5.2vw,46px)/1 var(--f-d);letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums}
 .loss-n span{font:500 16px var(--f-t);color:var(--mute)}
@@ -551,6 +658,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .quiz-res b{color:var(--acc-ink);font-weight:600}
 
 .plans{display:grid;gap:18px;margin-top:20px}
+@media (min-width:700px) and (max-width:999px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.plans > .plan:last-child{grid-column:1 / -1}}
 @media (min-width:1000px){.plans{grid-template-columns:repeat(3,1fr);align-items:stretch}}
 .plan{position:relative;display:flex;flex-direction:column;padding:26px 24px 24px;border-radius:24px;background:var(--card);box-shadow:var(--shadow-soft);transition:box-shadow .24s,transform .24s var(--ease-out)}
 .plan.main{background:linear-gradient(165deg,#0E2118 0%,#060E0A 100%);color:#ECF3EE;--text:#ECF3EE;--mute:#98AEA2;--line:rgba(236,243,238,.14);--acc:#247B4E;--acc-ink:#7EE2AC;--acc-wash:rgba(126,226,172,.14);box-shadow:0 0 0 1.5px rgba(126,226,172,.35),0 28px 56px -22px rgba(6,22,13,.65)}
@@ -564,6 +672,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 @media (min-width:1000px){.plan .who{min-height:2.8em}}
 .plan .price{margin-top:20px;font:600 46px/1 var(--f-d);letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums}
 .plan .price small{font:500 15px var(--f-t);color:var(--mute);margin-left:6px;letter-spacing:0}
+.plan .was-slot{min-height:22px}
+@media (min-width:1000px){.plan .was-slot{min-height:56px}}
 .plan .was{margin-top:8px;font-size:14px;color:var(--mute)}
 .plan .sub-p{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);font:600 16.5px/1.3 var(--f-t);font-variant-numeric:tabular-nums}
 .plan .sub-p span{display:block;margin-top:4px;font:400 13.5px/1.4 var(--f-t);color:var(--mute)}
@@ -600,9 +710,19 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .calm li{padding:24px;border-radius:20px;background:var(--card2)}
 .calm b{display:block;font:600 20px/1.25 var(--f-d)}
 .calm p{margin-top:8px;color:var(--mute)}
+.risk-guarantee{margin-top:16px;padding:18px 22px;border-radius:18px;background:var(--av-brass-wash);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.risk-guarantee b{display:block;font:600 18px/1.25 var(--f-d);color:var(--text)}
+.risk-guarantee span{display:block;margin-top:4px;font-size:14.5px;color:var(--mute);max-width:60ch}
+.risk-guarantee a{display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);color:var(--av-brass);font:600 14px/1 var(--f-t);white-space:nowrap;text-underline-offset:4px}
 .cmp-wrap{margin-top:26px;padding:24px;border-radius:22px;background:var(--card);box-shadow:var(--shadow-card)}
 .cmp-wrap h3{font:600 21px/1.2 var(--f-d);margin-bottom:14px}
+.cmp-hint{display:none;margin:0 0 10px;font-size:13px;color:var(--mute)}
+.cmp-scroll-wrap{position:relative}
 .cmp-scroll{overflow-x:auto}
+@media (max-width:639px){
+  .cmp-hint{display:block}
+  .cmp-scroll-wrap::after{content:"";position:absolute;top:0;right:0;bottom:0;width:36px;pointer-events:none;background:linear-gradient(to left,var(--card),transparent)}
+}
 .cmp{width:100%;min-width:680px;border-collapse:collapse;font-size:14.5px}
 .cmp th,.cmp td{padding:12px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
 .cmp thead th{border-top:0;font:600 13.5px/1.2 var(--f-t);color:var(--mute)}
@@ -659,15 +779,26 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .devwrap .cap{max-width:340px;justify-content:center;text-align:center}
 .pult-note{margin-top:16px;font-size:13.5px;color:var(--mute)}
 .pult-tabs{margin-bottom:2px}
-.story-card{position:absolute;inset:0;padding:24px 18px 20px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 20% 10%,rgba(36,123,78,.58),transparent 58%),#060D0A;color:#F2F6F3}
+.story-card{position:absolute;inset:0;padding:14px 16px 18px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 18% 12%,rgba(36,123,78,.62),transparent 58%),radial-gradient(circle at 85% 88%,rgba(216,181,114,.16),transparent 55%),#060D0A;color:#F2F6F3}
 .story-card[hidden],#pultFrame[hidden]{display:none!important}
-.story-top{display:flex;align-items:center;justify-content:space-between;font:500 13px/1.2 var(--f-t);opacity:.85}
-.story-h{font:600 28px/1.08 var(--f-d);margin-top:12px}.story-h em{font-style:italic;color:#7EE2AC}
-.story-list{list-style:none;display:grid;gap:8px;margin:16px 0}
-.story-list li{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.09);font:500 14px/1.2 var(--f-t)}
-.story-list li b{font-variant-numeric:tabular-nums;color:#7EE2AC}
-.story-sticker{align-self:center;padding:11px 18px;border-radius:999px;background:#F2F6F3;color:#060D0A;font:600 13.5px/1 var(--f-t);box-shadow:0 12px 28px rgba(0,0,0,.4)}
-.story-foot{font-size:13px;opacity:.78;text-align:center}
+.story-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:12px}
+.story-bars i{display:block;height:2.5px;border-radius:999px;background:rgba(242,246,243,.28)}
+.story-bars i.on{background:#F2F6F3}
+.story-top{display:flex;align-items:center;gap:9px;font:500 13px/1.2 var(--f-t)}
+.story-av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#247B4E;color:#fff;font:600 14px/1 var(--f-d)}
+.story-id{display:grid;gap:1px;min-width:0}
+.story-id b{font:600 13px/1.15 var(--f-t);color:#F2F6F3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.story-id small{font-size:12px;color:rgba(242,246,243,.72)}
+.story-tag{margin-left:auto;font:500 12px/1 var(--f-t);padding:5px 8px;border-radius:999px;background:rgba(242,246,243,.12);color:#ECF3EE}
+.story-h{font:600 28px/1.06 var(--f-d);margin-top:16px}.story-h em{font-style:italic;color:#7EE2AC}
+.story-sub{margin-top:6px;font-size:13px;color:rgba(242,246,243,.78)}
+.story-list{list-style:none;display:grid;gap:9px;margin:16px 0}
+.story-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 13px;border-radius:14px;background:rgba(255,255,255,.09);font:500 13.5px/1.25 var(--f-t)}
+.story-list li small{display:block;font-size:12px;color:rgba(242,246,243,.68);margin-top:2px;font-weight:400}
+.story-list li b{font-variant-numeric:tabular-nums;color:#7EE2AC;white-space:nowrap;font-size:14.5px}
+.story-meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:rgba(242,246,243,.72);padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.05)}
+.story-sticker{align-self:stretch;text-align:center;padding:13px 16px;border-radius:999px;background:#F2F6F3;color:#060D0A;font:600 13.5px/1 var(--f-t);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.story-foot{font-size:12.5px;opacity:.76;text-align:center;line-height:1.35}
 
 /* ===== 10. Партнерський рушій ===== */
 .pt-grid{display:grid;gap:34px;align-items:center}
@@ -676,9 +807,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .pt-roles div{padding:15px;border-radius:16px;background:var(--card2)}
 .pt-roles b{display:block;font:600 15.5px/1.25 var(--f-d);color:var(--text)}
 .pt-roles span{display:block;margin-top:4px;font-size:13.5px;color:var(--mute)}
-.pt-pitch{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--card);box-shadow:var(--shadow-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.pt-pitch span{font-size:13.5px;color:var(--mute)}
-.pitch-copy{min-height:var(--tap);padding:0 14px;border-radius:999px;border:0;background:var(--acc-wash);color:var(--acc-ink);font:600 13.5px/1 var(--f-t);cursor:pointer;transition:background-color .18s,color .18s}
+.pt-pitch{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--card);box-shadow:var(--shadow-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
+@media (min-width:640px){.pt-pitch{flex-wrap:nowrap}}
+.pt-pitch span{font-size:13.5px;color:var(--mute);min-width:0}
+.pitch-copy{flex:none;white-space:nowrap;min-height:var(--tap);padding:0 14px;border-radius:999px;border:0;background:var(--acc-wash);color:var(--acc-ink);font:600 13.5px/1 var(--f-t);cursor:pointer;transition:background-color .18s,color .18s}
 @media (hover:hover) and (pointer:fine){.pitch-copy:hover{background:var(--acc);color:#fff}}
 
 .pt-panel{padding:26px;border-radius:26px;background:var(--card);box-shadow:var(--shadow-card)}
@@ -733,7 +865,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
 .foot nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 .foot a{display:inline-flex;align-items:center;min-height:var(--tap);text-decoration:none}
 .foot a:hover{color:var(--text)}
-.giant{display:block;margin-top:36px;width:100%;max-width:1160px;color:var(--text)}
+.giant{display:block;margin-top:36px;width:100%;max-width:1280px;color:var(--text)}
 
 /* ===== Шторка ===== */
 .sx{margin-top:22px;display:grid;gap:14px}
@@ -758,7 +890,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
 </head>
 <body>
 <a class="skip" href="#main">До&nbsp;змісту</a>
-<header class="top" id="top">
+<header class="top over-dark" id="top">
   <div class="wrap">
     <a class="logo" href="./" aria-label="Avenue Digital, на головну" translate="no" data-wm></a>
     <nav class="nav" aria-label="Розділи">
@@ -800,6 +932,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     <div class="stage" id="stage">
       <svg class="link" id="link" aria-hidden="true"><path id="linkPath" d=""/></svg>
       <div class="dev dev-client">
+        <div class="dev-visual">
         <a class="phone" id="phone" href="demo/barbershop/stal/" aria-label="Відкрити демо-сайт">
           <span class="scr" id="scr">
             <span class="isl" aria-hidden="true"></span>
@@ -807,14 +940,16 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
             <span class="sheet" id="sheet" aria-hidden="true">
               <span class="ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Ви записані</span>
               <span class="d" id="sheetD"><b>Стрижка і&nbsp;борода</b><br>завтра 13:00 · майстер Андрій</span>
-              <span class="rm">Нагадаємо за&nbsp;день у&nbsp;Telegram</span>
+              <span class="rm">Нагадаємо за&nbsp;2&nbsp;год і&nbsp;15&nbsp;хв у&nbsp;Telegram</span>
             </span>
             <span class="glare" aria-hidden="true"></span>
           </span>
         </a>
+        </div>
         <p class="cap"><span class="n">1</span><span><b>Клієнт</b> записується на&nbsp;вашому сайті сам, навіть уночі</span></p>
       </div>
       <div class="dev dev-owner">
+        <div class="dev-visual">
         <div class="pult" id="heroPult" aria-label="Пульт власника, демо-дані">
           <div class="p-top"><span class="av" id="pAv">С</span><span><b>Пульт</b><small id="pBiz">Сталь і&nbsp;Пара</small></span><span class="demo">демо-дані</span></div>
           <div class="p-tabs" aria-hidden="true"><span class="on">Сьогодні</span><span>Клієнти</span><span>Графік</span><span>Аналітика</span></div>
@@ -826,9 +961,9 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
                 <defs><linearGradient id="hcGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7EE2AC" stop-opacity=".34"/><stop offset="100%" stop-color="#7EE2AC" stop-opacity="0"/></linearGradient></defs>
                 <line x1="2" y1="10" x2="138" y2="10" stroke="rgba(236,243,238,.09)" stroke-dasharray="2 3"/>
                 <line x1="2" y1="22" x2="138" y2="22" stroke="rgba(236,243,238,.09)" stroke-dasharray="2 3"/>
-                <path id="hcArea" d="" fill="url(#hcGrad)"/>
-                <path id="hcLine" d="" fill="none" stroke="#7EE2AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle id="hcPt" cx="138" cy="12" r="3.4" fill="#D8B572"/>
+                <path id="hcArea" d="M2 26 C13 26,13 22,24 22 C36 22,36 23,48 23 C60 23,60 16,72 16 C84 16,84 18,96 18 C107 18,107 12,118 12 C128 12,128 14,138 14 L138 34 L2 34 Z" fill="url(#hcGrad)"/>
+                <path id="hcLine" d="M2 26 C13 26,13 22,24 22 C36 22,36 23,48 23 C60 23,60 16,72 16 C84 16,84 18,96 18 C107 18,107 12,118 12 C128 12,128 14,138 14" fill="none" stroke="#7EE2AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle id="hcPt" cx="138" cy="14" r="3.4" fill="#D8B572"/>
               </svg>
             </div>
             <div>
@@ -838,8 +973,9 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
               <small style="margin-top:8px">Неявки за&nbsp;місяць: <b style="color:#ECF3EE">0</b></small>
             </div>
           </div>
-          <div class="p-list"><h3>Завтра <span id="pCount">2 записи</span></h3><ul class="rows" id="rows"></ul></div>
+          <div class="p-list"><h3>Завтра <span id="pCount">2 записи</span></h3><ul class="rows" id="rows"><li><time>10:00</time><b>Роман</b><span>Чоловіча стрижка · Андрій</span><em>повторний</em></li><li><time>15:30</time><b>Віталій</b><span>Стрижка і борода · Макс</span><em>повторний</em></li></ul></div>
           <p class="p-foot">Записи й&nbsp;сповіщення в&nbsp;Telegram працюють уже зараз.</p>
+        </div>
         </div>
         <p class="cap"><span class="n">2</span><span><b>Ви</b> бачите запис, виручку й&nbsp;вільні вікна в&nbsp;Пульті</span></p>
       </div>
@@ -854,7 +990,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     <div class="wrap proof-grid">
       <a class="proof-item" href="#sites"><b>3 × 7</b><span>13 живих сайтів, 21 у&nbsp;колекції</span></a>
       <div class="proof-item"><b>1&nbsp;день</b><span>від&nbsp;вашого прайсу до&nbsp;перших записів</span></div>
-      <div class="proof-item"><b>0% комісії</b><span>фіксована ціна за&nbsp;точку, не&nbsp;за&nbsp;майстра</span></div>
+      <div class="proof-item"><b>0% комісії</b><span>платите за&nbsp;точку, не&nbsp;за&nbsp;майстра</span></div>
       <a class="proof-item" href="#partners"><b>30% + 20%</b><span>партнерам за&nbsp;кожного клієнта</span></a>
     </div>
   </div>
@@ -865,8 +1001,8 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="sites-head rv">
       <div>
-        <h2 class="h2" id="sites-h">Колекція 3×7: чесні унікальні сайти без&nbsp;шаблонів</h2>
-        <p class="sub">13 живих унікальних сайтів уже відкриті. Решту флагманів збираємо в&nbsp;колекцію 3×7 по&nbsp;черзі.</p>
+        <h2 class="h2" id="sites-h">13 готових сайтів. Без&nbsp;шаблонів і&nbsp;клонів</h2>
+        <p class="sub">Загалом плануємо колекцію 3×7 (по&nbsp;3 флагмани на&nbsp;7&nbsp;ніш). Решту збираємо по&nbsp;черзі.</p>
       </div>
       <div class="chips" role="group" aria-label="Ніша вітрини 3×7" id="nicheChips"></div>
     </div>
@@ -891,7 +1027,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
 
     <div class="sites-extra rv">
       <a class="extra-link" id="sitesExtraLink" href="demo/barbershop/">Ще 4 живих барбершопи <span aria-hidden="true">→</span></a>
-      <p class="sites-foot" id="sitesNote">Жодних підроблених клонів: якщо слот ще не&nbsp;готовий, чесно пишемо «В розробці».</p>
+      <p class="sites-foot" id="sitesNote">Жодних підроблених клонів: якщо слот ще не&nbsp;готовий, чесно пишемо «Збираємо».</p>
     </div>
 
     <div class="showroom dark grain spot-card rv" id="spotlight">
@@ -899,8 +1035,8 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <div class="sr-bar">
           <span class="sr-url" id="spUrl">avenue-digital.github.io/demo/barbershop/stal/</span>
           <div class="seg-sm" id="spViewMode" role="group" aria-label="Режим шоурума">
-            <button type="button" data-vm="preview" aria-pressed="true">Прев'ю стилю</button>
-            <button type="button" data-vm="live" aria-pressed="false">Інтерактивно наживо</button>
+            <button type="button" data-vm="preview" aria-pressed="true">Прев'ю</button>
+            <button type="button" data-vm="live" aria-pressed="false">Наживо</button>
           </div>
         </div>
         <div class="sr-body" id="srBody">
@@ -950,7 +1086,8 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
           <div class="sim-bubble is-bot">Вітаємо. Оберіть послугу, майстра та&nbsp;вільний час, і&nbsp;ми&nbsp;миттєво передамо запис власнику.</div>
         </div>
         <div class="sim-controls" data-sim-controls>
-          <div class="sim-step" data-sim-step="service">
+          <div class="sim-steps-stack">
+          <div class="sim-step is-active" data-sim-step="service">
             <div class="sim-step-label"><span>Крок 1 з 3 · Оберіть послугу</span><span data-sim-price-hint>550 грн</span></div>
             <div class="sim-list" data-sim-services>
               <button type="button" class="sim-opt" data-sim-service="0" aria-pressed="false"><span>Чоловіча стрижка<small>45 хв</small></span><b>550 грн</b></button>
@@ -958,17 +1095,18 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
               <button type="button" class="sim-opt" data-sim-service="2" aria-pressed="false"><span>Королівське гоління<small>45 хв</small></span><b>650 грн</b></button>
             </div>
           </div>
-          <div class="sim-step" data-sim-step="slot" hidden>
+          <div class="sim-step" data-sim-step="slot" aria-hidden="true">
             <div class="sim-step-label"><span data-sim-slot-title>Крок 2 з 3 · Майстер і час</span><span data-sim-slot-hint>Андрій · 11:30</span></div>
             <div class="sim-slots-row" data-sim-masters></div>
             <div class="sim-slots-row" data-sim-times></div>
           </div>
-          <div class="sim-step" data-sim-step="confirm" hidden>
+          <div class="sim-step" data-sim-step="confirm" aria-hidden="true">
             <div class="sim-step-label"><span>Крок 3 з 3 · Підтвердження</span><span data-sim-confirm-price>550 грн</span></div>
             <div class="sim-confirm-box" data-sim-confirm-box></div>
           </div>
-          <div class="sim-step" data-sim-step="sent" hidden>
+          <div class="sim-step" data-sim-step="sent" aria-hidden="true">
             <div class="sim-sent-box" data-sim-sent-box></div>
+          </div>
           </div>
           <div class="sim-foot-acts">
             <button type="button" class="sim-back" data-sim-back hidden>Назад</button>
@@ -1012,10 +1150,80 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
             </div>
           </li>
         </ul>
-        <p class="sim-note">Синтетичний симулятор: дані не&nbsp;надсилаються на&nbsp;сервер.</p>
+        <p class="sim-note">Це&nbsp;приклад на&nbsp;демо-даних. Сміливо натискайте: реальні записи нікуди не&nbsp;йдуть.</p>
       </div>
     </div>
     <p class="vh" data-sim-announce aria-live="polite"></p>
+
+    <div class="ret-stage dark grain spot-card rv" id="retention" aria-labelledby="ret-h">
+      <div class="ret-copy">
+        <h3 id="ret-h">Тримає клієнта <em>після запису</em></h3>
+        <p>У&nbsp;Telegram уже працюють нагадування за&nbsp;2&nbsp;години й&nbsp;15&nbsp;хвилин із&nbsp;кнопкою «Запізнююсь на&nbsp;10&nbsp;хв», запрошення «Пора знову» та&nbsp;збір відгуків. Нагадування за&nbsp;24&nbsp;години вмикаємо за&nbsp;бажанням.</p>
+        <div class="ret-modes" role="group" aria-label="Час нагадування">
+          <button type="button" class="ret-mode" data-ret-mode="2h" aria-pressed="false">За 2 год</button>
+          <button type="button" class="ret-mode" data-ret-mode="15m" aria-pressed="true">За 15 хв · Запізнююсь</button>
+          <button type="button" class="ret-mode" data-ret-mode="24h" aria-pressed="false">За 24 год (за запитом)</button>
+        </div>
+        <div class="ret-stats">
+          <div class="ret-owner-line">
+            <small>Стан у&nbsp;Пульті власника</small>
+            <b id="retOwnerStatus" aria-live="polite">Натисніть кнопку на&nbsp;сповіщенні справа</b>
+          </div>
+          <div class="ret-counter">
+            <small>Повернуто за&nbsp;місяць</small>
+            <strong id="retCount">14</strong>
+          </div>
+        </div>
+        <div class="ret-foot-row">
+          <button type="button" class="ret-expand" id="retExpandBtn" aria-pressed="false">Показати всі 3</button>
+          <span class="ret-honest">Демо-лічильник на&nbsp;прикладі обраної ніші</span>
+        </div>
+      </div>
+
+      <div class="ios-lock" aria-label="Приклад сповіщень Telegram на екрані блокування">
+        <div class="ios-screen">
+          <div class="ios-head">
+            <div class="ios-date">П'ятниця, 25 грудня</div>
+            <div class="ios-time">12:45</div>
+          </div>
+          <div class="ios-stack" id="iosStack">
+            <article class="ios-notif" data-idx="0">
+              <div class="ios-n-head">
+                <svg class="ios-tg-ico" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="tgG1" x1="18" y1="0" x2="18" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#2AABEE"/><stop offset="1" stop-color="#229ED9"/></linearGradient></defs><circle cx="18" cy="18" r="18" fill="url(#tgG1)"/><path fill="#fff" d="M8.1 17.7c5.2-2.3 8.7-3.8 10.5-4.5 5-2.1 6-2.4 6.7-2.4.1 0 .5 0 .7.2.2.1.2.3.2.5s0 .5-.1.7c-.2 2.4-1.2 8.2-1.7 10.9-.2 1.1-.6 1.5-1 1.5-.9.1-1.6-.6-2.4-1.1-1.3-.9-2.1-1.4-3.4-2.3-1.5-1-.5-1.5.3-2.4.2-.2 4.1-3.8 4.2-4.1 0 0 0-.2-.1-.3-.1-.1-.3-.1-.4 0-.2 0-2.9 1.9-8.3 5.5-.8.5-1.5.8-2.1.8-.7 0-2-.4-3-.7-1.2-.4-2.2-.6-2.1-1.3 0-.3.5-.7 1.4-1.1Z"/></svg>
+                <b id="retBiz1">Сталь і&nbsp;Пара</b>
+                <span class="ios-n-time" id="retTime1">за 15 хв</span>
+              </div>
+              <p class="ios-n-text" id="retText1">За&nbsp;15&nbsp;хв о&nbsp;13:00: Стрижка і&nbsp;борода · Андрій. Встигаєте?</p>
+              <div class="ios-n-acts">
+                <button type="button" class="ios-btn primary" id="retBtnOk" aria-pressed="false">Буду вчасно</button>
+                <button type="button" class="ios-btn" id="retBtnLate" aria-pressed="false">Запізнююсь на&nbsp;10&nbsp;хв</button>
+              </div>
+            </article>
+
+            <article class="ios-notif" data-idx="1">
+              <div class="ios-n-head">
+                <svg class="ios-tg-ico" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="tgG2" x1="18" y1="0" x2="18" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#2AABEE"/><stop offset="1" stop-color="#229ED9"/></linearGradient></defs><circle cx="18" cy="18" r="18" fill="url(#tgG2)"/><path fill="#fff" d="M8.1 17.7c5.2-2.3 8.7-3.8 10.5-4.5 5-2.1 6-2.4 6.7-2.4.1 0 .5 0 .7.2.2.1.2.3.2.5s0 .5-.1.7c-.2 2.4-1.2 8.2-1.7 10.9-.2 1.1-.6 1.5-1 1.5-.9.1-1.6-.6-2.4-1.1-1.3-.9-2.1-1.4-3.4-2.3-1.5-1-.5-1.5.3-2.4.2-.2 4.1-3.8 4.2-4.1 0 0 0-.2-.1-.3-.1-.1-.3-.1-.4 0-.2 0-2.9 1.9-8.3 5.5-.8.5-1.5.8-2.1.8-.7 0-2-.4-3-.7-1.2-.4-2.2-.6-2.1-1.3 0-.3.5-.7 1.4-1.1Z"/></svg>
+                <b id="retBiz2">Сталь і&nbsp;Пара</b>
+                <span class="ios-n-time" id="retTime2">21 день</span>
+              </div>
+              <p class="ios-n-text" id="retText2">Минув 21 день після останньої стрижки. Є зручні вікна на&nbsp;цьому тижні.</p>
+              <div class="ios-n-acts single">
+                <button type="button" class="ios-btn primary" id="retBtnBook">Записатись у&nbsp;2&nbsp;тапи</button>
+              </div>
+            </article>
+
+            <article class="ios-notif" data-idx="2">
+              <div class="ios-n-head">
+                <svg class="ios-tg-ico" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="tgG3" x1="18" y1="0" x2="18" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#2AABEE"/><stop offset="1" stop-color="#229ED9"/></linearGradient></defs><circle cx="18" cy="18" r="18" fill="url(#tgG3)"/><path fill="#fff" d="M8.1 17.7c5.2-2.3 8.7-3.8 10.5-4.5 5-2.1 6-2.4 6.7-2.4.1 0 .5 0 .7.2.2.1.2.3.2.5s0 .5-.1.7c-.2 2.4-1.2 8.2-1.7 10.9-.2 1.1-.6 1.5-1 1.5-.9.1-1.6-.6-2.4-1.1-1.3-.9-2.1-1.4-3.4-2.3-1.5-1-.5-1.5.3-2.4.2-.2 4.1-3.8 4.2-4.1 0 0 0-.2-.1-.3-.1-.1-.3-.1-.4 0-.2 0-2.9 1.9-8.3 5.5-.8.5-1.5.8-2.1.8-.7 0-2-.4-3-.7-1.2-.4-2.2-.6-2.1-1.3 0-.3.5-.7 1.4-1.1Z"/></svg>
+                <b id="retBiz3">Сталь і&nbsp;Пара</b>
+                <span class="ios-n-time">після візиту</span>
+              </div>
+              <p class="ios-n-text" id="retText3">Як&nbsp;вам візит до&nbsp;Андрія? Оцініть у&nbsp;1&nbsp;тап: 4-5 ведемо на&nbsp;Google Maps, 1-3 тихо власнику.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1024,7 +1232,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
   <div class="wrap namer">
     <div class="rv">
       <h2 class="h2" id="name-h">Ваш сайт з&nbsp;вашою назвою за&nbsp;хвилину</h2>
-      <p class="sub">Впишіть назву бізнесу, і&nbsp;картка поруч перемалюється під&nbsp;вас.</p>
+      <p class="sub">Впишіть назву бізнесу, і&nbsp;побачите свій сайт одразу поруч.</p>
       <div class="ex-row" id="exRow" aria-label="Швидкі приклади назв"></div>
       <form id="lead" class="form" novalidate>
         <label>Назва бізнесу<input name="business" id="bizName" maxlength="40" autocomplete="organization" placeholder="Наприклад, ваш салон чи СТО"></label>
@@ -1064,7 +1272,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="rv">
       <h2 class="h2" id="launch-h">Від&nbsp;фото прайсу до&nbsp;перших записів за&nbsp;1&nbsp;день</h2>
-      <p class="sub">Вам не&nbsp;треба налаштовувати програму чи вчитись у&nbsp;ній працювати.</p>
+      <p class="sub">Надсилаєте фото прайсу. Все інше збираємо ми.</p>
     </div>
 
     <div class="ln-wrap rv" data-launch-tracker>
@@ -1078,24 +1286,49 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
 
       <div class="ln-panel">
         <div class="ln-pane" id="lnPane0" role="tabpanel" aria-labelledby="lnTab0">
-          <div class="ln-pane-head"><h3>Фото прайсу</h3><span class="tag ok">15 хв вашого часу</span></div>
-          <p>Надсилаєте послуги, ціни, графік і&nbsp;майстрів. Достатньо звичайного фото з&nbsp;рецепції.</p>
-          <p class="ln-out"><b>Результат:</b> готовий прайс-лист і&nbsp;структура вільних вікон під вашу нішу.</p>
+          <div class="ln-pane-copy">
+            <div class="ln-pane-head"><h3>Фото прайсу</h3><span class="tag ok">15 хв вашого часу</span></div>
+            <p>Надсилаєте послуги, ціни, графік і&nbsp;майстрів. Достатньо звичайного фото з&nbsp;рецепції.</p>
+            <p class="ln-out"><b>Результат:</b> готовий прайс-лист і&nbsp;структура вільних вікон під вашу нішу.</p>
+          </div>
+          <div class="ln-art" aria-hidden="true">
+            <div class="ln-art-top"><span>prajs.jpg</span><b>отримано</b></div>
+            <div class="ln-art-row"><span>Стрижка</span><span>550 грн · 45 хв</span></div>
+            <div class="ln-art-row"><span>Стрижка і борода</span><span>800 грн · 60 хв</span></div>
+          </div>
         </div>
         <div class="ln-pane" id="lnPane1" role="tabpanel" aria-labelledby="lnTab1" hidden>
-          <div class="ln-pane-head"><h3>Демо з&nbsp;вашою назвою</h3><span class="tag ok">1-3 год</span></div>
-          <p>Підбираємо флагманський стиль ніші, ставимо вашу назву та&nbsp;послуги на&nbsp;живий сайт.</p>
-          <p class="ln-out"><b>Результат:</b> робоче посилання, яке можна перевірити з&nbsp;телефона.</p>
+          <div class="ln-pane-copy">
+            <div class="ln-pane-head"><h3>Демо з&nbsp;вашою назвою</h3><span class="tag ok">1-3 год</span></div>
+            <p>Підбираємо флагманський стиль ніші, ставимо вашу назву та&nbsp;послуги на&nbsp;живий сайт.</p>
+            <p class="ln-out"><b>Результат:</b> робоче посилання, яке можна перевірити з&nbsp;телефона.</p>
+          </div>
+          <div class="ln-art" aria-hidden="true">
+            <div class="ln-art-top"><span>посилання готове</span><b>живе демо</b></div>
+            <div class="ln-art-url">avenue-digital.github.io/demo/?name=Ваша+Студія</div>
+          </div>
         </div>
         <div class="ln-pane" id="lnPane2" role="tabpanel" aria-labelledby="lnTab2" hidden>
-          <div class="ln-pane-head"><h3>Підключення</h3><span class="tag ok">День 1</span></div>
-          <p>Зв'язуємо сайт, Telegram-бот, нагадування й&nbsp;Пульт. За&nbsp;потреби переносимо базу з&nbsp;Excel чи DIKIDI.</p>
-          <p class="ln-out"><b>Результат:</b> робоча система онлайн-запису 24/7 без&nbsp;вашого втручання.</p>
+          <div class="ln-pane-copy">
+            <div class="ln-pane-head"><h3>Підключення</h3><span class="tag ok">День 1</span></div>
+            <p>Зв'язуємо сайт, Telegram-бот, нагадування й&nbsp;Пульт. За&nbsp;потреби переносимо базу з&nbsp;Excel чи DIKIDI.</p>
+            <p class="ln-out"><b>Результат:</b> робоча система онлайн-запису 24/7 без&nbsp;вашого втручання.</p>
+          </div>
+          <div class="ln-art" aria-hidden="true">
+            <div class="ln-art-top"><span>ланцюжок запису</span><b>працює</b></div>
+            <div class="ln-art-flow"><span>Сайт</span><span>→</span><span>Бот</span><span>→</span><span class="ok">Пульт OK</span></div>
+          </div>
         </div>
         <div class="ln-pane" id="lnPane3" role="tabpanel" aria-labelledby="lnTab3" hidden>
-          <div class="ln-pane-head"><h3>Перші записи і&nbsp;оплата</h3><span class="tag ok">0% передоплати</span></div>
-          <p>Ставите посилання в&nbsp;Instagram і&nbsp;Google Maps. Оплата лише тоді, коли сайт уже приймає клієнтів.</p>
-          <p class="ln-out"><b>Результат:</b> перший місяць підписки безкоштовно, ціна засновника 950-2&nbsp;950&nbsp;грн.</p>
+          <div class="ln-pane-copy">
+            <div class="ln-pane-head"><h3>Перші записи і&nbsp;оплата</h3><span class="tag ok">0% передоплати</span></div>
+            <p>Ставите посилання в&nbsp;Instagram і&nbsp;Google Maps. Оплата лише тоді, коли сайт уже приймає клієнтів.</p>
+            <p class="ln-out"><b>Результат:</b> перший місяць підписки безкоштовно, ціна засновника 950-2&nbsp;950&nbsp;грн.</p>
+          </div>
+          <div class="ln-art" aria-hidden="true">
+            <div class="ln-art-top"><span>новий запис</span><b>+1 клієнт</b></div>
+            <div class="ln-art-row"><span>Завтра 13:00 · Бот</span><span>800 грн</span></div>
+          </div>
         </div>
       </div>
 
@@ -1141,8 +1374,8 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <div><small>Окупність</small><div class="loss-roi" id="c-roi">5×</div></div>
       </div>
       <div class="roi-box">
-        <div class="roi-head"><span>Динаміка повернення за&nbsp;6&nbsp;місяців</span><span class="roi-leg"><span><i style="background:var(--line)"></i>Втрати</span><span><i style="background:var(--acc-ink)"></i>Повернуто</span><span><i style="background:var(--av-brass)"></i>Тренд</span></span></div>
-        <svg class="roi-svg" id="roiChart" viewBox="0 0 420 162" data-chart-draw aria-label="Графік втрат і поверненої виручки за 6 місяців"></svg>
+        <div class="roi-head"><span>Динаміка повернення за&nbsp;6&nbsp;місяців</span><span class="roi-leg"><span><i style="background:var(--line)"></i>Втрати</span><span><i style="background:var(--acc-ink)"></i>Повернуто</span><span><i style="background:var(--av-brass)"></i>Тренд</span><span><i style="border-top:2px dashed var(--av-brass);background:transparent;height:0;width:11px;border-radius:0;vertical-align:middle"></i>Бізнес 790</span></span></div>
+        <svg class="roi-svg" id="roiChart" viewBox="0 0 420 172" data-chart-draw aria-label="Графік втрат і поверненої виручки за 6 місяців"></svg>
       </div>
       <hr>
       <p id="c-note">Якщо запис і&nbsp;нагадування повернуть хоча б третину, це <b>3&nbsp;942&nbsp;грн</b> на&nbsp;місяць. Підписка «Бізнес» коштує <b>790&nbsp;грн</b>.</p>
@@ -1187,10 +1420,10 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <p class="res">Запис без&nbsp;дзвінків з&nbsp;першого дня</p>
         <p class="who">Майстер, що&nbsp;працює сам</p>
         <div class="price">950<small>грн за&nbsp;запуск</small></div>
-        <p class="was">для&nbsp;перших 10, далі <s>1&nbsp;900&nbsp;грн</s></p>
+        <div class="was-slot"><p class="was">для&nbsp;перших 10, далі <s>1&nbsp;900&nbsp;грн</s></p></div>
         <p class="sub-p" data-m="390"><span class="pm">+ 390&nbsp;грн на&nbsp;місяць</span><span class="pd">≈ 13&nbsp;грн на&nbsp;день, перший місяць безкоштовно</span></p>
         <p class="pays" data-pay="390"></p>
-        <ul class="ticks"><li>Сторінка запису у&nbsp;вашому стилі</li><li>Запис 24/7 на&nbsp;сайті, у&nbsp;боті й&nbsp;застосунку Telegram</li><li>Нагадування за&nbsp;день і&nbsp;за&nbsp;2&nbsp;години</li><li>Пульт у&nbsp;Telegram: нові записи, перенос, скасування</li></ul>
+        <ul class="ticks"><li>Сторінка запису у&nbsp;вашому стилі</li><li>Запис 24/7 на&nbsp;сайті, у&nbsp;боті й&nbsp;застосунку Telegram</li><li>Нагадування за&nbsp;2&nbsp;години і&nbsp;за&nbsp;15&nbsp;хв (24&nbsp;год за&nbsp;запитом)</li><li>Пульт у&nbsp;Telegram: нові записи, перенос, скасування</li></ul>
         <a class="btn btn-line" href="#zayavka" data-interest="Пакет Старт">Обрати Старт</a>
       </article>
       <article class="plan main picked spot-card rv" data-plan="Бізнес">
@@ -1198,7 +1431,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <p class="res">Повні вікна і&nbsp;клієнти, які повертаються</p>
         <p class="who">Студія, барбершоп, СТО до&nbsp;6 майстрів чи боксів</p>
         <div class="price">2&nbsp;950<small>грн за&nbsp;запуск</small></div>
-        <p class="was">для&nbsp;перших 10, далі <s>5&nbsp;900&nbsp;грн</s></p>
+        <div class="was-slot"><p class="was">для&nbsp;перших 10, далі <s>5&nbsp;900&nbsp;грн</s></p></div>
         <p class="sub-p" data-m="790"><span class="pm">+ 790&nbsp;грн на&nbsp;місяць</span><span class="pd">≈ 26&nbsp;грн на&nbsp;день, перший місяць безкоштовно</span></p>
         <p class="pays" data-pay="790"></p>
         <ul class="ticks"><li>Унікальний сайт під&nbsp;вашу нішу, світла і&nbsp;темна тема</li><li>Кілька майстрів, у&nbsp;кожного свій розклад</li><li>«Пора знову»: бот кличе клієнта за&nbsp;циклом послуги</li><li>Сертифікати онлайн і&nbsp;Google Maps під&nbsp;ключ у&nbsp;подарунок</li></ul>
@@ -1209,11 +1442,10 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <p class="res">Бренд, який виглядає дорожче за&nbsp;конкурентів</p>
         <p class="who">Салон з&nbsp;адміністратором або кілька точок</p>
         <div class="price">6&nbsp;450<small>грн за&nbsp;запуск</small></div>
-        <p class="was">для&nbsp;перших 10, далі <s>12&nbsp;900&nbsp;грн</s></p>
-        <p class="split3">або трьома платежами по&nbsp;2&nbsp;150&nbsp;грн без&nbsp;переплати</p>
+        <div class="was-slot"><p class="was">для&nbsp;перших 10, далі <s>12&nbsp;900&nbsp;грн</s></p><p class="split3">або 3 платежами по&nbsp;2&nbsp;150&nbsp;грн без&nbsp;переплати</p></div>
         <p class="sub-p" data-m="1490"><span class="pm">+ 1&nbsp;490&nbsp;грн на&nbsp;місяць</span><span class="pd">≈ 50&nbsp;грн на&nbsp;день, перший місяць безкоштовно</span></p>
         <p class="pays" data-pay="1490"></p>
-        <ul class="ticks"><li>Власна концепція під&nbsp;ваш бренд, ваші фото й&nbsp;відео</li><li>Повернення старої бази клієнтів</li><li>Чотири сезонні кампанії на&nbsp;рік під&nbsp;ключ</li><li>Зміни на&nbsp;сайті того ж дня, одне покращення щомісяця</li></ul>
+        <ul class="ticks"><li>Власна концепція під&nbsp;ваш бренд, ваші фото й&nbsp;відео</li><li>Повернення старої бази клієнтів</li><li>Чотири сезонні кампанії на&nbsp;рік під&nbsp;ключ</li><li>Правимо сайт того ж робочого дня. Раз на&nbsp;місяць докручуємо під&nbsp;ваші задачі.</li></ul>
         <a class="btn btn-line" href="#zayavka" data-interest="Пакет Преміум">Обрати Преміум</a>
       </article>
     </div>
@@ -1229,7 +1461,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
       </div>
     </details>
 
-    <ul class="mods rv" aria-label="Окремі послуги"><li>Google Maps під&nbsp;ключ <b>990&nbsp;грн</b></li><li>Аудит району <b>990&nbsp;грн</b></li><li>Сезонна кампанія <b>990&nbsp;грн</b></li><li>Сертифікати <b>1&nbsp;490&nbsp;грн</b></li><li>Повернення бази <b>1&nbsp;990&nbsp;грн</b></li><li>Своя задача: оцінка за&nbsp;24&nbsp;години</li></ul>
+    <ul class="mods rv" aria-label="Окремі послуги"><li>Google Maps під&nbsp;ключ <b>990&nbsp;грн</b></li><li>Аудит району <b>990&nbsp;грн</b></li><li>Сезонна кампанія <b>990&nbsp;грн</b></li><li>Сертифікати онлайн <b>1&nbsp;490&nbsp;грн</b></li><li>Повернення бази <b>1&nbsp;990&nbsp;грн</b></li><li>Каса Checkbox <b>790&nbsp;грн</b> (у&nbsp;розробці)</li><li>AI-менеджер <b>1&nbsp;990&nbsp;+&nbsp;790&nbsp;грн/міс</b> (пілот)</li><li>Своя задача: оцінка за&nbsp;24&nbsp;години</li></ul>
     <p class="anchor rv">Для&nbsp;порівняння: адміністратор коштує близько 15&nbsp;000&nbsp;грн на&nbsp;місяць, студія сайту з&nbsp;записом від&nbsp;25&nbsp;000&nbsp;грн. Усі умови в&nbsp;<a href="oferta/">публічній оферті</a>.</p>
   </div>
 </section>
@@ -1244,19 +1476,29 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
       <li class="spot-card rv"><b>Відмова будь-коли, база ваша</b><p>Без&nbsp;договору на&nbsp;рік. Захочете піти, віддамо всі записи й&nbsp;контакти таблицею.</p></li>
       <li class="spot-card rv"><b>Переїзд безкоштовно</b><p>З&nbsp;Altegio, DIKIDI, Booksy, Excel чи блокнота. Клієнтів, майбутні записи й&nbsp;прайс переносимо самі.</p></li>
     </ul>
+    <div class="risk-guarantee rv">
+      <div>
+        <b>30 днів гарантії повернення грошей за&nbsp;запуск</b>
+        <span>Не&nbsp;підійде протягом 30&nbsp;днів після запуску, повернемо всю суму за&nbsp;запуск протягом 5&nbsp;банківських днів без&nbsp;пояснень (розділ 6.1 оферти).</span>
+      </div>
+      <a href="oferta/#garantiya">Читати оферту <span aria-hidden="true">→</span></a>
+    </div>
     <div class="cmp-wrap rv">
       <h3>Порівняння з&nbsp;каталогами, Direct та&nbsp;студіями</h3>
+      <p class="cmp-hint" aria-hidden="true">Гортайте таблицю вбік →</p>
+      <div class="cmp-scroll-wrap">
       <div class="cmp-scroll">
         <table class="cmp">
           <thead><tr><th scope="col">Критерій</th><th scope="col" class="av-col">Avenue Digital</th><th scope="col">DIKIDI / Altegio</th><th scope="col">Запис у&nbsp;Direct</th><th scope="col">Студія (5-28 дн.)</th></tr></thead>
           <tbody>
             <tr><td>Строки запуску</td><td class="av-col">1 день під&nbsp;ключ</td><td>Налаштовуєте самі</td><td>Вручну щодня</td><td>5-28 робочих днів</td></tr>
-            <tr><td>Передоплата</td><td class="av-col">0%, платите після записів</td><td>Щомісяця з&nbsp;1-го дня</td><td>Втрачені нічні ліди</td><td>Зазвичай 30/70 наперед</td></tr>
+            <tr><td>Передоплата</td><td class="av-col">0%, платите після записів</td><td>Щомісяця з&nbsp;1-го дня</td><td>Гроші втрачаються вночі, поки немає відповіді</td><td>Зазвичай 30/70 наперед</td></tr>
             <tr><td>Сайт і&nbsp;бренд</td><td class="av-col">Свій сайт без&nbsp;чужої реклами</td><td>Сторінка поруч із&nbsp;конкурентами</td><td>Лише шапка профілю</td><td>Окремий бюджет за&nbsp;ТЗ</td></tr>
             <tr><td>Нагадування</td><td class="av-col">У&nbsp;Telegram без&nbsp;SMS-тарифів</td><td>Часто платні SMS</td><td>Забуваєте в&nbsp;годину пік</td><td>Оплачується окремо</td></tr>
             <tr><td>База клієнтів</td><td class="av-col">Ваша, вивантаження таблицею</td><td>Прив'язана до&nbsp;акаунту</td><td>Розпорошена по&nbsp;чатах</td><td>Залежить від&nbsp;підрядника</td></tr>
           </tbody>
         </table>
+      </div>
       </div>
     </div>
   </div>
@@ -1291,7 +1533,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
       </div>
       <ul class="feats">
         <li><span>Нові записи, перенос і&nbsp;скасування<small>Сповіщення в&nbsp;Telegram, масовий перенос однією кнопкою</small></span><em class="tag ok">працює</em></li>
-        <li><span>Сторіз із&nbsp;вільними вікнами на&nbsp;завтра<small>Готова картка 9:16 для&nbsp;Instagram Stories</small></span><em class="tag ok">у&nbsp;демо</em></li>
+        <li><span>Сторіз із&nbsp;вільними вікнами на&nbsp;завтра<small>Прототип картки 9:16 для&nbsp;Instagram Stories</small></span><em class="tag brass">у&nbsp;демо</em></li>
         <li><span>Виручка й&nbsp;заповненість кожного майстра<small>Чек, повторні клієнти, порожні вікна</small></span><em class="tag brass">запускаємо</em></li>
       </ul>
       <div class="cta"><a class="btn btn-line" href="panel/?now=15:30" target="_blank" rel="noopener">Відкрити Пульт <span class="arr" aria-hidden="true">↗</span></a></div>
@@ -1369,14 +1611,14 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
   <div class="wrap who">
     <div class="rv">
       <h2 class="h2" id="who-h">Avenue Digital: хто робить</h2>
-      <p class="sub">Невелика інженерна студія. Сайт, запис і&nbsp;Пульт робимо самі, від&nbsp;дизайну до&nbsp;сервера.</p>
+      <p class="sub">Робимо в&nbsp;Дніпрі своєю командою. Сайт, бот і&nbsp;Пульт збираємо самі, без&nbsp;посередників.</p>
       <div class="who-mark" aria-hidden="true" translate="no" data-wm></div>
     </div>
     <ul class="facts rv">
       <li class="spot-card"><b>13 живих унікальних сайтів</b><p>Усі флагмани, запис і&nbsp;прототип Пульта відкриті тут до&nbsp;оплати. Колекція 3×7 поповнюється по&nbsp;черзі.</p></li>
       <li class="spot-card"><b>Свій код, а&nbsp;не&nbsp;конструктор</b><p>Тому сайт миттєвий на&nbsp;недорогому телефоні, а&nbsp;ціна фіксована за&nbsp;точку незалежно від&nbsp;кількості майстрів.</p></li>
       <li class="spot-card"><b>Працює без&nbsp;світла у&nbsp;вас</b><p>Сайт і&nbsp;бот живуть на&nbsp;наших серверах. Клієнти записуються й&nbsp;отримують нагадування під&nbsp;час відключень.</p></li>
-      <li class="spot-card"><b>Один контакт до&nbsp;запуску</b><p>Пишете в&nbsp;<a href="https://t.me/avenue_digital" target="_blank" rel="noopener">@avenue_digital</a>, відповідає людина, яка робить ваш сайт і&nbsp;підключає бота.</p></li>
+      <li class="spot-card"><b>Один контакт до&nbsp;запуску</b><p>Олег, м.&nbsp;Дніпро, команда Avenue. Пишете в&nbsp;<a href="https://t.me/avenue_digital" target="_blank" rel="noopener">@avenue_digital</a>, умови закріплені в&nbsp;<a href="oferta/">публічній оферті</a>.</p></li>
     </ul>
   </div>
 </section>
@@ -1392,7 +1634,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
       <details><summary>Чим це&nbsp;краще за&nbsp;DIKIDI чи Altegio?</summary><p>Там ви отримуєте сторінку в&nbsp;каталозі і&nbsp;налаштовуєте все самі. У&nbsp;нас ви отримуєте свій унікальний сайт за&nbsp;1&nbsp;день без&nbsp;доплати за&nbsp;кожного майстра.</p></details>
       <details><summary>Коли саме я плачу?</summary><p>За&nbsp;запуск, коли сайт уже приймає записи. Підписка починається з&nbsp;другого місяця. «Преміум» можна оплатити трьома платежами без&nbsp;переплати.</p></details>
       <details><summary>Чия база клієнтів?</summary><p>Ваша. Вивантажимо таблицею в&nbsp;будь-який момент, і&nbsp;після відмови теж.</p></details>
-      <details><summary>Можна змінити ціни чи графік?</summary><p>Так. Напишіть нам, оновимо у&nbsp;«Старті» за&nbsp;2&nbsp;дні, у&nbsp;«Бізнесі» за&nbsp;день, у&nbsp;«Преміумі» того ж дня.</p></details>
+      <details><summary>Можна змінити ціни чи графік?</summary><p>Так. Напишіть нам, оновимо у&nbsp;«Старті» й&nbsp;«Бізнесі» протягом доби, у&nbsp;«Преміумі» того ж робочого дня.</p></details>
       <details><summary>У&nbsp;мене вже є сайт або тільки Instagram</summary><p>Кнопку запису вбудуємо у&nbsp;ваш чинний сайт, шапку Instagram, Google Maps і&nbsp;Viber. Розклад, нагадування й&nbsp;Пульт працюють так само.</p></details>
     </div>
   </div>
@@ -1577,7 +1819,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     $('c-halfyear').textContent = fmt(halfYear) + ' грн';
 
     var maxV = Math.max(2000, loss * 1.18), svg = $('roiChart');
-    var topY = 20, botY = 128, spanH = botY - topY;
+    var topY = 28, botY = 136, spanH = botY - topY;
     var out = '<defs><linearGradient id="roiAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--acc-ink)" stop-opacity=".24"/><stop offset="100%" stop-color="var(--acc-ink)" stop-opacity="0"/></linearGradient></defs>';
     [0, 0.5, 1].forEach(function (r) {
       var gy = (botY - spanH * r).toFixed(1), val = Math.round(maxV * r);
@@ -1586,18 +1828,20 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     });
     var subH = Math.max(2, Math.min(spanH, (790 / maxV) * spanH));
     var subY = +(botY - subH).toFixed(1);
-    out += '<line x1="46" y1="' + subY + '" x2="408" y2="' + subY + '" stroke="var(--av-brass)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".8"/>';
+    out += '<line x1="46" y1="' + subY + '" x2="408" y2="' + subY + '" stroke="var(--av-brass)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".9"/>';
 
     var pts = [];
+    var m6Top = botY;
     for (var m = 0; m < 6; m++) {
       var x = 56 + m * 57;
       var lH = Math.round((loss / maxV) * spanH);
       var gain = rec * (0.85 + m * 0.14);
       var gH = Math.min(spanH, Math.round((gain / maxV) * spanH));
       var gY = botY - gH;
+      if (m === 5) m6Top = Math.min(gY, botY - lH);
       out += '<rect data-bar x="' + x + '" y="' + (botY - lH) + '" width="18" height="' + lH + '" rx="4" fill="var(--line)"/>';
       out += '<rect data-bar x="' + (x + 21) + '" y="' + gY + '" width="18" height="' + gH + '" rx="4" fill="var(--acc-ink)"/>';
-      out += '<text x="' + (x + 19) + '" y="148" text-anchor="middle" fill="var(--mute)" font-size="12" font-family="Onest,sans-serif">М' + (m + 1) + '</text>';
+      out += '<text x="' + (x + 19) + '" y="156" text-anchor="middle" fill="var(--mute)" font-size="12" font-family="Onest,sans-serif">М' + (m + 1) + '</text>';
       pts.push([x + 30, gY]);
     }
     var sp = smoothSpline(pts);
@@ -1606,7 +1850,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     pts.forEach(function (pt, idx) {
       out += '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="' + (idx === 5 ? 4 : 2.8) + '" fill="' + (idx === 5 ? 'var(--av-brass)' : 'var(--card)') + '" stroke="var(--av-brass)" stroke-width="1.8"/>';
     });
-    out += '<text x="408" y="' + Math.max(14, pts[5][1] - 8) + '" text-anchor="end" fill="var(--av-brass)" font-size="12" font-weight="600" font-family="Onest,sans-serif">+' + fmt(rec * 1.55) + ' грн</text>';
+    out += '<text x="408" y="' + Math.max(15, m6Top - 8) + '" text-anchor="end" fill="var(--av-brass)" font-size="12" font-weight="600" font-family="Onest,sans-serif">+' + fmt(rec * 1.55) + ' грн</text>';
     svg.innerHTML = out;
   }
   function calc() {
@@ -1668,15 +1912,15 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
       ['Запис 24/7 на сайті, в Telegram-боті і міні-застосунку', 1, 1, 1, 1], ['Кнопка запису в Instagram, Google Maps, Viber', 1, 1, 1, 1], ['Вільний час кожного майстра видно до запису', 1, 1, 1, 1],
       ['Кілька майстрів або боксів', 0, 1, 1, 1], ['Google Maps під ключ', 'модуль 990', 'у подарунок', 1, 1], ['Оплата онлайн і передоплата від неявок', 0, 1, 1, 0], ['Товари до візиту', 0, 0, 1, 0]]],
     ['Клієнти повертаються', [
-      ['Нагадування за день і за 2 години', 1, 1, 1, 1], ['«Запізнююсь»: клієнт попереджає однією кнопкою', 1, 1, 1, 1], ['Лист очікування: звільнене вікно йде наступному', 1, 1, 1, 1],
-      ['Відгук після візиту з переходом на Google Maps', 1, 1, 1, 1], ['«Пора знову»: запрошення за циклом послуги', 0, 1, 1, 1], ['Подарункові сертифікати онлайн', 'модуль 1 490', 1, 1, 1],
-      ['Сезонні кампанії під ключ', 0, '2 на рік', '4 на рік', 1], ['Повернення старої бази', 'модуль', 'модуль', 1, 1]]],
+      ['Нагадування за 2 год і за 15 хв (24 год за запитом)', 1, 1, 1, 1], ['«Запізнююсь»: клієнт попереджає однією кнопкою', 1, 1, 1, 1], ['Лист очікування в Telegram-боті: звільнене вікно йде наступному', 1, 1, 1, 1],
+      ['Відгук після візиту з переходом на Google Maps', 1, 1, 1, 1], ['«Пора знову»: запрошення за циклом послуги', 0, 1, 1, 1], ['Подарункові сертифікати онлайн (оплата за посиланням)', 'модуль 1 490', 1, 1, 1],
+      ['Сезонні кампанії під ключ (ручна послуга)', 0, '2 на рік', '4 на рік', 0], ['Повернення старої бази (ручна кампанія)', 'модуль', 'модуль', 1, 0]]],
     ['Ви керуєте з телефона', [
       ['Пульт у Telegram: нові записи, перенос, скасування', 1, 1, 1, 1], ['Масовий перенос однією кнопкою і банер «працюємо з генератором»', 1, 1, 1, 1],
       ['Пульт 2.0 на весь екран: Сьогодні, Розклад, клієнти', 1, 1, 1, 0], ['Звіт тижня: записи, неявки, порожні вікна', 1, 1, 1, 0], ['Повна аналітика і «цифра → люди»', 0, 1, 1, 0],
       ['Команда: виручка й заповненість кожного майстра', 0, 1, 1, 0], ['Сегменти клієнтів і кампанії з результатом', 0, 1, 1, 0], ['Ролі: власник, адміністратор, майстер', 0, 1, 1, 0],
       ['Каса Checkbox: чек по візиту однією кнопкою', 0, 'модуль 790', 1, 0], ['Нагадування у Viber для клієнтів без Telegram', 0, 0, 1, 0], ['Порадник щоранку, план виручки, зарплати', 0, 0, 1, 0],
-      ['Зміни на сайті', 'за 2 дні', 'за 1 день', 'того ж дня', 1]]]
+      ['Зміни на сайті', 'за 1 день', 'за 1 день', 'того ж дня', 1]]]
   ];
   var cell = function (v) { return '<td class="c">' + (v === 1 ? Y : v === 0 ? NO : esc(v)) + '</td>'; };
   $('insideBody').innerHTML = T.map(function (g) {
@@ -1711,22 +1955,31 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
   function renderStory() {
     var s = cur.sim;
     if (!s || !s.svcs || !s.masters || !s.times) return;
+    var biz = cur.biz || 'Сталь і Пара';
+    var handle = cur.handle || '@avenue_digital';
     $('storyCard').innerHTML =
-      '<div><div class="story-top"><span>' + esc(cur.biz) + ' · Сторіз</span><span>Завтра</span></div>' +
-      '<p class="story-h">Вільні вікна<br><em>на завтра</em></p>' +
-      '<ul class="story-list">' +
-      '<li><span>' + esc(s.masters[0]) + ' · ' + esc(s.svcs[0].name) + '</span><b>' + esc(s.times[0]) + '</b></li>' +
-      '<li><span>' + esc(s.masters[1] || s.masters[0]) + ' · ' + esc(s.svcs[1].name) + '</span><b>' + esc(s.times[1]) + '</b></li>' +
-      '<li><span>' + esc(s.masters[0]) + ' · ' + esc(s.svcs[0].name) + '</span><b>' + esc(s.times[2]) + '</b></li>' +
-      '</ul></div>' +
-      '<div><div class="story-sticker">Записатись за 30 сек →</div><p class="story-foot" style="margin-top:10px">Бот збирає картку сам щовечора, ви лише викладаєте в Instagram</p></div>';
+      '<div>' +
+        '<div class="story-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>' +
+        '<div class="story-top"><span class="story-av">' + esc(biz.charAt(0)) + '</span><span class="story-id"><b>' + esc(biz) + '</b><small>' + esc(handle) + ' · 2 год</small></span><span class="story-tag">9:16</span></div>' +
+        '<p class="story-h">Вільні вікна<br><em>на завтра</em></p>' +
+        '<p class="story-sub">Оберіть час прямо за посиланням у профілі</p>' +
+        '<ul class="story-list">' +
+          '<li><span>' + esc(s.svcs[0].name) + '<small>' + esc(s.masters[0]) + ' · ' + esc(s.svcs[0].dur) + ' · ' + fmt(s.svcs[0].price) + ' грн</small></span><b>' + esc(s.times[0]) + '</b></li>' +
+          '<li><span>' + esc(s.svcs[1].name) + '<small>' + esc(s.masters[1] || s.masters[0]) + ' · ' + esc(s.svcs[1].dur) + ' · ' + fmt(s.svcs[1].price) + ' грн</small></span><b>' + esc(s.times[1]) + '</b></li>' +
+          '<li><span>' + esc(s.svcs[2] ? s.svcs[2].name : s.svcs[0].name) + '<small>' + esc(s.masters[0]) + ' · ' + esc((s.svcs[2] || s.svcs[0]).dur) + ' · ' + fmt((s.svcs[2] || s.svcs[0]).price) + ' грн</small></span><b>' + esc(s.times[2]) + '</b></li>' +
+        '</ul>' +
+        '<div class="story-meta"><span>Нагадування у Telegram</span><span>0% передоплати</span></div>' +
+      '</div>' +
+      '<div><div class="story-sticker">Записатись за 30 сек →</div><p class="story-foot" style="margin-top:8px">Прототип авто-картки 9:16 · запускаємо</p></div>';
   }
   $('pultMode').onclick = function (e) {
     var b = e.target.closest('[data-pm]'); if (!b) return;
     var st = b.dataset.pm === 'story';
     [].forEach.call(this.children, function (c) { c.setAttribute('aria-pressed', c === b); });
     $('pultFrame').hidden = st; $('storyCard').hidden = !st;
-    $('pultCap').textContent = st ? 'Готова сторіз 9:16: викладіть у Stories, щоб закрити порожні вікна' : 'Живий прототип: вкладки знизу, цифри натискаються';
+    $('pultCap').textContent = st
+      ? 'Прототип сторіз 9:16 під ' + (cur.biz || 'ваш бізнес') + ': авто-генерація PNG у плані наступної хвилі'
+      : (cur.id === 'barber' ? 'Живий прототип: вкладки знизу, цифри натискаються' : 'Прототип Пульта (приклад: барбершоп «Борода і Ко»). Вкладки знизу натискаються.');
   };
 
   /* ===== 10. Партнерський калькулятор (SVG осі >= 12px) ===== */
@@ -1790,6 +2043,12 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     [].forEach.call(document.querySelectorAll('[data-href="book"]'), function (a) { a.href = 'book/?v=' + x.demoKey; });
     [].forEach.call(document.querySelectorAll('[data-href="gift"]'), function (a) { a.href = 'gift/?v=' + x.demoKey; });
     if (!checkTouched) $('c-check').value = x.check;
+    var pultIsStory = $('pultFrame') && $('pultFrame').hidden;
+    if ($('pultCap')) {
+      $('pultCap').textContent = pultIsStory
+        ? 'Прототип сторіз 9:16 під ' + (x.biz || 'ваш бізнес') + ': авто-генерація PNG у плані наступної хвилі'
+        : (x.id === 'barber' ? 'Живий прототип: вкладки знизу, цифри натискаються' : 'Прототип Пульта (приклад: барбершоп «Борода і Ко»). Вкладки знизу натискаються.');
+    }
     renderExamples(); renderWeeklyChart(); renderStory(); calc(); pv(); updateQuiz();
   });
 
@@ -1815,7 +2074,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
           form.reset(); pv(); buzz(20); msg.className = 'msg ok';
           msg.innerHTML = 'Дякуємо, заявку отримали. Напишемо протягом дня. Поки чекаєте, <a href="https://t.me/zapysua_demo_bot?start=' + esc(cur.demoKey) + '" target="_blank" rel="noopener">спробуйте бота запису</a>.';
         })
-        .catch(function () { msg.className = 'msg err'; msg.textContent = 'Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram @avenue_digital.'; })
+        .catch(function () { msg.className = 'msg err'; msg.innerHTML = 'Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram <a href="https://t.me/avenue_digital" target="_blank" rel="noopener">@avenue_digital</a>.'; })
         .finally(function () { btn.disabled = false; });
     });
   }
@@ -1866,7 +2125,19 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     var spy = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) navA.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id); }); }); }, { rootMargin: '-45% 0px -50% 0px' });
     navA.forEach(function (a) { var t = document.querySelector(a.getAttribute('href')); if (t) spy.observe(t); });
   }
-  addEventListener('scroll', function () { $('top').classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+  var heroEl = document.querySelector('.hero-studio');
+  function syncHeaderTone() {
+    var topEl = $('top');
+    if (!topEl) return;
+    topEl.classList.toggle('scrolled', scrollY > 8);
+    if (heroEl) {
+      var hr = heroEl.getBoundingClientRect();
+      topEl.classList.toggle('over-dark', hr.bottom > 74);
+    }
+  }
+  syncHeaderTone();
+  addEventListener('scroll', syncHeaderTone, { passive: true });
+  addEventListener('resize', syncHeaderTone, { passive: true });
 
   renderExamples();
   renderWeeklyChart();
