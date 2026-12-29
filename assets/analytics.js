@@ -42,5 +42,7 @@
   }, true);
   document.addEventListener("submit", function (e) { if (e.target && e.target.id) window.clarity("event", "submit_" + e.target.id); }, true);
   // Сторінки можуть позначити успіх самі: window.avTrack("lead_sent").
-  window.avTrack = function (ev) { window.clarity("event", String(ev).slice(0, 40)); };
+  window.avTrack = function (name, val) {
+    try { window.clarity("event", String(name)); if (val !== undefined) window.clarity("set", String(name), String(val)); } catch (e) {}
+  };
 })();
