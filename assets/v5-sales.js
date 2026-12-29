@@ -335,6 +335,271 @@
     };
   }
 
+  /* ===== [8] Експорт розрахунку PNG (1080x1350, 2x DPR) із #calc ===== */
+  var calcBrandTouched = false;
+
+  function readCalcSnapshot() {
+    var val = function (id, fallback) {
+      var el = $(id);
+      return el ? (Number(el.value) || 0) : fallback;
+    };
+    var chairs = val('c-chairs', 4) || 4;
+    var check = val('c-check', 600);
+    var no = val('c-noshow', 2);
+    var miss = val('c-missed', 3);
+    var morning = val('c-morning', 1);
+    var directLoss = (no + miss) * check * 4.3;
+    var morningLoss = chairs * morning * (check * 0.9) * 0.5 * 4.3;
+    var loss = Math.round(directLoss + morningLoss);
+    var rec = Math.round(loss / 3);
+    var mult = rec > 0 ? Math.max(1, Math.round(rec / 790)) : 0;
+    var halfYear = Math.round(rec * 6 * 1.2);
+    var bizLaunch = 2950;
+    var paybackTxt = 'Немає втрат';
+    if (rec > 0) {
+      var wkRate = rec / 4.3;
+      var weeksRaw = bizLaunch / wkRate;
+      paybackTxt = weeksRaw < 1
+        ? 'до 1 тижня'
+        : weeksRaw <= 8
+          ? ('~' + (Math.round(weeksRaw * 10) / 10).toFixed(1).replace('.', ',').replace(',0', '') + ' тиж.')
+          : ('~' + (Math.round((weeksRaw / 4.3) * 10) / 10).toFixed(1).replace('.', ',').replace(',0', '') + ' міс.');
+    }
+    var niche = window.AV_CUR_NICHE || { id: 'barber', name: 'Барбершоп', phrase: 'вашого барбершопу' };
+    var q = new URLSearchParams(location.search);
+    var brandInput = $('c-brand');
+    var bfInput = $('bfBrand');
+    var cityInput = $('bfCity');
+    var rawBrand = clean(
+      (brandInput && brandInput.value) ||
+      (bfInput && bfInput.value) ||
+      q.get('brand') || q.get('b') || '',
+      40
+    );
+    var rawCity = clean((cityInput && cityInput.value) || q.get('city') || '', 30);
+    return {
+      niche: niche,
+      brand: rawBrand,
+      city: rawCity,
+      chairs: chairs,
+      check: check,
+      no: no,
+      miss: miss,
+      morning: morning,
+      loss: loss,
+      rec: rec,
+      mult: mult,
+      halfYear: halfYear,
+      paybackTxt: paybackTxt
+    };
+  }
+
+  function renderCalcCardCanvas() {
+    var s = readCalcSnapshot();
+    var W = 540, H = 675, DPR = 2;
+    var canvas = document.createElement('canvas');
+    canvas.width = W * DPR;
+    canvas.height = H * DPR;
+    var ctx = canvas.getContext('2d');
+    ctx.scale(DPR, DPR);
+
+    drawAtelierBg(ctx, W, H);
+
+    /* Шапка */
+    drawWordmark(ctx, 36, 30, 126, '#ECF3EE', '#7EE2AC');
+    drawPill(ctx, W - 36 - 144, 30, 'Орієнтовний розрахунок', 'rgba(216, 181, 114, 0.16)', '#E6C88B', 11);
+
+    /* Заголовок бренду клієнта (безпечно через fillText) */
+    var headingText = s.brand
+      ? (s.city && s.brand.toLowerCase().indexOf(s.city.toLowerCase()) < 0 ? (s.brand + ' · ' + s.city) : s.brand)
+      : ('Для ' + clean(s.niche.phrase || 'вашого бізнесу', 34));
+    ctx.font = '600 28px "Literata", Georgia, serif';
+    ctx.fillStyle = '#ECF3EE';
+    ctx.textBaseline = 'top';
+    var hLines = wrapLines(ctx, headingText, W - 72, 2);
+    hLines.forEach(function (ln, idx) {
+      ctx.fillText(ln, 36, 78 + idx * 33);
+    });
+    var subY = 78 + hLines.length * 33 + 6;
+    ctx.font = '400 13.5px "Onest", Arial, sans-serif';
+    ctx.fillStyle = '#9BB2A5';
+    ctx.fillText(clean(s.niche.name, 24) + ' · ' + s.chairs + ' крісла · середній чек ' + fmt(s.check) + ' грн · ' + todayLabel(), 36, subY);
+
+    /* Основна картка KPI */
+    var cardY = Math.max(166, subY + 30);
+    rrect(ctx, 36, cardY, W - 72, 162, 20);
+    ctx.fillStyle = '#0C1712';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(236, 243, 238, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.font = '500 12.5px "Onest", Arial, sans-serif';
+    ctx.fillStyle = '#9BB2A5';
+    ctx.fillText('Втрати щомісяця', 58, cardY + 20);
+
+    ctx.font = '600 42px "Literata", Georgia, serif';
+    ctx.fillStyle = '#ECF3EE';
+    ctx.fillText(fmt(s.loss), 58, cardY + 40);
+    var lw = ctx.measureText(fmt(s.loss)).width;
+    ctx.font = '500 18px "Onest", Arial, sans-serif';
+    ctx.fillStyle = '#9BB2A5';
+    ctx.fillText('грн', 58 + lw + 8, cardY + 58);
+
+    ctx.strokeStyle = 'rgba(236, 243, 238, 0.10)';
+    ctx.beginPath(); ctx.moveTo(58, cardY + 96); ctx.lineTo(W - 58, cardY + 96); ctx.stroke();
+
+    ctx.font = '500 12px "Onest", Arial, sans-serif';
+    ctx.fillStyle = '#9BB2A5';
+    ctx.fillText('Повернення (⅓) / міс', 58, cardY + 110);
+    ctx.fillText('Окупність «Бізнес» (2 950 грн)', 276, cardY + 110);
+
+    ctx.font = '600 20px "Literata", Georgia, serif';
+    ctx.fillStyle = '#7EE2AC';
+    ctx.fillText('+' + fmt(s.rec) + ' грн', 58, cardY + 129);
+    ctx.fillStyle = '#E6C88B';
+    ctx.fillText(s.paybackTxt + (s.mult ? (' · ' + s.mult + '×') : ''), 276, cardY + 129);
+
+    /* Графік на 6 місяців */
+    var chartY = cardY + 180;
+    var chartH = 158;
+    rrect(ctx, 36, chartY, W - 72, chartH, 18);
+    ctx.fillStyle = '#101F18';
+    ctx.fill();
+
+    ctx.font = '600 12.5px "Onest", Arial, sans-serif';
+    ctx.fillStyle = '#ECF3EE';
+    ctx.fillText('Динаміка повернення за 6 місяців', 56, chartY + 18);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#7EE2AC';
+    ctx.fillText('+' + fmt(s.halfYear) + ' грн за півроку', W - 56, chartY + 18);
+    ctx.textAlign = 'left';
+
+    var topG = chartY + 46, botG = chartY + 126, spanH = botG - topG;
+    var maxV = Math.max(2000, s.loss * 1.18);
+    ctx.strokeStyle = 'rgba(236, 243, 238, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(56, botG); ctx.lineTo(W - 56, botG); ctx.stroke();
+
+    var subH = Math.max(2, Math.min(spanH, (790 / maxV) * spanH));
+    var subYLine = botG - subH;
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = 'rgba(216, 181, 114, 0.8)';
+    ctx.beginPath(); ctx.moveTo(56, subYLine); ctx.lineTo(W - 56, subYLine); ctx.stroke();
+    ctx.restore();
+
+    var pts = [];
+    for (var m = 0; m < 6; m++) {
+      var bx = 64 + m * 68;
+      var lH = Math.round((s.loss / maxV) * spanH);
+      var gain = s.rec * (0.85 + m * 0.14);
+      var gH = Math.min(spanH, Math.round((gain / maxV) * spanH));
+      ctx.fillStyle = 'rgba(236, 243, 238, 0.14)';
+      rrect(ctx, bx, botG - lH, 20, Math.max(2, lH), 4);
+      ctx.fill();
+      ctx.fillStyle = '#7EE2AC';
+      rrect(ctx, bx + 24, botG - gH, 20, Math.max(2, gH), 4);
+      ctx.fill();
+      ctx.font = '500 11.5px "Onest", Arial, sans-serif';
+      ctx.fillStyle = '#9BB2A5';
+      ctx.textAlign = 'center';
+      ctx.fillText('М' + (m + 1), bx + 22, botG + 10);
+      pts.push([bx + 34, botG - gH]);
+    }
+    ctx.textAlign = 'left';
+
+    ctx.strokeStyle = '#D8B572';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    pts.forEach(function (pt, idx) {
+      if (idx === 0) ctx.moveTo(pt[0], pt[1]);
+      else {
+        var prev = pts[idx - 1];
+        var mx = (prev[0] + pt[0]) / 2;
+        ctx.bezierCurveTo(mx, prev[1], mx, pt[1], pt[0], pt[1]);
+      }
+    });
+    ctx.stroke();
+    pts.forEach(function (pt, idx) {
+      ctx.beginPath();
+      ctx.arc(pt[0], pt[1], idx === 5 ? 4 : 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = idx === 5 ? '#D8B572' : '#0C1712';
+      ctx.fill();
+      ctx.strokeStyle = '#D8B572';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    });
+
+    /* Деталізація вхідних цифр */
+    var detY = chartY + chartH + 16;
+    if (detY + 86 <= 608) {
+      rrect(ctx, 36, detY, W - 72, 74, 16);
+      ctx.fillStyle = 'rgba(216, 181, 114, 0.11)';
+      ctx.fill();
+      ctx.font = '500 12.5px "Onest", Arial, sans-serif';
+      ctx.fillStyle = '#ECF3EE';
+      ctx.fillText('Неявки: ' + s.no + '/тиж  ·  Нічні без відповіді: ' + s.miss + '/тиж  ·  Ранок: ' + s.morning + '/крісло', 56, detY + 18);
+      ctx.font = '600 12.5px "Onest", Arial, sans-serif';
+      ctx.fillStyle = '#E6C88B';
+      ctx.fillText('0% комісії з запису: фіксована ціна за точку замість платних SMS', 56, detY + 42);
+    }
+
+    /* Підвал */
+    ctx.strokeStyle = 'rgba(236, 243, 238, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(36, 616); ctx.lineTo(W - 36, 616); ctx.stroke();
+
+    ctx.fillStyle = '#9BB2A5';
+    ctx.font = '500 12px "Onest", Arial, sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Орієнтовний розрахунок · Avenue Digital · @avenue_digital', 36, 640);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ECF3EE';
+    ctx.fillText(todayLabel(), W - 36, 640);
+    ctx.textAlign = 'left';
+
+    var fileSlug = slugify(s.brand || s.niche.id || 'barber');
+    return {
+      canvas: canvas,
+      filename: 'avenue-rozrakhunok-' + fileSlug + '-' + todayIso() + '.png'
+    };
+  }
+
+  function bindCalcExport() {
+    var btn = $('c-export-png');
+    var status = $('c-export-status');
+    var cBrand = $('c-brand');
+    var bfBrand = $('bfBrand');
+
+    if (cBrand) {
+      var q = new URLSearchParams(location.search);
+      var initB = clean(q.get('brand') || q.get('b') || '', 40);
+      if (initB && !cBrand.value) cBrand.value = initB;
+      cBrand.addEventListener('input', function () {
+        calcBrandTouched = true;
+      });
+    }
+    if (bfBrand && cBrand) {
+      bfBrand.addEventListener('input', function () {
+        if (!calcBrandTouched) cBrand.value = clean(bfBrand.value, 40);
+      });
+    }
+
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      if (status) status.textContent = 'Збираємо PNG…';
+      waitFonts().then(function () {
+        var out = renderCalcCardCanvas();
+        return downloadCanvas(out.canvas, out.filename, status, 'Розрахунок PNG збережено.');
+      }).then(function () {
+        btn.disabled = false;
+        track('calc_export_png', (window.AV_CUR_NICHE && window.AV_CUR_NICHE.id) || 'barber');
+      });
+    });
+  }
+
   function bindVsExport() {
     var btn = $('vsExportPng');
     var status = $('vsExportStatus');
@@ -363,11 +628,13 @@
     slugify: slugify,
     todayLabel: todayLabel,
     todayIso: todayIso,
-    renderVsCardCanvas: renderVsCardCanvas
+    renderVsCardCanvas: renderVsCardCanvas,
+    renderCalcCardCanvas: renderCalcCardCanvas
   };
 
   function init() {
     bindVsExport();
+    bindCalcExport();
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
