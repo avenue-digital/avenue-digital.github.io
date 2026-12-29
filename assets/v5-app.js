@@ -213,7 +213,7 @@
         retention: { cycleLabel: '21 день', remTime: '13:00', remText: 'Стрижка + борода · Андрій', retText: 'Минув 21 день після останньої стрижки. Є зручні вікна на цьому тижні.', revText: 'Як вам візит до Андрія? Оцініть у 1 тап: 4-5 ведемо на Google Maps, 1-3 тихо власнику.', ownerOk: 'Андрій бачить: клієнт буде вчасно о 13:00', ownerLate: 'Андрій бачить: запізнення +10 хв, кінець візиту зсунуто' },
         check: 600, slotsCount: 18, demoKey: 'barber', extraUrl: 'demo/barbershop/', extraLabel: 'Ще 5 живих барбершопів',
         previewNeutralTone: '#0F1C16', examples: ['Борода і Ко', 'Крій Дніпро', 'Бритва на Соборній'],
-        nicheLine: 'Для барбершопу: запис 24/7, нагадування за 2 год і 15 хв, цикл повернення «Пора знову» кожні 3 тижні, сертифікати онлайн. У демо-флагманах також показані сценарії «2 крісла поруч», «Тихий час −10%», картка стилю 9:16 і пульт власника (серверний Web Push і онлайн-оплата у наступній хвилі).',
+        nicheLine: 'Для барбершопу: запис 24/7, нагадування за 2 год і 15 хв, цикл повернення «Пора знову» кожні 3 тижні, сертифікати онлайн. У демо-флагманах також показані сценарії «2 крісла поруч», «Тихий час −10%», картка стилю 9:16, передаваємий абонемент 3 з 5 і пульт власника (серверний Web Push і веб-лист очікування готові до підключення на точці; онлайн-оплата у наступній хвилі).',
         sim: {
           svcs: [
             { id: 'cut', name: 'Чоловіча стрижка', dur: '45 хв', price: 600 },
@@ -622,7 +622,7 @@
       if (viewMode === 'live' && live) {
         spCaption.hidden = true;
       } else if (isBarber && live && (brandFit.brand || brandFit.city)) {
-        var fitLabel = [brandFit.brand, brandFit.city].filter(Boolean).join(' · ');
+        var fitLabel = [brandFit.brand, brandFit.city].filter(Boolean).join('\u00A0·\u00A0');
         spCaption.hidden = false;
         spCaption.textContent = 'Прев\'ю флагмана «' + sel.name + '». У режимі «Наживо» підставиться «' + fitLabel + '».';
       } else {
@@ -640,7 +640,7 @@
     if ($('spTitle')) {
       $('spTitle').textContent = nbsp(
         (isBarber && brandFit.brand)
-          ? (brandFit.brand + (brandFit.city ? ' · ' + brandFit.city : ''))
+          ? (brandFit.brand + (brandFit.city ? '\u00A0·\u00A0' + brandFit.city : ''))
           : (cur.name + ': ' + sel.name)
       );
     }
@@ -1782,12 +1782,40 @@
     layoutLink();
   }
 
+  function probeWebPushStatus() {
+    var badge = $('pwaPushStatus');
+    var desc = $('pwaPushDesc');
+    var raw = String(window.ZAPYS_API_BASE || '').trim().replace(/\/+$/, '');
+    if (!badge || !raw || typeof fetch !== 'function') return;
+    if (!/^https:\/\/[a-z0-9.-]+(:\d+)?(\/.*)?$/i.test(raw) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/.*)?$/i.test(raw)) return;
+    fetch(raw + '/functions/v1/web-push', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ a: 'status' })
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.ok) return;
+        if (data.configured === true) {
+          badge.className = 'tag ok';
+          badge.textContent = 'Push увімкнено';
+          if (desc) desc.textContent = 'Серверні сповіщення Web Push налаштовані на цьому середовищі та працюють разом із листом очікування.';
+        } else {
+          badge.className = 'tag brass';
+          badge.textContent = 'Підключається на точці';
+          if (desc) desc.textContent = 'На цьому середовищі VAPID-ключі ще не задані: сповіщення наразі працюють через Telegram.';
+        }
+      })
+      .catch(function () {});
+  }
+
   /* Первинна синхронна ініціалізація на FALLBACK_DATA (0 CLS), далі точне оновлення з data/flagships.json. */
   bindGlobal();
   bindSimulator();
   bindRetention();
   bindLaunchTracker();
   bootstrap(null);
+  probeWebPushStatus();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutLink);
 
   if (typeof fetch === 'function' && /^https?:/.test(location.protocol)) {

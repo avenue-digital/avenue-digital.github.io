@@ -1325,6 +1325,55 @@ footer{
 .mv-sec{padding-top:14px;border-top:1px solid var(--line);display:grid;gap:10px}
 .mv-sec h3{font:700 14.5px/1.2 var(--t);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .mv-sec h3 small{font:500 12px/1 var(--t);color:var(--mute)}
+/* [10] Передаваємий абонемент (5 тем, 0 blur, 0 подвійних рамок) */
+.ps-card{display:flex;flex-direction:column;gap:10px;font-variant-numeric:tabular-nums}
+.ps-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ps-title{margin:0;font:700 14.5px/1.2 var(--t);color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.ps-title svg{color:var(--acc-ink);flex:none}
+.ps-badge{font:600 11.5px/1.2 var(--t);color:var(--mute);padding:3px 9px;border:1px solid var(--line-s);border-radius:999px;white-space:nowrap}
+.ps-bal-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ps-balance{font:700 16px/1.2 var(--t);color:var(--ink);font-variant-numeric:tabular-nums}
+.ps-reserved-pill{font:700 12px/1.2 var(--t);color:var(--ok);background:var(--ok-soft);padding:4px 9px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ps-segs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.ps-seg{height:12px;border-radius:999px;border:1px solid var(--line-s);background:transparent}
+.ps-seg.is-left{border-color:var(--acc-fill);background:var(--acc-fill)}
+.ps-seg.is-reserved{border-color:var(--acc-border);background:repeating-linear-gradient(135deg,var(--acc-fill) 0 4px,transparent 4px 8px);opacity:.78}
+.ps-seg-labels{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:500 12px/1.2 var(--t);color:var(--mute);font-variant-numeric:tabular-nums}
+.ps-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ps-actions .ps-btn{flex:1 1 auto}
+.ps-btn{min-height:44px;padding:0 14px;border-radius:12px;font:700 13px/1 var(--t);display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ps-btn:disabled{opacity:.45;cursor:not-allowed}
+.ps-btn-accent{background:var(--acc-fill);border:1px solid var(--acc-fill);color:var(--acc-fill-ink)}
+.ps-btn-ghost{background:transparent;border:1px solid var(--line-s);color:var(--ink)}
+.ps-btn-full{width:100%}
+.ps-btn-revoke{padding:0 12px;font-size:12.5px}
+.ps-onetime{border-left:2px solid var(--acc-fill);padding:4px 0 4px 12px;display:flex;flex-direction:column;gap:8px}
+.ps-onetime-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ps-onetime-lbl{font:600 12.5px/1.2 var(--t);color:var(--mute)}
+.ps-code{font:700 19px/1.15 "Consolas","SFMono-Regular",Menlo,monospace;letter-spacing:.06em;color:var(--acc-ink);font-variant-numeric:tabular-nums}
+.ps-note{margin:0;font:500 12.5px/1.4 var(--t);color:var(--mute)}
+.ps-onetime-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ps-shares{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.ps-subhead{font:700 12.5px/1.2 var(--t);color:var(--mute);font-variant-numeric:tabular-nums}
+.ps-share-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:4px 0;border-bottom:1px solid var(--line)}
+.ps-share-row:last-child{border-bottom:0;padding-bottom:0}
+.ps-share-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ps-hint{font:700 14px/1.2 "Consolas","SFMono-Regular",Menlo,monospace;letter-spacing:.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.ps-exp{font:500 12px/1.2 var(--t);color:var(--mute);font-variant-numeric:tabular-nums}
+.ps-friend{border-top:1px solid var(--line);padding-top:6px;display:flex;flex-direction:column;gap:8px}
+.ps-friend-toggle{min-height:44px;padding:0;border:0;background:transparent;color:var(--ink);font:700 13.5px/1.2 var(--t);display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;cursor:pointer;text-align:left}
+.ps-friend-body{display:flex;flex-direction:column;gap:8px;padding-bottom:4px}
+.ps-label{font:600 12.5px/1.2 var(--t);color:var(--mute)}
+.ps-input{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-s);background:var(--bg);color:var(--ink);font:600 16px/1.2 "Consolas","SFMono-Regular",Menlo,monospace;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.ps-input:focus{outline:2px solid var(--acc-fill);outline-offset:1px}
+.ps-friend-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ps-preview{border-top:1px dashed var(--line-s);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.ps-preview-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:500 13px/1.3 var(--t);color:var(--mute)}
+.ps-preview-row strong{color:var(--ink);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.ps-feedback{margin:0;font:600 12.5px/1.4 var(--t);color:var(--mute)}
+.ps-feedback.is-ok{color:var(--ok)}
+.ps-feedback.is-err{color:var(--err)}
+.ps-honest{margin:0;padding-top:4px;border-top:1px dashed var(--line);font:500 12px/1.4 var(--t);color:var(--mute)}
 
 /* Кнопка monobank (автентична геометрія) */
 .mono-btn{
@@ -1527,6 +1576,7 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
 </style>
 <script src="../../../assets/analytics.js" defer></script>
 <script src="../../../assets/av-track.js" defer></script>
+<script src="../../../assets/pass-share.js" defer></script>
 </head>
 <body>
 
@@ -2909,6 +2959,7 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
   }
   var lastFocused = null;
   function closeAllOverlays(keepFocus) {
+    if (window.avPassShare) window.avPassShare.clearTransient("svoi-pass-v1");
     ["qbPanel", "mvPanel", "ownerDrawer", "seDialog", "ppFsDialog"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.classList.remove("is-open"); el.setAttribute("aria-hidden", "true"); }
@@ -3496,10 +3547,22 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
           (mvRate >= 4 ? '<div class="dual-notice" style="background:var(--ok-soft);border-color:var(--ok)"><div>Дякуємо! Будемо раді вашому відгуку на <a target="_blank" rel="noopener" href="https://maps.google.com/?q=%D0%BF%D1%80.%20%D0%A1%D0%BB%D0%BE%D0%B1%D0%BE%D0%B6%D0%B0%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%2C%2042%2C%20%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE" style="text-decoration:underline;color:var(--ok)">Google Maps</a>.</div></div>' :
            (mvRate > 0 ? '<div style="display:grid;gap:8px"><textarea class="inp" id="mvPrivFb" rows="2" placeholder="Напишіть приватно керуючому: виправимо ситуацію особисто"></textarea><button type="button" class="btn btn-cta btn-sm" id="mvPrivSend">Надіслати керуючому</button></div>' : '<p style="font-size:12.5px;color:var(--mute)">4..5 зірок ведуть на Google Maps, 1..3 приватно керуючому.</p>')) +
         '</div>' +
-        '<div class="mv-sec"><h3>Абонемент 3 з 5 і рефералка</h3><p style="font-size:13px;color:var(--mute)">У вас 3 із 5 штампів. Поділіться посиланням ?ref=svoi та отримайте −100 грн обом.</p></div>' +
+        '<div class="mv-sec" data-pass-share-mount="svoi"></div>' +
+        '<div class="mv-sec"><h3>Рефералка</h3><p style="font-size:13px;color:var(--mute)">Поділіться посиланням ?ref=svoi та отримайте −100 грн обом.</p></div>' +
         (certs.length ? '<div class="mv-sec"><h3>Сертифікати SV-XXXX</h3>' + certs.slice(0, 4).map(function (c) {
           return '<div class="ci-row"><span class="num">' + esc(c.code) + ' · ' + fmt(c.amount) + ' грн</span></div>';
         }).join("") + '</div>' : '');
+      var psSvoiBox = box.querySelector('[data-pass-share-mount="svoi"]');
+      if (psSvoiBox && window.avPassShare) {
+        window.avPassShare.mount(psSvoiBox, {
+          slug: "svoi",
+          variant: "barber",
+          bizTitle: "Свої",
+          serviceId: "cut",
+          serviceName: "Чоловіча стрижка",
+          storageKey: "svoi-pass-v1"
+        });
+      }
     }
   }
   function openMv(tab) {
@@ -4541,6 +4604,18 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
   } else {
     setTimeout(applyBrandFit, 0);
   }
+  try {
+    if (new URLSearchParams(location.search).get("mv") === "pass") {
+      setTimeout(function () {
+        var mvBtn = document.getElementById("mobVisitsBtn") || document.getElementById("mvDock") || document.getElementById("footVisitsBtn");
+        if (mvBtn) mvBtn.click();
+        setTimeout(function () {
+          var bonusTab = document.querySelector('#mvPanel [data-mv-tab="bonuses"]');
+          if (bonusTab) bonusTab.click();
+        }, 40);
+      }, 120);
+    }
+  } catch (e) {}
 })();
 </script>
 </body>

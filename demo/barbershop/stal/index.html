@@ -568,6 +568,55 @@ footer a:hover,.pwa-foot-btn:hover{color:var(--bone)}
 .mv-stamp{aspect-ratio:1;border-radius:50%;border:1px dashed var(--line-strong);display:grid;place-items:center;color:var(--bone2);font:500 13px/1 var(--t);font-variant-numeric:tabular-nums}
 .mv-stamp.is-done{border-style:solid;border-color:var(--brass);background:var(--soft);color:var(--brass-ink)}
 .mv-stamp.is-gift{border-color:var(--brass-line);color:var(--brass-ink)}
+/* [10] Передаваємий абонемент (5 тем, 0 blur, 0 подвійних рамок) */
+.ps-card{display:flex;flex-direction:column;gap:10px;font-variant-numeric:tabular-nums}
+.ps-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ps-title{margin:0;font:600 14.5px/1.2 var(--t);color:var(--bone);display:inline-flex;align-items:center;gap:7px}
+.ps-title svg{color:var(--brass-ink);flex:none}
+.ps-badge{font:500 11.5px/1.2 var(--t);color:var(--bone2);padding:3px 9px;border:1px solid var(--line-strong);border-radius:999px;white-space:nowrap}
+.ps-bal-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ps-balance{font:600 16px/1.2 var(--t);color:var(--bone);font-variant-numeric:tabular-nums}
+.ps-reserved-pill{font:600 12px/1.2 var(--t);color:var(--ok);background:var(--ok-soft);padding:4px 9px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ps-segs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ps-seg{height:12px;border-radius:2px;border:1px solid var(--line-strong);background:transparent}
+.ps-seg.is-left{border-color:var(--brass);background:var(--brass)}
+.ps-seg.is-reserved{border-color:var(--brass-line);background:repeating-linear-gradient(135deg,var(--brass) 0 4px,transparent 4px 8px);opacity:.78}
+.ps-seg-labels{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:400 12px/1.2 var(--t);color:var(--bone2);font-variant-numeric:tabular-nums}
+.ps-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ps-actions .ps-btn{flex:1 1 auto}
+.ps-btn{min-height:44px;padding:0 14px;border-radius:4px;font:600 13px/1 var(--t);display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ps-btn:disabled{opacity:.45;cursor:not-allowed}
+.ps-btn-accent{background:var(--cta-bg);border:1px solid var(--cta-bg);color:var(--cta-ink)}
+.ps-btn-ghost{background:var(--soft);border:1px solid var(--brass-line);color:var(--brass-ink)}
+.ps-btn-full{width:100%}
+.ps-btn-revoke{padding:0 12px;font-size:12.5px}
+.ps-onetime{border-left:2px solid var(--brass);padding:4px 0 4px 12px;display:flex;flex-direction:column;gap:8px}
+.ps-onetime-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ps-onetime-lbl{font:500 12.5px/1.2 var(--t);color:var(--bone2)}
+.ps-code{font:700 19px/1.15 "Consolas","SFMono-Regular",Menlo,monospace;letter-spacing:.06em;color:var(--brass-ink);font-variant-numeric:tabular-nums}
+.ps-note{margin:0;font:400 12.5px/1.4 var(--t);color:var(--bone2)}
+.ps-onetime-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ps-shares{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.ps-subhead{font:600 12.5px/1.2 var(--t);color:var(--bone2);font-variant-numeric:tabular-nums}
+.ps-share-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:4px 0;border-bottom:1px solid var(--line)}
+.ps-share-row:last-child{border-bottom:0;padding-bottom:0}
+.ps-share-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ps-hint{font:600 14px/1.2 "Consolas","SFMono-Regular",Menlo,monospace;letter-spacing:.04em;color:var(--bone);font-variant-numeric:tabular-nums}
+.ps-exp{font:400 12px/1.2 var(--t);color:var(--bone2);font-variant-numeric:tabular-nums}
+.ps-friend{border-top:1px solid var(--line);padding-top:6px;display:flex;flex-direction:column;gap:8px}
+.ps-friend-toggle{min-height:44px;padding:0;border:0;background:transparent;color:var(--bone);font:600 13.5px/1.2 var(--t);display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;cursor:pointer;text-align:left}
+.ps-friend-body{display:flex;flex-direction:column;gap:8px;padding-bottom:4px}
+.ps-label{font:500 12.5px/1.2 var(--t);color:var(--bone2)}
+.ps-input{width:100%;min-height:44px;padding:10px 12px;border-radius:4px;border:1px solid var(--line-strong);background:var(--ink);color:var(--bone);font:600 16px/1.2 "Consolas","SFMono-Regular",Menlo,monospace;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.ps-input:focus{outline:2px solid var(--brass);outline-offset:1px}
+.ps-friend-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ps-preview{border-top:1px dashed var(--line-strong);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.ps-preview-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:400 13px/1.3 var(--t);color:var(--bone2)}
+.ps-preview-row strong{color:var(--bone);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.ps-feedback{margin:0;font:500 12.5px/1.4 var(--t);color:var(--bone2)}
+.ps-feedback.is-ok{color:var(--ok)}
+.ps-feedback.is-err{color:var(--err)}
+.ps-honest{margin:0;padding-top:4px;border-top:1px dashed var(--line);font:400 12px/1.4 var(--t);color:var(--bone2)}
 .mv-ref-row{display:flex;gap:8px;align-items:center;margin-top:8px}
 .mv-ref-code{flex:1;min-width:0;min-height:44px;padding:0 12px;display:flex;align-items:center;border:1px solid var(--line);border-radius:4px;background:var(--ink);font:500 13.5px/1 var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mv-stars{display:flex;gap:6px;margin:8px 0}
@@ -1447,6 +1496,7 @@ body:has(.sh-panel.is-open) .toast.is-open{transform:translate(-50%,0)}
 <script src="../fx.js" defer></script>
 <script src="../../../assets/analytics.js" defer></script>
 <script src="../../../assets/av-track.js" defer></script>
+<script src="../../../assets/pass-share.js" defer></script>
 <script src="../../demo.js" defer></script>
 <script>
 (function () {
@@ -1870,6 +1920,7 @@ body:has(.sh-panel.is-open) .toast.is-open{transform:translate(-50%,0)}
     setTimeout(function () { try { p.focus({ preventScroll: true }); } catch (e) {} }, 20);
   }
   function closeAllSheets(keepScrollLock) {
+    if (window.avPassShare) window.avPassShare.clearTransient("stal-pass-v1");
     ["qbPanel", "mvPanel", "ownerDrawer"].forEach(function (id) {
       var p = document.getElementById(id);
       if (p) { p.classList.remove("is-open"); p.setAttribute("aria-hidden", "true"); }
@@ -2649,7 +2700,7 @@ body:has(.sh-panel.is-open) .toast.is-open{transform:translate(-50%,0)}
 
       mvBody.innerHTML =
         '<div class="mv-sec"><div class="mv-sec-h"><b>Активний візит</b><span>' + upcoming.length + '</span></div>' + upHtml +
-          '<button type="button" class="sh-btn-sm mv-club-link" id="mvOpenClubBtn"><span>Паспорт майстра, абонемент 3 з 5 і рефералка</span><span aria-hidden="true">→</span></button>' +
+          '<button type="button" class="sh-btn-sm mv-club-link" id="mvOpenClubBtn"><span>Паспорт майстра, абонемент і рефералка</span><span aria-hidden="true">→</span></button>' +
           renderMirrorQrCard() + '</div>' +
         '<div class="mv-sec"><div class="mv-sec-h"><b>Ритм стрижки</b><span>' + daysAgo + ' днів тому</span></div>' +
           '<p class="ep-hint" style="margin-bottom:10px">' + (daysAgo >= 18 ? 'Минуло майже 3 тижні: зручний час освіжити контур.' : 'Форма ще тримається, наступний візит орієнтовно за ' + (21 - daysAgo) + ' дн.') + '</p>' +
@@ -2669,14 +2720,6 @@ body:has(.sh-panel.is-open) .toast.is-open{transform:translate(-50%,0)}
           return '<button type="button" class="sp-chip" data-sp-field="' + field + '" data-sp-val="' + esc(v) + '" aria-pressed="' + (v === cur ? "true" : "false") + '">' + esc(v) + '</button>';
         }).join("") + '</div>';
       };
-      var stampDone = 3;
-      var stampsHtml = [1, 2, 3, 4, 5].map(function (i) {
-        var cls = "mv-stamp" + (i <= stampDone ? " is-done" : (i === 5 ? " is-gift" : ""));
-        var inner = i <= stampDone
-          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>'
-          : (i === 5 ? "−100%" : String(i));
-        return '<div class="' + cls + '">' + inner + '</div>';
-      }).join("");
       var refUrl = location.origin + location.pathname + "?ref=stal";
       mvBody.innerHTML =
         '<div class="mv-sec"><div class="mv-sec-h"><b>Паспорт майстра</b><span>1 тап · локально</span></div>' +
@@ -2704,12 +2747,21 @@ body:has(.sh-panel.is-open) .toast.is-open{transform:translate(-50%,0)}
               (st.photo ? '<button type="button" class="sh-btn-sm" id="mvDelPhoto">Прибрати фото</button>' : '') +
             '</div>' +
           '</div></div>' +
-        '<div class="mv-sec"><div class="mv-sec-h"><b>Клубний абонемент</b><span>' + stampDone + ' з 5</span></div>' +
-          '<div class="mv-stamps">' + stampsHtml + '</div>' +
-          '<p class="ep-hint">5-й візит у подарунок. Усе фіксується автоматично за номером телефону.</p></div>' +
+        '<div class="mv-sec" data-pass-share-mount="stal"></div>' +
         '<div class="mv-sec"><div class="mv-sec-h"><b>Запросіть друга</b><span>+150 грн</span></div>' +
           '<p class="ep-hint">Ваш друг отримає 150 грн на перший візит, а ви бонус на наступну стрижку.</p>' +
           '<div class="mv-ref-row"><div class="mv-ref-code">' + esc(refUrl) + '</div><button type="button" class="sh-btn-sm" id="mvRefCopy">Копіювати</button></div></div>';
+      var psStalBox = mvBody.querySelector('[data-pass-share-mount="stal"]');
+      if (psStalBox && window.avPassShare) {
+        window.avPassShare.mount(psStalBox, {
+          slug: "stal",
+          variant: "barber",
+          bizTitle: "Сталь і Пара",
+          serviceId: "cut",
+          serviceName: "Чоловіча стрижка",
+          storageKey: "stal-pass-v1"
+        });
+      }
     } else {
       var certs = loadCerts();
       var denomChips = CERT_DENOMS.map(function (c) {
@@ -3621,6 +3673,18 @@ body:has(.sh-panel.is-open) .toast.is-open{transform:translate(-50%,0)}
   } else {
     setTimeout(applyBrandFit, 0);
   }
+  try {
+    if (new URLSearchParams(location.search).get("mv") === "pass") {
+      setTimeout(function () {
+        var openBtn = document.getElementById("hdrMvBtn") || document.getElementById("mobMvBtn");
+        if (openBtn) openBtn.click();
+        setTimeout(function () {
+          var clubTab = document.getElementById("mvTabClub");
+          if (clubTab) clubTab.click();
+        }, 40);
+      }, 120);
+    }
+  } catch (e) {}
 })();
 </script>
 </body>

@@ -234,4 +234,49 @@ if (!bfBrandBlock || !home.includes('id="bfBrand"') || !home.includes('id="bfCit
   ok("index.html: #brandFitter, split-екран #vs та розширений калькулятор присутні");
 }
 
+// 6. Хвиля D: #pwa-push на головній, assets/pass-share.js, #mvPanel у 3 флагманах, SW v13/v9/v9 та нерозривна «·» у #spotlight
+if (!home.includes('id="pwa-push"') || !home.includes('id="pwaPushStatus"') || !home.includes('pwa_push_demo_classic') || !home.includes('pwa_push_demo_stal') || !home.includes('pwa_push_demo_svoi')) {
+  fail("index.html: відсутній чесний блок #pwa-push або CTA-трекери на 3 флагмани");
+} else if (home.includes("Web Push у наступній хвилі") || /id="vs"[\s\S]*?у&nbsp;наступній хвилі/.test(home.match(/<section[^>]*id="vs"[\s\S]*?<\/section>/)?.[0] || "")) {
+  fail("index.html #vs: знайдено застарілу фразу «у наступній хвилі»");
+} else {
+  ok("index.html: чесний блок #pwa-push та оновлений #vs присутні");
+}
+
+if (!v5.includes("join('\\u00A0·\\u00A0')") || !v5.includes("probeWebPushStatus")) {
+  fail("assets/v5-app.js: бракує нерозривної «·» у #spotlight або probeWebPushStatus");
+} else {
+  ok("assets/v5-app.js: нерозривна «·» у #spotlight та probeWebPushStatus присутні");
+}
+
+const psPath = path.join(root, "assets/pass-share.js");
+if (!fs.existsSync(psPath)) {
+  fail("assets/pass-share.js відсутній");
+} else {
+  const psSrc = read("assets/pass-share.js");
+  const psCode = psSrc.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+  const psErrors = [];
+  if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(/i.test(psCode)) psErrors.push("містить небезпечний HTML/eval sink");
+  if (/[\u2013\u2014]/.test(psSrc)) psErrors.push("містить буквальне тире U+2013/U+2014");
+  if (!psSrc.includes("ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'")) psErrors.push("алфавіт не збігається з 32-символьним без 0/O/1/I");
+  for (const ev of ["pass_share_create", "pass_share_copy", "pass_share_preview", "pass_share_redeem", "pass_share_revoke"]) {
+    if (!psSrc.includes(ev)) psErrors.push(`відсутня подія ${ev}`);
+  }
+  if (psErrors.length) fail(`assets/pass-share.js: ${psErrors.join("; ")}`);
+  else ok("assets/pass-share.js: 0 innerHTML, 0 тире, 32-симв. алфавіт і 5 подій avTrack");
+}
+
+const expectedSw = { classic: "kanon-pwa-v13", stal: "stal-pwa-v9", svoi: "svoi-pwa-v9" };
+for (const slug of ["classic", "stal", "svoi"]) {
+  const html = read(`demo/barbershop/${slug}/index.html`);
+  const sw = read(`demo/barbershop/${slug}/sw.js`);
+  const errs = [];
+  if (!html.includes("../../../assets/pass-share.js")) errs.push("не підключено pass-share.js");
+  if (!html.includes(`data-pass-share-mount="${slug}"`)) errs.push("відсутній data-pass-share-mount");
+  if (!html.includes("avPassShare.mount")) errs.push("відсутній виклик avPassShare.mount");
+  if (!sw.includes(`var CACHE = "${expectedSw[slug]}";`)) errs.push(`SW має бути ${expectedSw[slug]}`);
+  if (errs.length) fail(`demo/barbershop/${slug}: ${errs.join("; ")}`);
+  else ok(`demo/barbershop/${slug}: pass-share змонтовано + SW ${expectedSw[slug]}`);
+}
+
 process.exit(bad ? 1 : 0);
