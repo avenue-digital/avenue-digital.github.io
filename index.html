@@ -38,6 +38,7 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/fx.js" defer></script>
 <script src="assets/v5-app.js" defer></script>
+<script src="assets/v5-sales.js" defer></script>
 <style>
 /* ===== Avenue Digital v5 Atelier ===== */
 @font-face{font-family:"Literata-fb";src:local("Georgia Bold"),local("Georgia");font-weight:600 700;font-style:normal;size-adjust:95.3%;ascent-override:124%;descent-override:33.4%;line-gap-override:0%}
@@ -756,9 +757,27 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .loss p{color:var(--mute);font-size:15px}
 .loss p b{color:var(--text);font-weight:600}
 .loss .btn{margin-top:18px}
+.calc-brand-wrap{margin-top:16px;display:grid;gap:6px}
+.calc-brand-wrap label{font:500 13.5px/1.25 var(--f-t);color:var(--mute)}
+.calc-brand-wrap input{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--card2);color:var(--text);font:400 16px/1.2 var(--f-t);transition:box-shadow .18s}
+.calc-brand-wrap input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--acc-ink)}
+.calc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:16px}
+.calc-acts .btn{margin-top:0;min-height:46px}
+.calc-acts .vs-export-btn{min-height:46px}
+@media (max-width:560px){.calc-acts .btn,.calc-acts .vs-export-btn{width:100%}}
 
 /* ===== 7. Тарифи засновника ===== */
 .price-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px}
+.price-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.net-panel{margin-top:14px;padding:14px 18px;border-radius:16px;background:var(--card);box-shadow:var(--shadow-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px}
+.net-panel[hidden]{display:none}
+.net-picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.net-picker b{font:600 14px/1.2 var(--f-t);color:var(--text);margin-right:4px}
+.net-count-btn{min-width:44px;min-height:44px;padding:0 12px;border-radius:11px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:transparent;color:var(--text);font:600 14px/1 var(--f-t);cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color .16s,color .16s,box-shadow .16s}
+.net-count-btn[aria-pressed="true"]{background:var(--acc);color:#fff;box-shadow:none}
+.net-note{flex:1 1 280px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.net-note a{color:var(--acc-ink);text-underline-offset:3px}
+@media (max-width:520px){.price-controls{width:100%}.price-controls .seg{width:100%;display:grid;grid-template-columns:1fr 1fr}.price-controls .seg button{padding:0 8px;font-size:13.5px}}
 .seg{display:inline-flex;padding:4px;border-radius:14px;background:var(--soft)}
 .seg button{min-height:var(--tap);padding:0 18px;border:0;border-radius:11px;background:transparent;color:var(--mute);font:600 15px/1 var(--f-t);cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:0 2px 8px -3px rgba(0,0,0,.22)}
@@ -1528,6 +1547,72 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
       <p class="sub">Порівняння без реклами: де&nbsp;саме гроші витікають щодня, а&nbsp;де&nbsp;лишаються у&nbsp;вашій касі.</p>
     </div>
 
+    <div class="vs-split-wrap rv" id="vsSplitWrap">
+      <div class="vs-split-stage" id="vsSplitStage" role="group" aria-label="Інтерактивна шторка порівняння: До і Після о 22:30">
+        <div class="vs-layer vs-layer-after" aria-hidden="false">
+          <span class="vs-corner is-right">Після · 22:30</span>
+          <div class="vs-card-mock">
+            <div class="vs-mock-head">
+              <span id="vsAfterBrand">Канон · Свій клуб</span>
+              <span class="vs-mock-time">22:30</span>
+            </div>
+            <div class="vs-mock-msg">
+              <b id="vsAfterSvc">Стрижка + борода</b>
+              <span id="vsAfterSlot">завтра 13:00 · Андрій</span>
+            </div>
+            <p class="vs-mock-status">Запис у&nbsp;3&nbsp;тапи без&nbsp;логіну й&nbsp;дзвінків. Нагадаємо за&nbsp;2&nbsp;год і&nbsp;15&nbsp;хв у&nbsp;Telegram.</p>
+            <div class="vs-mock-foot">
+              <span class="vs-mock-outcome">Підтверджено за&nbsp;18&nbsp;сек · 0% комісії</span>
+              <strong class="vs-mock-delta is-gain" id="vsAfterDelta">+950&nbsp;грн</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="vs-layer vs-layer-before" id="vsLayerBefore" aria-hidden="true">
+          <span class="vs-corner is-left">До · 22:30</span>
+          <div class="vs-card-mock">
+            <div class="vs-mock-head">
+              <span>Instagram Direct</span>
+              <span class="vs-mock-time">22:30</span>
+            </div>
+            <div class="vs-mock-msg">
+              <b id="vsBeforeAsk">Добрий вечір, є вікно завтра?</b>
+              <span id="vsBeforeSvc">Потрібна стрижка + борода</span>
+            </div>
+            <p class="vs-mock-status">Прочитано. Адміністратор відповість о&nbsp;10:00 ранку. База і&nbsp;історія лишаються в&nbsp;чаті.</p>
+            <div class="vs-mock-foot">
+              <span class="vs-mock-outcome">22:41 · гість записався в&nbsp;інший зал</span>
+              <strong class="vs-mock-delta is-loss" id="vsBeforeDelta">−950&nbsp;грн</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="vs-split-divider" id="vsSplitDivider" aria-hidden="true">
+          <span class="vs-split-line"></span>
+          <span class="vs-split-knob">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/></svg>
+          </span>
+        </div>
+
+        <input id="vsSplitRange" class="vs-split-range" type="range" min="0" max="100" step="1" value="12" aria-label="Посунути шторку між записом у Direct і у власному клубі">
+      </div>
+
+      <div class="vs-split-bar">
+        <div class="vs-snap-group" role="group" aria-label="Позиція шторки порівняння">
+          <button type="button" class="vs-snap" data-vs-snap="100" aria-pressed="false">До: Direct</button>
+          <button type="button" class="vs-snap" data-vs-snap="50" aria-pressed="false">50 / 50</button>
+          <button type="button" class="vs-snap" data-vs-snap="0" aria-pressed="true">Після: Клуб</button>
+        </div>
+        <div class="vs-export-wrap">
+          <button type="button" class="vs-export-btn" id="vsExportPng">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+            Зберегти картку 4:5 PNG
+          </button>
+          <span class="vs-export-status" id="vsExportStatus" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+
     <div class="vs-grid rv">
       <div class="vs-col is-lose">
         <span class="vs-kicker">
@@ -1697,7 +1782,18 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
       </div>
       <hr>
       <p id="c-note">Якщо запис і&nbsp;нагадування повернуть хоча б третину, це <b>5&nbsp;848&nbsp;грн</b> на&nbsp;місяць. Підписка «Бізнес» коштує <b>790&nbsp;грн</b>.</p>
-      <a class="btn btn-acc" href="#zayavka" data-interest="Розрахунок">Порахувати з&nbsp;нами <span class="arr" aria-hidden="true">→</span></a>
+      <div class="calc-brand-wrap">
+        <label for="c-brand">Назва вашого бізнесу для картки PNG (необов'язково)</label>
+        <input id="c-brand" type="text" maxlength="40" autocomplete="organization" placeholder="Наприклад, Канон · Дніпро">
+      </div>
+      <div class="calc-acts">
+        <a class="btn btn-acc" href="#zayavka" data-interest="Розрахунок">Порахувати з&nbsp;нами <span class="arr" aria-hidden="true">→</span></a>
+        <button type="button" class="vs-export-btn" id="c-export-png">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+          Завантажити розрахунок PNG
+        </button>
+      </div>
+      <p class="vs-export-status" id="c-export-status" role="status" aria-live="polite" style="margin-top:8px"></p>
     </div>
   </div>
 </section>
@@ -1710,7 +1806,23 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <h2 class="h2" id="price-h">Запуск від&nbsp;950&nbsp;грн. Платите, коли записи вже йдуть</h2>
         <p class="sub">Одна ціна за&nbsp;точку, а&nbsp;не&nbsp;за&nbsp;кожного майстра. Без&nbsp;відсотків із&nbsp;записів.</p>
       </div>
-      <div class="seg" role="group" aria-label="Як платити підписку" id="period"><button type="button" data-p="m" aria-pressed="true">Щомісяця</button><button type="button" data-p="y" aria-pressed="false">За&nbsp;рік <small>−2&nbsp;міс.</small></button></div>
+      <div class="price-controls">
+        <div class="seg" role="group" aria-label="Кількість точок" id="locMode">
+          <button type="button" data-loc="1" aria-pressed="true">1 точка</button>
+          <button type="button" data-loc="net" aria-pressed="false">Мережа 2-5</button>
+        </div>
+        <div class="seg" role="group" aria-label="Як платити підписку" id="period"><button type="button" data-p="m" aria-pressed="true">Щомісяця</button><button type="button" data-p="y" aria-pressed="false">За&nbsp;рік <small>−2&nbsp;міс.</small></button></div>
+      </div>
+    </div>
+    <div class="net-panel rv" id="netPanel" hidden>
+      <div class="net-picker" role="group" aria-label="Скільки точок у мережі">
+        <b>Кількість точок:</b>
+        <button type="button" class="net-count-btn" data-net-n="2" aria-pressed="true">2</button>
+        <button type="button" class="net-count-btn" data-net-n="3" aria-pressed="false">3</button>
+        <button type="button" class="net-count-btn" data-net-n="4" aria-pressed="false">4</button>
+        <button type="button" class="net-count-btn" data-net-n="5" aria-pressed="false">5</button>
+      </div>
+      <p class="net-note">Розрахунок для&nbsp;мережі без&nbsp;знижки: множимо ціну однієї точки. Точну знижку на&nbsp;2-5&nbsp;точок узгоджуємо під&nbsp;час запуску (<a href="oferta/#ciny">в&nbsp;оферті індивідуальні умови</a>).</p>
     </div>
     <div class="founder rv"><span><b>Ціна засновника для&nbsp;перших 10 бізнесів:</b> запуск −50%, підписка для&nbsp;вас не&nbsp;зросте. Натомість просимо відгук і&nbsp;дозвіл показати результат.</span><span class="seats" id="seats">Вільно 10 з&nbsp;10</span></div>
 
@@ -1733,7 +1845,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     </div>
 
     <div class="plans">
-      <article class="plan spot-card rv" data-plan="Старт">
+      <article class="plan spot-card rv" data-plan="Старт" data-base-founder="950" data-base-launch="1900" data-base-month="390">
         <div class="plan-head"><h3>Старт</h3></div>
         <p class="res">Запис без&nbsp;дзвінків з&nbsp;першого дня</p>
         <p class="who">Майстер, що&nbsp;працює сам</p>
@@ -1744,7 +1856,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <ul class="ticks"><li>Сторінка запису у&nbsp;вашому стилі</li><li>Запис 24/7 на&nbsp;сайті, у&nbsp;боті й&nbsp;застосунку Telegram</li><li>Нагадування за&nbsp;2&nbsp;години і&nbsp;за&nbsp;15&nbsp;хв (24&nbsp;год за&nbsp;запитом)</li><li>Пульт у&nbsp;Telegram: нові записи, перенос, скасування</li></ul>
         <a class="btn btn-line" href="#zayavka" data-interest="Пакет Старт">Обрати Старт</a>
       </article>
-      <article class="plan main picked spot-card rv" data-plan="Бізнес">
+      <article class="plan main picked spot-card rv" data-plan="Бізнес" data-base-founder="2950" data-base-launch="5900" data-base-month="790">
         <div class="plan-head"><h3>Бізнес</h3><span class="pin">Рекомендуємо</span></div>
         <p class="res">Повні вікна і&nbsp;клієнти, які повертаються</p>
         <p class="who">Студія, барбершоп, СТО до&nbsp;6 майстрів чи боксів</p>
@@ -1755,7 +1867,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <ul class="ticks"><li>Унікальний сайт під&nbsp;вашу нішу, світла і&nbsp;темна тема</li><li>Кілька майстрів, у&nbsp;кожного свій розклад</li><li>«Пора знову»: бот кличе клієнта за&nbsp;циклом послуги</li><li>Сертифікати онлайн і&nbsp;Google Maps під&nbsp;ключ у&nbsp;подарунок</li></ul>
         <a class="btn btn-acc" href="#zayavka" data-interest="Пакет Бізнес">Обрати Бізнес <span class="arr" aria-hidden="true">→</span></a>
       </article>
-      <article class="plan spot-card rv" data-plan="Преміум">
+      <article class="plan spot-card rv" data-plan="Преміум" data-base-founder="6450" data-base-launch="12900" data-base-month="1490">
         <div class="plan-head"><h3>Преміум</h3></div>
         <p class="res">Бренд, який виглядає дорожче за&nbsp;конкурентів</p>
         <p class="who">Салон з&nbsp;адміністратором або кілька точок</p>
@@ -2234,24 +2346,81 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     });
   }
 
-  /* ===== 7. Ціни, квіз і матриця ===== */
+  /* ===== 7. Ціни, мережа 2-5 точок, квіз і матриця ===== */
   var FOUNDER_SEATS_LEFT = 10;
+  var priceState = { period: 'm', mode: '1', netCount: 2 };
   $('seats').textContent = FOUNDER_SEATS_LEFT > 0 ? 'Вільно ' + FOUNDER_SEATS_LEFT + ' з 10' : 'Місця закінчились';
+  function locLabel(n) { return n === 1 ? '1 точка' : n <= 4 ? (n + ' точки') : (n + ' точок'); }
   function pays(check) {
+    var mult = priceState.mode === 'net' ? priceState.netCount : 1;
     [].forEach.call(document.querySelectorAll('[data-pay]'), function (p) {
-      var k = Math.max(1, Math.ceil(+p.dataset.pay / (check * .6)));
-      p.textContent = 'Окупається, якщо повернути ' + k + (k === 1 ? ' клієнта' : ' клієнтів') + ' на місяць';
+      var mCost = (+p.dataset.pay) * mult;
+      var k = Math.max(1, Math.ceil(mCost / (check * .6)));
+      p.textContent = 'Окупається, якщо повернути ' + k + (k === 1 ? ' клієнта' : ' клієнтів') + ' на місяць' + (mult > 1 ? ' по мережі' : '');
     });
   }
-  $('period').onclick = function (e) {
-    var b = e.target.closest('button'); if (!b) return; var y = b.dataset.p === 'y';
-    [].forEach.call(this.children, function (c) { c.setAttribute('aria-pressed', c === b); });
-    [].forEach.call(document.querySelectorAll('.sub-p[data-m]'), function (s) {
-      var m = +s.dataset.m;
-      s.querySelector('.pm').textContent = y ? '+ ' + fmt(m * 10) + ' грн на рік' : '+ ' + fmt(m) + ' грн на місяць';
-      s.querySelector('.pd').textContent = y ? 'замість ' + fmt(m * 12) + ' грн, два місяці в подарунок' : '≈ ' + Math.round(m / 30) + ' грн на день, перший місяць безкоштовно';
+  function renderPricing() {
+    var y = priceState.period === 'y';
+    var net = priceState.mode === 'net';
+    var n = net ? priceState.netCount : 1;
+    if ($('netPanel')) $('netPanel').hidden = !net;
+    [].forEach.call(document.querySelectorAll('#locMode [data-loc]'), function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.loc === priceState.mode));
     });
+    [].forEach.call(document.querySelectorAll('#netPanel [data-net-n]'), function (b) {
+      b.setAttribute('aria-pressed', String(+b.dataset.netN === priceState.netCount));
+    });
+    [].forEach.call(document.querySelectorAll('.plan[data-base-founder]'), function (card) {
+      var name = card.dataset.plan || '';
+      var bf = +card.dataset.baseFounder;
+      var bl = +card.dataset.baseLaunch;
+      var bm = +card.dataset.baseMonth;
+      var fTot = bf * n, lTot = bl * n, mTot = bm * n;
+      var priceEl = card.querySelector('.price');
+      if (priceEl) {
+        priceEl.innerHTML = fmt(fTot) + '<small>грн за&nbsp;запуск' + (net ? ' (' + locLabel(n) + ')' : '') + '</small>';
+      }
+      var wasEl = card.querySelector('.was');
+      if (wasEl) {
+        wasEl.innerHTML = 'для&nbsp;перших 10, далі <s>' + fmt(lTot) + '&nbsp;грн</s>';
+      }
+      var splitEl = card.querySelector('.split3');
+      if (splitEl) {
+        splitEl.innerHTML = 'або 3 платежами по&nbsp;' + fmt(Math.round(fTot / 3)) + '&nbsp;грн без&nbsp;переплати';
+      }
+      var pmEl = card.querySelector('.pm');
+      var pdEl = card.querySelector('.pd');
+      if (pmEl) pmEl.textContent = y ? '+ ' + fmt(mTot * 10) + ' грн на рік' : '+ ' + fmt(mTot) + ' грн на місяць';
+      if (pdEl) pdEl.textContent = y ? 'замість ' + fmt(mTot * 12) + ' грн, два місяці в подарунок' : '≈ ' + fmt(Math.round(mTot / 30)) + ' грн на день, перший місяць безкоштовно';
+      var btn = card.querySelector('a[data-interest]');
+      if (btn) btn.dataset.interest = net ? ('Пакет ' + name + ' · ' + locLabel(n)) : ('Пакет ' + name);
+    });
+    pays(+$('c-check').value || cur.check || 600);
+  }
+  $('period').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    priceState.period = b.dataset.p === 'y' ? 'y' : 'm';
+    [].forEach.call(this.children, function (c) { c.setAttribute('aria-pressed', c === b); });
+    renderPricing();
+    if (typeof window.avTrack === 'function') window.avTrack('price_period', priceState.period);
   };
+  if ($('locMode')) {
+    $('locMode').onclick = function (e) {
+      var b = e.target.closest('[data-loc]'); if (!b) return;
+      priceState.mode = b.dataset.loc === 'net' ? 'net' : '1';
+      renderPricing();
+      if (typeof window.avTrack === 'function') window.avTrack('price_scope', priceState.mode === 'net' ? ('net_' + priceState.netCount) : '1');
+    };
+  }
+  if ($('netPanel')) {
+    $('netPanel').onclick = function (e) {
+      var b = e.target.closest('[data-net-n]'); if (!b) return;
+      priceState.netCount = Math.max(2, Math.min(5, +b.dataset.netN || 2));
+      priceState.mode = 'net';
+      renderPricing();
+      if (typeof window.avTrack === 'function') window.avTrack('price_scope', 'net_' + priceState.netCount);
+    };
+  }
   var qState = { team: 'studio', goal: 'full' };
   function updateQuiz() {
     var pick = 'Бізнес', reason = 'один розклад для 2-6 майстрів, унікальний сайт і запрошення «Пора знову».', cost = 790;

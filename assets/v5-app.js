@@ -1809,11 +1809,97 @@
       .catch(function () {});
   }
 
+  /* ===== 5b. Інтерактивна шторка «До / Після» у #vs ===== */
+  function getVsSample(niche) {
+    var s = (niche && niche.sim) || {};
+    var svcs = s.svcs || [];
+    var picked = svcs[1] || svcs[0] || { name: 'Стрижка + борода', price: niche && niche.check ? niche.check : 950 };
+    var masters = s.masters || ['Андрій'];
+    var times = s.times || ['13:00'];
+    return {
+      biz: (niche && niche.biz) || 'Канон',
+      nicheName: (niche && niche.name) || 'Барбершоп',
+      svc: picked.name || 'Стрижка + борода',
+      price: Number(picked.price) || 950,
+      master: masters[0] || 'Андрій',
+      time: times[1] || times[0] || '13:00'
+    };
+  }
+
+  function renderVsSplit(niche) {
+    var stage = $('vsSplitStage');
+    if (!stage) return;
+    var smp = getVsSample(niche);
+    if ($('vsAfterBrand')) $('vsAfterBrand').textContent = smp.biz + ' · Свій клуб';
+    if ($('vsAfterSvc')) $('vsAfterSvc').textContent = smp.svc;
+    if ($('vsAfterSlot')) $('vsAfterSlot').textContent = 'завтра ' + smp.time + ' · ' + smp.master;
+    if ($('vsAfterDelta')) $('vsAfterDelta').textContent = '+' + fmt(smp.price) + '\u00a0грн';
+    if ($('vsBeforeSvc')) $('vsBeforeSvc').textContent = 'Потрібна послуга: ' + smp.svc;
+    if ($('vsBeforeDelta')) $('vsBeforeDelta').textContent = '\u2212' + fmt(smp.price) + '\u00a0грн';
+  }
+
+  function bindVsSplit() {
+    var stage = $('vsSplitStage');
+    var range = $('vsSplitRange');
+    var wrap = $('vsSplitWrap');
+    if (!stage || !range || !wrap) return;
+    var snaps = [].slice.call(wrap.querySelectorAll('[data-vs-snap]'));
+    var rafId = 0;
+    var targetPct = 50;
+
+    function applyPos(pct) {
+      var v = Math.max(0, Math.min(100, Math.round(pct)));
+      var knobV = Math.max(6, Math.min(94, v));
+      stage.style.setProperty('--split', v + '%');
+      stage.style.setProperty('--split-knob', knobV + '%');
+      if (Number(range.value) !== v) range.value = String(v);
+      snaps.forEach(function (b) {
+        var sv = Number(b.getAttribute('data-vs-snap'));
+        var active = sv === 0 ? v <= 12 : sv === 100 ? v >= 88 : Math.abs(v - sv) <= 6;
+        b.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    function schedulePos(pct) {
+      targetPct = pct;
+      if (rafId) return;
+      rafId = requestAnimationFrame(function () {
+        rafId = 0;
+        applyPos(targetPct);
+      });
+    }
+
+    range.addEventListener('input', function () {
+      schedulePos(Number(range.value));
+    });
+    range.addEventListener('change', function () {
+      track('vs_split_drag', String(range.value));
+    });
+
+    wrap.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-vs-snap]');
+      if (!btn) return;
+      var to = Number(btn.getAttribute('data-vs-snap'));
+      applyPos(to);
+      track('vs_split_snap', String(to));
+    });
+
+    document.addEventListener('av:niche', function (e) {
+      renderVsSplit(e.detail || cur);
+    });
+
+    /* Дефолтний старт показує чисту цілу картку «Після» без розрізаного тексту. */
+    var defaultPct = window.innerWidth < 760 ? 3 : 12;
+    applyPos(defaultPct);
+    renderVsSplit(cur);
+  }
+
   /* Первинна синхронна ініціалізація на FALLBACK_DATA (0 CLS), далі точне оновлення з data/flagships.json. */
   bindGlobal();
   bindSimulator();
   bindRetention();
   bindLaunchTracker();
+  bindVsSplit();
   bootstrap(null);
   probeWebPushStatus();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutLink);
