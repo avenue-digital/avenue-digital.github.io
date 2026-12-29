@@ -38,6 +38,7 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/fx.js" defer></script>
 <script src="assets/v5-app.js" defer></script>
+<script src="assets/v5-sales.js" defer></script>
 <style>
 /* ===== Avenue Digital v5 Atelier ===== */
 @font-face{font-family:"Literata-fb";src:local("Georgia Bold"),local("Georgia");font-weight:600 700;font-style:normal;size-adjust:95.3%;ascent-override:124%;descent-override:33.4%;line-gap-override:0%}
@@ -1526,6 +1527,72 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     <div class="rv">
       <h2 class="h2" id="vs-h">Direct і&nbsp;DIKIDI проти <em>власного клубу</em></h2>
       <p class="sub">Порівняння без реклами: де&nbsp;саме гроші витікають щодня, а&nbsp;де&nbsp;лишаються у&nbsp;вашій касі.</p>
+    </div>
+
+    <div class="vs-split-wrap rv" id="vsSplitWrap">
+      <div class="vs-split-stage" id="vsSplitStage" role="group" aria-label="Інтерактивна шторка порівняння: До і Після о 22:30">
+        <div class="vs-layer vs-layer-after" aria-hidden="false">
+          <span class="vs-corner is-right">Після · 22:30</span>
+          <div class="vs-card-mock">
+            <div class="vs-mock-head">
+              <span id="vsAfterBrand">Канон · Свій клуб</span>
+              <span class="vs-mock-time">22:30</span>
+            </div>
+            <div class="vs-mock-msg">
+              <b id="vsAfterSvc">Стрижка + борода</b>
+              <span id="vsAfterSlot">завтра 13:00 · Андрій</span>
+            </div>
+            <p class="vs-mock-status">Запис у&nbsp;3&nbsp;тапи без&nbsp;логіну й&nbsp;дзвінків. Нагадаємо за&nbsp;2&nbsp;год і&nbsp;15&nbsp;хв у&nbsp;Telegram.</p>
+            <div class="vs-mock-foot">
+              <span class="vs-mock-outcome">Підтверджено за&nbsp;18&nbsp;сек · 0% комісії</span>
+              <strong class="vs-mock-delta is-gain" id="vsAfterDelta">+950&nbsp;грн</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="vs-layer vs-layer-before" id="vsLayerBefore" aria-hidden="true">
+          <span class="vs-corner is-left">До · 22:30</span>
+          <div class="vs-card-mock">
+            <div class="vs-mock-head">
+              <span>Instagram Direct</span>
+              <span class="vs-mock-time">22:30</span>
+            </div>
+            <div class="vs-mock-msg">
+              <b id="vsBeforeAsk">Добрий вечір, є вікно завтра?</b>
+              <span id="vsBeforeSvc">Потрібна стрижка + борода</span>
+            </div>
+            <p class="vs-mock-status">Прочитано. Адміністратор відповість о&nbsp;10:00 ранку. База і&nbsp;історія лишаються в&nbsp;чаті.</p>
+            <div class="vs-mock-foot">
+              <span class="vs-mock-outcome">22:41 · гість записався в&nbsp;інший зал</span>
+              <strong class="vs-mock-delta is-loss" id="vsBeforeDelta">−950&nbsp;грн</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="vs-split-divider" id="vsSplitDivider" aria-hidden="true">
+          <span class="vs-split-line"></span>
+          <span class="vs-split-knob">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/></svg>
+          </span>
+        </div>
+
+        <input id="vsSplitRange" class="vs-split-range" type="range" min="0" max="100" step="1" value="50" aria-label="Посунути шторку між записом у Direct і у власному клубі">
+      </div>
+
+      <div class="vs-split-bar">
+        <div class="vs-snap-group" role="group" aria-label="Позиція шторки порівняння">
+          <button type="button" class="vs-snap" data-vs-snap="100" aria-pressed="false">До: Direct</button>
+          <button type="button" class="vs-snap" data-vs-snap="50" aria-pressed="true">50 / 50</button>
+          <button type="button" class="vs-snap" data-vs-snap="0" aria-pressed="false">Після: Клуб</button>
+        </div>
+        <div class="vs-export-wrap">
+          <button type="button" class="vs-export-btn" id="vsExportPng">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+            Зберегти картку 4:5 PNG
+          </button>
+          <span class="vs-export-status" id="vsExportStatus" role="status" aria-live="polite"></span>
+        </div>
+      </div>
     </div>
 
     <div class="vs-grid rv">
