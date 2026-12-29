@@ -3000,7 +3000,7 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
     var fD = tok("--d", '"Unbounded", system-ui, sans-serif'), fT = tok("--t", '"Manrope", system-ui, sans-serif');
     var recRaw = String(opts.name || "Для близької людини").replace(/[\u2013\u2014]/g, " ").trim().slice(0, 40) || "Для близької людини";
     var noteRaw = String(opts.note || "На чисту форму").replace(/[\u2013\u2014]/g, " ").trim().slice(0, 64) || "На чисту форму";
-    var boxLbl = String(opts.boxLabel || "").replace(/[\u2013\u2014]/g, " ").trim();
+    var boxLbl = String(opts.boxLabel || "").replace(/^Бокс\s+/i, "").replace(/[\u2013\u2014]/g, " ").trim();
     var codeStr = String(opts.code || "SV-7K4M").trim().slice(0, 16);
     var amt = Math.max(0, Math.round(Number(opts.amount) || 950));
     var now = new Date();

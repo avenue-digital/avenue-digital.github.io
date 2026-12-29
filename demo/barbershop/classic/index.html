@@ -4425,6 +4425,7 @@ html.is-owner-mode .hdr.is-scrolled.is-on-dark .hdr-owner-btn {
   gap: 7px;
   margin-top: -6px;
 }
+#qbSumPrice { font-variant-numeric: lining-nums tabular-nums; }
 .qb-sum-addons {
   margin: 0 0 6px;
   font: 500 12.5px/1.35 var(--f-text);
@@ -12495,7 +12496,7 @@ html.is-static .chrono-fallback {
     var fT = tok("--f-text", '"Inter", system-ui, sans-serif');
     var recRaw = String(opts.name || "Олександра").replace(/[\u2013\u2014]/g, " ").trim().slice(0, 40) || "Олександра";
     var noteRaw = String(opts.note || "На чисту форму").replace(/[\u2013\u2014]/g, " ").trim().slice(0, 64) || "На чисту форму";
-    var boxLbl = String(opts.boxLabel || "").replace(/[\u2013\u2014]/g, " ").trim();
+    var boxLbl = String(opts.boxLabel || "").replace(/^Бокс\s+/i, "").replace(/[\u2013\u2014]/g, " ").trim();
     var codeStr = String(opts.code || "KN-7M4K").trim().slice(0, 16);
     var amtVal = Math.max(0, Math.round(Number(opts.amount) || 950));
     var now = new Date();
@@ -15978,6 +15979,7 @@ html.is-static .chrono-fallback {
     if (giftName && certNameIn && giftName.value.trim()) certNameIn.value = giftName.value.trim();
     var sceneDenom = clubState.denom;
     certState.amount = (sceneDenom === 600 || sceneDenom === 950 || sceneDenom === 1500 || sceneDenom === 3000) ? sceneDenom : 1500;
+    certState.box = "";
     certState.code = genCertCode();
     if (certMsg) { certMsg.hidden = true; certMsg.textContent = ""; }
     syncCertPreview();

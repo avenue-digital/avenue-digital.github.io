@@ -2091,7 +2091,7 @@ body:has(.sh-panel.is-open) .toast.is-open{transform:translate(-50%,0)}
     var fD = tok("--d", '"Cormorant Garamond", Georgia, serif'), fT = tok("--t", '"Golos Text", system-ui, sans-serif');
     var recRaw = String(opts.name || "Для друга").replace(/[\u2013\u2014]/g, " ").trim().slice(0, 40) || "Для друга";
     var noteRaw = String(opts.note || "На чисту форму").replace(/[\u2013\u2014]/g, " ").trim().slice(0, 64) || "На чисту форму";
-    var boxLbl = String(opts.boxLabel || "").replace(/[\u2013\u2014]/g, " ").trim();
+    var boxLbl = String(opts.boxLabel || "").replace(/^Бокс\s+/i, "").replace(/[\u2013\u2014]/g, " ").trim();
     var codeStr = String(opts.code || "SP-8K4M").trim().slice(0, 16);
     var amt = Math.max(0, Math.round(Number(opts.amount) || 950));
     var now = new Date();
