@@ -2130,12 +2130,13 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="../fx.js"></script>
-<script src="../../demo.js"></script>
+<script src="../../../assets/vendor/gsap.min.js" defer></script>
+<script src="../../../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../fx.js" defer></script>
+<script src="../../demo.js" defer></script>
 <script>
 (function () {
+  function bootSvoi() {
   "use strict";
 
   /* ===== ДАНІ «СВОЇ» (прайс 2026 1:1 до book/index.html) ===== */
@@ -3807,6 +3808,9 @@ body.no-scroll .toast{bottom:auto;top:14px;transform:translate(-50%,-16px)}
       palette: getActivePalette
     });
   }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootSvoi);
+  else bootSvoi();
 })();
 </script>
 </body>

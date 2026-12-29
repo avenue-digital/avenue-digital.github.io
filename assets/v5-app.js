@@ -30,6 +30,10 @@
     var m = n % 10, h = n % 100;
     return n + (m === 1 && h !== 11 ? ' запис' : m >= 2 && m <= 4 && (h < 12 || h > 14) ? ' записи' : ' записів');
   };
+  var pluralSites = function (n) {
+    var m = n % 10, h = n % 100;
+    return n + (m === 1 && h !== 11 ? '\u00a0готовий сайт' : m >= 2 && m <= 4 && (h < 12 || h > 14) ? '\u00a0готових сайти' : '\u00a0готових сайтів');
+  };
 
   function queuedWireframe(slug, nicheId) {
     var s = slug || nicheId || '';
@@ -493,7 +497,7 @@
         var art = isLive && liveImg
           ? '<img src="' + esc(liveImg) + '" alt="' + esc(cur.name + ': ' + f.name) + '" width="390" height="844" loading="lazy">'
           : '<div class="fs-queued-art">' + queuedWireframe(f.slug, cur.id) + '</div>';
-        return '<button type="button" class="fs-card spot-card" data-fi="' + i + '" aria-pressed="' + (i === curSlot) + '">' +
+        return '<button type="button" class="fs-card spot-card" data-fi="' + i + '" data-slug="' + esc(f.slug || '') + '" aria-pressed="' + (i === curSlot) + '">' +
           '<span class="fs-art">' + art + '</span>' +
           '<span class="fs-meta"><span class="fs-style">' + esc(f.style) + '</span><span class="tag ' + (isLive ? 'ok' : '') + '">' + (isLive ? 'Наживо' : esc(f.eta || 'Збираємо')) + '</span></span>' +
           '<span class="fs-body"><span class="fs-name">' + esc(f.name) + '</span><span class="fs-hook">' + esc(f.hook) + '</span></span>' +
@@ -1543,6 +1547,16 @@
       simRenderedChatCount = 0;
     }
     renderNicheChips();
+    var sitesH = $('sites-h');
+    if (sitesH) {
+      var liveTotal = 0;
+      NICHES.forEach(function (n) {
+        (n.flagships || []).forEach(function (f) {
+          if (f && f.status === 'live') liveTotal++;
+        });
+      });
+      sitesH.innerHTML = pluralSites(liveTotal) + '. Без&nbsp;шаблонів і&nbsp;клонів';
+    }
     if (userInteracted) {
       var active = findNicheById(cur.id) || NICHES[0];
       cur = active;

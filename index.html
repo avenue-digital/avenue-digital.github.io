@@ -33,8 +33,8 @@
 <script src="assets/brand-init.js"></script>
 <script src="assets/analytics.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/fx.js" defer></script>
 <script src="assets/v5-app.js" defer></script>
 <style>
@@ -337,6 +337,9 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
 .fs-card[aria-pressed="true"]{box-shadow:0 0 0 2px var(--acc-ink),0 22px 44px -22px rgba(18,84,53,.28)}
 .fs-art{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--card2)}
 .fs-art img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .4s var(--ease-out)}
+.fs-card[data-slug="classic"] .fs-art img{object-position:50% 11%}
+.fs-card[data-slug="stal"] .fs-art img{object-position:50% 8%}
+.fs-card[data-slug="svoi"] .fs-art img{object-position:50% 18%}
 @media (hover:hover) and (pointer:fine){.fs-card:hover .fs-art img{transform:scale(1.03)}}
 .fs-queued-art{position:relative;width:100%;height:100%;overflow:hidden;background:var(--card2);color:var(--mute)}
 .fs-queued-art svg{width:100%;height:100%;display:block}
@@ -1021,24 +1024,24 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="sites-head rv">
       <div>
-        <h2 class="h2" id="sites-h">13 готових сайтів. Без&nbsp;шаблонів і&nbsp;клонів</h2>
+        <h2 class="h2" id="sites-h">9 готових сайтів. Без&nbsp;шаблонів і&nbsp;клонів</h2>
         <p class="sub">Загалом плануємо колекцію 3×7 (по&nbsp;3 флагмани на&nbsp;7&nbsp;ніш). Решту збираємо по&nbsp;черзі.</p>
       </div>
       <div class="chips" role="group" aria-label="Ніша вітрини 3×7" id="nicheChips"></div>
     </div>
 
     <div class="flagship-grid rv" id="flagshipGrid" role="group" aria-label="Три флагманські слоти ніші">
-      <button type="button" class="fs-card spot-card" data-fi="0" aria-pressed="true">
+      <button type="button" class="fs-card spot-card" data-fi="0" data-slug="classic" aria-pressed="true">
         <span class="fs-art"><img src="assets/phone/barber-classic.jpg" alt="Барбершоп: Канон" width="390" height="844" loading="lazy"></span>
         <span class="fs-meta"><span class="fs-style">Архітектурний клуб</span><span class="tag ok">Наживо</span></span>
         <span class="fs-body"><span class="fs-name">Канон</span><span class="fs-hook">Архітектурний скрол, таймлайн «День 1 · 14 · 21» і&nbsp;5 палітр інтер'єру</span></span>
       </button>
-      <button type="button" class="fs-card spot-card" data-fi="1" aria-pressed="false">
+      <button type="button" class="fs-card spot-card" data-fi="1" data-slug="stal" aria-pressed="false">
         <span class="fs-art"><img src="assets/phone/barber-stal.jpg" alt="Барбершоп: Сталь і Пара" width="390" height="844" loading="lazy"></span>
         <span class="fs-meta"><span class="fs-style">Кіно-ритуал · латунь</span><span class="tag ok">Наживо</span></span>
         <span class="fs-body"><span class="fs-name">Сталь і&nbsp;Пара</span><span class="fs-hook">45-хвилинний ритуал гоління, 5 тем інтер'єру і&nbsp;живий прайс на&nbsp;9&nbsp;послуг</span></span>
       </button>
-      <button type="button" class="fs-card spot-card" data-fi="2" aria-pressed="false">
+      <button type="button" class="fs-card spot-card" data-fi="2" data-slug="svoi" aria-pressed="false">
         <span class="fs-art"><img src="assets/phone/barber-svoi.jpg" alt="Барбершоп: Свої" width="390" height="844" loading="lazy"></span>
         <span class="fs-meta"><span class="fs-style">Теплий сусідський клуб</span><span class="tag ok">Наживо</span></span>
         <span class="fs-body"><span class="fs-name">Свої</span><span class="fs-hook">Сценарій «2 крісла поруч», ритм дня, картки історії та&nbsp;5 теплих тем</span></span>
