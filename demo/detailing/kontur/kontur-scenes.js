@@ -242,10 +242,14 @@
       img.src = url;
     }
 
-    if (lampCtx) {
+    var lampTexRequested = false;
+    function ensureLampTextures() {
+      if (!lampCtx || lampTexRequested) return;
+      lampTexRequested = true;
       loadTex("assets/lkp-swirl-1200.webp", lampCtx.gl.TEXTURE0, function (t) { lampTexB = t; });
       loadTex("assets/lkp-mirror-1200.webp", lampCtx.gl.TEXTURE1, function (t) { lampTexA = t; });
-    } else {
+    }
+    if (!lampCtx) {
       var engTag = document.getElementById("lampEngineTag");
       if (engTag) engTag.textContent = "CSS-шторка";
     }
@@ -371,8 +375,13 @@
     var shCtx = shCanvas ? shCanvas.getContext("2d") : null;
     var shImg = new Image();
     var shImgReady = false;
+    var shImgRequested = false;
     shImg.onload = function () { shImgReady = true; drawSelfHeal(); };
-    shImg.src = "assets/lkp-mirror-1200.webp";
+    function ensureShImg() {
+      if (shImgRequested) return;
+      shImgRequested = true;
+      shImg.src = "assets/lkp-mirror-1200.webp";
+    }
 
     var shTemp = 22;
     var shHealing = false;
@@ -711,7 +720,7 @@
       else if (ndRaf) { cancelAnimationFrame(ndRaf); ndRaf = 0; }
     }
 
-    // Gentle rising warm convection (IR) & cool mist (Wash) — runs ONLY while visible & stops cleanly when scrolled away!
+    // Gentle rising warm convection (IR) & cool mist (Wash) - runs ONLY while visible & stops cleanly when scrolled away!
     function makeSteamLayer(stageId, canvasId, rgbA, rgbB, xMin, xSpan) {
       var stg = document.getElementById(stageId);
       var cv = document.getElementById(canvasId);
@@ -766,10 +775,16 @@
     var irLayer = makeSteamLayer("irSteamStage", "irSteamCanvas", "255,198,136", "235,148,80", 0.24, 0.36);
     var wsLayer = makeSteamLayer("washSteamStage", "washSteamCanvas", "236,244,248", "210,226,236", 0.58, 0.34);
 
+    if (document.readyState === "complete") setTimeout(ensureLampTextures, 150);
+    else global.addEventListener("load", function () { setTimeout(ensureLampTextures, 150); }, { once: true });
+
     if ("IntersectionObserver" in global) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (ent) {
-          if (ent.target === lampStage && lampCtx) { lampCtx.visible = ent.isIntersecting; if (ent.isIntersecting) engine.wake(); }
+          if (ent.target === lampStage && lampCtx) {
+            lampCtx.visible = ent.isIntersecting;
+            if (ent.isIntersecting) { ensureLampTextures(); engine.wake(); }
+          }
           if (ent.target === hydroStage && hydroCtx) { hydroCtx.visible = ent.isIntersecting; if (ent.isIntersecting) engine.wake(); }
           if (ent.target === ndStage) {
             ndVis = ent.isIntersecting;
@@ -800,10 +815,11 @@
         irLayer.resize();
         wsLayer.resize();
       },
-      drawSelfHeal: drawSelfHeal,
-      addScratch: addScratch,
-      triggerHeal: triggerHeal,
+      drawSelfHeal: function () { ensureShImg(); drawSelfHeal(); },
+      addScratch: function () { ensureShImg(); addScratch(); },
+      triggerHeal: function () { ensureShImg(); triggerHeal(); },
       setDriveSpeed: setDriveSpeed,
+      ensureLampTextures: ensureLampTextures,
       getStats: function () {
         return {
           lampTexReady: lampTexReady,

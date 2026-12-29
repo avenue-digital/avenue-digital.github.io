@@ -1136,8 +1136,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 .night-drive-stage { aspect-ratio: 21 / 9; max-height: 290px; }
 .edge-photo-box {
-  position: relative; aspect-ratio: 16 / 9; max-height: 196px;
-  border: 1px solid var(--line-strong); overflow: hidden; background: #0D1014; margin-top: 12px;
+  position: relative; width: 100%; aspect-ratio: 21 / 9;
+  border: 1px solid var(--line-strong); overflow: hidden; background: #0D1014; margin-top: 6px;
 }
 .edge-photo-box img { width: 100%; height: 100%; object-fit: cover; }
 .edge-overlay-line { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.22s var(--ease); }
@@ -1310,39 +1310,43 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .hdr-owner-btn { padding: 0 10px; min-width: 44px; justify-content: center; }
 
   .hero {
-    min-height: 620px;
-    padding-top: calc(var(--hdr-h) + var(--bench-h) + 20px);
-    padding-bottom: 24px;
+    min-height: 500px;
+    padding-top: calc(var(--hdr-h) + var(--bench-h) + 168px);
+    padding-bottom: 18px;
   }
-  .hero-img { object-position: 64% 46%; }
+  .hero-picture { height: 340px; bottom: auto; }
+  .hero-img { object-position: 68% 62%; }
   .hero-scrim {
-    background: linear-gradient(180deg, rgba(8, 10, 13, 0.44) 0%, rgba(8, 10, 13, 0.14) 36%, rgba(8, 10, 13, 0.88) 76%, rgba(8, 10, 13, 0.96) 100%);
+    background: linear-gradient(180deg, rgba(8, 10, 13, 0.36) 0%, rgba(8, 10, 13, 0.04) 22%, rgba(8, 10, 13, 0.16) 38%, rgba(10, 12, 15, 0.96) 56%, #0A0C0F 100%);
   }
-  .h1 { font-size: 26px; line-height: 1.12; max-width: none; }
-  .hero-sub { font-size: 14.5px; margin-top: 10px; }
-  .hero-actions { margin-top: 16px; }
+  .h1 { font-size: 24px; line-height: 1.12; max-width: none; }
+  .hero-sub { font-size: 14px; margin-top: 8px; }
+  .hero-actions { margin-top: 14px; }
   .hero-actions .btn { flex: 1 1 auto; }
-  .hero-quick-slot { margin-top: 12px; font-size: 13px; }
+  .hero-quick-slot { margin-top: 10px; font-size: 13px; }
 
-  .hero-utility { padding-block: 10px; }
+  .hero-utility { padding-block: 8px; }
   .router-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
   .router-btn { padding: 0 8px; font-size: 12.5px; text-align: center; }
 
-  .h2 { font-size: 20px; line-height: 1.16; }
-  .section { padding-block: 36px; }
-  .section-head { margin-bottom: 18px; }
+  .h2 { font-size: 19px; line-height: 1.16; }
+  .section { padding-block: 26px; }
+  .section-head { margin-bottom: 14px; }
+  .step-row { gap: 8px; margin-bottom: 12px; }
   .addons-grid, .opts-grid, .book-two-col, .extra-plates, .pult-kpis, .cfg-visual-row, .season-grid { grid-template-columns: 1fr; }
   .plate-main-row { grid-template-columns: 1fr; }
   .pin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cinema-stage, .night-drive-stage { aspect-ratio: 16 / 10; max-height: none; }
+  .cinema-stage, .night-drive-stage { aspect-ratio: 16 / 9; max-height: 220px; }
   .cinema-metrics { display: none; }
   .cinema-hud-top { top: 8px; left: 8px; right: 8px; }
   .cinema-chip { font-size: 11px; padding: 4px 8px; }
   .cinema-hud-bot { left: 10px; right: 10px; bottom: 10px; }
-  .cfg-media-card { height: 180px; }
-  .tech-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cfg-media-card { height: 152px; }
+  .tech-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; padding-top: 12px; }
+  .act-grid, .trust-strip, .proof-block { margin-top: 18px; padding-top: 16px; }
+  .passport-block { margin-top: 20px; padding-top: 18px; }
   .sub-card, .pass-top { grid-template-columns: 1fr; }
-  .qr-box, .pass-qr { width: 118px; height: 118px; }
+  .qr-box, .pass-qr { width: 108px; height: 108px; }
 
   .mob-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 65;

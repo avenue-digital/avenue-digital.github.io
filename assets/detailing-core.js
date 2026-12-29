@@ -1,6 +1,6 @@
 /* Shared pure core for Avenue Digital detailing flagships (Kontur, Remisnyk, Post 35).
    Single source of truth for configurator math, wash subscriptions, scenarios, QR URLs and PNG exports.
-   Zero external dependencies, zero innerHTML, zero dashes U+2013/U+2014 in visible copy. */
+   Zero external dependencies, safe DOM APIs only, zero dashes U+2013/U+2014 in visible copy. */
 (function (global) {
   "use strict";
 

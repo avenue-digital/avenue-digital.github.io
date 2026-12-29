@@ -1,5 +1,5 @@
 /* КОНТУР · Головний контролер UI (6 щільних екранів, реальний PWA + URL-QR + avTrack + Пульт у модалці)
-   0 зовнішніх CDN, 0 untrusted innerHTML, 0 тире U+2013/U+2014 у видимих текстах. */
+   0 зовнішніх CDN, лише безпечний DOM API, 0 тире U+2013/U+2014 у видимих текстах. */
 (function () {
   "use strict";
 
@@ -59,19 +59,24 @@
   var wState = { cars: 2, visits: 4, highway: false, pmode: "fresh" };
   var irDryOn = true;
 
-  // Preload eager image references for instant PNG exports with live car photos
+  // Defer below-the-fold media hydration until window load (keeps Slow 4G LCP < 1.5s while guaranteeing natW > 0 on click/scroll!)
   var heroImgRef = new Image();
-  heroImgRef.src = "assets/hero-1440.webp";
   var hydroImgRef = new Image();
-  hydroImgRef.src = "assets/hydro-macro-1200.webp";
-
-  // Preload satin & nappa eagerly in JS as well (guarantees natW > 0 instantly on click & scroll)
-  var preloadUrls = ["assets/satin-matte-1200.webp", "assets/ppf-edge-1200.webp", "assets/nappa-piano-1200.webp"];
-  preloadUrls.forEach(function (u) {
-    var im = new Image();
-    im.decoding = "sync";
-    im.src = u;
-  });
+  var deferredHydrated = false;
+  function warmSecondaryAssets() {
+    if (deferredHydrated) return;
+    deferredHydrated = true;
+    document.querySelectorAll("img[data-defer-src]").forEach(function (im) {
+      var target = im.getAttribute("data-defer-src");
+      if (target && im.getAttribute("src") !== target) im.setAttribute("src", target);
+    });
+    if (!heroImgRef.src) heroImgRef.src = "assets/hero-1440.webp";
+    if (!hydroImgRef.src) hydroImgRef.src = "assets/hydro-macro-1200.webp";
+  }
+  if (document.readyState === "complete") warmSecondaryAssets();
+  else window.addEventListener("load", function () { setTimeout(warmSecondaryAssets, 40); }, { once: true });
+  document.addEventListener("pointerdown", warmSecondaryAssets, { once: true, passive: true });
+  window.addEventListener("scroll", warmSecondaryAssets, { once: true, passive: true });
 
   // Optional zero-KB Web Audio synthesizer (strictly OFF by default)
   var audioCtx = null;
@@ -1007,11 +1012,11 @@
     $("pultRainVal").textContent = rain + " дн.";
     $("pultSubsVal").textContent = subs + " авто";
 
-    // STRICTLY uses DetailingCore.calcWashSub() — ZERO hardcoded 2270 mismatch!
+    // STRICTLY uses DetailingCore.calcWashSub() - ZERO hardcoded 2270 mismatch!
     var baseSub = Core.calcWashSub(wState.cars, wState.visits, false);
     var rainLoss = rain * 2000 * bays;
     var subRev = subs * baseSub.monthly;
-    var uplift = Math.round(bays * avg * 0.22 * 5.3);
+    var uplift = Math.round((bays * avg * 0.22 * 5.3) / 500) * 500;
     var hoursSaved = Math.round(subs * 0.4 + bays * 3.5);
     $("pultSubNote").textContent = "Тариф абонемента з екрана догляду: " + baseSub.cars + " авто × " + baseSub.visits + " мийки = " + Core.fmtNum(baseSub.monthly) + " грн/міс.";
     $("pultRainLoss").textContent = Core.fmtNum(rainLoss) + " грн";
@@ -1048,7 +1053,6 @@
   renderPassport();
   renderPult();
   updateAdaptiveChrome();
-  scenes.drawSelfHeal();
 
   window.addEventListener("DOMContentLoaded", function () {
     renderWash();

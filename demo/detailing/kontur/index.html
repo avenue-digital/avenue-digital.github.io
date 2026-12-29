@@ -19,7 +19,6 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/manrope-cyrillic.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/unbounded-cyrillic.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/hero-1440.webp" media="(min-width: 760px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero-800.webp" media="(max-width: 759px)" fetchpriority="high">
 <script>
@@ -173,8 +172,8 @@
       <div class="stage-frame" id="lampStage" role="region" aria-label="Порівняння поверхні до і після полірування під рівним світлом">
         <canvas class="stage-canvas" id="lampCanvas"></canvas>
         <div class="stage-fallback" id="lampFallback">
-          <img class="fb-photo" src="assets/lkp-swirl-1200.webp" width="1200" height="675" alt="Поверхня кузова до полірування: дрібна павутинка">
-          <img class="fb-photo" id="lampFbAfterImg" src="assets/lkp-mirror-1200.webp" width="1200" height="675" alt="Поверхня кузова після полірування: рівне дзеркало">
+          <img class="fb-photo" src="assets/lkp-swirl-1200.webp" width="1200" height="675" loading="lazy" fetchpriority="low" alt="Поверхня кузова до полірування: дрібна павутинка">
+          <img class="fb-photo" id="lampFbAfterImg" src="assets/lkp-mirror-1200.webp" width="1200" height="675" loading="lazy" fetchpriority="low" alt="Поверхня кузова після полірування: рівне дзеркало">
           <div class="fb-tint" id="lampFbTint"></div>
         </div>
         <span class="stage-label-l">До: павутинка</span>
@@ -211,7 +210,7 @@
       <div class="stage-frame is-hydro" id="hydroStage" role="region" aria-label="Поведінка води на кузові без захисту і з керамікою">
         <canvas class="stage-canvas" id="hydroCanvas"></canvas>
         <div class="stage-fallback">
-          <img class="fb-photo" src="assets/hydro-macro-1200.webp" width="1200" height="675" alt="Краплі води на кузові з керамічним захистом">
+          <img class="fb-photo" src="assets/hydro-macro-1200.webp" width="1200" height="675" loading="lazy" fetchpriority="low" alt="Краплі води на кузові з керамічним захистом">
           <svg class="hydro-fb-svg" viewBox="0 0 960 540" aria-label="Кут краплі 35 проти 110 градусів">
             <rect width="960" height="540" fill="#0A0E11" fill-opacity="0.58" id="fbHydroBg"/>
             <line x1="60" y1="380" x2="900" y2="380" stroke="#9AA6B4" stroke-width="2"/>
@@ -311,8 +310,8 @@
           </div>
           <div class="cfg-visual-row" aria-label="Прев'ю фактури плівки та салону">
             <div class="cfg-media-card" id="cfgFinishCard">
-              <img src="assets/ppf-edge-1200.webp" width="1200" height="675" loading="eager" decoding="sync" alt="Глянцева прозора плівка на кузові">
-              <img class="cfg-satin-layer" id="cfgSatinImg" src="assets/satin-matte-1200.webp" width="1200" height="675" loading="eager" decoding="sync" style="object-position:50% 48%;" alt="Сатинова матова плівка на темному авто">
+              <img data-defer-src="assets/ppf-edge-1200.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="1200" height="675" loading="eager" decoding="async" alt="Глянцева прозора плівка на кузові">
+              <img class="cfg-satin-layer" id="cfgSatinImg" data-defer-src="assets/satin-matte-1200.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="1200" height="675" loading="eager" decoding="async" style="object-position:50% 48%;" alt="Сатинова матова плівка на темному авто">
               <div class="cfg-media-scrim" aria-hidden="true"></div>
               <div class="cfg-media-cap">
                 <span id="cfgFinishPhotoLabel">Глянець · дзеркальна</span>
@@ -320,7 +319,7 @@
               </div>
             </div>
             <button type="button" class="cfg-media-card is-btn" id="nappaPianoCard" aria-label="Додати захист консолі Piano Black">
-              <img src="assets/nappa-piano-1200.webp" width="1200" height="675" loading="eager" decoding="sync" style="object-position:50% 48%;" alt="Шкіра Nappa та глянсова консоль Piano Black">
+              <img data-defer-src="assets/nappa-piano-1200.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="1200" height="675" loading="eager" decoding="async" style="object-position:50% 48%;" alt="Шкіра Nappa та глянсова консоль Piano Black">
               <div class="cfg-media-scrim" aria-hidden="true"></div>
               <div class="cfg-media-cap">
                 <span>Nappa + Piano Black</span>
@@ -752,7 +751,7 @@
         </div>
 
         <div class="pass-preview">
-          <img class="pass-bg-img" src="assets/hydro-macro-1200.webp" width="1200" height="675" loading="eager" decoding="sync" alt="" aria-hidden="true">
+          <img class="pass-bg-img" data-defer-src="assets/hydro-macro-1200.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="1200" height="675" loading="eager" decoding="async" alt="" aria-hidden="true">
           <div class="pass-bg-scrim" aria-hidden="true"></div>
           <div class="pass-content">
             <div class="pass-top">
