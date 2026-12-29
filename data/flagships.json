@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "targetPerNiche": 3,
+  "niches": [
+    {
+      "id": "barber",
+      "name": "Барбершоп",
+      "phrase": "вашого барбершопу",
+      "biz": "Сталь і Пара",
+      "city": "Барбершоп · Дніпро",
+      "check": 550,
+      "slotsCount": 18,
+      "demoKey": "barber",
+      "extraUrl": "demo/barbershop/",
+      "extraLabel": "Ще 4 живих барбершопи",
+      "previewNeutralTone": "#0F1C16",
+      "examples": ["Борода і Ко", "Крій Дніпро", "Бритва на Соборній"],
+      "nicheLine": "Для барбершопу: «Батько і син» одним записом, цикл стрижки 3 тижні, абонемент на 5 стрижок.",
+      "sim": {
+        "svcs": [
+          { "id": "cut", "name": "Чоловіча стрижка", "dur": "45 хв", "price": 550 },
+          { "id": "combo", "name": "Стрижка і борода", "dur": "60 хв", "price": 800 },
+          { "id": "shave", "name": "Королівське гоління", "dur": "45 хв", "price": 650 }
+        ],
+        "masters": ["Андрій", "Макс"],
+        "times": ["11:30", "13:00", "15:30", "18:00"],
+        "baseRows": [
+          { "time": "10:00", "client": "Роман", "service": "Чоловіча стрижка", "master": "Андрій", "price": 550, "source": "повторний", "status": "confirmed" },
+          { "time": "15:30", "client": "Віталій", "service": "Стрижка і борода", "master": "Макс", "price": 800, "source": "повторний", "status": "confirmed" }
+        ]
+      },
+      "flagships": [
+        {
+          "slot": 1,
+          "status": "live",
+          "slug": "stal",
+          "name": "Сталь і Пара",
+          "style": "Темна латунь",
+          "url": "demo/barbershop/stal/",
+          "img": "assets/phone/barber-stal.jpg",
+          "hook": "Закріплена сцена послуги та стриманий контраст темного салону",
+          "eta": ""
+        },
+        {
+          "slot": 2,
+          "status": "live",
+          "slug": "kriy",
+          "name": "Крій",
+          "style": "Лукбук",
+          "url": "demo/barbershop/kriy/",
+          "img": "assets/phone/barber-kriy.jpg",
+          "hook": "Вибір стрижки по фото робіт замість сухого прайсу",
+          "eta": ""
+        },
+        {
+          "slot": 3,
+          "status": "live",
+          "slug": "probor",
+          "name": "Пробор",
+          "style": "Живе табло",
+          "url": "demo/barbershop/probor/",
+          "img": "assets/phone/barber-probor.jpg",
+          "hook": "Вільні крісла на першому екрані для мережі або великого залу",
+          "eta": ""
+        }
+      ]
+    },
+    {
+      "id": "sto",
+      "name": "СТО",
+      "phrase": "вашого СТО",
+      "biz": "Шина Плюс",
+      "city": "Шиномонтаж · Дніпро",
+      "check": 1100,
+      "slotsCount": 16,
+      "demoKey": "sto",
+      "extraUrl": "",
+      "extraLabel": "",
+      "previewNeutralTone": "#111A22",
+      "examples": ["Шина Плюс", "Гараж №7", "Ходова Центр"],
+      "nicheLine": "Для СТО: бокси як ресурс, нагадування про переобування за правилом +7 °C, держномер у картці.",
+      "sim": {
+        "svcs": [
+          { "id": "tires", "name": "Переобування R16-R17", "dur": "40 хв", "price": 900 },
+          { "id": "oil", "name": "Заміна оливи й фільтрів", "dur": "45 хв", "price": 1100 },
+          { "id": "check", "name": "Діагностика ходової", "dur": "30 хв", "price": 500 }
+        ],
+        "masters": ["Бокс 1", "Бокс 2"],
+        "times": ["09:00", "11:00", "14:00", "16:30"],
+        "baseRows": [
+          { "time": "08:30", "client": "Ігор, АЕ 5521 КМ", "service": "Балансування", "master": "Бокс 1", "price": 400, "source": "повторний", "status": "confirmed" },
+          { "time": "12:00", "client": "Сергій, АА 1234 ВК", "service": "Переобування R16-R17", "master": "Бокс 2", "price": 900, "source": "сайт", "status": "confirmed" }
+        ]
+      },
+      "flagships": [
+        {
+          "slot": 1,
+          "status": "live",
+          "slug": "sto-tablo",
+          "name": "Табло",
+          "style": "Живе табло боксів",
+          "url": "demo/sto/",
+          "img": "assets/phone/sto.jpg",
+          "hook": "Вільні бокси та запис авто без живої черги",
+          "eta": ""
+        },
+        {
+          "slot": 2,
+          "status": "queued",
+          "slug": "sto-service",
+          "name": "Бокс і кошторис",
+          "style": "Флагман у черзі",
+          "url": "",
+          "img": "",
+          "hook": "Інтерактивний підбір робіт під пробіг і марку",
+          "eta": "В розробці"
+        },
+        {
+          "slot": 3,
+          "status": "queued",
+          "slug": "sto-detail",
+          "name": "Детейлінг-ательє",
+          "style": "Флагман у черзі",
+          "url": "",
+          "img": "",
+          "hook": "Портфоліо до і після та онлайн-розрахунок",
+          "eta": "В розробці"
+        }
+      ]
+    },
+    {
+      "id": "nails",
+      "name": "Манікюр",
+      "phrase": "вашої нейл-студії",
+      "biz": "Мигдаль",
+      "city": "Нейл-студія · Дніпро",
+      "check": 650,
+      "slotsCount": 12,
+      "demoKey": "nails",
+      "extraUrl": "",
+      "extraLabel": "",
+      "previewNeutralTone": "#1B1418",
+      "examples": ["Мигдаль Studio", "Ательє Нігтів", "Френч Бар"],
+      "nicheLine": "Для манікюру: корекція за циклом 3 тижні, підбір відтінку до запису, картка роботи.",
+      "sim": {
+        "svcs": [
+          { "id": "gel", "name": "Манікюр + гель-лак", "dur": "90 хв", "price": 650 },
+          { "id": "kombi", "name": "Зняття й комбі", "dur": "60 хв", "price": 450 },
+          { "id": "ext", "name": "Нарощення нігтів", "dur": "120 хв", "price": 950 }
+        ],
+        "masters": ["Олена", "Катерина"],
+        "times": ["10:00", "12:30", "15:00", "17:30"],
+        "baseRows": [
+          { "time": "09:00", "client": "Юлія", "service": "Манікюр + гель-лак", "master": "Олена", "price": 650, "source": "повторна", "status": "confirmed" },
+          { "time": "14:00", "client": "Марта", "service": "Зняття й комбі", "master": "Катерина", "price": 450, "source": "сайт", "status": "confirmed" }
+        ]
+      },
+      "flagships": [
+        {
+          "slot": 1,
+          "status": "live",
+          "slug": "nails-palitra",
+          "name": "Палітра",
+          "style": "Примірка відтінку",
+          "url": "demo/nails/",
+          "img": "assets/phone/nails.jpg",
+          "hook": "Вибір відтінку та форми нігтів одразу до візиту",
+          "eta": ""
+        },
+        {
+          "slot": 2,
+          "status": "queued",
+          "slug": "nails-atelier",
+          "name": "Майстерня тону",
+          "style": "Флагман у черзі",
+          "url": "",
+          "img": "",
+          "hook": "Каталог дизайнів по тривалості та ціні",
+          "eta": "В розробці"
+        },
+        {
+          "slot": 3,
+          "status": "queued",
+          "slug": "nails-club",
+          "name": "Абонемент-студія",
+          "style": "Флагман у черзі",
+          "url": "",
+          "img": "",
+          "hook": "Цикл корекції 21 день і картка постійного гостя",
+          "eta": "В розробці"
+        }
+      ]
+    },
+    {
+      "id": "dental",
+      "name": "Стоматологія",
+      "phrase": "вашої стоматології",
+      "biz": "Посмішка",
+      "city": "Стоматологія · Дніпро",
+      "check": 1500,
+      "slotsCount": 14,
+      "demoKey": "dental",
+      "extraUrl": "",
+      "extraLabel": "",
+      "previewNeutralTone": "#0E1A1C",
+      "examples": ["Посмішка Клінік", "Біла Емаль", "Дента Центр"],
+      "nicheLine": "Для стоматології: анкета до візиту, прозорий план лікування і нагадування про чистку.",
+      "sim": {
+        "svcs": [
+          { "id": "exam", "name": "Огляд і план лікування", "dur": "30 хв", "price": 500 },
+          { "id": "air", "name": "Чистка AirFlow", "dur": "60 хв", "price": 1500 },
+          { "id": "caries", "name": "Лікування карієсу", "dur": "60 хв", "price": 1900 }
+        ],
+        "masters": ["Ірина", "Сергій"],
+        "times": ["09:30", "11:30", "14:30", "17:00"],
+        "baseRows": [
+          { "time": "10:30", "client": "Олена", "service": "Огляд і план лікування", "master": "Ірина", "price": 500, "source": "повторна", "status": "confirmed" },
+          { "time": "13:00", "client": "Віктор", "service": "Чистка AirFlow", "master": "Сергій", "price": 1500, "source": "сайт", "status": "confirmed" }
+        ]
+      },
+      "flagships": [
+        {
+          "slot": 1,
+          "status": "live",
+          "slug": "dental-koshtorys",
+          "name": "Прозорий кошторис",
+          "style": "Ціна до візиту",
+          "url": "demo/dental/",
+          "img": "assets/phone/dental.jpg",
+          "hook": "Чесна вилка цін лікування та запис до конкретного лікаря",
+          "eta": ""
+        },
+        {
+          "slot": 2,
+          "status": "queued",
+          "slug": "dental-family",
+          "name": "Сімейна клініка",
+          "style": "Флагман у черзі",
+          "url": "",
+          "img": "",
+          "hook": "Окремі профілі для дорослих і дітей, анкета до прийому",
+          "eta": "В розробці"
+        },
+        {
+          "slot": 3,
+          "status": "queued",
+          "slug": "dental-hygiene",
+          "name": "Календар чисток",
+          "style": "Флагман у черзі",
+          "url": "",
+          "img": "",
+          "hook": "Нагадування про профогляд кожні 6 місяців у Telegram",
+          "eta": "В розробці"
+        }
+      ]
+    },
+    {
+      "id": "lash",
+      "name": "Вії та брови",
+      "phrase": "вашої студії брів і вій",
+      "biz": "Погляд",
+      "city": "Студія вій · Дніпро",
+      "check": 750,
+      "slotsCount": 10,
+      "demoKey": "lash",
+      "extraUrl": "",
+      "extraLabel": "",
+      "previewNeutralTone": "#19151B",
+      "examples": ["Погляд Бюро", "Лінія Брів", "Вії Центр"],
+      "nicheLine": "Для брів і вій: вибір ефекту до візиту, нагадування на корекцію за 3 тижні.",
+      "sim": {
+        "svcs": [
+          { "id": "lash2d", "name": "Нарощення вій 2D", "dur": "110 хв", "price": 850 },
+          { "id": "lami", "name": "Ламінування вій", "dur": "60 хв", "price": 650 },
+          { "id": "brow", "name": "Корекція брів", "dur": "45 хв", "price": 450 }
+        ],
+        "masters": ["Дарія", "Аліна"],
+        "times": ["10:00", "12:30", "15:00", "17:30"],
+        "baseRows": [
+          { "time": "10:00", "client": "Аліна", "service": "Корекція брів", "master": "Дарія", "price": 450, "source": "повторна", "status": "confirmed" },
+          { "time": "14:00", "client": "Софія", "service": "Нарощення вій 2D", "master": "Аліна", "price": 850, "source": "Instagram", "status": "confirmed" }
+        ]
+      },
+      "flagships": [
+        {
+          "slot": 1,
+          "status": "live",
+          "slug": "lash-prymirka",
+          "name": "Примірка",
+          "style": "Ефект до запису",
+          "url": "demo/lash/",
+          "img": "assets/phone/lash.jpg",
+          "hook": "Вибір вигину й об'єму вій на прикладах перед бронюванням",
+          "eta": ""
+        },
+        {
+          "slot": 2,
+          "status": "queued",
+          "slug": "lash-browbar",
+          "name": "Броу-бар",
+          "style": "Флагман у черзі",
+          "url": "",
+          "img": "",
+          "hook": "Експрес-вікна на корекцію й фарбування за 30 хвилин",
+          "eta": "В розробці"
+        },
+        {
+          "slot": 3,
+          "status": "queued",
+          "slug": "lash-portfolio",
+          "name": "Галерея погляду",
+          "style": "Флагман у черзі",
+          "url": "",
+          "img": "",
+          "hook": "Крупні кадри робіт і запис на корекцію за 3 тижні",
+          "eta": "В розробці"
+        }
+      ]
+    },
+    {
+      "id": "groom",
+      "name": "Грумінг",
+      "phrase": "вашого грумінг-салону",
+      "biz": "Хвостик",
+      "city": "Грумінг · Дніпро",
+      "check": 800,
+      "slotsCount": 8,
+      "demoKey": "groom",
+      "extraUrl": "",
+      "extraLabel": "",
+      "previewNeutralTone": "#141A15",
+      "examples": ["Хвостик", "Пудель Клуб", "Лапка Грум"],
+      "nicheLine": "Для грумінгу: картка улюбленця, порода й вага одразу в записі, нагадування за 6 тижнів.",
+      "sim": {
+        "svcs": [
+          { "id": "spitz", "name": "Комплекс для шпіца", "dur": "90 хв", "price": 900 },
+          { "id": "hygiene", "name": "Гігієнічна стрижка", "dur": "60 хв", "price": 700 },
+          { "id": "bath", "name": "Купання та вичіс", "dur": "75 хв", "price": 650 }
+        ],
+        "masters": ["Оля", "Ірина"],
+        "times": ["10:30", "13:00", "15:30", "17:00"],
+        "baseRows": [
+          { "time": "10:00", "client": "Тоша, пудель", "service": "Гігієнічна стрижка", "master": "Оля", "price": 700, "source": "повторний", "status": "confirmed" },
+          { "time": "13:30", "client": "Бакс, шпіц", "service": "Комплекс для шпіца", "master": "Ірина", "price": 900, "source": "сайт", "status": "confirmed" }
+        ]
+      },
+      "flagships": [
+        {
+          "slot": 1,
+          "status": "live",
+          "slug": "groom-kartka",
+          "name": "Картка улюбленця",
+          "style": "Порода і вага в записі",
+          "url": "demo/groom/",
+          "img": "assets/phone/groom.jpg",
+          "hook": "Порода, вага й особливості характеру одразу приходять майстру",
+          "eta": ""
+        },
+        {
+          "slot": 2,
+          "status": "queued",
+          "slug": "groom-club",
+          "name": "Клуб хвостів",
+          "style": "Флагман у черзі",
+          "url": "",
+          "img": "",
+          "hook": "Історія стрижок і нагадування на комплекс за 6 тижнів",
+          "eta": "В розробці"
+        },
+        {
+          "slot": 3,
+          "status": "queued",
+          "slug": "groom-spa",
+          "name": "Спа для порід",
+          "style": "Флагман у черзі",
+          "url": "",
+          "img": "",
+          "hook": "Підбір догляду за типом шерсті та розміром тварини",
+          "eta": "В розробці"
+        }
+      ]
+    },
+    {
+      "id": "massage",
+      "name": "Масаж",
+      "phrase": "вашого масажного кабінету",
+      "biz": "Тиша",
+      "city": "Масаж · Дніпро",
+      "check": 800,
+      "slotsCount": 7,
+      "demoKey": "massage",
+      "extraUrl": "",
+      "extraLabel": "",
+      "previewNeutralTone": "#121A17",
+      "examples": ["Тиша Простір", "Студія Спина", "Релакс 60"],
+      "nicheLine": "Для масажу: анкета до візиту, абонемент і нагадування про наступний сеанс курсу.",
+      "sim": {
+        "svcs": [
+          { "id": "back", "name": "Масаж спини", "dur": "60 хв", "price": 800 },
+          { "id": "neck", "name": "Шийна зона", "dur": "30 хв", "price": 450 },
+          { "id": "sport", "name": "Спортивний масаж", "dur": "75 хв", "price": 1000 }
+        ],
+        "masters": ["Тарас", "Марина"],
+        "times": ["11:00", "13:30", "16:00", "19:00"],
+        "baseRows": [
+          { "time": "12:00", "client": "Андрій", "service": "Шийна зона", "master": "Тарас", "price": 450, "source": "повторний", "status": "confirmed" },
+          { "time": "16:00", "client": "Наталя", "service": "Масаж спини", "master": "Марина", "price": 800, "source": "сайт", "status": "confirmed" }
+        ]
+      },
+      "flagships": [
+        {
+          "slot": 1,
+          "status": "live",
+          "slug": "massage-dykhannia",
+          "name": "Дихання",
+          "style": "Спокійний ритм курсу",
+          "url": "demo/massage/",
+          "img": "assets/phone/massage.jpg",
+          "hook": "Подача без шуму: зони, тривалість і запис на курс сеансів",
+          "eta": ""
+        },
+        {
+          "slot": 2,
+          "status": "queued",
+          "slug": "massage-course",
+          "name": "Курс 10 сеансів",
+          "style": "Флагман у черзі",
+          "url": "",
+          "img": "",
+          "hook": "Облік залишку абонемента й тихий запис на наступний візит",
+          "eta": "В розробці"
+        },
+        {
+          "slot": 3,
+          "status": "queued",
+          "slug": "massage-recovery",
+          "name": "Спорт і відновлення",
+          "style": "Флагман у черзі",
+          "url": "",
+          "img": "",
+          "hook": "Коротка анкета навантаження та швидкий вибір часу ввечері",
+          "eta": "В розробці"
+        }
+      ]
+    }
+  ]
+}

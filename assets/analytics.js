@@ -5,6 +5,7 @@
 // карти і записи працюють, лише сесії однієї людини не склеюються між днями.
 (function () {
   var CLARITY_ID = ""; // ID проєкту з clarity.microsoft.com → Settings → Overview, напр. "abcd1234ef"
+  window.avTrack = window.avTrack || function () {};
   if (!CLARITY_ID || /[?&]noan=1/.test(location.search)) return;
   try { if (localStorage.getItem("av_owner")) return; } catch (e) {} // власний пристрій Олега не рахуємо (як у demo.js)
 
