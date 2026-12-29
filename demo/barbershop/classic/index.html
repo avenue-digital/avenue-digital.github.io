@@ -7271,6 +7271,650 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   }
 }
 
+/* === KANON ARCHITECTURAL MOTION & GROWTH TIMELINE (n1f) === */
+.arch-rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--line-strong);
+  transform-origin: left center;
+  transform: scaleX(1);
+  pointer-events: none;
+}
+
+.arch-rule.is-soft {
+  background: var(--line);
+}
+
+.dark-band .arch-rule {
+  background: var(--dark-line-strong);
+}
+
+.dark-band .arch-rule.is-soft {
+  background: var(--dark-line);
+}
+
+.arch-rule.is-accent {
+  background: var(--accent);
+}
+
+.dark-band .arch-rule.is-accent {
+  background: var(--dark-accent);
+}
+
+.arch-vrule {
+  display: none;
+  pointer-events: none;
+}
+
+@media (min-width: 760px) {
+  .arch-vrule {
+    display: block;
+    width: 1px;
+    background: var(--line);
+    transform-origin: top center;
+    transform: scaleY(1);
+  }
+  .dark-band .arch-vrule {
+    background: var(--dark-line);
+  }
+}
+
+html.has-arch-motion .hero-img {
+  top: -6%;
+  bottom: -6%;
+  height: 112%;
+  will-change: transform;
+}
+
+html.has-arch-motion .work-photo img,
+html.has-arch-motion .barber-photo img,
+html.has-arch-motion .cta-photo img {
+  position: relative;
+  top: -5%;
+  height: 110%;
+  will-change: transform;
+}
+
+html.has-arch-motion .work-photo img {
+  transition: none;
+}
+
+html.has-arch-motion .arch-rule,
+html.has-arch-motion .arch-vrule {
+  will-change: transform;
+}
+
+.arch-grow {
+  background: var(--surface-grad);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  overflow-x: clip;
+  position: relative;
+  padding-bottom: clamp(12px, 1.8vw, 24px);
+}
+
+.arch-grow-shell {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  position: relative;
+}
+
+@media (min-width: 1441px) {
+  .arch-grow-shell {
+    border-inline: 1px solid var(--line);
+  }
+}
+
+.arch-head {
+  padding: clamp(32px, 3.6vw, 48px) var(--pad) clamp(16px, 2vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 16px clamp(24px, 4vw, 64px);
+  align-items: end;
+}
+
+.arch-head-note {
+  margin: 0;
+  max-width: 40ch;
+  justify-self: end;
+  font: 400 14.5px/1.5 var(--f-text);
+  color: var(--ink-2);
+}
+
+.arch-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) 1px minmax(0, 0.94fr);
+  align-items: stretch;
+}
+
+.arch-stage-col {
+  padding: clamp(18px, 2.2vw, 26px) var(--pad) clamp(26px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.arch-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 2.85;
+  overflow: hidden;
+  background: var(--img-ph);
+  border: 1px solid var(--line);
+}
+
+.arch-plate {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 420ms var(--ease-out), transform 620ms var(--ease);
+  pointer-events: none;
+}
+
+.arch-plate.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.arch-plate img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.arch-plate[data-plate="0"] img { object-position: 56% 14%; }
+.arch-plate[data-plate="1"] img { object-position: 50% 24%; }
+.arch-plate[data-plate="2"] img { object-position: 50% 20%; }
+
+.arch-stage-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(to bottom, rgba(16, 13, 10, 0.42) 0%, transparent 22%),
+    linear-gradient(to top, rgba(16, 13, 10, 0.88) 0%, rgba(16, 13, 10, 0.34) 40%, transparent 66%);
+}
+
+.arch-blueprint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.arch-bp-line {
+  stroke: rgba(239, 232, 220, 0.36);
+  stroke-width: 0.9;
+  fill: none;
+}
+
+.arch-bp-contour {
+  stroke: rgba(239, 232, 220, 0.44);
+  stroke-width: 1;
+  fill: none;
+}
+
+.arch-bp-drift {
+  stroke: #D5BFA4;
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+  fill: none;
+  transition: opacity 320ms var(--ease-out);
+}
+
+[data-theme="sapphire"] .arch-bp-drift {
+  stroke: #C6D5E6;
+}
+
+.arch-bp-needle {
+  stroke: #EFE8DC;
+  stroke-width: 1.6;
+  transition: transform 260ms var(--ease-out);
+}
+
+.arch-bp-reticle {
+  transition: transform 380ms var(--ease);
+}
+
+.arch-stage-meta {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 4;
+  padding: 16px 18px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: #EFE8DC;
+  font-size: 13px;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.arch-stage-stamp {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.arch-stage-mm {
+  font-weight: 500;
+  color: rgba(239, 232, 220, 0.86);
+  white-space: nowrap;
+}
+
+.arch-stage-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 4;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(239, 232, 220, 0.88);
+  font-size: 13px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.arch-honesty {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+.arch-panel-col {
+  padding: clamp(18px, 2.2vw, 28px) var(--pad) clamp(24px, 2.8vw, 38px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.arch-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.arch-tab {
+  position: relative;
+  min-height: 58px;
+  padding: 8px 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  text-align: left;
+  transition: color 200ms var(--ease-out);
+}
+
+.arch-tab:hover {
+  color: var(--ink);
+}
+
+.arch-tab[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.arch-tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.arch-tab-day {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.arch-tab-sub {
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--ink-2);
+}
+
+.arch-tab[aria-selected="true"] .arch-tab-sub {
+  color: var(--accent);
+}
+
+.arch-tab[data-day-idx="2"][aria-selected="true"] .arch-tab-sub {
+  color: var(--ok);
+}
+
+.arch-tab-ind {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 33.3333%;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: translate3d(0, 0, 0);
+  transition: transform 320ms var(--ease);
+  pointer-events: none;
+}
+
+.arch-scrubber {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.arch-scrub-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.arch-scrub-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.arch-range-wrap {
+  position: relative;
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.arch-range-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--line-strong);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.arch-range-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: translateY(-50%) scaleX(0);
+  pointer-events: none;
+}
+
+.arch-range {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.arch-range:focus {
+  outline: none;
+}
+
+.arch-range:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.arch-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: transparent;
+}
+
+.arch-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 24px;
+  margin-top: -11px;
+  border-radius: 0;
+  border: 1px solid var(--bg);
+  background: var(--ink);
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.arch-range:hover::-webkit-slider-thumb {
+  background: var(--accent);
+  transform: scale(1.08);
+}
+
+.arch-range::-moz-range-track {
+  height: 2px;
+  background: transparent;
+}
+
+.arch-range::-moz-range-thumb {
+  width: 16px;
+  height: 24px;
+  border-radius: 0;
+  border: 1px solid var(--bg);
+  background: var(--ink);
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.arch-range:hover::-moz-range-thumb {
+  background: var(--accent);
+  transform: scale(1.08);
+}
+
+.arch-scrub-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.arch-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arch-stage-title {
+  margin: 0;
+  font: 500 clamp(26px, 2.7vw, 36px)/1.08 var(--f-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.arch-stage-desc {
+  margin: 0;
+  font: 400 15px/1.52 var(--f-text);
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+
+.arch-specs {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.arch-spec-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 8px 18px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.arch-spec-k {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.arch-spec-v {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  text-align: right;
+}
+
+.arch-spec-v.is-ok {
+  color: var(--ok);
+}
+
+.arch-nw {
+  white-space: nowrap;
+}
+
+.arch-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding-top: 4px;
+}
+
+.arch-cta-row .wipe-btn {
+  min-height: 48px;
+  padding-inline: 24px;
+}
+
+.arch-cta-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.arch-cta-note.is-quiet {
+  color: var(--ok);
+  font-weight: 500;
+}
+
+@media (max-width: 959px) {
+  .arch-head {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .arch-head-note {
+    justify-self: start;
+  }
+  .arch-spread {
+    grid-template-columns: 1fr;
+  }
+  .arch-spread > .arch-vrule {
+    display: none;
+  }
+  .arch-stage-col {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .arch-panel-col {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 759px) {
+  .arch-vrule {
+    display: none !important;
+  }
+  .arch-head {
+    padding: 36px 16px 20px;
+  }
+  .arch-stage-col,
+  .arch-panel-col {
+    padding-inline: 16px;
+  }
+  .arch-stage {
+    aspect-ratio: 4 / 2.95;
+  }
+  .arch-tab {
+    min-height: 54px;
+    padding: 8px 4px 10px;
+  }
+  .arch-tab-day {
+    font-size: 13.5px;
+  }
+  .arch-tab-sub {
+    font-size: 11.5px;
+  }
+  .arch-spec-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 6px 12px;
+    padding: 12px 0;
+  }
+  .arch-spec-k {
+    font-size: 13px;
+  }
+  .arch-spec-v {
+    font-size: 13.5px;
+  }
+  .arch-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .arch-cta-row .wipe-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .arch-cta-note {
+    text-align: center;
+  }
+}
+
+@media (max-width: 374px) {
+  .arch-tab-sub {
+    font-size: 11px;
+  }
+  .arch-stage-meta,
+  .arch-stage-top {
+    padding-inline: 12px;
+    font-size: 12.5px;
+  }
+}
+
+.is-static .arch-rule,
+.is-static .arch-vrule {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+.is-static .hero-img,
+.is-static .work-photo img,
+.is-static .barber-photo img,
+.is-static .cta-photo img {
+  transform: none !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100% !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -7278,6 +7922,24 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     transition: none !important;
   }
   .hover-preview { display: none !important; }
+  .arch-rule,
+  .arch-vrule {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .hero-img,
+  .work-photo img,
+  .barber-photo img,
+  .cta-photo img {
+    transform: none !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    height: 100% !important;
+  }
+  .arch-plate.is-active {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 </style>
 <script src="../../../assets/analytics.js" defer></script>
@@ -7468,9 +8130,153 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     </div>
   </section>
 
+  <!-- SCENE 1B: ARCHITECTURAL GROWTH TIMELINE (Day 1 · Day 14 · Day 21) -->
+  <section class="arch-grow" id="growArch" aria-labelledby="growArchHeading">
+    <div class="arch-grow-shell">
+      <div class="arch-rule" aria-hidden="true"></div>
+      <div class="arch-head">
+        <div>
+          <p class="eyebrow">Як тримається форма без укладки</p>
+          <h2 class="sec-h2" id="growArchHeading">Три тижні <em>без стайлінгу</em></h2>
+        </div>
+        <p class="arch-head-note">Оберіть день або проведіть шкалою: як поводяться скроні, потилиця й час укладки після стрижки за ростом волосся.</p>
+      </div>
+      <div class="arch-rule is-soft" aria-hidden="true"></div>
+
+      <div class="arch-spread">
+        <div class="arch-stage-col">
+          <div class="arch-stage" id="archStage">
+            <figure class="arch-plate is-active" data-plate="0">
+              <img
+                src="../../../assets/hero/barber-classic-1440.webp"
+                srcset="../../../assets/hero/barber-classic-800.webp 800w, ../../../assets/hero/barber-classic-1440.webp 1440w"
+                sizes="(max-width: 959px) 100vw, 52vw"
+                width="1440" height="960"
+                loading="lazy" decoding="async"
+                alt="Ілюстративний кадр першого дня: точна робота ножицями над чистим контуром">
+            </figure>
+            <figure class="arch-plate" data-plate="1">
+              <img
+                src="../../../assets/hero/barber-grey-640.webp"
+                width="640" height="800"
+                loading="lazy" decoding="async"
+                alt="Ілюстративний кадр природної посадки форми на середині циклу">
+            </figure>
+            <figure class="arch-plate" data-plate="2">
+              <img
+                src="../../../assets/hero/barber-wax-640.webp"
+                width="640" height="800"
+                loading="lazy" decoding="async"
+                alt="Ілюстративний кадр спокійного оновлення та догляду на третьому тижні">
+            </figure>
+            <div class="arch-stage-scrim" aria-hidden="true"></div>
+
+            <svg class="arch-blueprint" viewBox="0 0 400 305" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path class="arch-bp-line" d="M22 40h14M22 40v14M378 40h-14M378 40v14M22 262h14M22 262v-14M378 262h-14M378 262v-14"/>
+              <line class="arch-bp-line" x1="200" y1="54" x2="200" y2="236" stroke-dasharray="2 6"/>
+              <line class="arch-bp-line" x1="36" y1="246" x2="364" y2="246"/>
+              <g id="archBpTicks" class="arch-bp-line"></g>
+              <line class="arch-bp-needle" id="archBpNeedle" x1="36" y1="234" x2="36" y2="254"/>
+              <line class="arch-bp-contour" x1="36" y1="226" x2="364" y2="226" stroke-opacity="0.28"/>
+              <path class="arch-bp-drift" id="archBpDrift" d="M36 228 Q195 222 364 176" style="opacity:0.18"/>
+              <g class="arch-bp-reticle" id="archBpReticle" transform="translate(36, 228)">
+                <circle r="7" class="arch-bp-line" stroke-opacity="0.8"/>
+                <circle r="2" fill="#EFE8DC"/>
+              </g>
+            </svg>
+
+            <div class="arch-stage-top" aria-hidden="true">
+              <span class="num" id="archTopLabel">Контур після крісла</span>
+              <span class="num" id="archTopIdx">01 / 21 дн</span>
+            </div>
+            <div class="arch-stage-meta" aria-hidden="true">
+              <span class="arch-stage-stamp num" id="archStamp">Орієнтир · День 1</span>
+              <span class="arch-stage-mm num" id="archGrowthMm">Приріст ~0 мм</span>
+            </div>
+          </div>
+          <p class="arch-honesty">Ілюстративні кадри етапів (не фото одного гостя «до/після»). Темп залежить від густоти волосся.</p>
+        </div>
+
+        <div class="arch-vrule" aria-hidden="true"></div>
+
+        <div class="arch-panel-col">
+          <div class="arch-tabs" id="archTabs" role="tablist" aria-label="Етапи відростання стрижки">
+            <button class="arch-tab" role="tab" type="button" aria-selected="true" data-day-idx="0" data-day-val="1" aria-controls="archSpecPanel">
+              <span class="arch-tab-day num">День 1</span>
+              <span class="arch-tab-sub">Чіткий контур</span>
+            </button>
+            <button class="arch-tab" role="tab" type="button" aria-selected="false" data-day-idx="1" data-day-val="14" aria-controls="archSpecPanel">
+              <span class="arch-tab-day num">День 14</span>
+              <span class="arch-tab-sub">Природний ріст</span>
+            </button>
+            <button class="arch-tab" role="tab" type="button" aria-selected="false" data-day-idx="2" data-day-val="21" aria-controls="archSpecPanel">
+              <span class="arch-tab-day num">День 21</span>
+              <span class="arch-tab-sub num">Оновити · −10%</span>
+            </button>
+            <span class="arch-tab-ind" id="archTabInd" aria-hidden="true"></span>
+          </div>
+
+          <div class="arch-scrubber">
+            <div class="arch-scrub-head">
+              <label for="archDayRange">Шкала ритму без укладки</label>
+              <span class="arch-scrub-val num" id="archDayReadout">День 1</span>
+            </div>
+            <div class="arch-range-wrap">
+              <span class="arch-range-track" aria-hidden="true"></span>
+              <span class="arch-range-fill" id="archRangeFill" aria-hidden="true"></span>
+              <input class="arch-range" id="archDayRange" type="range" min="1" max="21" step="1" value="1" aria-label="Оберіть день після стрижки від 1 до 21">
+            </div>
+            <div class="arch-scrub-ticks num" aria-hidden="true">
+              <span>1 дн</span>
+              <span>7 дн</span>
+              <span>14 дн</span>
+              <span>21 дн</span>
+            </div>
+          </div>
+
+          <div class="arch-copy" id="archSpecPanel" role="tabpanel" aria-live="polite">
+            <h3 class="arch-stage-title" id="archStageTitle">Чіткий контур без стайлінгу</h3>
+            <p class="arch-stage-desc" id="archStageDesc">Одразу після крісла форма зібрана під природний напрямок росту. Волосся лягає само після душу, без фена й воску.</p>
+          </div>
+
+          <dl class="arch-specs">
+            <div class="arch-spec-row">
+              <dt class="arch-spec-k">Час укладки вранці</dt>
+              <dd class="arch-spec-v num" id="archValStyle">0 хв</dd>
+            </div>
+            <div class="arch-spec-row">
+              <dt class="arch-spec-k">Лінія скронь і шиї</dt>
+              <dd class="arch-spec-v num" id="archValLines">Чиста межа, ~0 мм</dd>
+            </div>
+            <div class="arch-spec-row">
+              <dt class="arch-spec-k">Об'єм на маківці</dt>
+              <dd class="arch-spec-v" id="archValVolume">Зібрана форма за ростом</dd>
+            </div>
+            <div class="arch-spec-row">
+              <dt class="arch-spec-k">Рекомендована дія</dt>
+              <dd class="arch-spec-v num" id="archValAction">Звичне миття, без дій</dd>
+            </div>
+          </dl>
+
+          <div class="arch-cta-row">
+            <button class="wipe-btn" id="archBookBtn" type="button">
+              <span class="wipe-fill" aria-hidden="true"></span>
+              <span class="lbl-stack">
+                <span class="lbl-base" id="archBookLbl">Записатися на стрижку <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                <span class="lbl-top" id="archBookLblTop" aria-hidden="true">Записатися на стрижку <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              </span>
+            </button>
+            <p class="arch-cta-note num" id="archCtaNote">600 грн · 45 хв · 0% передоплати</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SCENE 2: EDGE-TO-EDGE PORTFOLIO (0px gap + Dual-Spring Tab Pill) -->
   <section class="portfolio" id="works" aria-labelledby="worksHeading">
     <div class="shell grid-guides">
+      <div class="arch-rule is-soft" aria-hidden="true"></div>
       <div class="sec-head">
         <div class="sec-head-copy">
           <p class="eyebrow">Портфоліо робіт</p>
@@ -7594,6 +8400,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   <!-- SCENE 3: DARK PRICE-BUILDER (Hover Image Reveal + Expand Card Spring + Number Ticker) -->
   <section class="dark-band builder" id="services" aria-labelledby="servicesHeading">
     <div class="shell grid-guides">
+      <div class="arch-rule" aria-hidden="true"></div>
       <div class="owner-roi owner-roi--band" data-owner-badge="addons">
         <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-addons">
           <span class="owner-roi-left">
@@ -7659,6 +8466,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   <!-- SCENE 4: BARBERS & STUDIO STANDARD -->
   <section class="team" id="team" aria-labelledby="teamHeading">
     <div class="shell grid-guides">
+      <div class="arch-rule is-soft" aria-hidden="true"></div>
       <div class="owner-roi owner-roi--light" data-owner-badge="repeat">
         <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-repeat">
           <span class="owner-roi-left">
@@ -7757,6 +8565,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   <!-- SCENE 5: 50/50 SPLIT "ЧОМУ СЮДИ ПОВЕРТАЮТЬСЯ" (Griffin + runReviews) -->
   <section class="dark-band" id="after" aria-labelledby="afterHeading">
     <div class="shell">
+      <div class="arch-rule" aria-hidden="true"></div>
       <div class="owner-roi owner-roi--band" data-owner-badge="retention">
         <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-retention">
           <span class="owner-roi-left">
@@ -7879,6 +8688,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   <!-- SCENE 6: GIFT & CLUB (Dual-Spring Tab Pill + 3D Tilt Card + Number Ticker) -->
   <section class="club" id="club" aria-labelledby="clubHeading">
     <div class="shell grid-guides">
+      <div class="arch-rule is-soft" aria-hidden="true"></div>
       <div class="owner-roi owner-roi--light" data-owner-badge="certs">
         <button class="owner-roi-btn" type="button" aria-expanded="false" aria-controls="ownerFormula-certs">
           <span class="owner-roi-left">
@@ -9189,6 +9999,9 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
       }
     }
     worksGrid.scrollLeft = 0;
+    if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === "function") {
+      requestAnimationFrame(function () { window.ScrollTrigger.refresh(); });
+    }
   });
 
   /* 5. MAGNETIC PULL ON CONCENTRIC CTA */
@@ -10421,7 +11234,7 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
     toneRaf = 0;
     if (hdrEl) {
       hdrEl.classList.toggle("is-scrolled", window.scrollY > 40);
-      hdrEl.classList.toggle("is-on-dark", isOnDarkZone(32));
+      hdrEl.classList.toggle("is-on-dark", isOnDarkZone(hdrEl.offsetHeight || 64));
     }
     if (mobNav) {
       mobNav.classList.toggle("is-on-dark", isOnDarkZone(window.innerHeight - 28));
@@ -13549,7 +14362,350 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   } else {
     syncOwnerEntryButtons();
   }
+  /* 16. ARCHITECTURAL GROWTH TIMELINE (Day 1 · Day 14 · Day 21) & GSAP MOTION */
+  (function initArchGrowthTimeline() {
+    var sec = document.getElementById("growArch");
+    if (!sec) return;
+    var tabs = [].slice.call(sec.querySelectorAll("[data-day-idx]"));
+    var tabInd = document.getElementById("archTabInd");
+    var plates = [].slice.call(sec.querySelectorAll("[data-plate]"));
+    var range = document.getElementById("archDayRange");
+    var rangeFill = document.getElementById("archRangeFill");
+    var dayReadout = document.getElementById("archDayReadout");
+    var topLabel = document.getElementById("archTopLabel");
+    var topIdx = document.getElementById("archTopIdx");
+    var stamp = document.getElementById("archStamp");
+    var growthMm = document.getElementById("archGrowthMm");
+    var stageTitle = document.getElementById("archStageTitle");
+    var stageDesc = document.getElementById("archStageDesc");
+    var valStyle = document.getElementById("archValStyle");
+    var valLines = document.getElementById("archValLines");
+    var valVolume = document.getElementById("archValVolume");
+    var valAction = document.getElementById("archValAction");
+    var bookBtn = document.getElementById("archBookBtn");
+    var bookLbl = document.getElementById("archBookLbl");
+    var bookLblTop = document.getElementById("archBookLblTop");
+    var ctaNote = document.getElementById("archCtaNote");
+    var bpDrift = document.getElementById("archBpDrift");
+    var bpReticle = document.getElementById("archBpReticle");
+    var bpNeedle = document.getElementById("archBpNeedle");
+    var bpTicks = document.getElementById("archBpTicks");
+    var arrowSvg = ' <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+    var arrowSvgAria = ' <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+
+    if (bpTicks) {
+      var ticksHtml = "";
+      for (var t = 1; t <= 21; t++) {
+        var tx = 36 + ((t - 1) / 20) * 328;
+        var major = (t === 1 || t === 7 || t === 14 || t === 21);
+        ticksHtml += '<line x1="' + tx.toFixed(1) + '" y1="' + (major ? 238 : 242) + '" x2="' + tx.toFixed(1) + '" y2="250" stroke-opacity="' + (major ? 0.85 : 0.36) + '"/>';
+      }
+      bpTicks.innerHTML = ticksHtml;
+    }
+
+    var STAGES = [
+      {
+        top: "Контур після крісла",
+        title: "Чіткий контур без стайлінгу",
+        desc: "Одразу після крісла форма зібрана під природний напрямок росту. Волосся лягає само після душу, без фена й воску.",
+        style: "0\u00A0хв",
+        linesHtml: 'Чиста межа, <span class="arch-nw">~0-2\u00A0мм</span>',
+        volume: "Зібрана форма за ростом",
+        actionHtml: "Звичне миття, без дій",
+        actionOk: false,
+        cta: "Записатися на стрижку",
+        note: "600\u00A0грн · 45\u00A0хв · 0% передоплати",
+        noteQuiet: false,
+        driftOp: 0.16,
+        retY: 104
+      },
+      {
+        top: "Природне відростання",
+        title: "М'яка посадка без різких переходів",
+        desc: "Скроні й потилиця відростають рівномірно, без «шапки» й заломів. Уранці достатньо гребінця або 1 хвилини з водою.",
+        style: "1-2\u00A0хв",
+        linesHtml: 'М\'який контур, <span class="arch-nw">~4-6\u00A0мм</span>',
+        volume: "Природна форма без воску",
+        actionHtml: "Ще тиждень чистого силуету",
+        actionOk: false,
+        cta: "Запланувати повтор наперед",
+        note: "Чоловіча стрижка · 600\u00A0грн · 45\u00A0хв",
+        noteQuiet: false,
+        driftOp: 0.56,
+        retY: 98
+      },
+      {
+        top: "Ритм оновлення форми",
+        title: "Оптимальний момент оновити контур",
+        desc: "Близько 21-го дня лінія шиї та скронь втрачає графічність. Спокійне ранкове вікно знімає питання зі знижкою −10%.",
+        style: "3-5\u00A0хв",
+        linesHtml: 'Пора підчистити, <span class="arch-nw">~8-10\u00A0мм</span>',
+        volume: "Розмивається пробір і силует",
+        actionHtml: 'Тихий час −10% <span class="arch-nw">(10:00-11:30)</span>',
+        actionOk: true,
+        cta: "Оновити форму · −10% ранок",
+        note: "540\u00A0грн замість 600\u00A0грн · ранкові вікна",
+        noteQuiet: true,
+        driftOp: 0.94,
+        retY: 92
+      }
+    ];
+
+    var currentDay = 1;
+    var currentStage = 0;
+
+    function dayToStage(d) {
+      if (d <= 7) return 0;
+      if (d <= 17) return 1;
+      return 2;
+    }
+
+    function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+    function findPreferredQuietSlot() {
+      for (var i = 0; i < DAY_OPTIONS.length; i++) {
+        var opt = DAY_OPTIONS[i];
+        var live = drawerDaysByDate && drawerDaysByDate[opt.iso];
+        var list = (Array.isArray(live) && live.length) ? pickUpToSix(live) : (DEFAULT_DAY_SLOTS[opt.offset] || []);
+        var q = findQuietSlotInList(list, 10);
+        if (q) return { iso: opt.iso, slot: q };
+      }
+      return { iso: DAY_OPTIONS[1].iso, slot: "10:00" };
+    }
+
+    function applyDay(dayVal) {
+      var d = Math.max(1, Math.min(21, Math.round(Number(dayVal) || 1)));
+      currentDay = d;
+      var pct = (d - 1) / 20;
+      var stIdx = dayToStage(d);
+      var st = STAGES[stIdx];
+      var mm = (pct * 9).toFixed(1).replace(/\.0$/, "");
+
+      if (range && Number(range.value) !== d) range.value = String(d);
+      if (rangeFill) rangeFill.style.transform = "translateY(-50%) scaleX(" + pct.toFixed(4) + ")";
+      if (dayReadout) dayReadout.textContent = "День " + d;
+      if (topIdx) topIdx.textContent = pad2(d) + " / 21 дн";
+      if (stamp) stamp.textContent = "Орієнтир · День " + d;
+      if (growthMm) growthMm.textContent = "Приріст ~" + mm + " мм";
+      if (bpNeedle) bpNeedle.style.transform = "translateX(" + (pct * 328).toFixed(1) + "px)";
+      if (bpDrift) bpDrift.style.opacity = String((0.18 + pct * 0.78).toFixed(2));
+      if (bpReticle) {
+        var rx = 36 + pct * 328;
+        var ry = (1 - pct) * (1 - pct) * 228 + 2 * (1 - pct) * pct * 222 + pct * pct * 176;
+        bpReticle.setAttribute("transform", "translate(" + rx.toFixed(1) + ", " + ry.toFixed(1) + ")");
+      }
+
+      if (stIdx !== currentStage || !stageTitle.dataset.ready) {
+        currentStage = stIdx;
+        stageTitle.dataset.ready = "1";
+        tabs.forEach(function (btn, i) {
+          btn.setAttribute("aria-selected", i === stIdx ? "true" : "false");
+          btn.tabIndex = i === stIdx ? 0 : -1;
+        });
+        if (tabInd) tabInd.style.transform = "translate3d(" + (stIdx * 100) + "%, 0, 0)";
+        plates.forEach(function (pl, i) {
+          pl.classList.toggle("is-active", i === stIdx);
+        });
+        if (topLabel) topLabel.textContent = st.top;
+        if (stageTitle) stageTitle.textContent = st.title;
+        if (stageDesc) stageDesc.textContent = st.desc;
+        if (valStyle) valStyle.textContent = st.style;
+        if (valLines) valLines.innerHTML = st.linesHtml;
+        if (valVolume) valVolume.textContent = st.volume;
+        if (valAction) {
+          valAction.innerHTML = st.actionHtml;
+          valAction.classList.toggle("is-ok", st.actionOk);
+        }
+        if (bookLbl) bookLbl.innerHTML = st.cta + arrowSvg;
+        if (bookLblTop) bookLblTop.innerHTML = st.cta + arrowSvgAria;
+        if (ctaNote) {
+          ctaNote.textContent = st.note;
+          ctaNote.classList.toggle("is-quiet", st.noteQuiet);
+        }
+      }
+    }
+
+    tabs.forEach(function (btn, idx) {
+      btn.addEventListener("click", function () {
+        applyDay(btn.dataset.dayVal);
+      });
+      btn.addEventListener("keydown", function (e) {
+        var next = -1;
+        if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabs.length - 1;
+        if (next >= 0) {
+          e.preventDefault();
+          tabs[next].focus();
+          applyDay(tabs[next].dataset.dayVal);
+        }
+      });
+    });
+
+    if (range) {
+      range.addEventListener("input", function () {
+        applyDay(range.value);
+      });
+    }
+
+    if (bookBtn) {
+      bookBtn.addEventListener("click", function () {
+        if (typeof clearRescheduleTarget === "function") clearRescheduleTarget();
+        if (currentStage === 2) {
+          var q = findPreferredQuietSlot();
+          openDrawer({
+            svc: "b_cut",
+            date: q.iso,
+            slot: q.slot,
+            title: "Оновлення форми (ритм 21 день)",
+            wish: "Тихий час −10% (ритм 21 день)"
+          });
+        } else if (currentStage === 1) {
+          openDrawer({
+            svc: "b_cut",
+            date: DAY_OPTIONS[2].iso,
+            title: "Повторна корекція форми",
+            wish: "Підтримка форми (орієнтир День 14)"
+          });
+        } else {
+          openDrawer({
+            svc: "b_cut",
+            title: "Стрижка за ростом волосся"
+          });
+        }
+      });
+    }
+
+    applyDay(1);
+
+    var archMotionDone = false;
+    function initArchMotion() {
+      if (archMotionDone || RM || !window.gsap || !window.ScrollTrigger) return;
+      archMotionDone = true;
+      var gsap = window.gsap;
+      var ScrollTrigger = window.ScrollTrigger;
+      gsap.registerPlugin(ScrollTrigger);
+      document.documentElement.classList.add("has-arch-motion");
+
+      var heroImg = document.querySelector(".hero-img");
+      var heroSec = document.getElementById("hero");
+      if (heroImg && heroSec) {
+        gsap.fromTo(heroImg,
+          { scale: 1.07, yPercent: -2 },
+          {
+            scale: 1.0,
+            yPercent: 4.5,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroSec,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.45
+            }
+          }
+        );
+      }
+
+      gsap.utils.toArray(".arch-rule").forEach(function (el) {
+        gsap.fromTo(el,
+          { scaleX: 0.08 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 95%",
+              end: "top 62%",
+              scrub: 0.4
+            }
+          }
+        );
+      });
+
+      gsap.utils.toArray(".arch-vrule").forEach(function (el) {
+        if (window.innerWidth < 760) return;
+        gsap.fromTo(el,
+          { scaleY: 0.08 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el.parentNode || el,
+              start: "top 92%",
+              end: "top 34%",
+              scrub: 0.4
+            }
+          }
+        );
+      });
+
+      gsap.utils.toArray(".work-photo img").forEach(function (img, idx) {
+        var shift = (idx % 3 === 1) ? 3.8 : 2.6;
+        gsap.fromTo(img,
+          { scale: 1.07, yPercent: -shift },
+          {
+            scale: 1.0,
+            yPercent: shift,
+            ease: "none",
+            scrollTrigger: {
+              trigger: img.closest(".work-photo") || img,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.5
+            }
+          }
+        );
+      });
+
+      gsap.utils.toArray(".barber-photo img, .cta-photo img").forEach(function (img) {
+        gsap.fromTo(img,
+          { scale: 1.06, yPercent: -3.0 },
+          {
+            scale: 1.0,
+            yPercent: 3.0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: img.parentNode || img,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.5
+            }
+          }
+        );
+      });
+
+      var growHead = sec.querySelector(".arch-head");
+      if (growHead) {
+        gsap.fromTo(growHead,
+          { y: 16, opacity: 0.92 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: growHead,
+              start: "top 92%",
+              end: "top 64%",
+              scrub: 0.35
+            }
+          }
+        );
+      }
+
+      ScrollTrigger.refresh();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initArchMotion);
+    } else {
+      initArchMotion();
+    }
+    window.addEventListener("load", initArchMotion);
+  })();
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
 </body>
 </html>
