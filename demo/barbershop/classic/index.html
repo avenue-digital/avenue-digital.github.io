@@ -7472,6 +7472,255 @@ html.is-owner-mode.is-owner-pulse #tiltCard {
   z-index: 1;
 }
 
+[data-theme="light"] .chrono-fallback #chronoFbHand,
+[data-theme="light"] .chrono-fallback .chrono-fb-cap {
+  color: #D5BFA4;
+}
+
+/* === SDF OPTICAL GLASS INSPECTION MIRROR (in #works) === */
+.optics-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: clamp(20px, 3vw, 44px);
+  padding: clamp(28px, 3.6vw, 48px) var(--pad) clamp(24px, 3vw, 40px);
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.optics-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--img-ph);
+  border: 1px solid var(--line-strong);
+  isolation: isolate;
+}
+
+.optics-fb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.optics-fb-img.is-active {
+  opacity: 1;
+}
+
+.optics-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+  cursor: crosshair;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+}
+
+.optics-stage.is-gl-ready .optics-canvas {
+  opacity: 1;
+}
+
+.optics-stage.is-nowebgl .optics-canvas,
+html.is-static .optics-canvas {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .optics-canvas { display: none !important; }
+}
+
+.optics-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.optics-title {
+  margin: 0;
+  font: 500 clamp(26px, 2.8vw, 38px)/1.08 var(--f-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.optics-title em {
+  font-style: italic;
+  color: var(--muted-em);
+}
+
+.optics-desc {
+  margin: 0;
+  font: 400 14.5px/1.52 var(--f-text);
+  color: var(--ink-2);
+  max-width: 38ch;
+}
+
+.optics-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.optics-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink-2);
+  font: 600 13px/1 var(--f-text);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.optics-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.optics-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.optics-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.optics-note {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font: 400 12.5px/1.45 var(--f-text);
+  color: var(--ink-2);
+}
+
+@media (max-width: 959px) {
+  .optics-band {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .optics-desc { max-width: 58ch; }
+}
+
+@media (max-width: 759px) {
+  .optics-band {
+    padding: 24px 16px 22px;
+    gap: 16px;
+  }
+  .optics-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .optics-btn {
+    padding: 0 10px;
+    font-size: 12.5px;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+  }
+}
+
+/* === 3D METALLIC CLUB PASS CARD IN #mvPanel === */
+#mvPanel [data-pass-share-mount="classic"] {
+  perspective: 1100px;
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-card {
+  position: relative;
+  border-radius: 12px;
+  padding: 18px 18px 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 220ms var(--ease);
+  will-change: transform;
+  --ink: var(--card-ink);
+  --ink-2: var(--card-ink-2);
+  --muted-em: var(--card-accent);
+  --line: var(--card-line);
+  --line-strong: var(--card-border);
+  --accent: var(--card-accent);
+  --accent-ink: #1A1815;
+  --bg: rgba(10, 9, 8, 0.56);
+  --slot-bg: rgba(10, 9, 8, 0.38);
+  --ok: #6FD09C;
+  --ok-soft: rgba(111, 208, 156, 0.16);
+  --mv-danger: #F29B92;
+  color: var(--card-ink);
+}
+
+[data-theme="cognac"] #mvPanel [data-pass-share-mount="classic"] .ps-card { --accent-ink: #1A130E; }
+[data-theme="cedar"] #mvPanel [data-pass-share-mount="classic"] .ps-card { --accent-ink: #0D1814; }
+[data-theme="sapphire"] #mvPanel [data-pass-share-mount="classic"] .ps-card { --accent-ink: #0B1220; }
+
+#mvPanel [data-pass-share-mount="classic"] .ps-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(240px circle at var(--foil-x, 72%) var(--foil-y, 24%), var(--card-sheen) 0%, transparent 62%),
+    linear-gradient(118deg, transparent 18%, rgba(255, 255, 255, 0.09) 46%, transparent 64%);
+  transition: background 140ms linear;
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-card::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-seg {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-badge {
+  border-color: var(--card-border);
+  color: var(--card-accent);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-btn-ghost {
+  border-color: rgba(255, 255, 255, 0.26);
+  color: var(--card-ink);
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-honest {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
 .chrono-stage.is-nowebgl .chrono-canvas,
 html.is-static .chrono-canvas {
   display: none;
@@ -7991,12 +8240,52 @@ html.is-static .chrono-fallback {
   border: 1px solid var(--line-strong);
   background: var(--surface-grad);
   overflow: hidden;
+  --cf-spot-core: rgba(203, 177, 149, 0.34);
+  --cf-spot-mid: rgba(203, 177, 149, 0.13);
+}
+[data-theme="light"] .comfort-plan-stage {
+  --cf-spot-core: rgba(122, 94, 66, 0.28);
+  --cf-spot-mid: rgba(122, 94, 66, 0.11);
+}
+[data-theme="cognac"] .comfort-plan-stage {
+  --cf-spot-core: rgba(218, 185, 145, 0.36);
+  --cf-spot-mid: rgba(218, 185, 145, 0.14);
+}
+[data-theme="cedar"] .comfort-plan-stage {
+  --cf-spot-core: rgba(212, 190, 152, 0.34);
+  --cf-spot-mid: rgba(76, 143, 117, 0.16);
+}
+[data-theme="sapphire"] .comfort-plan-stage {
+  --cf-spot-core: rgba(198, 213, 230, 0.34);
+  --cf-spot-mid: rgba(79, 132, 201, 0.16);
+}
+.cf-spotlight {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  left: -50%;
+  top: -50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle at 50% 50%, var(--cf-spot-core) 0%, var(--cf-spot-mid) 13%, transparent 32%);
+  transform: translate3d(0%, -7.75%, 0);
+  transition: transform 620ms var(--ease);
+  will-change: transform;
 }
 .comfort-svg {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
   color: var(--ink);
+}
+.cf-seat-rect {
+  transition: stroke 260ms var(--ease-out), stroke-width 260ms var(--ease-out);
+}
+.cf-seat-rect.is-lit {
+  stroke: var(--accent);
+  stroke-width: 1.9;
 }
 .cf-wall { stroke: var(--line-strong); fill: none; stroke-width: 1.2; }
 .cf-wall-soft { stroke: var(--line); fill: none; stroke-width: 1; }
@@ -9083,7 +9372,7 @@ html.is-static .chrono-fallback {
                 <polygon points="120,56 123.5,122 120,136 116.5,122" fill="currentColor"/>
                 <circle cx="120" cy="136" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
               </g>
-              <circle cx="120" cy="120" r="7.5" fill="currentColor"/>
+              <circle class="chrono-fb-cap" cx="120" cy="120" r="7.5" fill="currentColor"/>
               <circle cx="120" cy="120" r="3" fill="#181512"/>
             </svg>
           </div>
@@ -9186,6 +9475,7 @@ html.is-static .chrono-fallback {
       <div class="comfort-spread">
         <div class="comfort-plan-col">
           <div class="comfort-plan-stage">
+            <div class="cf-spotlight" id="cfSpotlight" aria-hidden="true"></div>
             <svg class="comfort-svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <rect class="cf-wall" x="28" y="28" width="584" height="344"/>
               <rect fill="var(--surface-grad)" stroke="none" x="150" y="24" width="340" height="8"/>
@@ -9195,11 +9485,11 @@ html.is-static .chrono-fallback {
               <line class="cf-wall-soft" x1="28" y1="168" x2="612" y2="168" stroke-dasharray="3 6"/>
               <line class="cf-wall-soft" x1="224" y1="90" x2="224" y2="322"/>
               <line class="cf-wall-soft" x1="416" y1="90" x2="416" y2="322"/>
-              <rect class="cf-wall" x="116" y="198" width="50" height="72"/>
+              <rect class="cf-wall cf-seat-rect" data-cf-seat="silent" x="116" y="198" width="50" height="72"/>
               <circle class="cf-wall-soft" cx="141" cy="234" r="14"/>
-              <rect class="cf-wall" x="295" y="102" width="50" height="72"/>
+              <rect class="cf-wall cf-seat-rect is-lit" data-cf-seat="window" x="295" y="102" width="50" height="72"/>
               <circle class="cf-wall-soft" cx="320" cy="138" r="14"/>
-              <rect class="cf-wall" x="474" y="198" width="50" height="72"/>
+              <rect class="cf-wall cf-seat-rect" data-cf-seat="towel" x="474" y="198" width="50" height="72"/>
               <circle class="cf-wall-soft" cx="499" cy="234" r="14"/>
               <line class="cf-wall" x1="274" y1="372" x2="366" y2="372" stroke-width="2"/>
               <path class="cf-wall-soft" d="M274 372 A46 46 0 0 1 320 326"/>
@@ -9272,10 +9562,27 @@ html.is-static .chrono-fallback {
     </div>
   </section>
 
-  <!-- SCENE 2: EDGE-TO-EDGE PORTFOLIO (0px gap + Dual-Spring Tab Pill) -->
+  <!-- SCENE 2: OPTICAL INSPECTION + EDGE-TO-EDGE PORTFOLIO (FLIP + Dual-Spring Tab Pill) -->
   <section class="portfolio" id="works" aria-labelledby="worksHeading">
     <div class="shell grid-guides">
       <div class="seam-h is-soft" aria-hidden="true"></div>
+      <div class="optics-band" id="opticsBand">
+        <div class="optics-stage" id="opticsStage">
+          <img class="optics-fb-img is-active" data-optics-fb="0" src="../../../assets/hero/barber-stal-1440.webp" width="1440" height="960" loading="lazy" decoding="async" alt="Ілюстративний кадр роботи небезпечною бритвою та гарячою парою">
+          <img class="optics-fb-img" data-optics-fb="1" src="../../../assets/hero/barber-classic-1440.webp" width="1440" height="960" loading="lazy" decoding="async" alt="Ілюстративний кадр точного зрізу ножицями по лінії бороди">
+          <canvas class="optics-canvas" id="opticsCanvas" role="img" aria-label="Інтерактивна оптична лінза: проведіть курсором або пальцем для огляду фактури леза та контуру"></canvas>
+        </div>
+        <div class="optics-copy">
+          <p class="eyebrow">Оптичний огляд майстерності</p>
+          <h2 class="optics-title">Деталь під <em>збільшенням</em></h2>
+          <p class="optics-desc">Проведіть курсором або пальцем по кадру: оптичне скло показує роботу леза, фактуру шкіри та лінію контуру без зайвих рамок на обличчях.</p>
+          <div class="optics-switch" role="group" aria-label="Вибір сцени для огляду">
+            <button class="optics-btn" type="button" data-optics-scene="0" aria-pressed="true">Небезпечна бритва</button>
+            <button class="optics-btn" type="button" data-optics-scene="1" aria-pressed="false">Зріз ножицями</button>
+          </div>
+          <p class="optics-note">Ілюстративні студійні кадри 1440px. Без WebGL відображається чітке статичне фото з плавною зміною.</p>
+        </div>
+      </div>
       <div class="sec-head">
         <div class="sec-head-copy">
           <p class="eyebrow">Портфоліо робіт</p>
@@ -11103,6 +11410,18 @@ html.is-static .chrono-fallback {
 
   initDualSpringTabs(document.getElementById("worksTabs"), function (btn) {
     var f = btn.dataset.filter;
+    var useFlip = !RM && !!window.gsap && window.innerWidth >= 760;
+    var firstRects = [];
+    if (useFlip) {
+      window.gsap.killTweensOf(workItems);
+      workItems.forEach(function (item, idx) {
+        if (!item.classList.contains("is-hidden")) {
+          firstRects[idx] = item.getBoundingClientRect();
+        }
+        item.style.transform = "";
+        item.style.opacity = "";
+      });
+    }
     var vis = 0;
     workItems.forEach(function (item) {
       var show = f === "all" || item.dataset.cat === f;
@@ -11117,6 +11436,34 @@ html.is-static .chrono-fallback {
           break;
         }
       }
+    }
+    if (useFlip) {
+      workItems.forEach(function (item, idx) {
+        if (item.classList.contains("is-hidden")) return;
+        var last = item.getBoundingClientRect();
+        var prev = firstRects[idx];
+        if (prev) {
+          var dx = prev.left - last.left;
+          var dy = prev.top - last.top;
+          if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+            window.gsap.fromTo(item,
+              { x: dx, y: dy },
+              { x: 0, y: 0, duration: 0.48, ease: "power3.out", clearProps: "transform" }
+            );
+          }
+        } else {
+          window.gsap.fromTo(item,
+            { opacity: 0, y: 14, scale: 0.96 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power2.out", clearProps: "transform,opacity" }
+          );
+        }
+      });
+    } else if (!RM && window.gsap) {
+      var visItems = workItems.filter(function (el) { return !el.classList.contains("is-hidden"); });
+      window.gsap.fromTo(visItems,
+        { opacity: 0.35, y: 8 },
+        { opacity: 1, y: 0, duration: 0.28, stagger: 0.03, ease: "power2.out", clearProps: "transform,opacity" }
+      );
     }
     worksGrid.scrollLeft = 0;
   });
@@ -11787,11 +12134,23 @@ html.is-static .chrono-fallback {
   var comfortSelTextEl = document.getElementById("comfortSelText");
   var cfBookBtn = document.getElementById("cfBookBtn");
   var cfSavedNote = document.getElementById("cfSavedNote");
+  var cfSpotlight = document.getElementById("cfSpotlight");
+  var CF_SPOT_POS = {
+    silent: "translate3d(-14%, 4.25%, 0)",
+    window: "translate3d(0%, -7.75%, 0)",
+    towel: "translate3d(14%, 4.25%, 0)"
+  };
   function renderComfortMap(justSaved) {
     var active = loadComfortItem() || COMFORT_ITEMS[1];
     document.querySelectorAll("[data-cf-pick]").forEach(function (el) {
       el.setAttribute("aria-pressed", el.dataset.cfPick === active.id ? "true" : "false");
     });
+    document.querySelectorAll("[data-cf-seat]").forEach(function (rect) {
+      rect.classList.toggle("is-lit", rect.getAttribute("data-cf-seat") === active.id);
+    });
+    if (cfSpotlight) {
+      cfSpotlight.style.transform = CF_SPOT_POS[active.id] || CF_SPOT_POS.window;
+    }
     if (comfortSelTextEl) {
       comfortSelTextEl.innerHTML = 'Обрано: <strong>' + AV.esc(active.label) + '</strong>. ' + AV.esc(active.desc);
     }
@@ -17138,6 +17497,461 @@ html.is-static .chrono-fallback {
         }
       };
       window.__kanonChrono = chronoCtrl;
+    })();
+
+    /* 16C. SDF OPTICAL GLASS MIRROR (lazy, idle-sleep, 5-theme sync, 0 faces cut) */
+    (function initOpticsLens() {
+      var stage = document.getElementById("opticsStage");
+      var cv = document.getElementById("opticsCanvas");
+      var fbImgs = [].slice.call(document.querySelectorAll("[data-optics-fb]"));
+      var sceneBtns = [].slice.call(document.querySelectorAll("[data-optics-scene]"));
+      if (!stage || !cv || !fbImgs.length) return;
+
+      var SCENES = [
+        { src: "../../../assets/hero/barber-stal-1440.webp", restX: 0.61, restY: 0.56, mobX: 0.58, mobY: 0.58 },
+        { src: "../../../assets/hero/barber-classic-1440.webp", restX: 0.47, restY: 0.28, mobX: 0.49, mobY: 0.30 }
+      ];
+
+      var THEMES_OPT = {
+        dark: { bg: [0.102, 0.094, 0.082], accent: [0.796, 0.694, 0.584], rim: [0.560, 0.660, 0.780], isLight: 0.0 },
+        light: { bg: [0.870, 0.835, 0.780], accent: [0.478, 0.369, 0.259], rim: [0.350, 0.430, 0.520], isLight: 1.0 },
+        cognac: { bg: [0.118, 0.086, 0.067], accent: [0.855, 0.725, 0.568], rim: [0.740, 0.500, 0.300], isLight: 0.0 },
+        cedar: { bg: [0.051, 0.094, 0.078], accent: [0.831, 0.745, 0.596], rim: [0.310, 0.610, 0.495], isLight: 0.0 },
+        sapphire: { bg: [0.051, 0.082, 0.141], accent: [0.776, 0.835, 0.902], rim: [0.330, 0.560, 0.855], isLight: 0.0 }
+      };
+
+      function cloneO(k) {
+        var s = THEMES_OPT[k] || THEMES_OPT.dark;
+        return { bg: s.bg.slice(), accent: s.accent.slice(), rim: s.rim.slice(), isLight: s.isLight };
+      }
+      function lerpO3(a, b, k) {
+        a[0] += (b[0] - a[0]) * k;
+        a[1] += (b[1] - a[1]) * k;
+        a[2] += (b[2] - a[2]) * k;
+      }
+
+      var curThemeKey = document.documentElement.getAttribute("data-theme") || "dark";
+      if (!THEMES_OPT[curThemeKey]) curThemeKey = "dark";
+      var isMob = window.innerWidth <= 759;
+
+      var os = {
+        theme: curThemeKey,
+        cur: cloneO(curThemeKey),
+        fromIdx: 0,
+        toIdx: 0,
+        mix: 1.0,
+        lensX: isMob ? SCENES[0].mobX : SCENES[0].restX,
+        lensY: isMob ? SCENES[0].mobY : SCENES[0].restY,
+        goalX: isMob ? SCENES[0].mobX : SCENES[0].restX,
+        goalY: isMob ? SCENES[0].mobY : SCENES[0].restY,
+        velX: 0,
+        velY: 0,
+        pointerActive: false,
+        inView: false,
+        initialized: false,
+        failed: false,
+        texReady: [false, false],
+        rafId: 0,
+        lastFrame: 0,
+        lastActive: 0
+      };
+
+      var gl = null, prog = null, quadBuf = null, locs = null, textures = [], texAsp = [1.5, 1.5];
+
+      var VERT = "attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}";
+      var FRAG = [
+        "precision highp float;",
+        "varying vec2 vUv;",
+        "uniform vec2 uRes;",
+        "uniform vec2 uLensPos;",
+        "uniform vec2 uLensVel;",
+        "uniform float uMix;",
+        "uniform float uFromIdx;",
+        "uniform float uToIdx;",
+        "uniform float uTexAsp0;",
+        "uniform float uTexAsp1;",
+        "uniform sampler2D uTex0;",
+        "uniform sampler2D uTex1;",
+        "uniform vec3 uBg;",
+        "uniform vec3 uAccent;",
+        "uniform vec3 uRim;",
+        "uniform float uIsLight;",
+        "vec2 coverUv(vec2 uv, float cAsp, float tAsp){",
+        "  vec2 s = vec2(1.0);",
+        "  if (cAsp > tAsp) { s.y = tAsp / cAsp; } else { s.x = cAsp / tAsp; }",
+        "  return clamp((uv - 0.5) * s * 0.98 + 0.5, 0.002, 0.998);",
+        "}",
+        "vec3 sampleIdx(float idx, vec2 uv, float cAsp){",
+        "  vec3 c0 = texture2D(uTex0, coverUv(uv, cAsp, uTexAsp0)).rgb;",
+        "  vec3 c1 = texture2D(uTex1, coverUv(uv, cAsp, uTexAsp1)).rgb;",
+        "  return mix(c0, c1, step(0.5, idx));",
+        "}",
+        "vec3 sampleMix(vec2 uv, float cAsp){",
+        "  return mix(sampleIdx(uFromIdx, uv, cAsp), sampleIdx(uToIdx, uv, cAsp), smoothstep(0.0, 1.0, uMix));",
+        "}",
+        "float sdRoundBox(vec2 p, vec2 b, float r){",
+        "  vec2 q = abs(p) - b + r;",
+        "  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;",
+        "}",
+        "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }",
+        "void main(){",
+        "  float cAsp = uRes.x / max(1.0, uRes.y);",
+        "  vec2 uv = vUv;",
+        "  vec2 texUv = vec2(uv.x, 1.0 - uv.y);",
+        "  float pull = sin(clamp(uMix, 0.0, 1.0) * 3.14159) * 0.007;",
+        "  vec3 bgCol = sampleMix(texUv, cAsp);",
+        "  if (pull > 0.0005) {",
+        "    bgCol = bgCol * 0.44",
+        "      + sampleMix(texUv + vec2(pull, 0.0), cAsp) * 0.14",
+        "      + sampleMix(texUv - vec2(pull, 0.0), cAsp) * 0.14",
+        "      + sampleMix(texUv + vec2(0.0, pull * cAsp), cAsp) * 0.14",
+        "      + sampleMix(texUv - vec2(0.0, pull * cAsp), cAsp) * 0.14;",
+        "  }",
+        "  bgCol = mix(bgCol * 0.80, mix(uBg * 0.90, bgCol, 0.82), uIsLight);",
+        "  vec2 lCenter = vec2(uLensPos.x, 1.0 - uLensPos.y);",
+        "  vec2 p = (uv - lCenter) * vec2(cAsp, 1.0);",
+        "  float vMag = clamp(length(uLensVel) * 2.8, 0.0, 0.036);",
+        "  float baseW = min(0.24, cAsp * 0.22);",
+        "  float baseH = min(0.28, 0.30);",
+        "  vec2 halfSize = vec2(baseW + vMag * 0.35, baseH - vMag * 0.22);",
+        "  float corner = min(baseW, baseH) * 0.46;",
+        "  float d = sdRoundBox(p, halfSize, corner);",
+        "  float eps = 0.003;",
+        "  vec2 grad = normalize(vec2(",
+        "    sdRoundBox(p + vec2(eps, 0.0), halfSize, corner) - sdRoundBox(p - vec2(eps, 0.0), halfSize, corner),",
+        "    sdRoundBox(p + vec2(0.0, eps), halfSize, corner) - sdRoundBox(p - vec2(0.0, eps), halfSize, corner)",
+        "  ) + vec2(0.00001));",
+        "  float sdSh = sdRoundBox(p - vec2(0.018, -0.024), halfSize, corner);",
+        "  float shadow = smoothstep(0.088, -0.018, sdSh) * smoothstep(-0.005, 0.016, d);",
+        "  bgCol *= (1.0 - shadow * mix(0.42, 0.20, uIsLight));",
+        "  vec3 col = bgCol;",
+        "  float mask = smoothstep(0.003, -0.003, d);",
+        "  if (mask > 0.001) {",
+        "    float edgeDist = clamp(-d, 0.0, 0.062);",
+        "    float bevelZone = pow(1.0 - clamp(edgeDist / 0.050, 0.0, 1.0), 2.8);",
+        "    vec2 magnOffset = vec2(p.x / max(0.3, cAsp), -p.y) * 0.17;",
+        "    vec2 refractVec = vec2(grad.x / max(0.3, cAsp), -grad.y) * bevelZone * 0.036;",
+        "    vec2 uvR = texUv - magnOffset + refractVec * 1.04;",
+        "    vec2 uvG = texUv - magnOffset + refractVec * 1.00;",
+        "    vec2 uvB = texUv - magnOffset + refractVec * 0.96;",
+        "    vec3 glassImg = vec3(sampleMix(uvR, cAsp).r, sampleMix(uvG, cAsp).g, sampleMix(uvB, cAsp).b);",
+        "    glassImg *= 1.15;",
+        "    glassImg = mix(glassImg, mix(glassImg, uAccent, 0.07), 0.22);",
+        "    vec2 keyDir = normalize(vec2(-0.65, 0.76));",
+        "    float keySpec = pow(max(dot(-grad, keyDir), 0.0), 5.0) * bevelZone;",
+        "    float rimSpec = pow(max(dot(grad, keyDir), 0.0), 5.0) * bevelZone;",
+        "    float innerRing = exp(-pow((d + 0.008) * 330.0, 2.0));",
+        "    float diagRefl = exp(-pow((p.x * 0.9 + p.y * 0.65 - 0.10) * 9.5, 2.0)) * 0.06;",
+        "    glassImg += mix(vec3(1.0, 0.97, 0.92), uAccent, 0.35) * (keySpec * 0.44 + innerRing * 0.20);",
+        "    glassImg += mix(uRim, vec3(0.92, 0.96, 1.0), 0.40) * rimSpec * 0.24;",
+        "    glassImg += vec3(1.0, 0.98, 0.95) * diagRefl * (1.0 - 0.42 * uIsLight);",
+        "    col = mix(col, glassImg, mask);",
+        "  }",
+        "  float outline = exp(-pow(d * 780.0, 2.0));",
+        "  col += mix(uAccent, vec3(1.0), 0.50) * outline * 0.40;",
+        "  col += (hash(gl_FragCoord.xy) - 0.5) * 0.009;",
+        "  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);",
+        "}"
+      ].join("\n");
+
+      function failOptics() {
+        os.failed = true;
+        stage.classList.add("is-nowebgl");
+        stage.classList.remove("is-gl-ready");
+        if (os.rafId) { cancelAnimationFrame(os.rafId); os.rafId = 0; }
+      }
+
+      function compileO(type, src) {
+        var sh = gl.createShader(type);
+        if (!sh) return null;
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+        return sh;
+      }
+
+      function makeTex(idx) {
+        var t = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([26, 24, 21, 255]));
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        var img = new Image();
+        img.onload = function () {
+          if (os.failed || !gl) return;
+          texAsp[idx] = img.naturalWidth / Math.max(1, img.naturalHeight);
+          gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          os.texReady[idx] = true;
+          if (idx === os.toIdx) stage.classList.add("is-gl-ready");
+          renderOptics();
+          wakeOptics();
+        };
+        img.onerror = function () {
+          if (idx === os.toIdx) failOptics();
+        };
+        img.src = SCENES[idx].src;
+        return t;
+      }
+
+      function initGL() {
+        if (os.initialized || os.failed) return;
+        if (RM) { failOptics(); return; }
+        os.initialized = true;
+        try {
+          var opts = { antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true };
+          gl = cv.getContext("webgl", opts) || cv.getContext("experimental-webgl", opts);
+        } catch (e) { gl = null; }
+        if (!gl) { failOptics(); return; }
+        var vs = compileO(gl.VERTEX_SHADER, VERT);
+        var fs = compileO(gl.FRAGMENT_SHADER, FRAG);
+        if (!vs || !fs) { failOptics(); return; }
+        prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { failOptics(); return; }
+        quadBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        locs = { pos: gl.getAttribLocation(prog, "aPos") };
+        ["uRes", "uLensPos", "uLensVel", "uMix", "uFromIdx", "uToIdx", "uTexAsp0", "uTexAsp1", "uTex0", "uTex1", "uBg", "uAccent", "uRim", "uIsLight"].forEach(function (n) {
+          locs[n] = gl.getUniformLocation(prog, n);
+        });
+        textures = [makeTex(0), makeTex(1)];
+        resizeOptics();
+      }
+
+      function resizeOptics() {
+        if (!gl || os.failed) return;
+        var rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        var w = Math.max(1, Math.round(rect.width * dpr));
+        var h = Math.max(1, Math.round(rect.height * dpr));
+        if (cv.width !== w || cv.height !== h) {
+          cv.width = w;
+          cv.height = h;
+          gl.viewport(0, 0, w, h);
+        }
+      }
+
+      function renderOptics() {
+        if (!gl || !prog || os.failed || !os.texReady[os.toIdx]) return;
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[0]);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, textures[1]);
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.useProgram(prog);
+        gl.enableVertexAttribArray(locs.pos);
+        gl.vertexAttribPointer(locs.pos, 2, gl.FLOAT, false, 0, 0);
+        gl.uniform2f(locs.uRes, cv.width, cv.height);
+        gl.uniform2f(locs.uLensPos, os.lensX, os.lensY);
+        gl.uniform2f(locs.uLensVel, os.velX, os.velY);
+        gl.uniform1f(locs.uMix, os.mix);
+        gl.uniform1f(locs.uFromIdx, os.fromIdx);
+        gl.uniform1f(locs.uToIdx, os.toIdx);
+        gl.uniform1f(locs.uTexAsp0, texAsp[0]);
+        gl.uniform1f(locs.uTexAsp1, texAsp[1]);
+        gl.uniform1i(locs.uTex0, 0);
+        gl.uniform1i(locs.uTex1, 1);
+        gl.uniform3fv(locs.uBg, os.cur.bg);
+        gl.uniform3fv(locs.uAccent, os.cur.accent);
+        gl.uniform3fv(locs.uRim, os.cur.rim);
+        gl.uniform1f(locs.uIsLight, os.cur.isLight);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      function loopOptics(now) {
+        os.rafId = 0;
+        if (!gl || os.failed || document.hidden || !os.inView) return;
+        var dt = os.lastFrame ? Math.min(0.05, Math.max(0.001, (now - os.lastFrame) / 1000)) : 0.016;
+        os.lastFrame = now;
+
+        var tgt = THEMES_OPT[os.theme] || THEMES_OPT.dark;
+        var tk = Math.min(1, dt * 8.0);
+        lerpO3(os.cur.bg, tgt.bg, tk);
+        lerpO3(os.cur.accent, tgt.accent, tk);
+        lerpO3(os.cur.rim, tgt.rim, tk);
+        os.cur.isLight += (tgt.isLight - os.cur.isLight) * tk;
+
+        var prevX = os.lensX, prevY = os.lensY;
+        os.lensX += (os.goalX - os.lensX) * Math.min(1, dt * 8.2);
+        os.lensY += (os.goalY - os.lensY) * Math.min(1, dt * 8.2);
+        os.velX = (os.lensX - prevX) / dt;
+        os.velY = (os.lensY - prevY) / dt;
+        if (os.mix < 1.0) os.mix = Math.min(1.0, os.mix + dt * 1.4);
+
+        renderOptics();
+
+        var settled =
+          Math.abs(os.goalX - os.lensX) < 0.0015 &&
+          Math.abs(os.goalY - os.lensY) < 0.0015 &&
+          os.mix >= 0.999 &&
+          Math.abs(os.cur.isLight - tgt.isLight) < 0.005 &&
+          Math.max(Math.abs(os.cur.bg[0] - tgt.bg[0]), Math.abs(os.cur.accent[0] - tgt.accent[0])) < 0.004;
+
+        if (settled && (now - os.lastActive > 850)) {
+          os.cur = cloneO(os.theme);
+          os.lensX = os.goalX; os.lensY = os.goalY;
+          os.velX = 0; os.velY = 0; os.mix = 1.0;
+          renderOptics();
+          return;
+        }
+        os.rafId = requestAnimationFrame(loopOptics);
+      }
+
+      function wakeOptics() {
+        os.lastActive = performance.now();
+        if (!os.initialized) { if (os.inView) initGL(); else return; }
+        if (os.failed || document.hidden || !os.inView) return;
+        if (!os.rafId) {
+          os.lastFrame = 0;
+          os.rafId = requestAnimationFrame(loopOptics);
+        }
+      }
+
+      function selectScene(idx) {
+        if (idx !== 0 && idx !== 1) return;
+        sceneBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", Number(b.dataset.opticsScene) === idx ? "true" : "false");
+        });
+        fbImgs.forEach(function (im) {
+          im.classList.toggle("is-active", Number(im.dataset.opticsFb) === idx);
+        });
+        if (os.toIdx === idx) return;
+        os.fromIdx = os.toIdx;
+        os.toIdx = idx;
+        os.mix = 0.0;
+        var sc = SCENES[idx];
+        var mob = window.innerWidth <= 759;
+        os.goalX = mob ? sc.mobX : sc.restX;
+        os.goalY = mob ? sc.mobY : sc.restY;
+        if (os.texReady[idx]) stage.classList.add("is-gl-ready");
+        wakeOptics();
+      }
+
+      sceneBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          selectScene(Number(b.dataset.opticsScene));
+        });
+      });
+
+      function moveLensFromEvent(e) {
+        var r = stage.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        os.pointerActive = true;
+        os.goalX = Math.max(0.08, Math.min(0.92, (e.clientX - r.left) / r.width));
+        os.goalY = Math.max(0.10, Math.min(0.90, (e.clientY - r.top) / r.height));
+        wakeOptics();
+      }
+
+      cv.addEventListener("pointermove", moveLensFromEvent);
+      cv.addEventListener("pointerdown", moveLensFromEvent);
+      stage.addEventListener("pointerleave", function () {
+        os.pointerActive = false;
+        var sc = SCENES[os.toIdx];
+        var mob = window.innerWidth <= 759;
+        os.goalX = mob ? sc.mobX : sc.restX;
+        os.goalY = mob ? sc.mobY : sc.restY;
+        wakeOptics();
+      });
+
+      function syncOptTheme() {
+        var next = document.documentElement.getAttribute("data-theme") || "dark";
+        if (!THEMES_OPT[next]) next = "dark";
+        if (os.theme !== next) { os.theme = next; wakeOptics(); }
+      }
+      if (window.MutationObserver) {
+        new MutationObserver(syncOptTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          if (os.rafId) { cancelAnimationFrame(os.rafId); os.rafId = 0; }
+        } else if (os.inView) {
+          wakeOptics();
+        }
+      });
+      window.addEventListener("resize", function () {
+        if (os.initialized && !os.failed) { resizeOptics(); wakeOptics(); }
+      }, { passive: true });
+
+      if (window.IntersectionObserver) {
+        var oio = new IntersectionObserver(function (entries) {
+          var vis = entries.some(function (en) { return en.isIntersecting; });
+          os.inView = vis;
+          if (vis) {
+            if (!os.initialized) initGL();
+            else { resizeOptics(); wakeOptics(); }
+          } else if (os.rafId) {
+            cancelAnimationFrame(os.rafId);
+            os.rafId = 0;
+          }
+        }, { rootMargin: "340px 0px" });
+        oio.observe(stage);
+      } else {
+        os.inView = true;
+        setTimeout(initGL, 300);
+      }
+
+      window.__kanonOptics = {
+        isActive: function () { return !!os.rafId; },
+        setScene: selectScene,
+        snapLens: function (x, y) {
+          syncOptTheme();
+          os.cur = cloneO(os.theme);
+          os.lensX = x; os.lensY = y; os.goalX = x; os.goalY = y;
+          os.velX = 0; os.velY = 0; os.mix = 1.0;
+          if (!os.initialized) { os.inView = true; initGL(); }
+          if (gl && !os.failed) { resizeOptics(); renderOptics(); }
+        }
+      };
+    })();
+
+    /* 16D. 3D METALLIC CLUB PASS TILT & FOIL SHEEN IN #mvPanel */
+    (function initMvCardTilt() {
+      var panel = document.getElementById("mvPanel");
+      if (!panel || RM) return;
+      var body = panel.querySelector(".mv-body");
+      panel.addEventListener("pointermove", function (e) {
+        var card = e.target.closest ? e.target.closest('[data-pass-share-mount="classic"] .ps-card') : null;
+        if (!card) return;
+        var r = card.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        var ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        var rx = (0.5 - ny) * 9;
+        var ry = (nx - 0.5) * 11;
+        card.style.setProperty("--tilt-x", rx.toFixed(2) + "deg");
+        card.style.setProperty("--tilt-y", ry.toFixed(2) + "deg");
+        card.style.setProperty("--foil-x", (nx * 100).toFixed(1) + "%");
+        card.style.setProperty("--foil-y", (ny * 100).toFixed(1) + "%");
+      });
+      panel.addEventListener("pointerout", function (e) {
+        var card = e.target.closest ? e.target.closest('[data-pass-share-mount="classic"] .ps-card') : null;
+        if (!card) return;
+        if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+        card.style.setProperty("--tilt-x", "0deg");
+        card.style.setProperty("--tilt-y", "0deg");
+      });
+      if (body) {
+        body.addEventListener("scroll", function () {
+          var card = panel.querySelector('[data-pass-share-mount="classic"] .ps-card');
+          if (!card) return;
+          var sh = Math.max(1, body.scrollHeight - body.clientHeight);
+          var t = Math.max(0, Math.min(1, body.scrollTop / sh));
+          card.style.setProperty("--foil-x", (24 + t * 56).toFixed(1) + "%");
+          card.style.setProperty("--foil-y", (18 + t * 54).toFixed(1) + "%");
+          card.style.setProperty("--tilt-x", ((0.5 - t) * 4.5).toFixed(2) + "deg");
+        }, { passive: true });
+      }
     })();
   })();
 })();
