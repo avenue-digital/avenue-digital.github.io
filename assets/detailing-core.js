@@ -206,7 +206,8 @@
       // Fallback: clean 65/35 payment split for selected zones
       v1Cost = total * 0.65;
       v2Cost = total * 0.35;
-      visit2Items.push("частина обраних робіт + фінішний огляд");
+      visit1Items = ["65% на старті (" + extZones.length + " зон)"];
+      visit2Items = ["35% при видачі"];
     }
 
     var v1Low = round500(v1Cost);

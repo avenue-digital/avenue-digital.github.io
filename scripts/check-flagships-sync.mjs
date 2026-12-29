@@ -294,14 +294,42 @@ if (!fs.existsSync(konturHtmlPath)) {
   const kSwPath = path.join(root, konturDir, "sw.js");
   const kManifestPath = path.join(root, konturDir, "manifest.webmanifest");
   const kHydroPath = path.join(root, konturDir, "assets/hydro-macro-1200.webp");
+  const kGlossPath = path.join(root, konturDir, "assets/ppf-gloss-card-1200.webp");
   if (!fs.existsSync(kSwPath)) kErrors.push("відсутній sw.js");
-  else if (!read(`${konturDir}/sw.js`).includes('var CACHE = "kontur-pwa-v1";')) kErrors.push("sw.js має містити kontur-pwa-v1");
+  else {
+    const kSw = read(`${konturDir}/sw.js`);
+    if (!kSw.includes('var CACHE = "kontur-pwa-v2";')) kErrors.push("sw.js має містити kontur-pwa-v2");
+    if (!kSw.includes("unbounded-latin.woff2")) kErrors.push("sw.js має кешувати unbounded-latin.woff2");
+    if (!kSw.includes("ppf-gloss-card-1200.webp")) kErrors.push("sw.js має кешувати ppf-gloss-card-1200.webp");
+  }
   if (!fs.existsSync(kManifestPath)) kErrors.push("відсутній manifest.webmanifest");
   if (!fs.existsSync(kHydroPath)) kErrors.push("відсутній hydro-macro-1200.webp");
   else {
     const hSz = fs.statSync(kHydroPath).size;
     if (hSz > 70 * 1024) kErrors.push(`hydro-macro-1200.webp перевищує 70 KB (${hSz} B)`);
   }
+  if (!fs.existsSync(kGlossPath)) kErrors.push("відсутній ppf-gloss-card-1200.webp");
+  else {
+    const gSz = fs.statSync(kGlossPath).size;
+    if (gSz > 65 * 1024) kErrors.push(`ppf-gloss-card-1200.webp перевищує 65 KB (${gSz} B)`);
+  }
+  if (!kHtml.includes("assets/ppf-gloss-card-1200.webp")) kErrors.push("index.html не використовує ppf-gloss-card-1200.webp");
+  // Check 0 duplicate visible <img> sources (src or data-defer-src) in kontur/index.html
+  const imgSrcs = [];
+  for (const m of kHtml.matchAll(/<img\b[^>]*>/gi)) {
+    const tag = m[0];
+    const dm = tag.match(/data-defer-src=["']([^"']+)["']/i);
+    const sm = tag.match(/\bsrc=["']([^"']+)["']/i);
+    const val = dm ? dm[1] : (sm && !sm[1].startsWith("data:") ? sm[1] : "");
+    if (val) imgSrcs.push(val);
+  }
+  const seenSrc = new Set();
+  const dupSrc = [];
+  for (const s of imgSrcs) {
+    if (seenSrc.has(s)) dupSrc.push(s);
+    else seenSrc.add(s);
+  }
+  if (dupSrc.length) kErrors.push(`дублі img src у kontur/index.html: ${dupSrc.join(", ")}`);
   if (/backdrop-filter|blur\(/i.test(kCss)) kErrors.push("kontur.css містить backdrop-filter / blur()");
   if (/[\u2013\u2014]/.test(kHtml + kApp + kCore)) kErrors.push("знайдено тире U+2013/U+2014 у kontur або detailing-core.js");
   if (/(?:src|href)=["']https?:\/\/(?:fonts\.|cdn\.|unpkg\.|cdnjs\.)/i.test(kHtml)) kErrors.push("знайдено зовнішній CDN у kontur/index.html");
@@ -309,11 +337,11 @@ if (!fs.existsSync(konturHtmlPath)) {
   if (!kHtml.includes("../../../assets/detailing-core.js")) kErrors.push("не підключено detailing-core.js");
   if (!kHtml.includes('property="og:image"')) kErrors.push("відсутній og:image");
   if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/i.test(kApp + kScenes)) kErrors.push("небезпечний HTML-sink у kontur JS");
-  for (const fn of ["manrope-cyrillic.woff2", "manrope-latin.woff2", "unbounded-cyrillic.woff2"]) {
+  for (const fn of ["manrope-cyrillic.woff2", "manrope-latin.woff2", "unbounded-cyrillic.woff2", "unbounded-latin.woff2"]) {
     if (!fs.existsSync(path.join(root, "assets/fonts", fn))) kErrors.push(`відсутній шрифт assets/fonts/${fn}`);
   }
   if (kErrors.length) fail(`${konturDir}: ${kErrors.join("; ")}`);
-  else ok(`${konturDir}: PWA kontur-pwa-v1, hydro-macro <= 70 KB, 0 CDN, 0 blur, 0 тире, 0 innerHTML`);
+  else ok(`${konturDir}: PWA kontur-pwa-v2, hydro/gloss <= 65-70 KB, 0 дублів src, 0 CDN, 0 blur, 0 тире, 0 innerHTML`);
 }
 
 process.exit(bad ? 1 : 0);

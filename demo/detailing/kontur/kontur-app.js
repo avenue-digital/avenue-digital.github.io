@@ -52,6 +52,8 @@
     preset: "front",
     selected: new Set(Core.PRESETS.front.zones),
     addons: {},
+    scenarioAddons: [],
+    activeScenario: "",
     removeOld: false,
     lastCalc: null
   };
@@ -70,11 +72,31 @@
       var target = im.getAttribute("data-defer-src");
       if (target && im.getAttribute("src") !== target) im.setAttribute("src", target);
     });
-    if (!heroImgRef.src) heroImgRef.src = "assets/hero-1440.webp";
-    if (!hydroImgRef.src) hydroImgRef.src = "assets/hydro-macro-1200.webp";
+    if (!heroImgRef.getAttribute("src")) heroImgRef.src = "assets/hero-1440.webp";
+    if (!hydroImgRef.getAttribute("src")) hydroImgRef.src = "assets/hydro-macro-1200.webp";
+    var passCard = $("passPreviewCard");
+    if (passCard) passCard.classList.add("is-hydrated");
   }
-  if (document.readyState === "complete") warmSecondaryAssets();
-  else window.addEventListener("load", function () { setTimeout(warmSecondaryAssets, 40); }, { once: true });
+  function ensureImageReady(img, src) {
+    warmSecondaryAssets();
+    if (!img) return Promise.resolve(null);
+    if (!img.getAttribute("src")) img.src = src;
+    var ready = (img.complete && img.naturalWidth > 0)
+      ? Promise.resolve(img)
+      : new Promise(function (resolve) {
+          var finish = function () { resolve(img); };
+          img.addEventListener("load", finish, { once: true });
+          img.addEventListener("error", finish, { once: true });
+        });
+    return ready.then(function (el) {
+      if (el && el.naturalWidth > 0 && typeof el.decode === "function") {
+        return el.decode().then(function () { return el; }, function () { return el; });
+      }
+      return el;
+    });
+  }
+  if (document.readyState === "complete") setTimeout(warmSecondaryAssets, 1200);
+  else window.addEventListener("load", function () { setTimeout(warmSecondaryAssets, 1200); }, { once: true });
   document.addEventListener("pointerdown", warmSecondaryAssets, { once: true, passive: true });
   window.addEventListener("scroll", warmSecondaryAssets, { once: true, passive: true });
 
@@ -272,6 +294,14 @@
       paintWrap.appendChild(b);
     });
   }
+  function hexLum(hex) {
+    var h = String(hex || "#111418").replace("#", "");
+    if (h.length !== 6) return 0.1;
+    var r = parseInt(h.slice(0, 2), 16) / 255;
+    var g = parseInt(h.slice(2, 4), 16) / 255;
+    var b = parseInt(h.slice(4, 6), 16) / 255;
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
   function setPaint(id) {
     var ok = Core.PAINTS.some(function (p) { return p.id === id; });
     state.paint = ok ? id : "obsidian";
@@ -280,6 +310,9 @@
     $("paintNameOut").textContent = p.name;
     $("bookPaintOut").textContent = p.name;
     docEl.style.setProperty("--car-base", p.hex);
+    var isLightCar = hexLum(p.hex) > 0.48;
+    docEl.style.setProperty("--car-lbl", isLightCar ? "#141517" : "#F2F1ED");
+    docEl.style.setProperty("--car-lbl-halo", isLightCar ? "rgba(255,255,255,0.68)" : "rgba(11,13,16,0.78)");
     var fbBg = $("fbHydroBg");
     if (fbBg) fbBg.setAttribute("fill", p.hex);
     paintWrap.querySelectorAll(".paint-btn").forEach(function (b, i) {
@@ -516,6 +549,12 @@
     b.setAttribute("aria-pressed", "false");
     var nm = document.createElement("strong");
     nm.textContent = ad.label;
+    var badge = document.createElement("em");
+    badge.className = "addon-scen-tag";
+    badge.style.display = "none";
+    badge.style.fontStyle = "normal";
+    badge.textContent = "підібрано";
+    nm.appendChild(badge);
     var pr = document.createElement("span");
     pr.className = "num";
     pr.textContent = "+" + Core.fmtNum(ad.price) + " грн";
@@ -523,6 +562,8 @@
     b.appendChild(pr);
     b.addEventListener("click", function () {
       cfg.addons[ad.id] = !cfg.addons[ad.id];
+      var sIdx = cfg.scenarioAddons.indexOf(ad.id);
+      if (sIdx >= 0 && !cfg.addons[ad.id]) cfg.scenarioAddons.splice(sIdx, 1);
       renderConfig();
       playUiSound("click");
     });
@@ -565,13 +606,22 @@
       var key = b.getAttribute("data-scen");
       var sc = Core.SCENARIOS[key];
       if (!sc) return;
+      // Clear auto-selected addons from the previous scenario before applying the new one
+      cfg.scenarioAddons.forEach(function (prevKey) {
+        delete cfg.addons[prevKey];
+      });
+      cfg.scenarioAddons = [];
+      cfg.activeScenario = key;
       document.querySelectorAll("#scenarioSeg .seg-btn").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
       $("scenarioHint").textContent = sc.hint;
       if (sc.preset && Core.PRESETS[sc.preset]) {
         cfg.preset = sc.preset;
         cfg.selected = new Set(Core.PRESETS[sc.preset].zones);
       }
-      sc.addons.forEach(function (adKey) { cfg.addons[adKey] = true; });
+      sc.addons.forEach(function (adKey) {
+        cfg.addons[adKey] = true;
+        cfg.scenarioAddons.push(adKey);
+      });
       renderConfig();
       playUiSound("click");
       track("ppf_scenario", key);
@@ -586,11 +636,20 @@
     document.querySelectorAll("#ppfFinishSeg .seg-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-fin") === cfg.finish)); });
     document.querySelectorAll("#ppfPresetSeg .seg-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-preset") === cfg.preset)); });
     document.querySelectorAll(".car-zone").forEach(function (p) {
-      p.classList.toggle("is-selected", cfg.selected.has(p.getAttribute("data-zone")));
+      var zid = p.getAttribute("data-zone");
+      var isSel = cfg.selected.has(zid);
+      p.classList.toggle("is-selected", isSel);
       p.classList.toggle("is-satin", cfg.finish === "satin");
+      var lbl = document.querySelector('[data-zone-lbl="' + zid + '"]');
+      if (lbl) lbl.classList.toggle("is-selected", isSel);
     });
     document.querySelectorAll("[data-zchip]").forEach(function (c) { c.setAttribute("aria-pressed", String(cfg.selected.has(c.getAttribute("data-zchip")))); });
-    document.querySelectorAll("#ppfAddons .addon-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(Boolean(cfg.addons[b.getAttribute("data-addon")]))); });
+    document.querySelectorAll("#ppfAddons .addon-btn").forEach(function (b) {
+      var aid = b.getAttribute("data-addon");
+      b.setAttribute("aria-pressed", String(Boolean(cfg.addons[aid])));
+      var tag = b.querySelector(".addon-scen-tag");
+      if (tag) tag.style.display = (cfg.addons[aid] && cfg.scenarioAddons.indexOf(aid) >= 0) ? "inline-flex" : "none";
+    });
 
     var sheen = $("ppfSheenOverlay");
     if (sheen) sheen.setAttribute("fill", cfg.finish === "satin" ? "url(#satinSheen)" : "url(#glossSheen)");
@@ -855,56 +914,68 @@
   });
 
   $("exportEstimateBtn").addEventListener("click", function () {
-    var url = Core.exportEstimatePng({
-      paintId: state.paint,
-      calc: cfg.lastCalc || Core.calcConfig(cfg),
-      selected: cfg.selected,
-      model: ($("passModelInput").value || "Porsche 911").trim(),
-      studioName: STUDIO_NAME,
-      studioCity: STUDIO_CITY,
-      photoImg: heroImgRef,
-      qrUrl: currentPassportUrl()
+    var st = $("estimateExportStatus");
+    if (st) st.textContent = "Готуємо PNG з фото...";
+    ensureImageReady(heroImgRef, "assets/hero-1440.webp").then(function (img) {
+      var url = Core.exportEstimatePng({
+        paintId: state.paint,
+        calc: cfg.lastCalc || Core.calcConfig(cfg),
+        selected: cfg.selected,
+        model: ($("passModelInput").value || "Porsche 911").trim(),
+        studioName: STUDIO_NAME,
+        studioCity: STUDIO_CITY,
+        photoImg: img,
+        qrUrl: currentPassportUrl()
+      });
+      state.lastPng.estimate = url;
+      triggerDownload(url, "kontur-koshtorys-4x5.png");
+      if (st) st.textContent = "PNG 1080×1350 готовий (" + Math.round(url.length * 0.75 / 1024) + " KB).";
+      track("export_estimate_png", cfg.cls);
     });
-    state.lastPng.estimate = url;
-    triggerDownload(url, "kontur-koshtorys-4x5.png");
-    $("estimateExportStatus").textContent = "PNG 1080×1350 готовий (" + Math.round(url.length * 0.75 / 1024) + " KB).";
-    track("export_estimate_png", cfg.cls);
   });
   $("exportStoryBtn").addEventListener("click", function () {
-    var plates = getActivePlates();
-    var url = Core.exportStoryPng({
-      kind: "story",
-      paintId: state.paint,
-      model: ($("passModelInput").value || "Porsche 911 Carrera").trim(),
-      plates: plates,
-      pkgLabel: cfg.lastCalc ? cfg.lastCalc.pkgLabel : "PPF Передня частина",
-      refCode: Core.makeRefCode(plates[0]),
-      studioName: STUDIO_NAME,
-      studioCity: STUDIO_CITY,
-      photoImg: heroImgRef,
-      qrUrl: currentPassportUrl()
+    var st = $("passExportStatus");
+    if (st) st.textContent = "Готуємо паспорт 9:16...";
+    ensureImageReady(heroImgRef, "assets/hero-1440.webp").then(function (img) {
+      var plates = getActivePlates();
+      var url = Core.exportStoryPng({
+        kind: "story",
+        paintId: state.paint,
+        model: ($("passModelInput").value || "Porsche 911 Carrera").trim(),
+        plates: plates,
+        pkgLabel: cfg.lastCalc ? cfg.lastCalc.pkgLabel : "PPF Передня частина",
+        refCode: Core.makeRefCode(plates[0]),
+        studioName: STUDIO_NAME,
+        studioCity: STUDIO_CITY,
+        photoImg: img,
+        qrUrl: currentPassportUrl()
+      });
+      state.lastPng.story = url;
+      triggerDownload(url, "kontur-pasport-9x16.png");
+      if (st) st.textContent = "Паспорт 9:16 із живим фото готовий (" + Math.round(url.length * 0.75 / 1024) + " KB).";
+      track("export_passport_9x16", "story");
     });
-    state.lastPng.story = url;
-    triggerDownload(url, "kontur-pasport-9x16.png");
-    $("passExportStatus").textContent = "Паспорт 9:16 із живим фото готовий (" + Math.round(url.length * 0.75 / 1024) + " KB).";
-    track("export_passport_9x16", "story");
   });
   $("exportCertBtn").addEventListener("click", function () {
-    var plates = getActivePlates();
-    var url = Core.exportStoryPng({
-      kind: "cert",
-      paintId: state.paint,
-      amount: cfg.lastCalc ? cfg.lastCalc.low : 38000,
-      refCode: Core.makeRefCode(plates[0]),
-      studioName: STUDIO_NAME,
-      studioCity: STUDIO_CITY,
-      photoImg: hydroImgRef,
-      qrUrl: currentPassportUrl()
+    var st = $("passExportStatus");
+    if (st) st.textContent = "Готуємо сертифікат 9:16...";
+    ensureImageReady(hydroImgRef, "assets/hydro-macro-1200.webp").then(function (img) {
+      var plates = getActivePlates();
+      var url = Core.exportStoryPng({
+        kind: "cert",
+        paintId: state.paint,
+        amount: cfg.lastCalc ? cfg.lastCalc.low : 38000,
+        refCode: Core.makeRefCode(plates[0]),
+        studioName: STUDIO_NAME,
+        studioCity: STUDIO_CITY,
+        photoImg: img,
+        qrUrl: currentPassportUrl()
+      });
+      state.lastPng.cert = url;
+      triggerDownload(url, "kontur-sertyfikat-9x16.png");
+      if (st) st.textContent = "Сертифікат 9:16 готовий (" + Math.round(url.length * 0.75 / 1024) + " KB).";
+      track("export_cert_9x16", "cert");
     });
-    state.lastPng.cert = url;
-    triggerDownload(url, "kontur-sertyfikat-9x16.png");
-    $("passExportStatus").textContent = "Сертифікат 9:16 готовий (" + Math.round(url.length * 0.75 / 1024) + " KB).";
-    track("export_cert_9x16", "cert");
   });
 
   /* ================= 9. Screen 6: 3-Tap Booking + Timeline + Waitlist + Audio ================= */

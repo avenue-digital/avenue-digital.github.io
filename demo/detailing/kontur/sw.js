@@ -1,6 +1,6 @@
 // Minimal network-first Service Worker for "КОНТУР" detailing PWA.
 // Pre-caches core offline passport shell; safely skips cross-origin and non-GET requests.
-var CACHE = "kontur-pwa-v1";
+var CACHE = "kontur-pwa-v2";
 var SHELL = [
   "./",
   "./index.html",
@@ -15,6 +15,7 @@ var SHELL = [
   "./assets/lkp-swirl-1200.webp",
   "./assets/lkp-mirror-1200.webp",
   "./assets/hydro-macro-1200.webp",
+  "./assets/ppf-gloss-card-1200.webp",
   "./assets/ppf-edge-1200.webp",
   "./assets/satin-matte-1200.webp",
   "./assets/nappa-piano-1200.webp",
@@ -22,7 +23,8 @@ var SHELL = [
   "../../../assets/av-track.js",
   "../../../assets/fonts/manrope-cyrillic.woff2",
   "../../../assets/fonts/manrope-latin.woff2",
-  "../../../assets/fonts/unbounded-cyrillic.woff2"
+  "../../../assets/fonts/unbounded-cyrillic.woff2",
+  "../../../assets/fonts/unbounded-latin.woff2"
 ];
 
 self.addEventListener("install", function (event) {

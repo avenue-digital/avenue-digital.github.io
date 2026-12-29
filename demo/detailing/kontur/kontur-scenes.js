@@ -207,12 +207,54 @@
 
     var lampStage = document.getElementById("lampStage");
     var hydroStage = document.getElementById("hydroStage");
-    var lampCtx = makeGL(document.getElementById("lampCanvas"), FRAG_LAMP);
-    var hydroCtx = makeGL(document.getElementById("hydroCanvas"), FRAG_HYDRO);
-
+    var lampCtx = null;
+    var hydroCtx = null;
+    var lampU = null;
+    var hydroU = null;
+    var lampInitTried = false;
+    var hydroInitTried = false;
     var lampTexReady = 0;
     var lampTexB = null;
     var lampTexA = null;
+    var lampTexRequested = false;
+
+    function initLampGL() {
+      if (lampInitTried || nowebgl) return lampCtx;
+      lampInitTried = true;
+      lampCtx = makeGL(document.getElementById("lampCanvas"), FRAG_LAMP);
+      if (!lampCtx) {
+        var engTag = document.getElementById("lampEngineTag");
+        if (engTag) engTag.textContent = "CSS-шторка";
+        docEl.classList.add("is-nowebgl");
+        return null;
+      }
+      lampCtx.visible = true;
+      lampU = {
+        res: lampCtx.gl.getUniformLocation(lampCtx.prog, "uRes"),
+        split: lampCtx.gl.getUniformLocation(lampCtx.prog, "uSplit"),
+        beam: lampCtx.gl.getUniformLocation(lampCtx.prog, "uBeamCol"),
+        tint: lampCtx.gl.getUniformLocation(lampCtx.prog, "uPaintTint"),
+        tb: lampCtx.gl.getUniformLocation(lampCtx.prog, "uTexBefore"),
+        ta: lampCtx.gl.getUniformLocation(lampCtx.prog, "uTexAfter")
+      };
+      return lampCtx;
+    }
+
+    function initHydroGL() {
+      if (hydroInitTried || nowebgl) return hydroCtx;
+      hydroInitTried = true;
+      hydroCtx = makeGL(document.getElementById("hydroCanvas"), FRAG_HYDRO);
+      if (!hydroCtx) return null;
+      hydroCtx.visible = true;
+      hydroU = {
+        res: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uRes"),
+        mode: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uMode"),
+        aim: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uAim"),
+        paint: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uPaint")
+      };
+      return hydroCtx;
+    }
+
     function loadTex(url, unit, cb) {
       if (!lampCtx) return;
       var gl = lampCtx.gl;
@@ -242,33 +284,14 @@
       img.src = url;
     }
 
-    var lampTexRequested = false;
     function ensureLampTextures() {
-      if (!lampCtx || lampTexRequested) return;
+      if (nowebgl) return;
+      var ctx = initLampGL();
+      if (!ctx || lampTexRequested) return;
       lampTexRequested = true;
-      loadTex("assets/lkp-swirl-1200.webp", lampCtx.gl.TEXTURE0, function (t) { lampTexB = t; });
-      loadTex("assets/lkp-mirror-1200.webp", lampCtx.gl.TEXTURE1, function (t) { lampTexA = t; });
+      loadTex("assets/lkp-swirl-1200.webp", ctx.gl.TEXTURE0, function (t) { lampTexB = t; });
+      loadTex("assets/lkp-mirror-1200.webp", ctx.gl.TEXTURE1, function (t) { lampTexA = t; });
     }
-    if (!lampCtx) {
-      var engTag = document.getElementById("lampEngineTag");
-      if (engTag) engTag.textContent = "CSS-шторка";
-    }
-
-    var lampU = lampCtx ? {
-      res: lampCtx.gl.getUniformLocation(lampCtx.prog, "uRes"),
-      split: lampCtx.gl.getUniformLocation(lampCtx.prog, "uSplit"),
-      beam: lampCtx.gl.getUniformLocation(lampCtx.prog, "uBeamCol"),
-      tint: lampCtx.gl.getUniformLocation(lampCtx.prog, "uPaintTint"),
-      tb: lampCtx.gl.getUniformLocation(lampCtx.prog, "uTexBefore"),
-      ta: lampCtx.gl.getUniformLocation(lampCtx.prog, "uTexAfter")
-    } : null;
-
-    var hydroU = hydroCtx ? {
-      res: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uRes"),
-      mode: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uMode"),
-      aim: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uAim"),
-      paint: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uPaint")
-    } : null;
 
     var st0 = getAppState();
     var anim = {
@@ -301,6 +324,8 @@
       wake: function () {
         this.lastWake = performance.now();
         if (nowebgl) return;
+        var st = getAppState();
+        if (st.labTab === "hydro") initHydroGL();
         this.resize();
         if (!this.rafId) this.rafId = requestAnimationFrame(glTick);
       },
@@ -391,38 +416,86 @@
     var shDrawing = false;
     var shCurrent = null;
 
-    // Seed organic micro-scratches (curved tapered swirls + dust streaks, NOT straight sticks!)
+    // Deterministic PRNG for realistic organic clearcoat wash-marring (NO compass circles!)
+    function mulberry32(seed) {
+      return function () {
+        var t = (seed += 0x6D2B79F5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Seed ultra-fine optical wash-marring clusters centered near the studio reflection band
     function seedSwirlScratches() {
-      return [
-        { pts: [[0.18, 0.34], [0.24, 0.31], [0.32, 0.32], [0.40, 0.36], [0.48, 0.43], [0.54, 0.51]], alpha: 0.88, width: 1.0, kind: "arc" },
-        { pts: [[0.29, 0.61], [0.38, 0.55], [0.49, 0.50], [0.60, 0.47], [0.71, 0.48], [0.79, 0.53]], alpha: 0.84, width: 0.9, kind: "arc" },
-        { pts: [[0.23, 0.48], [0.29, 0.44], [0.37, 0.45], [0.43, 0.50]], alpha: 0.72, width: 0.8, kind: "arc" },
-        { pts: [[0.56, 0.34], [0.63, 0.30], [0.72, 0.31], [0.78, 0.35]], alpha: 0.70, width: 0.78, kind: "arc" },
-        { pts: [[0.38, 0.67], [0.46, 0.64], [0.55, 0.62]], alpha: 0.66, width: 0.72, kind: "arc" }
-      ];
+      var rnd = mulberry32(9112026);
+      var list = [];
+      // 1) A few longer subtle microfiber drag hairlines along the clearcoat reflection
+      for (var m = 0; m < 10; m++) {
+        var bx = 0.16 + rnd() * 0.56;
+        var by = 0.30 + rnd() * 0.34;
+        var ang = -0.34 + (rnd() - 0.5) * 0.56;
+        var len = 0.08 + rnd() * 0.16;
+        var bend = (rnd() - 0.5) * 0.045;
+        var pts = [];
+        for (var s = 0; s <= 5; s++) {
+          var u = s / 5;
+          var px = bx + Math.cos(ang) * len * u - Math.sin(ang) * Math.sin(u * Math.PI) * bend;
+          var py = by + Math.sin(ang) * len * u + Math.cos(ang) * Math.sin(u * Math.PI) * bend;
+          pts.push([Math.max(0.06, Math.min(0.94, px)), Math.max(0.14, Math.min(0.86, py))]);
+        }
+        list.push({ pts: pts, alpha: 0.22 + rnd() * 0.10, width: 0.68 + rnd() * 0.36, kind: "marring", user: false });
+      }
+      // 2) Short irregular tangential micro-swirls (like real automatic wash marks on Porsche black clearcoat)
+      for (var k = 0; k < 28; k++) {
+        var cx = 0.18 + rnd() * 0.62;
+        var cy = 0.28 + rnd() * 0.38;
+        var baseAng = rnd() * Math.PI * 2;
+        var span = 0.45 + rnd() * 0.85;
+        var rx = 0.025 + rnd() * 0.055;
+        var ry = rx * (0.45 + rnd() * 0.35);
+        var swirlPts = [];
+        for (var j = 0; j <= 6; j++) {
+          var a = baseAng + (j / 6) * span;
+          swirlPts.push([
+            Math.max(0.06, Math.min(0.94, cx + Math.cos(a) * rx)),
+            Math.max(0.14, Math.min(0.86, cy + Math.sin(a) * ry))
+          ]);
+        }
+        list.push({ pts: swirlPts, alpha: 0.15 + rnd() * 0.14, width: 0.56 + rnd() * 0.30, kind: "swirl", user: false });
+      }
+      return list;
     }
     var shScratches = seedSwirlScratches();
 
-    // Subtle organic swirl cobweb cluster around center (pure procedural patina!)
-    var microCobwebs = [];
-    for (var mc = 0; mc < 18; mc++) {
-      var ang = (mc / 18) * Math.PI * 2;
-      var rad = 0.08 + (mc % 4) * 0.045;
-      microCobwebs.push({ cx: 0.46 + Math.cos(ang) * 0.14, cy: 0.48 + Math.sin(ang) * 0.10, r: rad, a0: ang, span: 0.9 + (mc % 3) * 0.38 });
-    }
-
-    function drawSpline(ctx, pts, w, h, ox, oy) {
+    // Draw tapered optical clearcoat hairline (fades smoothly to 0 at both ends, zero blunt chalk tips!)
+    function drawTaperedHairline(ctx, pts, w, h, peakAlpha, maxLw, tintRgb, glowAlpha) {
       if (pts.length < 2) return;
-      ctx.beginPath();
-      ctx.moveTo(pts[0][0] * w + ox, pts[0][1] * h + oy);
-      for (var i = 1; i < pts.length - 1; i++) {
-        var mx = (pts[i][0] + pts[i + 1][0]) * 0.5 * w + ox;
-        var my = (pts[i][1] + pts[i + 1][1]) * 0.5 * h + oy;
-        ctx.quadraticCurveTo(pts[i][0] * w + ox, pts[i][1] * h + oy, mx, my);
+      var segs = pts.length - 1;
+      // Soft faint clearcoat refraction halo
+      if (glowAlpha > 0.006) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0] * w, pts[0][1] * h);
+        for (var g = 1; g < pts.length; g++) {
+          ctx.lineTo(pts[g][0] * w, pts[g][1] * h);
+        }
+        ctx.strokeStyle = "rgba(" + tintRgb + "," + glowAlpha.toFixed(3) + ")";
+        ctx.lineWidth = Math.max(1.8, maxLw * 3.1);
+        ctx.stroke();
       }
-      var last = pts[pts.length - 1];
-      ctx.lineTo(last[0] * w + ox, last[1] * h + oy);
-      ctx.stroke();
+      // Tapered core pass
+      for (var i = 0; i < segs; i++) {
+        var uMid = (i + 0.5) / segs;
+        var env = Math.sin(uMid * Math.PI);
+        var a = peakAlpha * (0.20 + 0.80 * env);
+        if (a <= 0.008) continue;
+        ctx.strokeStyle = "rgba(" + tintRgb + "," + a.toFixed(3) + ")";
+        ctx.lineWidth = Math.max(0.45, maxLw * (0.38 + 0.62 * env));
+        ctx.beginPath();
+        ctx.moveTo(pts[i][0] * w, pts[i][1] * h);
+        ctx.lineTo(pts[i + 1][0] * w, pts[i + 1][1] * h);
+        ctx.stroke();
+      }
     }
 
     function drawSelfHeal() {
@@ -459,88 +532,88 @@
       shCtx.fillStyle = vig;
       shCtx.fillRect(0, 0, w, h);
 
-      var lampBar = shCtx.createLinearGradient(w * 0.25, 0, w * 0.72, h);
+      var lampBar = shCtx.createLinearGradient(w * 0.22, 0, w * 0.76, h);
       lampBar.addColorStop(0, "rgba(255,255,255,0)");
-      lampBar.addColorStop(0.46, "rgba(218,236,246,0.08)");
-      lampBar.addColorStop(0.50, "rgba(255,255,255,0.16)");
-      lampBar.addColorStop(0.54, "rgba(218,236,246,0.06)");
+      lampBar.addColorStop(0.45, "rgba(218,236,246,0.06)");
+      lampBar.addColorStop(0.50, "rgba(255,255,255,0.14)");
+      lampBar.addColorStop(0.55, "rgba(218,236,246,0.05)");
       lampBar.addColorStop(1, "rgba(255,255,255,0)");
       shCtx.fillStyle = lampBar;
       shCtx.fillRect(0, 0, w, h);
 
-      // Subtle curved cobweb halo (vanishes behind thermal wave!)
-      var maxCobAlpha = 0;
-      shScratches.forEach(function (sc) { if (sc.alpha > maxCobAlpha) maxCobAlpha = sc.alpha; });
-      if (maxCobAlpha > 0.04) {
+      // Subtle localized clearcoat haze/marring patch around reflection (melts away under heat wave!)
+      var activeRatio = 0;
+      var hazeCount = 0;
+      shScratches.forEach(function (sc) {
+        if (sc.alpha > 0.015) hazeCount++;
+        activeRatio = Math.max(activeRatio, sc.alpha / 0.32);
+      });
+      activeRatio = Math.min(1, activeRatio);
+      if (activeRatio > 0.05) {
         shCtx.save();
-        shCtx.lineCap = "round";
-        microCobwebs.forEach(function (c) {
-          var cx = c.cx * w;
-          var cy = c.cy * h;
-          var fade = shHealing ? Math.max(0, 1 - Math.max(0, (shWaveX - c.cx + 0.12) / 0.26)) : maxCobAlpha;
-          if (fade <= 0.02) return;
-          shCtx.strokeStyle = "rgba(232,242,250," + (fade * 0.14).toFixed(3) + ")";
-          shCtx.lineWidth = 0.85;
+        shCtx.globalCompositeOperation = "screen";
+        var hazeLeft = shHealing ? Math.max(0.08, shWaveX + 0.04) : 0.08;
+        if (hazeLeft < 0.92) {
+          var hx = w * 0.50, hy = h * 0.47, hr = w * 0.34;
+          var hz = shCtx.createRadialGradient(hx, hy, hr * 0.06, hx, hy, hr);
+          hz.addColorStop(0, "rgba(210,224,238," + (0.06 * activeRatio).toFixed(3) + ")");
+          hz.addColorStop(0.58, "rgba(196,214,230," + (0.025 * activeRatio).toFixed(3) + ")");
+          hz.addColorStop(1, "rgba(196,214,230,0)");
           shCtx.beginPath();
-          shCtx.arc(cx, cy, c.r * h, c.a0, c.a0 + c.span);
-          shCtx.stroke();
-        });
+          shCtx.rect(hazeLeft * w, 0, w - hazeLeft * w, h);
+          shCtx.clip();
+          shCtx.fillStyle = hz;
+          shCtx.fillRect(hx - hr, hy - hr, hr * 2, hr * 2);
+        }
         shCtx.restore();
       }
 
-      // Physical warm amber heat front + curved convection wisps
+      // Physical warm amber heat front + curved convection glow
       if (shHealing && shWaveX >= -0.22 && shWaveX <= 1.28) {
         var wx = shWaveX * w;
-        var tg = shCtx.createLinearGradient(wx - w * 0.22, 0, wx + w * 0.12, 0);
+        var tg = shCtx.createLinearGradient(wx - w * 0.24, 0, wx + w * 0.14, 0);
         tg.addColorStop(0, "rgba(255,140,60,0)");
-        tg.addColorStop(0.42, "rgba(255,168,94,0.16)");
-        tg.addColorStop(0.76, "rgba(255,214,154,0.34)");
-        tg.addColorStop(0.88, "rgba(255,232,192,0.18)");
+        tg.addColorStop(0.40, "rgba(255,168,94,0.14)");
+        tg.addColorStop(0.74, "rgba(255,214,154,0.32)");
+        tg.addColorStop(0.88, "rgba(255,232,192,0.16)");
         tg.addColorStop(1, "rgba(255,140,60,0)");
         shCtx.fillStyle = tg;
-        shCtx.fillRect(wx - w * 0.24, 0, w * 0.38, h);
+        shCtx.fillRect(wx - w * 0.26, 0, w * 0.42, h);
 
-        for (var k = 0; k < 7; k++) {
-          var ph = shWaveX * 2.8 + k * 0.38;
-          var mx = wx - w * 0.02 - k * (w * 0.024) + Math.sin(ph * 3.1) * 18;
-          var my = h * (0.84 - ((ph * 0.35) % 0.78));
-          var mr = (38 + (k % 3) * 20);
+        for (var c = 0; c < 6; c++) {
+          var ph = shWaveX * 2.5 + c * 0.42;
+          var mx = wx - w * 0.02 - c * (w * 0.022) + Math.sin(ph * 2.8) * 16;
+          var my = h * (0.86 - ((ph * 0.34) % 0.78));
+          var mr = 38 + (c % 3) * 20;
           var rg = shCtx.createRadialGradient(mx, my, 2, mx, my, mr);
-          rg.addColorStop(0, "rgba(255,208,148,0.14)");
+          rg.addColorStop(0, "rgba(255,210,150,0.13)");
           rg.addColorStop(1, "rgba(255,172,96,0)");
           shCtx.fillStyle = rg;
           shCtx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
         }
       }
 
-      // Organic micro-scratches with multi-pass bevel & grazing reflection
-      var count = 0;
+      // Optical hairline micro-scratches using screen blend (0.15-0.32 opacity, tapered ends!)
+      var visibleCount = 0;
+      shCtx.save();
+      shCtx.globalCompositeOperation = "screen";
+      shCtx.lineCap = "round";
+      shCtx.lineJoin = "round";
+      var scaleW = w / 960;
       shScratches.forEach(function (sc) {
-        if (sc.alpha <= 0.02 || sc.pts.length < 2) return;
-        count++;
-        var a = sc.alpha;
-        var bw = Math.max(0.7, sc.width * (w / 720));
-        shCtx.save();
-        shCtx.lineCap = "round";
-        shCtx.lineJoin = "round";
-        shCtx.strokeStyle = "rgba(0,0,0," + (a * 0.36).toFixed(3) + ")";
-        shCtx.lineWidth = bw * 2.1;
-        drawSpline(shCtx, sc.pts, w, h, 1.0, 1.1);
-        shCtx.strokeStyle = "rgba(206,228,244," + (a * 0.20).toFixed(3) + ")";
-        shCtx.lineWidth = bw * 3.0;
-        drawSpline(shCtx, sc.pts, w, h, 0, 0);
-        shCtx.strokeStyle = "rgba(248,252,255," + (a * 0.44).toFixed(3) + ")";
-        shCtx.lineWidth = bw * 0.85;
-        drawSpline(shCtx, sc.pts, w, h, -0.7, -0.6);
-        shCtx.strokeStyle = "rgba(255,255,255," + (a * 0.82).toFixed(3) + ")";
-        shCtx.lineWidth = bw * 0.9;
-        drawSpline(shCtx, sc.pts, w, h, 0, 0);
-        shCtx.restore();
+        if (sc.alpha <= 0.015 || sc.pts.length < 2) return;
+        visibleCount++;
+        var maxLw = Math.max(0.55, Math.min(1.12, sc.width * scaleW));
+        var isWarm = sc.kind === "marring";
+        var tint = isWarm ? "244,232,216" : "212,230,245";
+        var peakA = Math.min(sc.user ? 0.32 : 0.30, sc.alpha);
+        drawTaperedHairline(shCtx, sc.pts, w, h, peakA, maxLw, tint, peakA * 0.22);
       });
+      shCtx.restore();
 
       var scHud = document.getElementById("scratchCountHud");
       var tHud = document.getElementById("tempHud");
-      if (scHud) scHud.textContent = "Мікрорисок: " + count;
+      if (scHud) scHud.textContent = "Слідів мийки: " + visibleCount;
       if (tHud) {
         tHud.textContent = Math.round(shTemp) + " °C";
         tHud.classList.toggle("is-hot", shTemp >= 45);
@@ -548,23 +621,27 @@
     }
 
     function addScratch() {
-      var x0 = 0.14 + Math.random() * 0.32;
-      var y0 = 0.28 + Math.random() * 0.42;
-      var dx = 0.24 + Math.random() * 0.24;
-      var arc = (Math.random() - 0.5) * 0.16;
+      var x0 = 0.20 + Math.random() * 0.36;
+      var y0 = 0.30 + Math.random() * 0.36;
+      var dx = 0.14 + Math.random() * 0.16;
+      var arc = (Math.random() - 0.5) * 0.08;
+      var pts = [];
+      for (var i = 0; i <= 6; i++) {
+        var u = i / 6;
+        pts.push([
+          Math.min(0.90, x0 + dx * u),
+          Math.max(0.18, Math.min(0.82, y0 + Math.sin(u * Math.PI) * arc))
+        ]);
+      }
       shScratches.push({
-        pts: [
-          [x0, y0],
-          [x0 + dx * 0.33, Math.max(0.16, Math.min(0.84, y0 + arc * 0.7))],
-          [x0 + dx * 0.67, Math.max(0.16, Math.min(0.84, y0 + arc * 1.15))],
-          [Math.min(0.88, x0 + dx), Math.max(0.16, Math.min(0.84, y0 + arc * 0.6))]
-        ],
-        alpha: 0.88,
-        width: 0.82 + Math.random() * 0.26,
-        kind: "arc"
+        pts: pts,
+        alpha: 0.30,
+        width: 0.72 + Math.random() * 0.28,
+        kind: "marring",
+        user: true
       });
       var pill = document.getElementById("healStatusPill");
-      if (pill) { pill.textContent = "Риску зафіксовано"; pill.className = "status-pill is-warn"; }
+      if (pill) { pill.textContent = "Слід зафіксовано"; pill.className = "status-pill is-warn"; }
       if (soundFn) soundFn("click");
       drawSelfHeal();
     }
@@ -580,16 +657,17 @@
       var pill = document.getElementById("healStatusPill");
       var res = document.getElementById("healResult");
       if (pill) { pill.textContent = "Прогрів +60 °C"; pill.className = "status-pill is-warn"; }
-      if (res) res.textContent = "Теплова хвиля розправляє верхній шар плівки за 1,5 сек...";
+      if (res) res.textContent = "Теплова хвиля розправляє верхній шар плівки за 2,1 сек...";
 
       function step(now) {
-        var t = Math.min(1, (now - shStart) / 1500);
-        shWaveX = -0.20 + t * 1.44;
-        shTemp = t < 0.72 ? (22 + (t / 0.72) * 39) : 60;
+        var t = Math.min(1, (now - shStart) / 2100);
+        shWaveX = -0.18 + t * 1.38;
+        shTemp = t < 0.78 ? (22 + (t / 0.78) * 38) : 60;
         shScratches.forEach(function (sc) {
           var avgX = sc.pts.reduce(function (acc, pt) { return acc + pt[0]; }, 0) / Math.max(1, sc.pts.length);
-          var local = Math.max(0, Math.min(1, (shWaveX - avgX + 0.14) / 0.30));
-          sc.alpha = Math.min(sc.alpha, Math.max(0, 1 - local));
+          var local = Math.max(0, Math.min(1, (shWaveX - avgX + 0.06) / 0.28));
+          if (!sc.baseAlpha) sc.baseAlpha = sc.alpha;
+          sc.alpha = sc.baseAlpha * Math.max(0, 1 - local * local * (3 - 2 * local));
         });
         drawSelfHeal();
         if (t < 1) {
@@ -619,10 +697,10 @@
         if (shHealing) return;
         shDrawing = true;
         shCanvas.setPointerCapture(e.pointerId);
-        shCurrent = { pts: [shPt(e)], alpha: 0.90, width: 0.95 };
+        shCurrent = { pts: [shPt(e)], alpha: 0.30, baseAlpha: 0.30, width: 0.85, kind: "marring", user: true };
         shScratches.push(shCurrent);
         var pill = document.getElementById("healStatusPill");
-        if (pill) { pill.textContent = "Риску зафіксовано"; pill.className = "status-pill is-warn"; }
+        if (pill) { pill.textContent = "Слід зафіксовано"; pill.className = "status-pill is-warn"; }
         drawSelfHeal();
       });
       shCanvas.addEventListener("pointermove", function (e) {
@@ -775,17 +853,22 @@
     var irLayer = makeSteamLayer("irSteamStage", "irSteamCanvas", "255,198,136", "235,148,80", 0.24, 0.36);
     var wsLayer = makeSteamLayer("washSteamStage", "washSteamCanvas", "236,244,248", "210,226,236", 0.58, 0.34);
 
-    if (document.readyState === "complete") setTimeout(ensureLampTextures, 150);
-    else global.addEventListener("load", function () { setTimeout(ensureLampTextures, 150); }, { once: true });
+    if (document.readyState === "complete") setTimeout(ensureLampTextures, 1500);
+    else global.addEventListener("load", function () { setTimeout(ensureLampTextures, 1500); }, { once: true });
+    global.addEventListener("pointerdown", ensureLampTextures, { once: true, passive: true });
+    global.addEventListener("scroll", ensureLampTextures, { once: true, passive: true });
 
     if ("IntersectionObserver" in global) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (ent) {
-          if (ent.target === lampStage && lampCtx) {
-            lampCtx.visible = ent.isIntersecting;
-            if (ent.isIntersecting) { ensureLampTextures(); engine.wake(); }
+          if (ent.target === lampStage) {
+            if (ent.isIntersecting) { ensureLampTextures(); if (lampCtx) lampCtx.visible = true; engine.wake(); }
+            else if (lampCtx) lampCtx.visible = false;
           }
-          if (ent.target === hydroStage && hydroCtx) { hydroCtx.visible = ent.isIntersecting; if (ent.isIntersecting) engine.wake(); }
+          if (ent.target === hydroStage) {
+            if (ent.isIntersecting && getAppState().labTab === "hydro") { initHydroGL(); if (hydroCtx) hydroCtx.visible = true; engine.wake(); }
+            else if (hydroCtx) hydroCtx.visible = false;
+          }
           if (ent.target === ndStage) {
             ndVis = ent.isIntersecting;
             sizeCanvasToBox(ndCanvas);
