@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Експрес-аудит барбершопу | Avenue Digital</title>
+<meta name="description" content="Персональний експрес-аудит барбершопу: 3 точки втрати записів і перехід до 3 готових характерів вашого майбутнього сайту.">
+<meta name="theme-color" content="#EEF2EF">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), t = q.get('theme'), h = document.documentElement;
+  try { t = t || localStorage.getItem('av-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  h.dataset.theme = t;
+  h.classList.add('js');
+  var mc = document.querySelector('meta[name="theme-color"]');
+  if (mc) mc.content = t === 'dark' ? '#060D0A' : '#EEF2EF';
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500;1,7..72,600&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/avenue.css">
+<script src="../assets/brand-init.js"></script>
+<script src="../assets/analytics.js" defer></script>
+<script src="../assets/av-track.js" defer></script>
+<style>
+:root{
+  --f-d:"Literata",Georgia,serif;
+  --f-t:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --w:1160px;
+}
+html{-webkit-text-size-adjust:100%;color-scheme:light;scroll-behavior:smooth}
+html[data-theme="dark"]{color-scheme:dark}
+body{font:400 16px/1.55 var(--f-t);background:var(--bg);color:var(--text);overflow-x:clip;transition:background-color .22s,color .22s}
+.num,.losses,.site-meta,.audit-kpi{font-variant-numeric:tabular-nums lining-nums}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
+@media (min-width:760px){.wrap{padding:0 40px}}
+a{color:inherit}
+button,input{font-family:var(--f-t);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input{font-size:16px}
+:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px;border-radius:8px}
+
+/* Top bar: dense solid surface, 0 blur */
+.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.logo{display:inline-flex;align-items:center;min-height:44px;width:128px;flex:none;text-decoration:none}
+.logo svg{display:block;width:100%;height:24px}
+.top-back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;text-decoration:none;font:500 14px/1 var(--f-t);color:var(--mute);white-space:nowrap}
+.top-back:hover{color:var(--text);background:var(--soft)}
+.theme{min-width:44px;min-height:44px;width:44px;height:44px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none}
+.theme:active{transform:scale(.95)}
+.theme svg{width:19px;height:19px}
+.theme .moon,[data-theme="dark"] .theme .sun{display:none}[data-theme="dark"] .theme .moon{display:block}
+@media (max-width:420px){.top-back span{display:none}.logo{width:112px}}
+
+/* Hero band: deep obsidian Atelier */
+.a-hero{
+  background:#060D0A;color:#ECF3EE;
+  --text:#ECF3EE;--mute:#9BB2A5;--line:rgba(236,243,238,.12);
+  --card:#0D1914;--card2:#12221B;--soft:#182D23;
+  --acc:#247B4E;--acc-ink:#7EE2AC;--acc-wash:rgba(126,226,172,.14);
+  --av-brass:#D8B572;--av-brass-wash:rgba(216,181,114,.14);
+  padding:42px 0 48px;
+  background-image:radial-gradient(ellipse 60% 60% at 80% 10%,rgba(36,123,78,.24),transparent 66%);
+}
+@media (min-width:920px){.a-hero{padding:64px 0 72px}}
+.a-hero-grid{display:grid;gap:28px;align-items:end}
+@media (min-width:920px){.a-hero-grid{grid-template-columns:1.18fr .82fr;gap:44px}}
+.a-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--av-brass-wash);color:var(--av-brass);font:500 13.5px/1.2 var(--f-t)}
+.a-h1{margin-top:16px;font:600 clamp(29px,6vw,48px)/1.07 var(--f-d);letter-spacing:-.026em;text-wrap:balance;overflow-wrap:anywhere}
+.a-h1 em{font-style:italic;font-weight:500;color:var(--acc-ink)}
+.a-lead{margin-top:14px;font-size:clamp(15.5px,1.2vw,17.5px);line-height:1.52;color:var(--mute);max-width:44ch}
+.a-stats{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.a-stat small{display:block;font-size:13px;color:var(--mute)}
+.a-stat b{display:block;margin-top:2px;font:600 22px/1.15 var(--f-d);color:#ECF3EE}
+
+/* Quick personalizer surface (tonal, no nested borders) */
+.a-fit{padding:22px;border-radius:22px;background:var(--card);display:grid;gap:12px}
+.a-fit-title{font:600 17px/1.25 var(--f-d);color:var(--text)}
+.a-fit-row{display:grid;gap:10px}
+@media (min-width:480px) and (max-width:919px){.a-fit-row{grid-template-columns:1fr 1fr}}
+.a-fit label{display:grid;gap:6px;font:500 13.5px/1.2 var(--f-t);color:var(--mute)}
+.a-fit input{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--card2);color:var(--text);font:400 16px/1.2 var(--f-t)}
+.a-fit input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--acc-ink)}
+.a-fit-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:13px;font:600 14.5px/1 var(--f-t);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .16s var(--ease-out),background-color .2s}
+.btn:active{transform:scale(.97)}
+.btn-acc{background:var(--acc);color:#fff}
+.btn-line{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+.a-copy-msg{min-height:1.3em;font-size:13px;color:var(--acc-ink)}
+
+/* Sections */
+.sec{padding:54px 0}
+@media (min-width:920px){.sec{padding:78px 0}}
+.sec-h{font:600 clamp(26px,4.5vw,38px)/1.09 var(--f-d);letter-spacing:-.024em;max-width:20em}
+.sec-h em{font-style:italic;font-weight:500;color:var(--acc-ink)}
+.sec-sub{margin-top:10px;color:var(--mute);font-size:16px;line-height:1.5;max-width:52ch}
+
+/* 3 loss cards */
+.losses{display:grid;gap:14px;margin-top:26px}
+@media (min-width:860px){.losses{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.loss-card{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:22px;background:var(--card);box-shadow:var(--shadow-soft)}
+.loss-ico{width:42px;height:42px;border-radius:12px;background:var(--acc-wash);color:var(--acc-ink);display:grid;place-items:center}
+.loss-card h3{font:600 20px/1.22 var(--f-d);color:var(--text)}
+.loss-card p{color:var(--mute);font-size:14.5px;line-height:1.52}
+.loss-fig{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font:600 14px/1.35 var(--f-t);color:var(--text)}
+.loss-fig span{color:var(--acc-ink)}
+.honest-note{margin-top:18px;padding:15px 18px;border-radius:16px;background:var(--card2);color:var(--mute);font-size:14px;line-height:1.5}
+.honest-note b{color:var(--text)}
+
+/* 3 future site cards */
+.sites-band{background:var(--card2);padding:54px 0}
+@media (min-width:920px){.sites-band{padding:78px 0}}
+.sites-grid{display:grid;gap:16px;margin-top:26px}
+@media (min-width:860px){.sites-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.site-card{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:22px;background:var(--card);box-shadow:var(--shadow-soft);text-decoration:none;transition:transform .2s var(--ease-out)}
+.site-card:hover{transform:translateY(-2px)}
+.site-img{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--soft)}
+.site-img img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.site-card[data-slug="stal"] .site-img img{object-position:50% 8%}
+.site-card[data-slug="svoi"] .site-img img{object-position:50% 18%}
+.site-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 4px}
+.site-tag{font:500 13px/1 var(--f-t);padding:6px 10px;border-radius:999px;background:var(--acc-wash);color:var(--acc-ink);white-space:nowrap}
+.site-name-ref{font:500 13px/1 var(--f-t);color:var(--mute)}
+.site-body{display:flex;flex-direction:column;gap:6px;padding:0 4px 4px;flex:1}
+.site-body h3{font:600 21px/1.18 var(--f-d);color:var(--text);overflow-wrap:anywhere}
+.site-body p{color:var(--mute);font-size:14px;line-height:1.48}
+.site-go{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:6px;font:600 14.5px/1 var(--f-t);color:var(--acc-ink);min-height:44px}
+
+/* Bottom CTA strip */
+.cta-strip{padding:48px 0 60px}
+.cta-card{padding:30px 24px;border-radius:26px;background:var(--card);box-shadow:var(--shadow-card);display:grid;gap:18px;align-items:center}
+@media (min-width:860px){.cta-card{padding:38px 40px;grid-template-columns:1fr auto;gap:32px}}
+.cta-card h2{font:600 clamp(24px,3.6vw,34px)/1.12 var(--f-d)}
+.cta-card p{margin-top:8px;color:var(--mute);font-size:15px;max-width:52ch}
+.cta-btns{display:flex;flex-wrap:wrap;gap:10px}
+.cta-btns .btn{min-height:48px}
+@media (max-width:480px){.cta-btns .btn{width:100%}}
+
+footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+.foot-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.foot-row nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.foot-row a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.foot-row a:hover{color:var(--text)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Avenue Digital, на головну" translate="no" data-wm></a>
+    <a class="top-back" href="../" id="hdrHomeLink">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>На головну</span>
+    </a>
+    <button class="theme" type="button" id="themeBtn" aria-label="Змінити тему">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4-1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="a-hero" aria-labelledby="auditTitle">
+    <div class="wrap a-hero-grid">
+      <div>
+        <span class="a-kicker" id="auditKicker">Експрес-аудит барбершопу</span>
+        <h1 class="a-h1" id="auditTitle"><span id="auditBrand">Ваш барбершоп</span>: <em>3&nbsp;точки</em>, де зараз губляться записи</h1>
+        <p class="a-lead" id="auditLead">Короткий розбір типових втрат без зайвої теорії. Нижче можна одразу відкрити 3&nbsp;живі характери сайту з&nbsp;вашою назвою і&nbsp;містом.</p>
+        <div class="a-stats">
+          <div class="a-stat"><small>Орієнтир втрат / міс</small><b class="audit-kpi">12&nbsp;900+ грн</b></div>
+          <div class="a-stat"><small>Запис 24/7</small><b class="audit-kpi">3 тапи</b></div>
+          <div class="a-stat"><small>Запуск під&nbsp;ключ</small><b class="audit-kpi">1 день · 0%</b></div>
+        </div>
+      </div>
+
+      <form class="a-fit" id="auditFitForm" novalidate>
+        <div class="a-fit-title">Приміряти аудит на&nbsp;ваш заклад</div>
+        <div class="a-fit-row">
+          <label for="auditBrandIn">Назва барбершопу
+            <input id="auditBrandIn" type="text" maxlength="48" autocomplete="organization" placeholder="Наприклад, Brutal">
+          </label>
+          <label for="auditCityIn">Місто
+            <input id="auditCityIn" type="text" maxlength="36" autocomplete="address-level2" placeholder="Наприклад, Київ">
+          </label>
+        </div>
+        <div class="a-fit-acts">
+          <button type="button" class="btn btn-acc" id="auditCopyBtn">Скопіювати посилання</button>
+          <a class="btn btn-line" href="#futureSites">До&nbsp;3&nbsp;сайтів ↓</a>
+        </div>
+        <p class="a-copy-msg" id="auditCopyMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="lossesH">
+    <div class="wrap">
+      <h2 class="sec-h" id="lossesH">Де гроші згорають <em>тихо</em>, поки крісло стоїть порожнім</h2>
+      <p class="sec-sub">Типова картина для барбершопу на&nbsp;3&nbsp;до&nbsp;5&nbsp;крісел, де запис іде через Direct або телефон.</p>
+
+      <div class="losses">
+        <article class="loss-card">
+          <div class="loss-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Нічний Direct о&nbsp;22:30 без відповіді</h3>
+          <p>Гість шукає вікно після роботи або в&nbsp;дорозі. Якщо адміністратор відповідає лише о&nbsp;10:00, людина вже записалась там, де вільний час видно одразу.</p>
+          <div class="loss-fig">Втрата: <span>3 вікна/тиж ≈ 7&nbsp;740 грн/міс</span></div>
+        </article>
+
+        <article class="loss-card">
+          <div class="loss-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+          </div>
+          <h3>Немає нагадувань проти неявок</h3>
+          <p>Без повідомлення за&nbsp;2&nbsp;год і&nbsp;за&nbsp;15&nbsp;хв частина гостей забуває про візит або запізнюється. Кнопка «Запізнююсь на&nbsp;10&nbsp;хв» у&nbsp;Telegram знімає простій крісла.</p>
+          <div class="loss-fig">Втрата: <span>2 неявки/тиж ≈ 5&nbsp;160 грн/міс</span></div>
+        </article>
+
+        <article class="loss-card">
+          <div class="loss-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/></svg>
+          </div>
+          <h3>Немає сценарію повернення на&nbsp;21-й день</h3>
+          <p>Клієнт приходить, коли сам згадає, а&nbsp;не&nbsp;раз на&nbsp;3&nbsp;тижні. Запрошення «Пора знову» у&nbsp;Telegram тримає ритм повторних візитів без ручних розсилок.</p>
+          <div class="loss-fig">Ефект: <span>власна база, 0% комісії</span></div>
+        </article>
+      </div>
+
+      <p class="honest-note"><b>Чесно про цифри й&nbsp;функції:</b> це розрахунок-орієнтир на&nbsp;типовому чеку 600&nbsp;грн (3&nbsp;пропущені записи й&nbsp;2&nbsp;неявки на&nbsp;тиждень). Нагадування 2&nbsp;год / 15&nbsp;хв, «Запізнююсь», «Пора знову» і&nbsp;лист очікування в&nbsp;Telegram-боті вже працюють. Серверний Web Push і&nbsp;веб-лист очікування показуємо лише як сценарій наступної хвилі.</p>
+    </div>
+  </section>
+
+  <section class="sites-band" id="futureSites" aria-labelledby="futureH">
+    <div class="wrap">
+      <h2 class="sec-h" id="futureH">Ваш майбутній сайт у&nbsp;<span id="futureBrand">цьому стилі</span>: 3&nbsp;характери</h2>
+      <p class="sec-sub">Оберіть подачу, і&nbsp;ми&nbsp;одразу відкриємо живе демо з&nbsp;підставленою назвою та&nbsp;містом. Без логінів і&nbsp;безкоштовно до&nbsp;оплати.</p>
+
+      <div class="sites-grid" id="auditSitesGrid">
+        <a class="site-card" data-slug="classic" href="../demo/barbershop/classic/">
+          <span class="site-img"><img src="../assets/phone/barber-classic.jpg" alt="Канон: Тихий люкс" width="390" height="844" loading="lazy"></span>
+          <span class="site-meta"><span class="site-tag">Тихий люкс</span><span class="site-name-ref">Флагман «Канон»</span></span>
+          <span class="site-body">
+            <h3 data-card-brand>Канон</h3>
+            <p>Архітектурний скрол, таймлайн «День 1 · 14 · 21», картка стилю та&nbsp;5 палітр інтер'єру.</p>
+            <span class="site-go">Відкрити демо <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+
+        <a class="site-card" data-slug="stal" href="../demo/barbershop/stal/">
+          <span class="site-img"><img src="../assets/phone/barber-stal.jpg" alt="Сталь і Пара: Кіно-ритуал" width="390" height="844" loading="lazy"></span>
+          <span class="site-meta"><span class="site-tag">Кіно-ритуал</span><span class="site-name-ref">Флагман «Сталь і Пара»</span></span>
+          <span class="site-body">
+            <h3 data-card-brand>Сталь і&nbsp;Пара</h3>
+            <p>45-хвилинний ритуал гоління по&nbsp;кроках, живий прайс на&nbsp;9&nbsp;послуг і&nbsp;латунна типографіка.</p>
+            <span class="site-go">Відкрити демо <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+
+        <a class="site-card" data-slug="svoi" href="../demo/barbershop/svoi/">
+          <span class="site-img"><img src="../assets/phone/barber-svoi.jpg" alt="Свої: Сусідський клуб" width="390" height="844" loading="lazy"></span>
+          <span class="site-meta"><span class="site-tag">Сусідський клуб</span><span class="site-name-ref">Флагман «Свої»</span></span>
+          <span class="site-body">
+            <h3 data-card-brand>Свої</h3>
+            <p>Сценарій «2 крісла поруч», ритм дня, сімейні візити й&nbsp;5 теплих палітр залу.</p>
+            <span class="site-go">Відкрити демо <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip" aria-labelledby="ctaH">
+    <div class="wrap">
+      <div class="cta-card">
+        <div>
+          <h2 id="ctaH">Підставте власну кількість крісел і&nbsp;чек</h2>
+          <p>На головній можна точно порахувати втрати, побачити окупність пакета «Бізнес» (2&nbsp;950&nbsp;грн для перших 10&nbsp;бізнесів) та&nbsp;спробувати симулятор Пульта.</p>
+        </div>
+        <div class="cta-btns">
+          <a class="btn btn-acc" id="auditCalcLink" href="../#calc">Калькулятор втрат <span aria-hidden="true">→</span></a>
+          <a class="btn btn-line" id="auditHomeLink" href="../">На&nbsp;головну Avenue</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>Avenue Digital. Сайти з&nbsp;онлайн-записом і&nbsp;CRM у&nbsp;Telegram.</span>
+    <nav aria-label="Посилання">
+      <a href="../">Головна</a>
+      <a href="../#sites">Вітрина 3×7</a>
+      <a href="../oferta/">Оферта</a>
+      <a href="../privacy/">Конфіденційність</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var html = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+
+  function clean(raw, maxLen) {
+    var s = String(raw == null ? '' : raw).replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim();
+    return s.length > maxLen ? s.slice(0, maxLen).trim() : s;
+  }
+
+  function safeUrl(baseHref, extra) {
+    if (typeof window.avBuildUrl === 'function') return window.avBuildUrl(baseHref, extra);
+    var p = new URLSearchParams();
+    Object.keys(extra || {}).forEach(function (k) {
+      if (extra[k]) p.set(k, extra[k]);
+    });
+    var qs = p.toString();
+    return baseHref + (qs ? '?' + qs : '');
+  }
+
+  function track(ev, val) {
+    if (typeof window.avTrack === 'function') window.avTrack(ev, val);
+  }
+
+  function setTheme(t) {
+    html.dataset.theme = t;
+    try { localStorage.setItem('av-theme', t); } catch (e) {}
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.content = t === 'dark' ? '#060D0A' : '#EEF2EF';
+    track('theme_toggle', t);
+  }
+  $('themeBtn').addEventListener('click', function () {
+    setTheme(html.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+
+  var brandIn = $('auditBrandIn');
+  var cityIn = $('auditCityIn');
+  var initBrand = clean(q.get('b') || q.get('brand') || q.get('name') || '', 48);
+  var initCity = clean(q.get('city') || '', 36);
+  brandIn.value = initBrand;
+  cityIn.value = initCity;
+
+  var DEFAULT_NAMES = { classic: 'Канон', stal: 'Сталь і Пара', svoi: 'Свої' };
+
+  function render() {
+    var brand = clean(brandIn.value, 48);
+    var city = clean(cityIn.value, 36);
+    var labelBrand = brand || 'Ваш барбершоп';
+
+    $('auditBrand').textContent = labelBrand;
+    $('auditKicker').textContent = city
+      ? 'Експрес-аудит · ' + city
+      : 'Експрес-аудит барбершопу';
+    $('futureBrand').textContent = brand ? ('«' + brand + '»') : 'цьому стилі';
+    document.title = (brand ? brand + ': експрес-аудит' : 'Експрес-аудит барбершопу') + (city ? ' (' + city + ')' : '') + ' | Avenue Digital';
+
+    var cards = document.querySelectorAll('#auditSitesGrid .site-card');
+    [].forEach.call(cards, function (card) {
+      var slug = card.getAttribute('data-slug') || 'classic';
+      var titleEl = card.querySelector('[data-card-brand]');
+      if (titleEl) titleEl.textContent = brand || DEFAULT_NAMES[slug] || 'Канон';
+      var extra = { from: 'audit' };
+      if (brand) extra.brand = brand;
+      if (city) extra.city = city;
+      card.setAttribute('href', safeUrl('../demo/barbershop/' + slug + '/', extra));
+    });
+
+    var calcExtra = {};
+    if (brand) calcExtra.brand = brand;
+    if (city) calcExtra.city = city;
+    $('auditCalcLink').setAttribute('href', safeUrl('../', calcExtra) + '#calc');
+    $('auditHomeLink').setAttribute('href', safeUrl('../', calcExtra));
+    $('hdrHomeLink').setAttribute('href', safeUrl('../', calcExtra));
+  }
+
+  function copyFallback(text) {
+    var ok = false;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  var copyTimer = 0;
+  $('auditCopyBtn').addEventListener('click', function () {
+    var brand = clean(brandIn.value, 48);
+    var city = clean(cityIn.value, 36);
+    var params = {};
+    if (brand) params.b = brand;
+    if (city) params.city = city;
+    var rel = safeUrl(location.pathname || '/audit/', params);
+    var full = location.origin && location.origin !== 'null' ? (location.origin + rel) : rel;
+
+    var done = function () {
+      $('auditCopyMsg').textContent = 'Посилання скопійовано. Можна надсилати власнику.';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { $('auditCopyMsg').textContent = ''; }, 2600);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(full).then(done, function () {
+        if (copyFallback(full)) done();
+        else $('auditCopyMsg').textContent = full;
+      });
+    } else {
+      if (copyFallback(full)) done();
+      else $('auditCopyMsg').textContent = full;
+    }
+    track('audit_copy_link', brand ? 'personal' : 'generic');
+  });
+
+  var inputTracked = false;
+  function onInput() {
+    render();
+    if (!inputTracked && (clean(brandIn.value, 48) || clean(cityIn.value, 36))) {
+      inputTracked = true;
+      track('audit_edit_brand', 'active');
+    }
+  }
+  brandIn.addEventListener('input', onInput);
+  cityIn.addEventListener('input', onInput);
+  $('auditFitForm').addEventListener('submit', function (e) { e.preventDefault(); });
+
+  [].forEach.call(document.querySelectorAll('#auditSitesGrid .site-card'), function (card) {
+    card.addEventListener('click', function () {
+      track('audit_to_demo', card.getAttribute('data-slug') || 'classic');
+    });
+  });
+
+  render();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      render();
+      track('audit_view', initBrand ? 'personal' : 'generic');
+    });
+  } else {
+    track('audit_view', initBrand ? 'personal' : 'generic');
+  }
+})();
+</script>
+</body>
+</html>
