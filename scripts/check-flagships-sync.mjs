@@ -159,7 +159,7 @@ const totalUniqueDemos = liveCount + Math.max(0, catalogBarberCount - 3);
 if (!norm(home).includes(`${totalUniqueDemos} живих демо`)) {
   fail(`index.html: очікується чесна сума «${totalUniqueDemos} живих демо» (${liveCount} флагманів + ${catalogBarberCount - 3} дод. барбершопів)`);
 } else {
-  ok(`index.html: чесна сума ${totalUniqueDemos} живих демо (${liveCount} флагманів у 3×7)`);
+  ok(`index.html: чесна сума ${totalUniqueDemos} живих демо (${liveCount} флагманів у 3×8)`);
 }
 
 if (/backdrop-filter|blur\(/i.test(home) || /backdrop-filter|blur\(/i.test(read("assets/nav.css"))) {
@@ -277,6 +277,43 @@ for (const slug of ["classic", "stal", "svoi"]) {
   if (!sw.includes(`var CACHE = "${expectedSw[slug]}";`)) errs.push(`SW має бути ${expectedSw[slug]}`);
   if (errs.length) fail(`demo/barbershop/${slug}: ${errs.join("; ")}`);
   else ok(`demo/barbershop/${slug}: pass-share змонтовано + SW ${expectedSw[slug]}`);
+}
+
+// 7. Хвиля 2C-2: перевірка флагмана дітейлінгу КОНТУР (PWA, вага hydro-macro, 0 CDN, 0 тире, 0 blur)
+const konturDir = "demo/detailing/kontur";
+const konturHtmlPath = path.join(root, konturDir, "index.html");
+if (!fs.existsSync(konturHtmlPath)) {
+  fail(`${konturDir}/index.html відсутній`);
+} else {
+  const kErrors = [];
+  const kHtml = read(`${konturDir}/index.html`);
+  const kCss = read(`${konturDir}/kontur.css`);
+  const kApp = read(`${konturDir}/kontur-app.js`);
+  const kScenes = read(`${konturDir}/kontur-scenes.js`);
+  const kCore = read("assets/detailing-core.js");
+  const kSwPath = path.join(root, konturDir, "sw.js");
+  const kManifestPath = path.join(root, konturDir, "manifest.webmanifest");
+  const kHydroPath = path.join(root, konturDir, "assets/hydro-macro-1200.webp");
+  if (!fs.existsSync(kSwPath)) kErrors.push("відсутній sw.js");
+  else if (!read(`${konturDir}/sw.js`).includes('var CACHE = "kontur-pwa-v1";')) kErrors.push("sw.js має містити kontur-pwa-v1");
+  if (!fs.existsSync(kManifestPath)) kErrors.push("відсутній manifest.webmanifest");
+  if (!fs.existsSync(kHydroPath)) kErrors.push("відсутній hydro-macro-1200.webp");
+  else {
+    const hSz = fs.statSync(kHydroPath).size;
+    if (hSz > 70 * 1024) kErrors.push(`hydro-macro-1200.webp перевищує 70 KB (${hSz} B)`);
+  }
+  if (/backdrop-filter|blur\(/i.test(kCss)) kErrors.push("kontur.css містить backdrop-filter / blur()");
+  if (/[\u2013\u2014]/.test(kHtml + kApp + kCore)) kErrors.push("знайдено тире U+2013/U+2014 у kontur або detailing-core.js");
+  if (/(?:src|href)=["']https?:\/\/(?:fonts\.|cdn\.|unpkg\.|cdnjs\.)/i.test(kHtml)) kErrors.push("знайдено зовнішній CDN у kontur/index.html");
+  if (!kHtml.includes("../../../assets/av-track.js")) kErrors.push("не підключено av-track.js");
+  if (!kHtml.includes("../../../assets/detailing-core.js")) kErrors.push("не підключено detailing-core.js");
+  if (!kHtml.includes('property="og:image"')) kErrors.push("відсутній og:image");
+  if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/i.test(kApp + kScenes)) kErrors.push("небезпечний HTML-sink у kontur JS");
+  for (const fn of ["manrope-cyrillic.woff2", "manrope-latin.woff2", "unbounded-cyrillic.woff2"]) {
+    if (!fs.existsSync(path.join(root, "assets/fonts", fn))) kErrors.push(`відсутній шрифт assets/fonts/${fn}`);
+  }
+  if (kErrors.length) fail(`${konturDir}: ${kErrors.join("; ")}`);
+  else ok(`${konturDir}: PWA kontur-pwa-v1, hydro-macro <= 70 KB, 0 CDN, 0 blur, 0 тире, 0 innerHTML`);
 }
 
 process.exit(bad ? 1 : 0);

@@ -234,6 +234,31 @@
         ]
       },
       {
+        id: 'detailing', name: 'Детейлінг', phrase: 'вашої детейлінг-студії', biz: 'КОНТУР', city: 'Детейлінг · Дніпро', handle: '@kontur.detail',
+        retention: { cycleLabel: '6 місяців', remTime: '15:30', remText: 'Огляд ЛФП і PPF · Бокс 1', retText: 'Минуло 6 місяців після захисту кузова. Час на контрольний огляд країв і оновлення гідрофобу.', revText: 'Як вам захист і мийка у Боксі 1? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо власнику.', ownerOk: 'Бокс 1 бачить: авто заїде вчасно о 15:30', ownerLate: 'Бокс 1 бачить: запізнення +10 хв, сухий бокс чекає' },
+        check: 12000, slotsCount: 6, demoKey: 'detailing', extraUrl: '', extraLabel: '',
+        previewNeutralTone: '#0B0D10', examples: ['КОНТУР', 'Глянець Бокс', 'Броня 24'],
+        nicheLine: 'Для детейлінгу: конфігуратор PPF по класу авто, оптична лабораторія світла і гідрофобу, фото-акт приймання, абонемент двофазної мийки і паспорт авто з QR для AUTO.RIA.',
+        sim: {
+          svcs: [
+            { id: 'wash2', name: 'Двофазна мийка', dur: '45 хв', price: 700 },
+            { id: 'cer', name: 'Полірування + кераміка', dur: '1-2 дні', price: 12000 },
+            { id: 'ppf', name: 'PPF Передня частина', dur: '2 дні', price: 42000 }
+          ],
+          masters: ['Бокс 1', 'Бокс 2'],
+          times: ['09:00', '11:30', '15:30', '17:00'],
+          baseRows: [
+            { time: '09:00', client: 'Олексій, AE 9110 KA', service: 'Двофазна мийка', master: 'Бокс 1', price: 700, source: 'абонемент', status: 'confirmed' },
+            { time: '11:30', client: 'Ірина, AA 7075 XH', service: 'Полірування + кераміка', master: 'Бокс 2', price: 12000, source: 'сайт', status: 'confirmed' }
+          ]
+        },
+        flagships: [
+          { slot: 1, status: 'live', slug: 'kontur', name: 'КОНТУР', style: 'Ательє захисту кузова', character: 'Студія повного циклу', charTagline: 'Оптична лабораторія, конфігуратор PPF і паспорт авто для AUTO.RIA', charFeature: 'Живий тест світла, гідрофобу, самовідновлення і фото-акт приймання', url: 'demo/detailing/kontur/', img: 'assets/phone/detailing-kontur.jpg', hook: 'Конфігуратор PPF, тест світла і гідрофобу, фото-акт ЛФП і паспорт AUTO.RIA', eta: '' },
+          { slot: 2, status: 'queued', slug: 'remisnyk', name: 'Ремісник', style: 'Кераміка й інтер\'єр', url: '', img: '', hook: 'Бутиковий догляд за лаком, шкірою Nappa і глибокий глянець', eta: 'Збираємо' },
+          { slot: 3, status: 'queued', slug: 'post35', name: 'Пост 35', style: 'Двофазна мийка', url: '', img: '', hook: 'Абонемент двофазної мийки без черг і погодні вікна', eta: 'Збираємо' }
+        ]
+      },
+      {
         id: 'sto', name: 'СТО', phrase: 'вашого СТО', biz: 'Шина Плюс', city: 'Шиномонтаж · Дніпро', handle: '@shyna.plus',
         retention: { cycleLabel: 'сезон +7 °C', remTime: '11:00', remText: 'Заміна оливи й фільтрів · Бокс 1', retText: 'Вночі +7 °C. Пора на сезонне переобування: записатись у свій бокс за 2 тапи.', revText: 'Як пройшов сервіс у Боксі 1? Оцініть у 1 тап: 4-5 на Google Maps, 1-3 тихо власнику.', ownerOk: 'Бокс 1 бачить: авто заїде вчасно об 11:00', ownerLate: 'Бокс 1 бачить: запізнення +10 хв, чергу зсунуто' },
         check: 1100, slotsCount: 16, demoKey: 'sto', extraUrl: '', extraLabel: '',
@@ -255,7 +280,7 @@
         flagships: [
           { slot: 1, status: 'live', slug: 'sto-tablo', name: 'Табло', style: 'Живе табло боксів', url: 'demo/sto/', img: 'assets/phone/sto.jpg', hook: 'Вільні бокси та запис авто без живої черги', eta: '' },
           { slot: 2, status: 'queued', slug: 'sto-service', name: 'Бокс і кошторис', style: 'Під замовлення', url: '', img: '', hook: 'Інтерактивний підбір робіт під пробіг і марку', eta: 'Збираємо' },
-          { slot: 3, status: 'queued', slug: 'sto-detail', name: 'Детейлінг-ательє', style: 'Під замовлення', url: '', img: '', hook: 'Портфоліо до і після та онлайн-розрахунок', eta: 'Збираємо' }
+          { slot: 3, status: 'queued', slug: 'sto-tyres', name: 'Сезонне сховище', style: 'Під замовлення', url: '', img: '', hook: 'Зберігання шин, нагадування +7 °C і запис у свій бокс', eta: 'Збираємо' }
         ]
       },
       {
@@ -495,6 +520,7 @@
 
   var SYNTH_NAMES = {
     barber: ['Дмитро', 'Олександр', 'Максим', 'Іван'],
+    detailing: ['Олексій, AE 9110 KA', 'Ірина, AA 7075 XH', 'Максим, KA 8808 QM', 'Віктор, AE 2410 KM'],
     sto: ['Артем, АЕ 4812 ВН', 'Денис, АА 9071 КТ', 'Павло, АЕ 3104 СР', 'Юрій, АХ 7720 ММ'],
     nails: ['Оксана', 'Наталя', 'Софія', 'Ірина'],
     dental: ['Марина', 'Олексій', 'Анна', 'Денис'],
@@ -875,7 +901,7 @@
         simState.messages.push({ who: 'user', text: svc.name + ' (' + fmt(svc.price) + ' грн)' });
         simState.messages.push({
           who: 'bot',
-          text: niche.id === 'sto' ? 'Оберіть бокс та\u00a0зручний час:' : 'Оберіть майстра та\u00a0вільний час:'
+          text: (niche.id === 'sto' || niche.id === 'detailing') ? 'Оберіть бокс та\u00a0зручний час:' : 'Оберіть майстра та\u00a0вільний час:'
         });
         if (!simState.hasStarted) {
           simState.hasStarted = true;
@@ -1182,7 +1208,7 @@
       }
     }
 
-    if (R.slotTitle) R.slotTitle.textContent = niche.id === 'sto' ? 'Крок 2 з 3 · Бокс і час' : 'Крок 2 з 3 · Майстер і час';
+    if (R.slotTitle) R.slotTitle.textContent = (niche.id === 'sto' || niche.id === 'detailing') ? 'Крок 2 з 3 · Бокс і час' : 'Крок 2 з 3 · Майстер і час';
     if (R.slotHint) R.slotHint.textContent = curTime ? (curMaster + ' · ' + curTime) : curMaster;
 
     if (R.mastersEl) {
@@ -1210,7 +1236,7 @@
     if (R.confirmBox && (nicheChanged || simState.botStep === 'confirm')) {
       R.confirmBox.innerHTML =
         '<div><span>Послуга</span><b>' + esc(curSvc.name) + ' (' + esc(curSvc.dur) + ')</b></div>' +
-        '<div><span>' + (niche.id === 'sto' ? 'Бокс' : 'Майстер') + '</span><b>' + esc(curMaster) + '</b></div>' +
+        '<div><span>' + ((niche.id === 'sto' || niche.id === 'detailing') ? 'Бокс' : 'Майстер') + '</span><b>' + esc(curMaster) + '</b></div>' +
         '<div><span>Час і\u00a0вартість</span><b>' + esc(curTime) + ' · ' + fmt(curSvc.price) + ' грн</b></div>';
     }
 
