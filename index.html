@@ -370,7 +370,7 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
 .seg-sm button[aria-pressed="true"]{background:var(--text);color:#060D0A}
 .seg-sm button:disabled{opacity:.42;cursor:not-allowed}
 
-.sr-body{position:relative;min-height:420px;display:grid;place-items:center;padding:24px;background:#07100C}
+.sr-body{position:relative;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:#07100C}
 .sr-frame-wrap{position:relative;width:236px;height:400px;border-radius:32px;padding:8px;background:linear-gradient(145deg,#3A463F,#070C09 45%,#202924);box-shadow:0 24px 48px -18px rgba(0,0,0,.9)}
 .sr-scr{position:relative;width:100%;height:100%;border-radius:25px;overflow:hidden;background:#0C1611}
 .sr-scr img{width:100%;height:100%;object-fit:cover;object-position:top center}
@@ -418,24 +418,23 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
 .char-cta{flex:none;background:var(--ch-acc);color:#fff;box-shadow:none}
 .char-stage[data-char="stal"] .char-cta,[data-theme="dark"] .char-stage[data-char="classic"] .char-cta,[data-theme="dark"] .char-stage[data-char="svoi"] .char-cta{color:#0C0A08}
 
-/* ===== 2c. Живий приміряльник бренду у #spotlight ===== */
-.sp-brand-bar{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;padding:10px 12px;border-radius:14px;background:#0A140F;color:#ECF3EE;box-shadow:0 8px 20px -10px rgba(0,0,0,.75);display:grid;gap:2px}
-.sp-brand-bar[hidden]{display:none}
-.sp-brand-bar b{font:600 14.5px/1.2 var(--f-d);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sp-brand-bar span{font:400 12.5px/1.2 var(--f-t);color:#9FC0AE;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.brand-fitter{width:100%;padding:14px 16px;border-radius:16px;background:var(--card2);display:grid;gap:10px}
+/* ===== 2c. Живий приміряльник бренду у #spotlight (без подвійної рамки) ===== */
+.sp-frame-caption{max-width:300px;text-align:center;font:400 13px/1.4 var(--f-t);color:#B4C8BC;margin:0}
+.sp-frame-caption[hidden]{display:none}
+.brand-fitter{width:100%;margin-top:4px;padding:16px 0 0;border-top:1px solid var(--line);background:transparent;display:grid;gap:10px}
 .brand-fitter[hidden]{display:none}
 .bf-title{font:600 13.5px/1.2 var(--f-t);color:var(--text)}
 .bf-grid{display:grid;gap:8px}
 @media (min-width:540px){.bf-grid{grid-template-columns:1.15fr .85fr}}
-.bf-field{display:grid;gap:4px;font:500 12.5px/1.2 var(--f-t);color:var(--mute)}
-.bf-field input{width:100%;min-height:44px;padding:8px 12px;border-radius:11px;border:0;background:rgba(6,13,10,.6);box-shadow:inset 0 0 0 1px var(--line);color:#ECF3EE;font:400 16px/1.2 var(--f-t)}
+.bf-field{display:grid;gap:5px;font:500 12.5px/1.2 var(--f-t);color:#A8BCB0}
+.bf-field input{width:100%;min-height:44px;padding:8px 12px;border-radius:11px;border:0;background:rgba(236,243,238,.06);box-shadow:inset 0 0 0 1px rgba(236,243,238,.16);color:#ECF3EE;font:400 16px/1.2 var(--f-t)}
 .bf-field input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--acc-ink)}
 .bf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.bf-copy{min-height:44px;padding:0 15px;border-radius:11px;border:0;background:var(--soft);color:var(--text);font:600 13.5px/1 var(--f-t);cursor:pointer;white-space:nowrap;transition:background-color .18s,color .18s,transform .15s var(--ease-out)}
+.bf-copy{min-height:44px;padding:0 16px;border-radius:11px;border:0;background:var(--soft);color:#ECF3EE;font:600 13.5px/1 var(--f-t);cursor:pointer;white-space:nowrap;transition:background-color .18s,color .18s,transform .15s var(--ease-out)}
+@media (max-width:640px){.bf-copy{width:100%}.sr-acts .btn{width:100%}}
 .bf-copy:active{transform:scale(.97)}
 .bf-copy:hover{background:var(--acc);color:#fff}
-.bf-status{font-size:13px;color:var(--acc-ink);min-height:1.2em}
+.bf-status{font-size:13px;color:#86E8B3;min-height:1.2em}
 
 /* ===== 5b. Split-екран «Direct і DIKIDI vs власний клуб» ===== */
 .vs-grid{display:grid;margin-top:28px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow-card)}
@@ -1178,11 +1177,8 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
             <div class="sr-scr" id="spScr">
               <img src="assets/phone/barber-classic.jpg" alt="Канон, барбершоп" width="390" height="844" loading="lazy">
             </div>
-            <div class="sp-brand-bar" id="spBrandPreview" hidden aria-live="polite">
-              <b id="spBrandPrevName">Канон</b>
-              <span id="spBrandPrevCity">Дніпро</span>
-            </div>
           </div>
+          <p class="sp-frame-caption" id="spBrandCaption" aria-live="polite">Типовий вигляд флагмана</p>
           <iframe class="sr-live-iframe" id="spLiveFrame" title="Інтерактивне демо обраного флагмана" hidden></iframe>
         </div>
       </div>
@@ -1209,7 +1205,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <div class="sr-acts">
           <a class="btn btn-acc" id="spCta" href="demo/barbershop/classic/">Відкрити живий сайт <span class="arr" aria-hidden="true">→</span></a>
           <a class="sp-try" id="spAuditLink" href="audit/">Персональний аудит барбершопу →</a>
-          <a class="sp-try" id="spTry" href="#zayavka" data-interest="Примірка стилю">Приміряти зі&nbsp;своєю назвою <span aria-hidden="true">↓</span></a>
+          <a class="sp-try" id="spTry" href="#sites" hidden>Подивитись іншу нішу <span aria-hidden="true">↑</span></a>
         </div>
       </div>
     </div>
@@ -1611,7 +1607,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <div><small>Повернення за&nbsp;6&nbsp;міс.</small><div class="loss-mid" id="c-halfyear">42&nbsp;106&nbsp;грн</div></div>
         <div><small>Окупність</small><div class="loss-roi" id="c-roi">7×</div></div>
       </div>
-      <div class="calc-payback" id="c-payback">Окупність запуску «Бізнес» (2&nbsp;950&nbsp;грн): <b>~2&nbsp;тижні</b></div>
+      <div class="calc-payback" id="c-payback">Окупність запуску «Бізнес» (2&nbsp;950&nbsp;грн): <b>~2,2&nbsp;тиж.</b> · далі 7× до&nbsp;підписки 790&nbsp;грн/міс</div>
       <div class="roi-box">
         <div class="roi-head"><span>Динаміка повернення за&nbsp;6&nbsp;місяців</span><span class="roi-leg"><span><i style="background:var(--line)"></i>Втрати</span><span><i style="background:var(--acc-ink)"></i>Повернуто</span><span><i style="background:var(--av-brass)"></i>Тренд</span><span><i style="border-top:2px dashed var(--av-brass);background:transparent;height:0;width:11px;border-radius:0;vertical-align:middle"></i>Бізнес 790</span></span></div>
         <svg class="roi-svg" id="roiChart" viewBox="0 0 420 172" data-chart-draw aria-label="Графік втрат і поверненої виручки за 6 місяців"></svg>
@@ -2065,9 +2061,10 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
       if (rec <= 0) {
         pb.innerHTML = 'Оберіть втрати вище, щоб&nbsp;порахувати окупність запуску <b>' + fmt(BIZ_LAUNCH) + '&nbsp;грн</b>.';
       } else {
-        var weeks = Math.max(1, Math.ceil(BIZ_LAUNCH / (rec / 4.3)));
-        var wLabel = weeks <= 1 ? 'до 1 тижня' : weeks <= 4 ? ('~' + weeks + ' тиж.') : ('~' + Math.ceil(weeks / 4.3) + ' міс.');
-        pb.innerHTML = 'Окупність запуску «Бізнес» (' + fmt(BIZ_LAUNCH) + '&nbsp;грн): <b>' + wLabel + '</b>';
+        var wkRate = rec / 4.3;
+        var weeksRaw = BIZ_LAUNCH / wkRate;
+        var wFmt = weeksRaw < 1 ? 'до 1 тижня' : weeksRaw <= 8 ? ('~' + (Math.round(weeksRaw * 10) / 10).toFixed(1).replace('.', ',').replace(',0', '') + ' тиж.') : ('~' + (Math.round((weeksRaw / 4.3) * 10) / 10).toFixed(1).replace('.', ',').replace(',0', '') + ' міс.');
+        pb.innerHTML = 'Окупність запуску «Бізнес» (' + fmt(BIZ_LAUNCH) + '&nbsp;грн): <b>' + wFmt + '</b> · далі ' + mult + '× до&nbsp;підписки 790&nbsp;грн/міс';
       }
     }
 

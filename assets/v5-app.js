@@ -617,13 +617,17 @@
 
     var isBarber = cur.id === 'barber';
     var selRel = live ? (isBarber ? buildSafeUrl(selUrl, brandExtra(false)) : buildSafeUrl(selUrl, {})) : '#zayavka';
-    var spBrandPrev = $('spBrandPreview');
-    if (spBrandPrev) {
-      var showFit = isBarber && live && !!(brandFit.brand || brandFit.city);
-      spBrandPrev.hidden = !showFit;
-      if (showFit) {
-        if ($('spBrandPrevName')) $('spBrandPrevName').textContent = brandFit.brand || sel.name;
-        if ($('spBrandPrevCity')) $('spBrandPrevCity').textContent = brandFit.city || 'Дніпро';
+    var spCaption = $('spBrandCaption');
+    if (spCaption) {
+      if (viewMode === 'live' && live) {
+        spCaption.hidden = true;
+      } else if (isBarber && live && (brandFit.brand || brandFit.city)) {
+        var fitLabel = [brandFit.brand, brandFit.city].filter(Boolean).join(' · ');
+        spCaption.hidden = false;
+        spCaption.textContent = 'Прев\'ю флагмана «' + sel.name + '». У режимі «Наживо» підставиться «' + fitLabel + '».';
+      } else {
+        spCaption.hidden = false;
+        spCaption.textContent = 'Типовий вигляд флагмана';
       }
     }
     var bfWrap = $('brandFitter');
@@ -669,9 +673,7 @@
         spCta.innerHTML = 'Відкрити живий сайт <span class="arr" aria-hidden="true">→</span>';
       }
       if (spTry) {
-        spTry.href = '#zayavka';
-        spTry.textContent = 'Приміряти зі\u00a0своєю назвою \u2193';
-        spTry.dataset.interest = 'Примірка: ' + cur.name + ' · ' + (brandFit.brand || sel.name);
+        spTry.hidden = true;
       }
     } else {
       if (spStatus) { spStatus.className = 'tag'; spStatus.textContent = 'Збираємо'; }
@@ -681,6 +683,7 @@
         spCta.innerHTML = 'Замовити цей слот <span class="arr" aria-hidden="true">↓</span>';
       }
       if (spTry) {
+        spTry.hidden = false;
         spTry.href = '#sites';
         spTry.removeAttribute('data-interest');
         spTry.textContent = 'Подивитись іншу нішу \u2191';

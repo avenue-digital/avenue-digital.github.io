@@ -47,7 +47,7 @@ input{font-size:16px}
 .top .wrap{display:flex;align-items:center;gap:12px;height:62px}
 .logo{display:inline-flex;align-items:center;min-height:44px;width:128px;flex:none;text-decoration:none}
 .logo svg{display:block;width:100%;height:24px}
-.top-back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;text-decoration:none;font:500 14px/1 var(--f-t);color:var(--mute);white-space:nowrap}
+.top-back{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;text-decoration:none;font:500 14px/1 var(--f-t);color:var(--mute);white-space:nowrap}
 .top-back:hover{color:var(--text);background:var(--soft)}
 .theme{min-width:44px;min-height:44px;width:44px;height:44px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none}
 .theme:active{transform:scale(.95)}
@@ -151,7 +151,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:13.5px;col
 <header class="top">
   <div class="wrap">
     <a class="logo" href="../" aria-label="Avenue Digital, на головну" translate="no" data-wm></a>
-    <a class="top-back" href="../" id="hdrHomeLink">
+    <a class="top-back" href="../" id="hdrHomeLink" aria-label="На головну">
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
       <span>На головну</span>
     </a>
