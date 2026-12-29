@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avenue Digital: сайти з&nbsp;онлайн-записом і&nbsp;CRM у&nbsp;Telegram</title>
-<meta name="description" content="Свій сайт з онлайн-записом, 13 живих унікальних сайтів у колекції 3×7 та Пульт у Telegram. Запуск за 1 день, 0% передоплати, від 950 грн.">
+<meta name="description" content="Свій сайт з онлайн-записом, 9 флагманів у колекції 3×7 (14 живих демо всього) та Пульт у Telegram. Запуск за 1 день, 0% передоплати, від 950 грн.">
 <meta property="og:title" content="Avenue Digital: сайт приймає записи 24/7, Пульт рахує гроші">
-<meta property="og:description" content="13 живих унікальних сайтів, симулятор бота і Пульта прямо на сторінці. Запуск за 1 день, 0% передоплати.">
+<meta property="og:description" content="9 флагманів у колекції 3×7, 14 живих демо, симулятор бота і Пульта прямо на сторінці. Запуск за 1 день, 0% передоплати.">
 <meta property="og:image" content="https://avenue-digital.github.io/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://avenue-digital.github.io/">
@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="assets/nav.css">
 <script src="assets/brand-init.js"></script>
 <script src="assets/analytics.js" defer></script>
+<script src="assets/av-track.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
@@ -83,11 +84,8 @@ section[id],#retention,#pultMode{scroll-margin-top:104px}
 @media (min-width:1020px){
   .top,.top.over-dark{position:sticky;top:10px;background:transparent;box-shadow:none;padding:0 24px;pointer-events:none}
   .top .wrap{pointer-events:auto;max-width:calc(var(--w) - 48px);height:64px;padding:0 20px;border-radius:18px;background:var(--card);color:var(--text);box-shadow:var(--shadow-soft);transition:box-shadow .25s,background-color .25s,color .25s}
-  @supports (backdrop-filter:blur(1px)){
-    .top .wrap{background:color-mix(in srgb,var(--card) 96%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
-  }
-  .top.scrolled .wrap{background:color-mix(in srgb,var(--card) 97%,transparent);box-shadow:0 0 0 1px var(--line),0 18px 40px -22px rgba(0,0,0,.32)}
-  .top.over-dark .wrap,.top.over-dark.scrolled .wrap{background:rgba(12,23,18,.88);color:#ECF3EE;box-shadow:0 0 0 1px rgba(236,243,238,.13),0 18px 40px -22px rgba(0,0,0,.62);--text:#ECF3EE;--mute:#A7BCB0;--line:rgba(236,243,238,.18);--soft:rgba(236,243,238,.1);--acc-ink:#7EE2AC;--av-brass:#D8B572;--av-brass-wash:rgba(216,181,114,.16)}
+  .top.scrolled .wrap{background:var(--card);box-shadow:0 0 0 1px var(--line),0 18px 40px -22px rgba(0,0,0,.32)}
+  .top.over-dark .wrap,.top.over-dark.scrolled .wrap{background:#0C1712;color:#ECF3EE;box-shadow:0 0 0 1px rgba(236,243,238,.13),0 18px 40px -22px rgba(0,0,0,.62);--text:#ECF3EE;--mute:#A7BCB0;--line:rgba(236,243,238,.18);--soft:rgba(236,243,238,.1);--acc-ink:#7EE2AC;--av-brass:#D8B572;--av-brass-wash:rgba(216,181,114,.16)}
   .top.over-dark .nav a.nav-pt:hover{background:rgba(216,181,114,.24)}
 }
 .logo{display:inline-flex;align-items:center;text-decoration:none;min-height:var(--tap);min-width:130px;width:130px;flex:none}
@@ -386,6 +384,90 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
 .sr-specs span{font-size:13px;padding:7px 12px;border-radius:999px;background:var(--card2);color:var(--text);font-variant-numeric:tabular-nums}
 .sr-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:4px}
 .sp-try{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--acc-ink);font:500 14.5px/1.3 var(--f-t);text-underline-offset:4px}
+.sp-try[hidden]{display:none}
+
+/* ===== 2b. Перемикач «3 характери одного барбершопу» ===== */
+.char-switch{margin-top:20px;border-radius:26px;background:var(--card);box-shadow:var(--shadow-soft);overflow:hidden}
+.char-switch[hidden]{display:none}
+.char-head{display:flex;flex-direction:column;gap:14px;padding:22px 22px 18px}
+@media (min-width:900px){.char-head{flex-direction:row;align-items:center;justify-content:space-between;padding:22px 28px 18px}}
+.char-head-txt b{display:block;font:600 19px/1.2 var(--f-d);color:var(--text)}
+.char-head-txt span{display:block;margin-top:3px;font-size:14px;color:var(--mute)}
+.char-tabs{display:inline-flex;flex-wrap:wrap;gap:6px;padding:4px;border-radius:14px;background:var(--soft)}
+.char-tab{min-height:44px;padding:0 15px;border:0;border-radius:10px;background:transparent;color:var(--mute);font:600 13.5px/1 var(--f-t);cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s,transform .16s var(--ease-out)}
+.char-tab:active{transform:scale(.97)}
+.char-tab[aria-selected="true"]{background:var(--card);color:var(--text);box-shadow:0 2px 8px -3px rgba(0,0,0,.2)}
+@media (max-width:520px){.char-tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.char-tab{padding:0 8px;font-size:13px}}
+.char-stage{padding:24px 22px;display:grid;gap:18px;align-items:center;transition:background-color .28s var(--ease-out),color .28s var(--ease-out)}
+@media (min-width:860px){.char-stage{grid-template-columns:1fr auto;gap:32px;padding:28px}}
+.char-stage.is-swap .char-copy{animation:charSwap .28s var(--ease-out)}
+@keyframes charSwap{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+.char-stage[data-char="classic"]{background:#ECE6DA;color:#171512;--ch-mute:#524B40;--ch-acc:#125435;--ch-pill:rgba(23,21,18,.08)}
+.char-stage[data-char="stal"]{background:#12100E;color:#EFE7D9;--ch-mute:#BDB2A0;--ch-acc:#D8B572;--ch-pill:rgba(216,181,114,.16)}
+.char-stage[data-char="svoi"]{background:#E2EAE3;color:#131E18;--ch-mute:#425249;--ch-acc:#9F4E13;--ch-pill:rgba(19,30,24,.08)}
+[data-theme="dark"] .char-stage[data-char="classic"]{background:#181613;color:#F0E9DE;--ch-mute:#B4AA9A;--ch-acc:#D4BC96;--ch-pill:rgba(212,188,150,.15)}
+[data-theme="dark"] .char-stage[data-char="svoi"]{background:#13211B;color:#ECF3EE;--ch-mute:#9FB5A8;--ch-acc:#E89B4C;--ch-pill:rgba(232,155,76,.16)}
+.char-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.char-pill{font:600 13px/1 var(--f-t);padding:6px 11px;border-radius:999px;background:var(--ch-pill);color:var(--ch-acc)}
+.char-ref{font:500 13px/1 var(--f-t);color:var(--ch-mute)}
+.char-brand-line{margin-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.char-brand-line strong{font:600 clamp(24px,3.2vw,34px)/1.08 var(--f-d);letter-spacing:-.022em;overflow-wrap:anywhere}
+.char-brand-line span{font:500 14px/1 var(--f-t);color:var(--ch-mute)}
+.char-tagline{margin-top:6px;font-size:15.5px;line-height:1.45;color:var(--ch-mute);max-width:52ch}
+.char-feat{margin-top:10px;font:500 14px/1.4 var(--f-t);color:currentColor}
+.char-cta{flex:none;background:var(--ch-acc);color:#fff;box-shadow:none}
+.char-stage[data-char="stal"] .char-cta,[data-theme="dark"] .char-stage[data-char="classic"] .char-cta,[data-theme="dark"] .char-stage[data-char="svoi"] .char-cta{color:#0C0A08}
+
+/* ===== 2c. Живий приміряльник бренду у #spotlight ===== */
+.sp-brand-bar{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;padding:10px 12px;border-radius:14px;background:#0A140F;color:#ECF3EE;box-shadow:0 8px 20px -10px rgba(0,0,0,.75);display:grid;gap:2px}
+.sp-brand-bar[hidden]{display:none}
+.sp-brand-bar b{font:600 14.5px/1.2 var(--f-d);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-brand-bar span{font:400 12.5px/1.2 var(--f-t);color:#9FC0AE;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand-fitter{width:100%;padding:14px 16px;border-radius:16px;background:var(--card2);display:grid;gap:10px}
+.brand-fitter[hidden]{display:none}
+.bf-title{font:600 13.5px/1.2 var(--f-t);color:var(--text)}
+.bf-grid{display:grid;gap:8px}
+@media (min-width:540px){.bf-grid{grid-template-columns:1.15fr .85fr}}
+.bf-field{display:grid;gap:4px;font:500 12.5px/1.2 var(--f-t);color:var(--mute)}
+.bf-field input{width:100%;min-height:44px;padding:8px 12px;border-radius:11px;border:0;background:rgba(6,13,10,.6);box-shadow:inset 0 0 0 1px var(--line);color:#ECF3EE;font:400 16px/1.2 var(--f-t)}
+.bf-field input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--acc-ink)}
+.bf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.bf-copy{min-height:44px;padding:0 15px;border-radius:11px;border:0;background:var(--soft);color:var(--text);font:600 13.5px/1 var(--f-t);cursor:pointer;white-space:nowrap;transition:background-color .18s,color .18s,transform .15s var(--ease-out)}
+.bf-copy:active{transform:scale(.97)}
+.bf-copy:hover{background:var(--acc);color:#fff}
+.bf-status{font-size:13px;color:var(--acc-ink);min-height:1.2em}
+
+/* ===== 5b. Split-екран «Direct і DIKIDI vs власний клуб» ===== */
+.vs-grid{display:grid;margin-top:28px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow-card)}
+@media (min-width:860px){.vs-grid{grid-template-columns:1fr 1fr}}
+.vs-col{padding:30px 24px;display:flex;flex-direction:column;gap:20px}
+@media (min-width:860px){.vs-col{padding:38px 36px}}
+.vs-col.is-lose{background:var(--card);color:var(--text)}
+.vs-col.is-win{background:#060D0A;color:#ECF3EE;--mute:#9BB2A5;--line:rgba(236,243,238,.12);--acc-ink:#7EE2AC;--acc-wash:rgba(126,226,172,.14)}
+@media (min-width:860px){.vs-col.is-win{border-left:1px solid rgba(236,243,238,.08)}}
+.vs-kicker{font:600 13px/1 var(--f-t);color:var(--mute);display:inline-flex;align-items:center;gap:8px}
+.vs-col.is-win .vs-kicker{color:var(--acc-ink)}
+.vs-col h3{font:600 clamp(24px,3vw,32px)/1.12 var(--f-d);letter-spacing:-.022em}
+.vs-list{list-style:none;display:grid;gap:14px}
+.vs-list li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.vs-list li:last-child{padding-bottom:0;border-bottom:0}
+.vs-ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--mute);margin-top:2px}
+.vs-col.is-win .vs-ico{background:var(--acc-wash);color:var(--acc-ink)}
+.vs-list b{display:block;font:600 15.5px/1.28 var(--f-t)}
+.vs-list span{display:block;margin-top:3px;font-size:14px;line-height:1.45;color:var(--mute)}
+.vs-foot{margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.vs-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:600 14.5px/1 var(--f-t);color:var(--acc-ink);text-underline-offset:4px}
+
+/* Степер крісел у калькуляторі */
+.chairs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 15.5px/1.3 var(--f-t)}
+.chairs-stepper{display:inline-flex;align-items:center;gap:4px;padding:2px;border-radius:12px;background:var(--soft)}
+.step-btn{width:44px;height:44px;border:0;border-radius:10px;background:var(--card);color:var(--text);font:600 20px/1 var(--f-t);cursor:pointer;display:grid;place-items:center;transition:transform .14s var(--ease-out),background-color .16s}
+.step-btn:active{transform:scale(.94)}
+.step-btn:hover{background:var(--acc);color:#fff}
+.chairs-val{min-width:46px;text-align:center;font:600 16px/1 var(--f-t);color:var(--acc-ink);font-variant-numeric:tabular-nums}
+.calc-payback{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--acc-wash);color:var(--text);font:500 14.5px/1.38 var(--f-t);font-variant-numeric:tabular-nums}
+.calc-payback b{color:var(--acc-ink);font-weight:700}
+.calc-disclaimer{margin-top:12px;font-size:13px;line-height:1.45;color:var(--mute)}
 
 /* ===== 3. Zero-Exit Split-Screen симулятор (#simulator, без .btn!) ===== */
 .sim-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--soft);margin-top:24px}
@@ -946,7 +1028,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <a class="btn btn-line" href="#price">Ціни від&nbsp;950&nbsp;грн</a>
       </div>
       <ul class="terms" data-in style="--d:.36s">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>13 живих сайтів онлайн</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>14 живих демо онлайн</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>0% передоплати</b></span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Запуск за&nbsp;1&nbsp;день</span></li>
       </ul>
@@ -1011,7 +1093,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
   </div>
   <div class="proof-bar">
     <div class="wrap proof-grid">
-      <a class="proof-item" href="#sites"><b>3 × 7</b><span>13 живих сайтів, 21 у&nbsp;колекції</span></a>
+      <a class="proof-item" href="#sites"><b>3 × 7</b><span>9 флагманів, 14 живих демо</span></a>
       <div class="proof-item"><b>1&nbsp;день</b><span>від&nbsp;вашого прайсу до&nbsp;перших записів</span></div>
       <div class="proof-item"><b>0% комісії</b><span>платите за&nbsp;точку, не&nbsp;за&nbsp;майстра</span></div>
       <a class="proof-item" href="#partners"><b>30% + 20%</b><span>партнерам за&nbsp;кожного клієнта</span></a>
@@ -1025,7 +1107,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     <div class="sites-head rv">
       <div>
         <h2 class="h2" id="sites-h">9 готових сайтів. Без&nbsp;шаблонів і&nbsp;клонів</h2>
-        <p class="sub">Загалом плануємо колекцію 3×7 (по&nbsp;3 флагмани на&nbsp;7&nbsp;ніш). Решту збираємо по&nbsp;черзі.</p>
+        <p class="sub">9 флагманів у&nbsp;колекції 3×7 (плюс ще&nbsp;5&nbsp;барбершопів, разом 14&nbsp;живих демо). Решту збираємо по&nbsp;черзі.</p>
       </div>
       <div class="chips" role="group" aria-label="Ніша вітрини 3×7" id="nicheChips"></div>
     </div>
@@ -1053,6 +1135,35 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
       <p class="sites-foot" id="sitesNote">Жодних підроблених клонів: якщо слот ще не&nbsp;готовий, чесно пишемо «Збираємо».</p>
     </div>
 
+    <div class="char-switch rv" id="charSwitch" aria-label="Один барбершоп у трьох характерах">
+      <div class="char-head">
+        <div class="char-head-txt">
+          <b>Один барбершоп, три характери</b>
+          <span>Натисніть подачу, щоб&nbsp;побачити, як&nbsp;змінюється настрій того самого залу.</span>
+        </div>
+        <div class="char-tabs" role="tablist" aria-label="Характер барбершопу">
+          <button type="button" class="char-tab" role="tab" id="charTab0" data-char-idx="0" aria-selected="true" aria-controls="charStage">Тихий люкс</button>
+          <button type="button" class="char-tab" role="tab" id="charTab1" data-char-idx="1" aria-selected="false" aria-controls="charStage">Кіно-ритуал</button>
+          <button type="button" class="char-tab" role="tab" id="charTab2" data-char-idx="2" aria-selected="false" aria-controls="charStage">Сусідський клуб</button>
+        </div>
+      </div>
+      <div class="char-stage" id="charStage" data-char="classic" role="tabpanel" aria-labelledby="charTab0">
+        <div class="char-copy">
+          <div class="char-meta">
+            <span class="char-pill" id="charPill">Тихий люкс</span>
+            <span class="char-ref" id="charRef">Флагман «Канон»</span>
+          </div>
+          <div class="char-brand-line">
+            <strong id="charBrandName">Канон</strong>
+            <span id="charCity">Дніпро</span>
+          </div>
+          <p class="char-tagline" id="charTagline">Стримана архітектура для&nbsp;тих, хто цінує точність і&nbsp;тишу</p>
+          <p class="char-feat" id="charFeature">Таймлайн «День 1 · 14 · 21» і&nbsp;картка стилю під&nbsp;форму обличчя</p>
+        </div>
+        <a class="btn char-cta" id="charCta" href="demo/barbershop/classic/"><span id="charCtaLbl">Відкрити «Канон»</span> <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
     <div class="showroom dark grain spot-card rv" id="spotlight">
       <div class="sr-stage">
         <div class="sr-bar">
@@ -1067,6 +1178,10 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
             <div class="sr-scr" id="spScr">
               <img src="assets/phone/barber-classic.jpg" alt="Канон, барбершоп" width="390" height="844" loading="lazy">
             </div>
+            <div class="sp-brand-bar" id="spBrandPreview" hidden aria-live="polite">
+              <b id="spBrandPrevName">Канон</b>
+              <span id="spBrandPrevCity">Дніпро</span>
+            </div>
           </div>
           <iframe class="sr-live-iframe" id="spLiveFrame" title="Інтерактивне демо обраного флагмана" hidden></iframe>
         </div>
@@ -1076,8 +1191,24 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <h3 id="spTitle">Барбершоп: Канон</h3>
         <p id="spDesc">Архітектурний скрол, таймлайн «День 1 · 14 · 21» і&nbsp;5 палітр інтер'єру. Прайс, фото, світла й&nbsp;темна тема та&nbsp;онлайн-запис у&nbsp;єдиному стилі.</p>
         <div class="sr-specs" id="spMeta"><span>Ніша: Барбершоп</span><span>Середній чек 600 грн</span><span>Запуск за 1 день</span></div>
+        <div class="brand-fitter" id="brandFitter">
+          <span class="bf-title">Приміряльник бренду за&nbsp;1&nbsp;секунду</span>
+          <div class="bf-grid">
+            <label class="bf-field" for="bfBrand">Назва закладу
+              <input id="bfBrand" type="text" maxlength="48" autocomplete="organization" placeholder="Наприклад, Brutal">
+            </label>
+            <label class="bf-field" for="bfCity">Місто
+              <input id="bfCity" type="text" maxlength="36" autocomplete="address-level2" placeholder="Наприклад, Київ">
+            </label>
+          </div>
+          <div class="bf-row">
+            <button type="button" class="bf-copy" id="bfCopy">Скопіювати посилання</button>
+            <span class="bf-status" id="bfStatus" role="status" aria-live="polite"></span>
+          </div>
+        </div>
         <div class="sr-acts">
           <a class="btn btn-acc" id="spCta" href="demo/barbershop/classic/">Відкрити живий сайт <span class="arr" aria-hidden="true">→</span></a>
+          <a class="sp-try" id="spAuditLink" href="audit/">Персональний аудит барбершопу →</a>
           <a class="sp-try" id="spTry" href="#zayavka" data-interest="Примірка стилю">Приміряти зі&nbsp;своєю назвою <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -1369,12 +1500,91 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
   </div>
 </section>
 
+<!-- 5b. Сміливий split-екран «Direct і DIKIDI vs власний клуб» -->
+<section class="blk tight-top" id="vs" aria-labelledby="vs-h">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="h2" id="vs-h">Direct і&nbsp;DIKIDI проти <em>власного клубу</em></h2>
+      <p class="sub">Порівняння без реклами: де&nbsp;саме гроші витікають щодня, а&nbsp;де&nbsp;лишаються у&nbsp;вашій касі.</p>
+    </div>
+
+    <div class="vs-grid rv">
+      <div class="vs-col is-lose">
+        <span class="vs-kicker">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+          Direct і&nbsp;DIKIDI
+        </span>
+        <h3>Що забирає клієнтів і&nbsp;виручку</h3>
+        <ul class="vs-list">
+          <li>
+            <span class="vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span>
+            <div><b>Нічні повідомлення о&nbsp;22:30 без відповіді</b><span>Поки адміністратор відповідає зранку, гість уже зайняв вікно в&nbsp;іншому залі.</span></div>
+          </li>
+          <li>
+            <span class="vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z"/></svg></span>
+            <div><b>Чужа база і&nbsp;чужі банери</b><span>В&nbsp;каталозі поруч із&nbsp;вашим прайсом показують конкурентів та&nbsp;їхні знижки.</span></div>
+          </li>
+          <li>
+            <span class="vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+            <div><b>Комісії та&nbsp;платні SMS</b><span>Доплата за&nbsp;кожного майстра, повідомлення й&nbsp;місце у&nbsp;видачі з'їдає маржу.</span></div>
+          </li>
+          <li>
+            <span class="vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><b>Порожні вікна від неявок</b><span>Без нагадувань за&nbsp;2&nbsp;год і&nbsp;15&nbsp;хв частина записів просто не&nbsp;доходить до&nbsp;крісла.</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="vs-col is-win">
+        <span class="vs-kicker">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          Власний клуб Avenue
+        </span>
+        <h3>Ваш бренд, ваша база, 0%&nbsp;комісії</h3>
+        <ul class="vs-list">
+          <li>
+            <span class="vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <div><b>Запис за&nbsp;3&nbsp;тапи цілодобово</b><span>Без логіну й&nbsp;дзвінків: клієнт бачить реальний час і&nbsp;бронює навіть уночі.</span></div>
+          </li>
+          <li>
+            <span class="vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span>
+            <div><b>0% комісії, база належить вам</b><span>Фіксована ціна за&nbsp;точку незалежно від кількості майстрів. Вивантаження таблицею будь-коли.</span></div>
+          </li>
+          <li>
+            <span class="vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/></svg></span>
+            <div><b>Повернення на&nbsp;21-й день у&nbsp;Telegram</b><span>Запрошення «Пора знову» працює автоматично за&nbsp;циклом вашої послуги.</span></div>
+          </li>
+          <li>
+            <span class="vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></span>
+            <div><b>Нагадування 2&nbsp;год / 15&nbsp;хв і&nbsp;«Запізнююсь»</b><span>Лист очікування в&nbsp;Telegram-боті вже працює (веб-лист очікування й&nbsp;Web Push у&nbsp;наступній хвилі).</span></div>
+          </li>
+        </ul>
+        <div class="vs-foot">
+          <a class="vs-link" href="#calc">Порахувати мої втрати ↓</a>
+          <a class="vs-link" href="audit/">Експрес-аудит барбершопу →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 6. Фінансовий термінал: Калькулятор втрат + сплайн ROI -->
 <section class="blk tight-top" id="calc" aria-labelledby="calc-h">
   <div class="wrap calc">
     <div class="rv">
-      <h2 class="h2" id="calc-h">Скільки ви втрачаєте щомісяця</h2>
-      <p class="sub">Неявки й&nbsp;повідомлення, на&nbsp;які не&nbsp;встигли відповісти. Підставте свої цифри.</p>
+      <h2 class="h2" id="calc-h">Скільки грошей згорає на&nbsp;порожньому ранку й&nbsp;неявках</h2>
+      <p class="sub">Підставте свої крісла, середній чек і&nbsp;порожні ранкові вікна.</p>
+      <div class="field">
+        <div class="chairs-head">
+          <label for="c-chairs">Кількість крісел</label>
+          <div class="chairs-stepper" role="group" aria-label="Змінити кількість крісел">
+            <button type="button" class="step-btn" id="c-chairs-dec" aria-label="Менше крісел">−</button>
+            <output class="chairs-val" id="o-chairs">4</output>
+            <button type="button" class="step-btn" id="c-chairs-inc" aria-label="Більше крісел">+</button>
+          </div>
+        </div>
+        <input id="c-chairs" type="range" min="1" max="10" step="1" value="4">
+      </div>
       <div class="field">
         <label for="c-check">Середній чек <output id="o-check">600&nbsp;грн</output></label>
         <input id="c-check" type="range" min="200" max="3000" step="50" value="600">
@@ -1384,24 +1594,30 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <input id="c-noshow" type="range" min="0" max="15" step="1" value="2">
       </div>
       <div class="field">
-        <label for="c-missed">Написали, але не&nbsp;записались <output id="o-missed">3 на&nbsp;тиждень</output></label>
+        <label for="c-missed">Написали вночі, але не&nbsp;записались <output id="o-missed">3 на&nbsp;тиждень</output></label>
         <input id="c-missed" type="range" min="0" max="20" step="1" value="3">
-        <small>Ви відповіли зранку, а&nbsp;людина вже записалась деінде.</small>
       </div>
+      <div class="field">
+        <label for="c-morning">Порожній ранок (вікон на&nbsp;крісло/тиж) <output id="o-morning">1 на&nbsp;крісло</output></label>
+        <input id="c-morning" type="range" min="0" max="5" step="1" value="1">
+        <small>Рахуємо обережно: заповнюємо лише половину ранкових вікон зі&nbsp;знижкою −10%.</small>
+      </div>
+      <p class="calc-disclaimer">Розрахунок-орієнтир на&nbsp;типових цифрах барбершопу. Реальний результат залежить від&nbsp;графіка й&nbsp;потоку клієнтів.</p>
     </div>
 
     <div class="loss spot-card rv" aria-live="polite">
       <div class="loss-kpis">
-        <div><small>Втрати щомісяця</small><div class="loss-n" id="c-out">11&nbsp;825 <span>грн</span></div></div>
-        <div><small>Повернення за&nbsp;6&nbsp;міс.</small><div class="loss-mid" id="c-halfyear">28&nbsp;380&nbsp;грн</div></div>
-        <div><small>Окупність</small><div class="loss-roi" id="c-roi">5×</div></div>
+        <div><small>Втрати щомісяця</small><div class="loss-n" id="c-out">17&nbsp;544 <span>грн</span></div></div>
+        <div><small>Повернення за&nbsp;6&nbsp;міс.</small><div class="loss-mid" id="c-halfyear">42&nbsp;106&nbsp;грн</div></div>
+        <div><small>Окупність</small><div class="loss-roi" id="c-roi">7×</div></div>
       </div>
+      <div class="calc-payback" id="c-payback">Окупність запуску «Бізнес» (2&nbsp;950&nbsp;грн): <b>~2&nbsp;тижні</b></div>
       <div class="roi-box">
         <div class="roi-head"><span>Динаміка повернення за&nbsp;6&nbsp;місяців</span><span class="roi-leg"><span><i style="background:var(--line)"></i>Втрати</span><span><i style="background:var(--acc-ink)"></i>Повернуто</span><span><i style="background:var(--av-brass)"></i>Тренд</span><span><i style="border-top:2px dashed var(--av-brass);background:transparent;height:0;width:11px;border-radius:0;vertical-align:middle"></i>Бізнес 790</span></span></div>
         <svg class="roi-svg" id="roiChart" viewBox="0 0 420 172" data-chart-draw aria-label="Графік втрат і поверненої виручки за 6 місяців"></svg>
       </div>
       <hr>
-      <p id="c-note">Якщо запис і&nbsp;нагадування повернуть хоча б третину, це <b>3&nbsp;942&nbsp;грн</b> на&nbsp;місяць. Підписка «Бізнес» коштує <b>790&nbsp;грн</b>.</p>
+      <p id="c-note">Якщо запис і&nbsp;нагадування повернуть хоча б третину, це <b>5&nbsp;848&nbsp;грн</b> на&nbsp;місяць. Підписка «Бізнес» коштує <b>790&nbsp;грн</b>.</p>
       <a class="btn btn-acc" href="#zayavka" data-interest="Розрахунок">Порахувати з&nbsp;нами <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1638,7 +1854,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
       <div class="who-mark" aria-hidden="true" translate="no" data-wm></div>
     </div>
     <ul class="facts rv">
-      <li class="spot-card"><b>13 живих унікальних сайтів</b><p>Усі флагмани, запис і&nbsp;прототип Пульта відкриті тут до&nbsp;оплати. Колекція 3×7 поповнюється по&nbsp;черзі.</p></li>
+      <li class="spot-card"><b>9 флагманів · 14 живих демо</b><p>У&nbsp;колекції 3×7 працюють 9&nbsp;флагманів і&nbsp;ще 5&nbsp;окремих барбершопів. Запис і&nbsp;прототип Пульта відкриті тут до&nbsp;оплати.</p></li>
       <li class="spot-card"><b>Свій код, а&nbsp;не&nbsp;конструктор</b><p>Тому сайт миттєвий на&nbsp;недорогому телефоні, а&nbsp;ціна фіксована за&nbsp;точку незалежно від&nbsp;кількості майстрів.</p></li>
       <li class="spot-card"><b>Працює без&nbsp;світла у&nbsp;вас</b><p>Сайт і&nbsp;бот живуть на&nbsp;наших серверах. Клієнти записуються й&nbsp;отримують нагадування під&nbsp;час відключень.</p></li>
       <li class="spot-card"><b>Один контакт до&nbsp;запуску</b><p>Олег, м.&nbsp;Дніпро, команда Avenue. Пишете в&nbsp;<a href="https://t.me/avenue_digital" target="_blank" rel="noopener">@avenue_digital</a>, умови закріплені в&nbsp;<a href="oferta/">публічній оферті</a>.</p></li>
@@ -1742,6 +1958,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
       document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#060D0A' : '#EEF2EF';
       try { var d = $('pultFrame').contentDocument; if (d && d.documentElement) d.documentElement.dataset.theme = t; } catch (e) {}
       [].forEach.call(document.querySelectorAll('[data-theme-set]'), function (b) { b.setAttribute('aria-pressed', b.dataset.themeSet === t); });
+      if (typeof window.avTrack === 'function') window.avTrack('theme_toggle', t);
     };
     if (!document.startViewTransition || reduce || !from) return go();
     var r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -1821,11 +2038,13 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     var btn = this, abs = new URL($('pvOpen').getAttribute('href'), 'https://avenue-digital.github.io/').href;
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(abs).catch(function () {});
     btn.textContent = 'Посилання скопійовано';
+    track('pv_copy');
     setTimeout(function () { btn.textContent = 'Скопіювати посилання'; }, 2200);
   };
 
   /* ===== 6. Фінансовий термінал ROI (осі SVG >= 12px) ===== */
-  var lossShown = 0, tween = 0, checkTouched = false;
+  var lossShown = 0, tween = 0, checkTouched = false, calcTrackTimer = 0;
+  var BIZ_LAUNCH = 2950;
   function fill(i) { i.style.setProperty('--f', ((i.value - i.min) / (i.max - i.min) * 100) + '%'); }
   function countTo(to) {
     cancelAnimationFrame(tween);
@@ -1840,6 +2059,17 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     $('c-roi').textContent = mult ? mult + '×' : '0×';
     var halfYear = Math.round(rec * 6 * 1.2);
     $('c-halfyear').textContent = fmt(halfYear) + ' грн';
+
+    var pb = $('c-payback');
+    if (pb) {
+      if (rec <= 0) {
+        pb.innerHTML = 'Оберіть втрати вище, щоб&nbsp;порахувати окупність запуску <b>' + fmt(BIZ_LAUNCH) + '&nbsp;грн</b>.';
+      } else {
+        var weeks = Math.max(1, Math.ceil(BIZ_LAUNCH / (rec / 4.3)));
+        var wLabel = weeks <= 1 ? 'до 1 тижня' : weeks <= 4 ? ('~' + weeks + ' тиж.') : ('~' + Math.ceil(weeks / 4.3) + ' міс.');
+        pb.innerHTML = 'Окупність запуску «Бізнес» (' + fmt(BIZ_LAUNCH) + '&nbsp;грн): <b>' + wLabel + '</b>';
+      }
+    }
 
     var maxV = Math.max(2000, loss * 1.18), svg = $('roiChart');
     var topY = 28, botY = 136, spanH = botY - topY;
@@ -1877,18 +2107,52 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     svg.innerHTML = out;
   }
   function calc() {
-    var v = function (id) { return +$(id).value || 0; }, check = v('c-check'), no = v('c-noshow'), miss = v('c-missed'), loss = (no + miss) * check * 4.3;
-    ['c-check', 'c-noshow', 'c-missed'].forEach(function (id) { fill($(id)); });
-    $('o-check').textContent = fmt(check) + ' грн'; $('o-noshow').textContent = no + ' на тиждень'; $('o-missed').textContent = miss + ' на тиждень';
+    var v = function (id) { return +$(id).value || 0; };
+    var chairs = v('c-chairs') || 4;
+    var check = v('c-check');
+    var no = v('c-noshow');
+    var miss = v('c-missed');
+    var morning = v('c-morning');
+    var directLoss = (no + miss) * check * 4.3;
+    var morningLoss = chairs * morning * (check * 0.9) * 0.5 * 4.3;
+    var loss = Math.round(directLoss + morningLoss);
+    ['c-chairs', 'c-check', 'c-noshow', 'c-missed', 'c-morning'].forEach(function (id) { fill($(id)); });
+    if ($('o-chairs')) $('o-chairs').textContent = chairs;
+    $('o-check').textContent = fmt(check) + ' грн';
+    $('o-noshow').textContent = no + ' на тиждень';
+    $('o-missed').textContent = miss + ' на тиждень';
+    if ($('o-morning')) $('o-morning').textContent = morning + ' на крісло';
     countTo(loss);
     renderRoiChart(loss);
     $('c-note').innerHTML = loss > 0
-      ? 'Якщо запис і\u00a0нагадування повернуть хоча б третину, це <b>' + fmt(loss / 3) + ' грн</b> на\u00a0місяць. Підписка «Бізнес» коштує <b>790&nbsp;грн</b>.'
+      ? 'Якщо запис і\u00a0нагадування повернуть хоча б третину, це <b>' + fmt(loss / 3) + ' грн</b> на\u00a0місяць (із\u00a0' + chairs + '\u00a0крісел). Підписка «Бізнес» коштує <b>790&nbsp;грн</b>.'
       : 'Втрат немає? Тоді вам, мабуть, потрібні сертифікати або повернення старих клієнтів.';
     pays(check);
   }
-  ['c-noshow', 'c-missed'].forEach(function (id) { $(id).addEventListener('input', function () { buzz(8); calc(); }); });
-  $('c-check').addEventListener('input', function () { checkTouched = true; buzz(8); calc(); });
+  function trackCalcSoon() {
+    clearTimeout(calcTrackTimer);
+    calcTrackTimer = setTimeout(function () {
+      if (typeof window.avTrack === 'function') window.avTrack('calc_interact', $('c-chairs').value + 'ch');
+    }, 450);
+  }
+  ['c-chairs', 'c-noshow', 'c-missed', 'c-morning'].forEach(function (id) {
+    $(id).addEventListener('input', function () { buzz(8); calc(); trackCalcSoon(); });
+  });
+  $('c-check').addEventListener('input', function () { checkTouched = true; buzz(8); calc(); trackCalcSoon(); });
+  if ($('c-chairs-dec')) {
+    $('c-chairs-dec').addEventListener('click', function () {
+      var el = $('c-chairs');
+      el.value = Math.max(+el.min, (+el.value || 1) - 1);
+      buzz(8); calc(); trackCalcSoon();
+    });
+  }
+  if ($('c-chairs-inc')) {
+    $('c-chairs-inc').addEventListener('click', function () {
+      var el = $('c-chairs');
+      el.value = Math.min(+el.max, (+el.value || 1) + 1);
+      buzz(8); calc(); trackCalcSoon();
+    });
+  }
 
   /* ===== 7. Ціни, квіз і матриця ===== */
   var FOUNDER_SEATS_LEFT = 10;
@@ -2012,6 +2276,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     var txt = 'Привіт! Бачив класну студію для запису клієнтів у Telegram без комісії за кожного майстра. Роблять унікальний сайт за 1 день (0% передоплати) і дають Пульт власника. Ось демо: https://avenue-digital.github.io/' + (P ? '?p=' + encodeURIComponent(P) : '');
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function () {});
     btn.textContent = 'Шаблон скопійовано';
+    track('partner_pitch_copy');
     setTimeout(function () { btn.textContent = 'Скопіювати шаблон поради'; }, 2200);
   };
   function renderPartners() {
@@ -2118,7 +2383,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
       ],
       cta: { href: '#zayavka', label: 'Спробувати' },
       sheet: { title: 'Avenue Digital', extra: extra, links: [
-        { href: '#sites', label: 'Сайти 3×7', note: '13 живих сайтів' },
+        { href: '#sites', label: 'Сайти 3×7', note: '9 флагманів · 14 демо' },
         { href: '#simulator', label: 'Симулятор', note: 'Бот і Пульт' },
         { href: '#launch', label: 'Запуск за 1 день', note: '0% передоплати' },
         { href: '#price', label: 'Тарифи', note: 'від 950 грн' },

@@ -228,9 +228,9 @@
           ]
         },
         flagships: [
-          { slot: 1, status: 'live', slug: 'classic', name: 'Канон', style: 'Архітектурний клуб', url: 'demo/barbershop/classic/', img: 'assets/phone/barber-classic.jpg', hook: 'Архітектурний скрол, таймлайн «День 1 · 14 · 21» і 5 палітр інтер\'єру', eta: '' },
-          { slot: 2, status: 'live', slug: 'stal', name: 'Сталь і Пара', style: 'Кіно-ритуал · латунь', url: 'demo/barbershop/stal/', img: 'assets/phone/barber-stal.jpg', hook: '45-хвилинний ритуал гоління, 5 тем інтер\'єру і живий прайс на 9 послуг', eta: '' },
-          { slot: 3, status: 'live', slug: 'svoi', name: 'Свої', style: 'Теплий сусідський клуб', url: 'demo/barbershop/svoi/', img: 'assets/phone/barber-svoi.jpg', hook: 'Сценарій «2 крісла поруч», ритм дня, картки історії та 5 теплих тем', eta: '' }
+          { slot: 1, status: 'live', slug: 'classic', name: 'Канон', style: 'Архітектурний клуб', character: 'Тихий люкс', charTagline: 'Стримана архітектура для тих, хто цінує точність і тишу', charFeature: 'Таймлайн «День 1 · 14 · 21» і картка стилю під форму обличчя', url: 'demo/barbershop/classic/', img: 'assets/phone/barber-classic.jpg', hook: 'Архітектурний скрол, таймлайн «День 1 · 14 · 21» і 5 палітр інтер\'єру', eta: '' },
+          { slot: 2, status: 'live', slug: 'stal', name: 'Сталь і Пара', style: 'Кіно-ритуал · латунь', character: 'Кіно-ритуал', charTagline: 'Теплий світ латуні, небезпечної бритви й чоловічого ритуалу', charFeature: '45-хвилинний ритуал гоління по кроках і живий прайс на 9 послуг', url: 'demo/barbershop/stal/', img: 'assets/phone/barber-stal.jpg', hook: '45-хвилинний ритуал гоління, 5 тем інтер\'єру і живий прайс на 9 послуг', eta: '' },
+          { slot: 3, status: 'live', slug: 'svoi', name: 'Свої', style: 'Теплий сусідський клуб', character: 'Сусідський клуб', charTagline: 'Світлий зал на районі для постійних гостей, батьків і синів', charFeature: 'Сценарій «2 крісла поруч», ритм дня і тихий ранок −10%', url: 'demo/barbershop/svoi/', img: 'assets/phone/barber-svoi.jpg', hook: 'Сценарій «2 крісла поруч», ритм дня, картки історії та 5 теплих тем', eta: '' }
         ]
       },
       {
@@ -412,6 +412,86 @@
   var simLastStep = '';
   var simLastRenderNiche = '';
   var retState = { expanded: false, remMode: '15m', reply: '', rebooked: {}, count: 14 };
+  var cleanParam = function (raw, maxLen) {
+    if (typeof window.avSafeParam === 'function') return window.avSafeParam(raw, maxLen);
+    var s = String(raw == null ? '' : raw).replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim();
+    return s.length > (maxLen || 40) ? s.slice(0, maxLen || 40).trim() : s;
+  };
+  var buildSafeUrl = function (base, extra) {
+    if (typeof window.avBuildUrl === 'function') return window.avBuildUrl(base, extra);
+    var p = new URLSearchParams();
+    Object.keys(extra || {}).forEach(function (k) { if (extra[k]) p.set(k, cleanParam(extra[k], 48)); });
+    var qs = p.toString();
+    return base + (qs ? '?' + qs : '');
+  };
+  var brandFit = {
+    brand: cleanParam(Q.get('brand') || Q.get('b') || '', 48),
+    city: cleanParam(Q.get('city') || '', 36)
+  };
+  var brandInputTracked = false;
+  var bfCopyTimer = 0;
+
+  function brandExtra(includeAuditKey) {
+    var extra = {};
+    if (brandFit.brand) extra[includeAuditKey ? 'b' : 'brand'] = brandFit.brand;
+    if (brandFit.city) extra.city = brandFit.city;
+    return extra;
+  }
+
+  function renderCharacterSwitch() {
+    var box = $('charSwitch');
+    if (!box) return;
+    var isBarber = cur.id === 'barber';
+    box.hidden = !isBarber;
+    if (!isBarber) return;
+
+    var fs = cur.flagships || [];
+    var sel = fs[curSlot] || fs[0];
+    if (!sel) return;
+
+    var tabs = box.querySelectorAll('[data-char-idx]');
+    [].forEach.call(tabs, function (btn) {
+      var idx = +btn.getAttribute('data-char-idx');
+      var on = idx === curSlot;
+      btn.setAttribute('aria-selected', String(on));
+      btn.tabIndex = on ? 0 : -1;
+    });
+
+    var stage = $('charStage');
+    if (stage) {
+      stage.setAttribute('data-char', sel.slug || 'classic');
+      stage.classList.remove('is-swap');
+      if (!isReduced()) {
+        void stage.offsetWidth;
+        stage.classList.add('is-swap');
+      }
+    }
+    if ($('charPill')) $('charPill').textContent = sel.character || sel.style || '';
+    if ($('charRef')) $('charRef').textContent = 'Флагман «' + sel.name + '»';
+    if ($('charBrandName')) $('charBrandName').textContent = brandFit.brand || sel.name;
+    if ($('charCity')) $('charCity').textContent = brandFit.city || 'Дніпро';
+    if ($('charTagline')) $('charTagline').textContent = sel.charTagline || sel.hook || '';
+    if ($('charFeature')) $('charFeature').textContent = sel.charFeature || sel.hook || '';
+    if ($('charCta')) {
+      var href = buildSafeUrl(safeUrl(sel.url), brandExtra(false));
+      $('charCta').setAttribute('href', href);
+      $('charCtaLbl').textContent = 'Відкрити «' + (brandFit.brand || sel.name) + '»';
+    }
+  }
+
+  function copyTextFallback(text) {
+    var ok = false;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
 
   var SYNTH_NAMES = {
     barber: ['Дмитро', 'Олександр', 'Максим', 'Іван'],
@@ -535,8 +615,31 @@
       [].forEach.call(viewModeEl.children, function (b) { b.setAttribute('aria-pressed', b.dataset.vm === viewMode); });
     }
 
-    if ($('spUrl')) $('spUrl').textContent = live ? 'avenue-digital.github.io/' + sel.url : 'avenue-digital.github.io/#zayavka';
-    if ($('spTitle')) $('spTitle').textContent = nbsp(cur.name + ': ' + sel.name);
+    var isBarber = cur.id === 'barber';
+    var selRel = live ? (isBarber ? buildSafeUrl(selUrl, brandExtra(false)) : buildSafeUrl(selUrl, {})) : '#zayavka';
+    var spBrandPrev = $('spBrandPreview');
+    if (spBrandPrev) {
+      var showFit = isBarber && live && !!(brandFit.brand || brandFit.city);
+      spBrandPrev.hidden = !showFit;
+      if (showFit) {
+        if ($('spBrandPrevName')) $('spBrandPrevName').textContent = brandFit.brand || sel.name;
+        if ($('spBrandPrevCity')) $('spBrandPrevCity').textContent = brandFit.city || 'Дніпро';
+      }
+    }
+    var bfWrap = $('brandFitter');
+    if (bfWrap) bfWrap.hidden = !(isBarber && live);
+
+    if ($('spUrl')) {
+      var prettyUrl = live ? ('avenue-digital.github.io/' + selRel) : 'avenue-digital.github.io/#zayavka';
+      $('spUrl').textContent = prettyUrl;
+    }
+    if ($('spTitle')) {
+      $('spTitle').textContent = nbsp(
+        (isBarber && brandFit.brand)
+          ? (brandFit.brand + (brandFit.city ? ' · ' + brandFit.city : ''))
+          : (cur.name + ': ' + sel.name)
+      );
+    }
     if ($('spDesc')) {
       $('spDesc').textContent = live
         ? sel.hook + '. Прайс, фото, світла й\u00a0темна тема та\u00a0онлайн-запис у\u00a0єдиному стилі.'
@@ -546,18 +649,29 @@
       $('spMeta').innerHTML = '<span>Ніша: ' + esc(cur.name) + '</span><span>Середній чек ' + fmt(cur.check) + ' грн</span><span>' + (live ? 'Запуск за 1 день' : 'Зробимо під вас') + '</span>';
     }
 
+    var spAuditLink = $('spAuditLink');
+    if (spAuditLink) {
+      spAuditLink.hidden = !isBarber;
+      if (isBarber) {
+        spAuditLink.setAttribute('href', buildSafeUrl('audit/', brandExtra(true)));
+        spAuditLink.textContent = brandFit.brand
+          ? ('Експрес-аудит для «' + brandFit.brand + '» →')
+          : 'Персональний аудит барбершопу →';
+      }
+    }
+
     var spStatus = $('spStatus'), spCta = $('spCta'), spTry = $('spTry');
     if (live) {
-      if (spStatus) { spStatus.className = 'tag ok'; spStatus.textContent = 'Живе демо працює'; }
+      if (spStatus) { spStatus.className = 'tag ok'; spStatus.textContent = (isBarber && brandFit.brand) ? 'Примірка готова' : 'Живе демо працює'; }
       if (spCta) {
-        spCta.href = selUrl;
+        spCta.href = selRel;
         spCta.removeAttribute('data-interest');
         spCta.innerHTML = 'Відкрити живий сайт <span class="arr" aria-hidden="true">→</span>';
       }
       if (spTry) {
         spTry.href = '#zayavka';
         spTry.textContent = 'Приміряти зі\u00a0своєю назвою \u2193';
-        spTry.dataset.interest = 'Примірка: ' + cur.name + ' · ' + sel.name;
+        spTry.dataset.interest = 'Примірка: ' + cur.name + ' · ' + (brandFit.brand || sel.name);
       }
     } else {
       if (spStatus) { spStatus.className = 'tag'; spStatus.textContent = 'Збираємо'; }
@@ -578,7 +692,7 @@
       if (box) box.hidden = true;
       if (frame) {
         frame.hidden = false;
-        if (frame.getAttribute('src') !== selUrl) frame.src = selUrl;
+        if (frame.getAttribute('src') !== selRel) frame.src = selRel;
       }
       if (srBody) srBody.style.padding = '0';
     } else {
@@ -589,11 +703,16 @@
       }
       if (srBody) srBody.style.padding = '';
       if (scr) {
-        scr.innerHTML = live && selImg
+        var existingImg = scr.querySelector('img');
+        var wantHtml = live && selImg
           ? '<img src="' + esc(selImg) + '" alt="' + esc(cur.name + ': ' + sel.name) + '" width="390" height="844" loading="lazy">'
           : '<div class="fs-queued-art is-portrait">' + queuedWireframe(sel.slug, cur.id) + '<div class="fs-queued-caption"><small>Зробимо під вас першочергово</small><b>' + esc(sel.name) + '</b></div></div>';
+        if (!live || !existingImg || existingImg.getAttribute('src') !== selImg) {
+          scr.innerHTML = wantHtml;
+        }
       }
     }
+    renderCharacterSwitch();
   }
 
   /* ===== 3. Zero-Exit Split-Screen симулятор (#simulator) ===== */
@@ -1510,7 +1629,91 @@
         if (!b) return;
         userInteracted = true;
         curSlot = +b.dataset.fi;
+        var fs = cur.flagships || [];
+        var picked = fs[curSlot];
         renderFlagships();
+        track('sites_flagship_pick', picked ? picked.slug : String(curSlot));
+      });
+    }
+
+    var charSwitch = $('charSwitch');
+    if (charSwitch) {
+      var charTabs = [].slice.call(charSwitch.querySelectorAll('[data-char-idx]'));
+      charSwitch.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-char-idx]');
+        if (!b) return;
+        userInteracted = true;
+        curSlot = +b.getAttribute('data-char-idx');
+        var fs = cur.flagships || [];
+        var picked = fs[curSlot];
+        renderFlagships();
+        track('sites_character', picked ? picked.slug : String(curSlot));
+      });
+      charSwitch.addEventListener('keydown', function (e) {
+        var idx = charTabs.indexOf(document.activeElement);
+        if (idx < 0) return;
+        var next = null;
+        if (e.key === 'ArrowRight') next = (idx + 1) % charTabs.length;
+        else if (e.key === 'ArrowLeft') next = (idx - 1 + charTabs.length) % charTabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = charTabs.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          userInteracted = true;
+          curSlot = next;
+          var fs = cur.flagships || [];
+          renderFlagships();
+          charTabs[next].focus();
+          track('sites_character', fs[next] ? fs[next].slug : String(next));
+        }
+      });
+    }
+
+    var bfBrandIn = $('bfBrand'), bfCityIn = $('bfCity'), bfCopyBtn = $('bfCopy'), bfStatus = $('bfStatus');
+    if (bfBrandIn && bfCityIn) {
+      bfBrandIn.value = brandFit.brand;
+      bfCityIn.value = brandFit.city;
+      var onBrandInput = function () {
+        brandFit.brand = cleanParam(bfBrandIn.value, 48);
+        brandFit.city = cleanParam(bfCityIn.value, 36);
+        renderFlagships();
+        if (!brandInputTracked && (brandFit.brand || brandFit.city)) {
+          brandInputTracked = true;
+          track('brand_fit_input', 'active');
+        }
+      };
+      bfBrandIn.addEventListener('input', onBrandInput);
+      bfCityIn.addEventListener('input', onBrandInput);
+    }
+    if (bfCopyBtn) {
+      bfCopyBtn.addEventListener('click', function () {
+        var fs = cur.flagships || [];
+        var sel = fs[curSlot] || fs[0];
+        if (!sel || !sel.url) return;
+        var rel = buildSafeUrl(sel.url, brandExtra(false));
+        var origin = (location.origin && location.origin !== 'null') ? location.origin : 'https://avenue-digital.github.io';
+        var baseDir = location.pathname.replace(/index\.html$/, '');
+        if (!baseDir.endsWith('/')) baseDir += '/';
+        var full = origin + baseDir + rel;
+        var markCopied = function () {
+          bfCopyBtn.textContent = 'Посилання скопійовано';
+          if (bfStatus) bfStatus.textContent = 'Готово до відправки власнику.';
+          clearTimeout(bfCopyTimer);
+          bfCopyTimer = setTimeout(function () {
+            bfCopyBtn.textContent = 'Скопіювати посилання';
+            if (bfStatus) bfStatus.textContent = '';
+          }, 2400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(full).then(markCopied, function () {
+            if (copyTextFallback(full)) markCopied();
+            else if (bfStatus) bfStatus.textContent = full;
+          });
+        } else {
+          if (copyTextFallback(full)) markCopied();
+          else if (bfStatus) bfStatus.textContent = full;
+        }
+        track('brand_fit_copy', sel.slug || 'classic');
       });
     }
 
@@ -1522,6 +1725,7 @@
         userInteracted = true;
         viewMode = b.dataset.vm;
         renderFlagships();
+        track('showroom_mode', viewMode);
       });
     }
   }
