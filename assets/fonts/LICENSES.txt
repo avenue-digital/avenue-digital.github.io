@@ -1,0 +1,4 @@
+Self-hosted fonts (SIL Open Font License 1.1)
+- Manrope (manrope-cyrillic.woff2, manrope-latin.woff2): variable 400..700, Copyright Mikhail Sharanda / Google Fonts, OFL-1.1.
+- Unbounded (unbounded-cyrillic.woff2, unbounded-latin.woff2): variable 500..600, Copyright NaN / Studio Koto / Google Fonts, OFL-1.1.
+Zero external CDN requests at runtime.
