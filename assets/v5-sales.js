@@ -632,9 +632,254 @@
     renderCalcCardCanvas: renderCalcCardCanvas
   };
 
+  /* ===== [16] Скрытый питч-режим ?pitch=1 (0 DOM і 0 сліду без параметра) ===== */
+  function initPitchMode() {
+    var params = new URLSearchParams(location.search);
+    if (params.get('pitch') !== '1') return;
+
+    var style = document.createElement('style');
+    style.id = 'avPitchStyle';
+    style.textContent = [
+      '.av-pitch{position:fixed;right:16px;bottom:16px;z-index:70;font:400 13.5px/1.3 "Onest",system-ui,sans-serif;font-variant-numeric:tabular-nums lining-nums;color:#ECF3EE}',
+      '@media (max-width:759px){.av-pitch{right:12px;bottom:84px}}',
+      '.av-pitch-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid rgba(126,226,172,.38);background:#0C1712;color:#ECF3EE;font:600 13.5px/1 "Onest",system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 32px -12px rgba(0,0,0,.72)}',
+      '.av-pitch-chip[hidden],.av-pitch-panel[hidden]{display:none}',
+      '.av-pitch-panel{width:calc(100vw - 24px);max-width:340px;max-height:70vh;overflow-y:auto;padding:14px;border-radius:20px;border:1px solid rgba(236,243,238,.14);background:#0C1712;color:#ECF3EE;box-shadow:0 22px 48px -16px rgba(0,0,0,.85);display:grid;gap:11px}',
+      '.av-pitch-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:9px;border-bottom:1px solid rgba(236,243,238,.11)}',
+      '.av-pitch-title{font:600 14px/1.2 "Literata",Georgia,serif;color:#ECF3EE}',
+      '.av-pitch-clock{margin-left:auto;font:600 14px/1 "Onest",system-ui,sans-serif;padding:5px 9px;border-radius:999px;background:rgba(126,226,172,.14);color:#7EE2AC}',
+      '.av-pitch-clock.is-low{background:rgba(216,181,114,.2);color:#E6C88B}',
+      '.av-pitch-grp{display:grid;gap:6px}',
+      '.av-pitch-lbl{font:500 12px/1.1 "Onest",system-ui,sans-serif;color:#9BB2A5}',
+      '.av-pitch-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}',
+      '.av-pitch-row.is-3{grid-template-columns:repeat(3,minmax(0,1fr))}',
+      '.av-pitch-btn{min-height:44px;padding:0 10px;border-radius:10px;border:1px solid rgba(236,243,238,.12);background:#13241C;color:#ECF3EE;font:600 12.5px/1.15 "Onest",system-ui,sans-serif;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:background-color .16s,border-color .16s}',
+      '.av-pitch-btn:hover{border-color:#7EE2AC}',
+      '.av-pitch-btn.is-acc{background:#247B4E;border-color:#247B4E;color:#FFFFFF}',
+      '.av-pitch-btn.is-ghost{background:transparent;color:#9BB2A5}'
+    ].join('\n');
+    document.head.appendChild(style);
+
+    var root = document.createElement('aside');
+    root.className = 'av-pitch';
+    root.id = 'avPitchDock';
+    root.setAttribute('aria-label', 'Панель пітч-режиму для дзвінка');
+
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'av-pitch-chip';
+    chip.textContent = 'Пітч · 01:00';
+
+    var panel = document.createElement('div');
+    panel.className = 'av-pitch-panel';
+
+    var head = document.createElement('div');
+    head.className = 'av-pitch-head';
+    var title = document.createElement('span');
+    title.className = 'av-pitch-title';
+    title.textContent = 'Пітч-режим';
+    var clock = document.createElement('span');
+    clock.className = 'av-pitch-clock';
+    clock.textContent = '01:00';
+    var hideBtn = document.createElement('button');
+    hideBtn.type = 'button';
+    hideBtn.className = 'av-pitch-btn is-ghost';
+    hideBtn.style.minHeight = '44px';
+    hideBtn.style.padding = '0 10px';
+    hideBtn.textContent = 'Сховати';
+    head.appendChild(title);
+    head.appendChild(clock);
+    head.appendChild(hideBtn);
+    panel.appendChild(head);
+
+    var seconds = 60;
+    var timerId = 0;
+    var running = false;
+
+    function fmtClock(sec) {
+      var m = String(Math.floor(sec / 60)).padStart(2, '0');
+      var s = String(sec % 60).padStart(2, '0');
+      return m + ':' + s;
+    }
+
+    function updateClock() {
+      var label = fmtClock(seconds);
+      clock.textContent = label;
+      clock.classList.toggle('is-low', seconds <= 10);
+      chip.textContent = 'Пітч · ' + label;
+    }
+
+    function makeGroup(labelText, colsClass) {
+      var grp = document.createElement('div');
+      grp.className = 'av-pitch-grp';
+      var lbl = document.createElement('span');
+      lbl.className = 'av-pitch-lbl';
+      lbl.textContent = labelText;
+      var row = document.createElement('div');
+      row.className = 'av-pitch-row' + (colsClass ? (' ' + colsClass) : '');
+      grp.appendChild(lbl);
+      grp.appendChild(row);
+      panel.appendChild(grp);
+      return row;
+    }
+
+    function ensureBarber() {
+      var btn = document.querySelector('#nicheChips [data-ni="0"]');
+      if (btn && btn.getAttribute('aria-pressed') !== 'true') btn.click();
+    }
+
+    var auditJump = null;
+    function syncAuditHref() {
+      if (!auditJump) return;
+      var b = ($('bfBrand') && $('bfBrand').value.trim()) || '';
+      var c = ($('bfCity') && $('bfCity').value.trim()) || '';
+      var u = new URL('audit/', location.href);
+      if (b) u.searchParams.set('b', b);
+      if (c) u.searchParams.set('city', c);
+      auditJump.setAttribute('href', u.toString());
+    }
+
+    function applyPreset(brand, city) {
+      ensureBarber();
+      var bfB = $('bfBrand');
+      var bfC = $('bfCity');
+      var calcB = $('c-brand');
+      if (bfB) {
+        bfB.value = brand;
+        bfB.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      if (bfC) {
+        bfC.value = city;
+        bfC.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      if (calcB) {
+        calcB.value = brand ? (city ? (brand + ' · ' + city) : brand) : '';
+      }
+      syncAuditHref();
+      track('pitch_preset', brand ? slugify(brand) : 'clear');
+    }
+
+    /* 1. Пресети брендів */
+    var brandRow = makeGroup('Бренд у 1 клік', '');
+    [
+      { label: 'Brutal · Київ', brand: 'Brutal', city: 'Київ' },
+      { label: 'Крій · Дніпро', brand: 'Крій', city: 'Дніпро' },
+      { label: 'Ольха · Львів', brand: 'Ольха', city: 'Львів' },
+      { label: 'Очистити', brand: '', city: '', ghost: true }
+    ].forEach(function (item) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'av-pitch-btn' + (item.ghost ? ' is-ghost' : '');
+      b.textContent = item.label;
+      b.addEventListener('click', function () { applyPreset(item.brand, item.city); });
+      brandRow.appendChild(b);
+    });
+
+    /* 2. 3 характери барбершопу */
+    var charRow = makeGroup('Характер залу', 'is-3');
+    [
+      { label: 'Канон', idx: 0 },
+      { label: 'Сталь і Пара', idx: 1 },
+      { label: 'Свої', idx: 2 }
+    ].forEach(function (ch) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'av-pitch-btn';
+      b.textContent = ch.label;
+      b.addEventListener('click', function () {
+        ensureBarber();
+        setTimeout(function () {
+          var tab = document.querySelector('#charSwitch [data-char-idx="' + ch.idx + '"]');
+          if (tab) tab.click();
+          var sites = $('sites');
+          if (sites && sites.scrollIntoView) sites.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 40);
+        track('pitch_char', String(ch.idx));
+      });
+      charRow.appendChild(b);
+    });
+
+    /* 3. Швидкі переходи */
+    var jumpRow = makeGroup('Перехід до сцени', '');
+    [
+      { label: 'До / Після', href: '#vs' },
+      { label: 'Калькулятор', href: '#calc' },
+      { label: 'Пульт CRM', href: '#pult' }
+    ].forEach(function (j) {
+      var a = document.createElement('a');
+      a.className = 'av-pitch-btn';
+      a.setAttribute('href', j.href);
+      a.textContent = j.label;
+      jumpRow.appendChild(a);
+    });
+    auditJump = document.createElement('a');
+    auditJump.className = 'av-pitch-btn';
+    auditJump.textContent = 'Аудит';
+    syncAuditHref();
+    jumpRow.appendChild(auditJump);
+
+    /* 4. Таймер 60 с */
+    var timerRow = makeGroup('Таймер пітчу (60 с)', '');
+    var toggleTimerBtn = document.createElement('button');
+    toggleTimerBtn.type = 'button';
+    toggleTimerBtn.className = 'av-pitch-btn is-acc';
+    toggleTimerBtn.textContent = 'Старт';
+    var resetTimerBtn = document.createElement('button');
+    resetTimerBtn.type = 'button';
+    resetTimerBtn.className = 'av-pitch-btn is-ghost';
+    resetTimerBtn.textContent = 'Скинути';
+
+    function stopTimer() {
+      running = false;
+      clearInterval(timerId);
+      timerId = 0;
+      toggleTimerBtn.textContent = seconds === 0 ? 'Заново' : 'Старт';
+    }
+
+    toggleTimerBtn.addEventListener('click', function () {
+      if (running) {
+        stopTimer();
+        return;
+      }
+      if (seconds <= 0) seconds = 60;
+      running = true;
+      toggleTimerBtn.textContent = 'Пауза';
+      updateClock();
+      timerId = setInterval(function () {
+        seconds = Math.max(0, seconds - 1);
+        updateClock();
+        if (seconds === 0) stopTimer();
+      }, 1000);
+      track('pitch_timer_start', '60');
+    });
+    resetTimerBtn.addEventListener('click', function () {
+      stopTimer();
+      seconds = 60;
+      toggleTimerBtn.textContent = 'Старт';
+      updateClock();
+    });
+    timerRow.appendChild(toggleTimerBtn);
+    timerRow.appendChild(resetTimerBtn);
+
+    function setExpanded(open) {
+      panel.hidden = !open;
+      chip.hidden = open;
+    }
+    chip.addEventListener('click', function () { setExpanded(true); });
+    hideBtn.addEventListener('click', function () { setExpanded(false); });
+
+    root.appendChild(chip);
+    root.appendChild(panel);
+    document.body.appendChild(root);
+
+    setExpanded(window.innerWidth >= 760);
+    updateClock();
+  }
+
   function init() {
     bindVsExport();
     bindCalcExport();
+    initPitchMode();
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
