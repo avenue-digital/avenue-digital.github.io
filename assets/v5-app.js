@@ -31,7 +31,172 @@
     return n + (m === 1 && h !== 11 ? ' запис' : m >= 2 && m <= 4 && (h < 12 || h > 14) ? ' записи' : ' записів');
   };
 
-  var QUEUED_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M8 14h5"/></svg>';
+  function queuedWireframe(slug, nicheId) {
+    var s = slug || nicheId || '';
+    var grid =
+      '<g stroke="currentColor" stroke-opacity="0.08" stroke-width="1">' +
+        '<path d="M0 40H320M0 80H320M0 120H320M0 160H320"/>' +
+        '<path d="M64 0V200M128 0V200M192 0V200M256 0V200"/>' +
+      '</g>';
+    var body = '';
+    if (s.indexOf('service') >= 0) {
+      /* СТО «Бокс і кошторис»: селектор + слайдер пробігу + рядки кошторису з чекбоксами */
+      body =
+        '<rect x="26" y="22" width="108" height="22" rx="11" fill="var(--acc-ink)" fill-opacity="0.16" stroke="var(--acc-ink)" stroke-opacity="0.55" stroke-width="1.2"/>' +
+        '<rect x="142" y="22" width="84" height="22" rx="11" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>' +
+        '<path d="M26 60H294" stroke="currentColor" stroke-opacity="0.18" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M26 60H188" stroke="var(--acc-ink)" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"/>' +
+        '<circle cx="188" cy="60" r="5" fill="var(--card)" stroke="var(--acc-ink)" stroke-width="1.8"/>' +
+        '<rect x="26" y="78" width="268" height="28" rx="8" fill="var(--card)" fill-opacity="0.5" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<rect x="36" y="85" width="14" height="14" rx="3.5" fill="var(--acc-ink)" fill-opacity="0.22" stroke="var(--acc-ink)" stroke-opacity="0.7"/>' +
+        '<path d="M39.5 92l2.5 2.5 4.5-5" fill="none" stroke="var(--acc-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M60 92h112M234 92h46" stroke="currentColor" stroke-opacity="0.32" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<rect x="26" y="112" width="268" height="28" rx="8" fill="var(--card)" fill-opacity="0.5" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<rect x="36" y="119" width="14" height="14" rx="3.5" fill="var(--acc-ink)" fill-opacity="0.22" stroke="var(--acc-ink)" stroke-opacity="0.7"/>' +
+        '<path d="M39.5 126l2.5 2.5 4.5-5" fill="none" stroke="var(--acc-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M60 126h96M234 126h46" stroke="currentColor" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<rect x="26" y="146" width="268" height="28" rx="8" fill="var(--card)" fill-opacity="0.3" stroke="currentColor" stroke-opacity="0.14"/>' +
+        '<rect x="36" y="153" width="14" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-opacity="0.3"/>' +
+        '<path d="M60 160h88" stroke="currentColor" stroke-opacity="0.22" stroke-width="2.2" stroke-linecap="round"/>';
+    } else if (s.indexOf('detail') >= 0) {
+      /* СТО «Детейлінг-ательє»: сітка до/після з повзунком та трьома зонами */
+      body =
+        '<rect x="26" y="20" width="268" height="106" rx="12" fill="var(--card)" fill-opacity="0.4" stroke="currentColor" stroke-opacity="0.22"/>' +
+        '<path d="M160 20V126" stroke="var(--acc-ink)" stroke-opacity="0.65" stroke-width="1.5"/>' +
+        '<circle cx="160" cy="73" r="11" fill="var(--card)" stroke="var(--acc-ink)" stroke-width="1.5"/>' +
+        '<path d="M156 73h8M158 70l-3 3 3 3M162 70l3 3-3 3" fill="none" stroke="var(--acc-ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M44 46L138 104M44 74L110 112M190 42C222 42 248 64 268 96" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<rect x="26" y="138" width="82" height="36" rx="9" fill="var(--acc-ink)" fill-opacity="0.14" stroke="var(--acc-ink)" stroke-opacity="0.5"/>' +
+        '<rect x="119" y="138" width="82" height="36" rx="9" fill="var(--card)" fill-opacity="0.4" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<rect x="212" y="138" width="82" height="36" rx="9" fill="var(--card)" fill-opacity="0.4" stroke="currentColor" stroke-opacity="0.18"/>';
+    } else if (s.indexOf('atelier') >= 0) {
+      /* Манікюр «Майстерня тону»: палітра свотчів і три картки форм */
+      body =
+        '<circle cx="64" cy="48" r="13" fill="var(--av-brass)" fill-opacity="0.28" stroke="var(--av-brass)" stroke-opacity="0.55"/>' +
+        '<circle cx="112" cy="48" r="13" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.28"/>' +
+        '<circle cx="160" cy="48" r="17" fill="none" stroke="var(--acc-ink)" stroke-opacity="0.7" stroke-width="1.5"/>' +
+        '<circle cx="160" cy="48" r="12" fill="var(--acc-ink)" fill-opacity="0.28"/>' +
+        '<circle cx="208" cy="48" r="13" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.28"/>' +
+        '<circle cx="256" cy="48" r="13" fill="var(--av-brass)" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.25"/>' +
+        '<rect x="30" y="84" width="78" height="90" rx="12" fill="var(--card)" fill-opacity="0.48" stroke="var(--acc-ink)" stroke-opacity="0.45"/>' +
+        '<path d="M56 122C56 106 82 106 82 122V140H56Z" fill="var(--acc-ink)" fill-opacity="0.15" stroke="var(--acc-ink)" stroke-opacity="0.45"/>' +
+        '<path d="M44 156h50" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<rect x="121" y="84" width="78" height="90" rx="12" fill="var(--card)" fill-opacity="0.42" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<path d="M147 122C147 108 173 108 173 122V140H147Z" fill="none" stroke="currentColor" stroke-opacity="0.28"/>' +
+        '<path d="M135 156h50" stroke="currentColor" stroke-opacity="0.24" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<rect x="212" y="84" width="78" height="90" rx="12" fill="var(--card)" fill-opacity="0.42" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<rect x="238" y="109" width="26" height="31" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28"/>' +
+        '<path d="M226 156h50" stroke="currentColor" stroke-opacity="0.24" stroke-width="2.2" stroke-linecap="round"/>';
+    } else if (s.indexOf('nails-club') >= 0) {
+      /* Манікюр «Абонемент-студія»: картка гостя + цикл 21 день */
+      body =
+        '<rect x="34" y="24" width="252" height="92" rx="14" fill="var(--card)" fill-opacity="0.52" stroke="currentColor" stroke-opacity="0.22"/>' +
+        '<path d="M52 50h96M52 66h64" stroke="currentColor" stroke-opacity="0.32" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<rect x="220" y="42" width="46" height="22" rx="11" fill="var(--acc-ink)" fill-opacity="0.18" stroke="var(--acc-ink)" stroke-opacity="0.5"/>' +
+        '<path d="M52 92H268" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="4 4"/>' +
+        '<path d="M46 146H274" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="3 4"/>' +
+        '<circle cx="64" cy="146" r="10" fill="var(--acc-ink)" fill-opacity="0.24" stroke="var(--acc-ink)" stroke-opacity="0.7"/>' +
+        '<circle cx="112" cy="146" r="10" fill="var(--acc-ink)" fill-opacity="0.24" stroke="var(--acc-ink)" stroke-opacity="0.7"/>' +
+        '<circle cx="160" cy="146" r="10" fill="var(--av-brass)" fill-opacity="0.28" stroke="var(--av-brass)" stroke-opacity="0.75"/>' +
+        '<circle cx="208" cy="146" r="10" fill="var(--card)" stroke="currentColor" stroke-opacity="0.28"/>' +
+        '<circle cx="256" cy="146" r="10" fill="var(--card)" stroke="currentColor" stroke-opacity="0.28"/>';
+    } else if (s.indexOf('dental-family') >= 0) {
+      /* Стоматологія «Сімейна клініка»: два профілі + план прийому */
+      body =
+        '<rect x="28" y="24" width="124" height="26" rx="13" fill="var(--acc-ink)" fill-opacity="0.16" stroke="var(--acc-ink)" stroke-opacity="0.55"/>' +
+        '<rect x="160" y="24" width="132" height="26" rx="13" fill="var(--card)" fill-opacity="0.38" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<rect x="28" y="64" width="116" height="108" rx="14" fill="var(--card)" fill-opacity="0.5" stroke="currentColor" stroke-opacity="0.22"/>' +
+        '<circle cx="86" cy="100" r="16" fill="var(--acc-ink)" fill-opacity="0.15" stroke="var(--acc-ink)" stroke-opacity="0.5"/>' +
+        '<path d="M86 93v14M79 100h14" stroke="var(--acc-ink)" stroke-width="1.8" stroke-linecap="round"/>' +
+        '<path d="M52 136h68M62 150h48" stroke="currentColor" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<rect x="158" y="64" width="134" height="30" rx="9" fill="var(--card)" fill-opacity="0.45" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<rect x="158" y="103" width="134" height="30" rx="9" fill="var(--card)" fill-opacity="0.45" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<rect x="158" y="142" width="134" height="30" rx="9" fill="var(--card)" fill-opacity="0.45" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<path d="M174 79h74M174 118h86M174 157h64" stroke="currentColor" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round"/>';
+    } else if (s.indexOf('dental-hygiene') >= 0) {
+      /* Стоматологія «Календар чисток»: сітка календаря + цикл 6 міс. */
+      body =
+        '<path d="M40 38H280" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 4"/>' +
+        '<circle cx="52" cy="38" r="5" fill="currentColor" fill-opacity="0.25"/>' +
+        '<circle cx="98" cy="38" r="5" fill="currentColor" fill-opacity="0.25"/>' +
+        '<circle cx="144" cy="38" r="5" fill="currentColor" fill-opacity="0.25"/>' +
+        '<circle cx="190" cy="38" r="5" fill="currentColor" fill-opacity="0.25"/>' +
+        '<circle cx="236" cy="38" r="5" fill="currentColor" fill-opacity="0.25"/>' +
+        '<circle cx="272" cy="38" r="8" fill="var(--acc-ink)" fill-opacity="0.26" stroke="var(--acc-ink)" stroke-width="1.5"/>' +
+        '<rect x="34" y="62" width="252" height="112" rx="14" fill="var(--card)" fill-opacity="0.46" stroke="currentColor" stroke-opacity="0.2"/>' +
+        '<path d="M34 94H286M97 62V174M160 62V174M223 62V174M34 134H286" stroke="currentColor" stroke-opacity="0.12"/>' +
+        '<rect x="167" y="101" width="49" height="26" rx="7" fill="var(--acc-ink)" fill-opacity="0.22" stroke="var(--acc-ink)" stroke-opacity="0.65"/>';
+    } else if (s.indexOf('browbar') >= 0) {
+      /* Вії та брови «Броу-бар»: матриця експрес-вікон 30 хв */
+      body =
+        '<path d="M62 54Q104 34 146 50M174 50Q216 34 258 54" fill="none" stroke="var(--av-brass)" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>' +
+        '<rect x="34" y="76" width="76" height="36" rx="10" fill="var(--card)" fill-opacity="0.45" stroke="currentColor" stroke-opacity="0.2"/>' +
+        '<rect x="122" y="76" width="76" height="36" rx="10" fill="var(--acc-ink)" fill-opacity="0.2" stroke="var(--acc-ink)" stroke-opacity="0.65"/>' +
+        '<rect x="210" y="76" width="76" height="36" rx="10" fill="var(--card)" fill-opacity="0.45" stroke="currentColor" stroke-opacity="0.2"/>' +
+        '<rect x="34" y="124" width="76" height="36" rx="10" fill="var(--card)" fill-opacity="0.45" stroke="currentColor" stroke-opacity="0.2"/>' +
+        '<rect x="122" y="124" width="76" height="36" rx="10" fill="var(--card)" fill-opacity="0.45" stroke="currentColor" stroke-opacity="0.2"/>' +
+        '<rect x="210" y="124" width="76" height="36" rx="10" fill="var(--card)" fill-opacity="0.3" stroke="currentColor" stroke-opacity="0.14"/>';
+    } else if (s.indexOf('portfolio') >= 0) {
+      /* Вії та брови «Галерея погляду»: асиметрична лукбук-сітка */
+      body =
+        '<rect x="28" y="22" width="134" height="152" rx="14" fill="var(--card)" fill-opacity="0.48" stroke="currentColor" stroke-opacity="0.22"/>' +
+        '<circle cx="95" cy="96" r="26" fill="none" stroke="var(--acc-ink)" stroke-opacity="0.45" stroke-dasharray="4 3"/>' +
+        '<path d="M95 62v68M61 96h68" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<rect x="174" y="22" width="118" height="70" rx="12" fill="var(--card)" fill-opacity="0.45" stroke="currentColor" stroke-opacity="0.2"/>' +
+        '<rect x="174" y="104" width="118" height="70" rx="12" fill="var(--card)" fill-opacity="0.45" stroke="currentColor" stroke-opacity="0.2"/>' +
+        '<path d="M192 57h64M192 139h52" stroke="currentColor" stroke-opacity="0.26" stroke-width="2.2" stroke-linecap="round"/>';
+    } else if (s.indexOf('groom-club') >= 0) {
+      /* Грумінг «Клуб хвостів»: паспорт улюбленця + таймлайн 6 тижнів */
+      body =
+        '<rect x="30" y="24" width="260" height="90" rx="14" fill="var(--card)" fill-opacity="0.5" stroke="currentColor" stroke-opacity="0.22"/>' +
+        '<circle cx="72" cy="69" r="22" fill="var(--acc-ink)" fill-opacity="0.16" stroke="var(--acc-ink)" stroke-opacity="0.55"/>' +
+        '<path d="M110 56h104M110 74h76" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<rect x="110" y="88" width="54" height="16" rx="8" fill="var(--av-brass)" fill-opacity="0.2" stroke="var(--av-brass)" stroke-opacity="0.5"/>' +
+        '<rect x="172" y="88" width="46" height="16" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.22"/>' +
+        '<path d="M44 148H276" stroke="currentColor" stroke-opacity="0.18" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<path d="M44 148H206" stroke="var(--acc-ink)" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<circle cx="206" cy="148" r="6" fill="var(--card)" stroke="var(--acc-ink)" stroke-width="2"/>';
+    } else if (s.indexOf('groom-spa') >= 0) {
+      /* Грумінг «Спа для порід»: вибір розміру + кроки догляду */
+      body =
+        '<rect x="28" y="26" width="80" height="58" rx="12" fill="var(--card)" fill-opacity="0.44" stroke="currentColor" stroke-opacity="0.2"/>' +
+        '<rect x="120" y="26" width="80" height="58" rx="12" fill="var(--acc-ink)" fill-opacity="0.18" stroke="var(--acc-ink)" stroke-opacity="0.6"/>' +
+        '<rect x="212" y="26" width="80" height="58" rx="12" fill="var(--card)" fill-opacity="0.44" stroke="currentColor" stroke-opacity="0.2"/>' +
+        '<circle cx="68" cy="55" r="9" fill="none" stroke="currentColor" stroke-opacity="0.32"/>' +
+        '<circle cx="160" cy="55" r="13" fill="var(--acc-ink)" fill-opacity="0.2" stroke="var(--acc-ink)" stroke-opacity="0.65"/>' +
+        '<circle cx="252" cy="55" r="16" fill="none" stroke="currentColor" stroke-opacity="0.32"/>' +
+        '<rect x="28" y="100" width="264" height="32" rx="10" fill="var(--card)" fill-opacity="0.46" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<rect x="28" y="140" width="264" height="32" rx="10" fill="var(--card)" fill-opacity="0.46" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<path d="M48 116h118M48 156h96" stroke="currentColor" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round"/>';
+    } else if (s.indexOf('course') >= 0) {
+      /* Масаж «Курс 10 сеансів»: сітка 2×5 відвіданих сеансів */
+      var cells = '';
+      for (var ci = 0; ci < 10; ci++) {
+        var cx = 34 + (ci % 5) * 52;
+        var cy = 34 + Math.floor(ci / 5) * 44;
+        var done = ci < 4;
+        cells += '<rect x="' + cx + '" y="' + cy + '" width="42" height="34" rx="9" fill="' +
+          (done ? 'var(--acc-ink)' : 'var(--card)') + '" fill-opacity="' + (done ? '0.22' : '0.45') +
+          '" stroke="' + (done ? 'var(--acc-ink)' : 'currentColor') + '" stroke-opacity="' + (done ? '0.65' : '0.18') + '"/>';
+      }
+      body = cells +
+        '<rect x="34" y="132" width="252" height="38" rx="11" fill="var(--card)" fill-opacity="0.5" stroke="currentColor" stroke-opacity="0.22"/>' +
+        '<path d="M54 151h116" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<rect x="214" y="141" width="56" height="20" rx="10" fill="var(--acc-ink)" fill-opacity="0.2" stroke="var(--acc-ink)" stroke-opacity="0.55"/>';
+    } else {
+      /* Масаж «Спорт і відновлення» / універсальний архітектурний ескіз: зони навантаження + вечірні слоти */
+      body =
+        '<rect x="28" y="24" width="126" height="150" rx="14" fill="var(--card)" fill-opacity="0.48" stroke="currentColor" stroke-opacity="0.22"/>' +
+        '<path d="M68 62Q91 48 114 62L120 112Q91 124 62 112Z" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.4"/>' +
+        '<circle cx="91" cy="76" r="12" fill="var(--acc-ink)" fill-opacity="0.2" stroke="var(--acc-ink)" stroke-opacity="0.65"/>' +
+        '<circle cx="91" cy="108" r="8" fill="var(--av-brass)" fill-opacity="0.2" stroke="var(--av-brass)" stroke-opacity="0.6"/>' +
+        '<rect x="168" y="24" width="124" height="42" rx="11" fill="var(--card)" fill-opacity="0.45" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<rect x="168" y="78" width="124" height="42" rx="11" fill="var(--acc-ink)" fill-opacity="0.18" stroke="var(--acc-ink)" stroke-opacity="0.6"/>' +
+        '<rect x="168" y="132" width="124" height="42" rx="11" fill="var(--card)" fill-opacity="0.45" stroke="currentColor" stroke-opacity="0.18"/>' +
+        '<path d="M186 45h66M186 99h72M186 153h58" stroke="currentColor" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round"/>';
+    }
+    return '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + grid + body + '</svg>';
+  }
   var CHECK_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
   /* Повний локальний знімок усіх 7 ніш для синхронного першого кадру, file:// та резерву без мережі. */
@@ -304,7 +469,7 @@
       var isLive = f.status === 'live' && !!liveUrl;
       var art = isLive && liveImg
         ? '<img src="' + esc(liveImg) + '" alt="' + esc(cur.name + ': ' + f.name) + '" width="390" height="844" loading="lazy">'
-        : '<div class="fs-queued-art">' + QUEUED_SVG + '<span>' + esc(f.eta || 'В розробці') + '</span></div>';
+        : '<div class="fs-queued-art">' + queuedWireframe(f.slug, cur.id) + '<span class="fs-queued-eta">' + esc(f.eta || 'В розробці') + '</span></div>';
       return '<button type="button" class="fs-card spot-card" data-fi="' + i + '" aria-pressed="' + (i === curSlot) + '">' +
         '<span class="fs-art">' + art + '</span>' +
         '<span class="fs-meta"><span class="fs-style">' + esc(f.style) + '</span><span class="tag ' + (isLive ? 'ok' : '') + '">' + (isLive ? 'Наживо' : 'Черга') + '</span></span>' +
@@ -393,7 +558,7 @@
       if (scr) {
         scr.innerHTML = live && selImg
           ? '<img src="' + esc(selImg) + '" alt="' + esc(cur.name + ': ' + sel.name) + '" width="390" height="844" loading="lazy">'
-          : '<div class="fs-queued-art" style="padding:28px 18px">' + QUEUED_SVG + '<span>Флагман у черзі<br>' + esc(sel.name) + '</span></div>';
+          : '<div class="fs-queued-art is-portrait">' + queuedWireframe(sel.slug, cur.id) + '<div class="fs-queued-caption"><small>Флагман у черзі</small><b>' + esc(sel.name) + '</b></div></div>';
       }
     }
   }
@@ -853,7 +1018,7 @@
           '<div class="sim-row-top">' +
             '<time>' + esc(r.time) + '</time>' +
             '<b>' + esc(r.client) + '</b>' +
-            '<span>' + esc(r.service) + ' · ' + esc(r.master) + '</span>' +
+            '<span class="sim-sub"><span>' + esc(r.service) + '</span><span>· ' + esc(r.master) + '</span></span>' +
             '<em class="' + stClass + '">' + esc(stLabel) + '</em>' +
           '</div>' +
           actsHtml +
