@@ -266,7 +266,7 @@ if (!fs.existsSync(psPath)) {
   else ok("assets/pass-share.js: 0 innerHTML, 0 тире, 32-симв. алфавіт і 5 подій avTrack");
 }
 
-const expectedSw = { classic: "kanon-pwa-v14", stal: "stal-pwa-v9", svoi: "svoi-pwa-v9" };
+const expectedSw = { classic: "kanon-pwa-v15", stal: "stal-pwa-v10", svoi: "svoi-pwa-v10" };
 for (const slug of ["classic", "stal", "svoi"]) {
   const html = read(`demo/barbershop/${slug}/index.html`);
   const sw = read(`demo/barbershop/${slug}/sw.js`);

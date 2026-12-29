@@ -1,6 +1,6 @@
 // Network-first Service Worker for "Свої" demo PWA.
 // Keeps HTML fresh; ignores non-GET and cross-origin requests.
-var CACHE = "svoi-pwa-v9";
+var CACHE = "svoi-pwa-v10";
 
 self.addEventListener("install", function () {
   self.skipWaiting();
