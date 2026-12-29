@@ -3,9 +3,6 @@
 .avn{--nav-bg:var(--card,#fff);--nav-fg:var(--text,#111);--nav-mute:var(--mute,#666);--nav-acc:var(--acc,#1C5537);--nav-acct:var(--acct,#fff);--nav-line:var(--line,rgba(0,0,0,.12));--nav-drop:var(--soft,rgba(0,0,0,.06))}
 .avn-dock{position:fixed;z-index:80;left:6px;right:6px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:stretch;gap:6px;height:64px;padding:4px 6px;border-radius:24px;
   background:var(--nav-bg);color:var(--nav-fg);box-shadow:0 0 0 1px var(--nav-line),0 18px 40px -18px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .avn-dock{background:color-mix(in srgb,var(--nav-bg) 94%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
-}
 .avn-dock.hide{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
 .avn-it{position:relative;z-index:1;flex:1 1 auto;min-width:44px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 2px;border:0;background:none;color:var(--nav-mute);
   font:500 13px/1.1 var(--f-t,system-ui,sans-serif);text-decoration:none;white-space:nowrap;cursor:pointer;border-radius:19px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .25s}
