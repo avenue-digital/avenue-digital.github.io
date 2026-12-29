@@ -7681,19 +7681,9 @@ html.is-static .optics-canvas {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(240px circle at var(--foil-x, 72%) var(--foil-y, 24%), var(--card-sheen) 0%, transparent 62%),
-    linear-gradient(118deg, transparent 18%, rgba(255, 255, 255, 0.09) 46%, transparent 64%);
+    radial-gradient(260px circle at var(--foil-x, 72%) var(--foil-y, 24%), var(--card-sheen) 0%, transparent 62%),
+    linear-gradient(118deg, transparent 16%, rgba(255, 255, 255, 0.11) 45%, transparent 65%);
   transition: background 140ms linear;
-}
-
-#mvPanel [data-pass-share-mount="classic"] .ps-card::after {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  pointer-events: none;
-  z-index: 0;
 }
 
 #mvPanel [data-pass-share-mount="classic"] .ps-card > * {
@@ -7701,9 +7691,20 @@ html.is-static .optics-canvas {
   z-index: 1;
 }
 
-#mvPanel [data-pass-share-mount="classic"] .ps-seg {
+#mvPanel [data-pass-share-mount="classic"] .ps-seg:not(.is-left):not(.is-reserved) {
   border-color: rgba(255, 255, 255, 0.24);
   background: rgba(255, 255, 255, 0.04);
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-seg.is-left {
+  border-color: var(--card-accent);
+  background: linear-gradient(135deg, var(--card-accent) 0%, rgba(255, 255, 255, 0.45) 140%);
+}
+
+#mvPanel [data-pass-share-mount="classic"] .ps-seg.is-reserved {
+  border-color: var(--card-accent);
+  background: repeating-linear-gradient(135deg, var(--card-accent) 0 4px, transparent 4px 8px);
+  opacity: 0.78;
 }
 
 #mvPanel [data-pass-share-mount="classic"] .ps-badge {
@@ -7761,6 +7762,10 @@ html.is-static .chrono-fallback {
 .chrono-meta-deg {
   color: var(--accent);
   font-weight: 600;
+}
+
+.arch-stage-col .arch-honesty {
+  max-width: none;
 }
 
 @media (max-width: 759px) {
@@ -8298,6 +8303,7 @@ html.is-static .chrono-fallback {
 }
 .cf-pin {
   position: absolute;
+  z-index: 2;
   transform: translate(-50%, -50%);
   min-width: 44px;
   min-height: 44px;
@@ -8322,7 +8328,7 @@ html.is-static .chrono-fallback {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
-  z-index: 2;
+  z-index: 3;
 }
 .cf-pin-num {
   font: 600 11px/1 var(--f-text);
@@ -17136,7 +17142,7 @@ html.is-static .chrono-fallback {
         "  vec2 shP = (p - vec2(0.04, -0.36)) / vec2(0.34, 0.068);",
         "  float floorShadow = exp(-dot(shP, shP)) * mix(0.55, 0.30, uIsLight);",
         "  bgCol *= (1.0 - floorShadow);",
-        "  float camDist = 3.85 / clamp(aspect * 1.15, 0.68, 1.0);",
+        "  float camDist = 4.18 / clamp(aspect * 1.15, 0.68, 1.0);",
         "  vec3 ro = vec3(0.0, 0.0, camDist);",
         "  vec3 rd = normalize(vec3(p, -1.62));",
         "  mat2 ry = rot(-uYaw); mat2 rx = rot(uPitch);",
@@ -17303,11 +17309,14 @@ html.is-static .chrono-fallback {
           cv.width = w;
           cv.height = h;
           gl.viewport(0, 0, w, h);
+          renderFrame();
         }
       }
 
       function renderFrame() {
         if (!gl || !prog || cs.failed) return;
+        gl.clearColor(cs.cur.bg[0], cs.cur.bg[1], cs.cur.bg[2], 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
         gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
         gl.useProgram(prog);
         gl.enableVertexAttribArray(locs.pos);
@@ -17739,6 +17748,7 @@ html.is-static .chrono-fallback {
           cv.width = w;
           cv.height = h;
           gl.viewport(0, 0, w, h);
+          renderOptics();
         }
       }
 
