@@ -68,8 +68,8 @@ img{display:block;max-width:100%}
 button,.btn,.chip,input[type=range]{font-family:var(--f-t);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 input,textarea,select{font-size:16px}
 :focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px;border-radius:8px}
-section[id],#retention,#pultMode{scroll-margin-top:104px}
-.inside table,.cmp,.sim-pane,.sim-row-top em,.proof-grid,.terms,#ptCountOut,.pult,.ret-stage,.loss,.plan,.mods,.ln-panel,.ln-cmp,.pt-panel,.facts,.faq,.ios-screen,.ios-n-time{font-variant-numeric:tabular-nums lining-nums}
+section[id],#retention,#pwa-push,#pultMode{scroll-margin-top:104px}
+.inside table,.cmp,.sim-pane,.sim-row-top em,.proof-grid,.terms,#ptCountOut,.pult,.ret-stage,.ppush-ledger,.loss,.plan,.mods,.ln-panel,.ln-cmp,.pt-panel,.facts,.faq,.ios-screen,.ios-n-time{font-variant-numeric:tabular-nums lining-nums}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
 @media (min-width:760px){.wrap{padding:0 40px}}
 .skip{position:absolute;left:-999px;display:inline-flex;align-items:center;min-height:var(--tap)}.skip:focus{left:12px;top:12px;z-index:99;background:var(--card);padding:10px 14px;border-radius:10px}
@@ -456,6 +456,30 @@ html.js:not(.static):not(.fx) .rv:not(.in){opacity:0;transform:translateY(18px)}
 .vs-list span{display:block;margin-top:3px;font-size:14px;line-height:1.45;color:var(--mute)}
 .vs-foot{margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .vs-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:600 14.5px/1 var(--f-t);color:var(--acc-ink);text-underline-offset:4px}
+
+/* ===== 5c. Утримання без App Store: PWA, Web Push, передаваємий абонемент ===== */
+.ppush-ledger{margin-top:28px;border-radius:28px;background:var(--card);box-shadow:var(--shadow-card);overflow:hidden}
+.ppush-grid{display:grid;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.ppush-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ppush-item{padding:26px 24px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);min-width:0}
+.ppush-item:first-child{border-top:0}
+@media (min-width:760px){
+  .ppush-item{padding:32px 32px}
+  .ppush-item:nth-child(2){border-top:0}
+  .ppush-item:nth-child(even){border-left:1px solid var(--line)}
+}
+.ppush-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ppush-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--acc-wash);color:var(--acc-ink);flex:none}
+.ppush-item h3{font:600 clamp(19px,2vw,22px)/1.22 var(--f-d);letter-spacing:-.015em;color:var(--text)}
+.ppush-item p{font-size:15px;line-height:1.5;color:var(--mute);max-width:44ch}
+.ppush-item p strong{color:var(--text);font-weight:600}
+.ppush-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:18px 24px;border-top:1px solid var(--line);background:var(--card2)}
+@media (min-width:760px){.ppush-foot{padding:20px 32px}}
+.ppush-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.ppush-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:600 14.5px/1 var(--f-t);color:var(--acc-ink);text-underline-offset:4px;white-space:nowrap}
+.ppush-links a:hover{color:var(--text)}
+.ppush-foot .btn{min-height:46px}
+@media (max-width:560px){.ppush-foot .btn{width:100%}.ppush-links{width:100%;justify-content:space-between}}
 
 /* Степер крісел у калькуляторі */
 .chairs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 15.5px/1.3 var(--f-t)}
@@ -1552,12 +1576,71 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
           </li>
           <li>
             <span class="vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></span>
-            <div><b>Нагадування 2&nbsp;год / 15&nbsp;хв і&nbsp;«Запізнююсь»</b><span>Лист очікування в&nbsp;Telegram-боті вже працює (веб-лист очікування й&nbsp;Web Push у&nbsp;наступній хвилі).</span></div>
+            <div><b>Нагадування 2&nbsp;год / 15&nbsp;хв і&nbsp;«Запізнююсь»</b><span>Лист очікування в&nbsp;Telegram-боті вже працює; серверний веб-лист очікування й&nbsp;Web Push готові до&nbsp;підключення на&nbsp;точці.</span></div>
           </li>
         </ul>
         <div class="vs-foot">
           <a class="vs-link" href="#calc">Порахувати мої втрати ↓</a>
           <a class="vs-link" href="audit/">Експрес-аудит барбершопу →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5c. Чесний архітектурний блок: PWA, Web Push та передаваємий абонемент без App Store -->
+<section class="blk tight-top" id="pwa-push" aria-labelledby="ppush-h">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="h2" id="ppush-h">Утримання <em>без App&nbsp;Store</em></h2>
+      <p class="sub">Іконка вашого закладу на&nbsp;екрані телефону, сповіщення до&nbsp;візиту й&nbsp;абонемент, яким можна поділитися з&nbsp;другом без&nbsp;реєстрації.</p>
+    </div>
+
+    <div class="ppush-ledger rv">
+      <div class="ppush-grid">
+        <article class="ppush-item">
+          <div class="ppush-head">
+            <span class="ppush-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/><path d="M9.5 8.5h5v5h-5z"/></svg></span>
+            <span class="tag ok">Працює в&nbsp;демо</span>
+          </div>
+          <h3>PWA на&nbsp;екрані телефону</h3>
+          <p>Клієнт додає сайт на&nbsp;головний екран iOS або&nbsp;Android за&nbsp;один тап: ваша іконка бренду, швидкий вхід у&nbsp;«Мій візит», нуль комісій магазинів застосунків.</p>
+        </article>
+
+        <article class="ppush-item">
+          <div class="ppush-head">
+            <span class="ppush-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span class="tag ok">Telegram · API готово</span>
+          </div>
+          <h3>Нагадування, «Запізнююсь +10&nbsp;хв» і&nbsp;фото</h3>
+          <p>У&nbsp;Telegram уже працюють нагадування за&nbsp;2&nbsp;год і&nbsp;15&nbsp;хв. Серверні сценарії передачі фото бажаної стрижки та&nbsp;попередження про&nbsp;запізнення +10&nbsp;хв готові до&nbsp;увімкнення на&nbsp;точці.</p>
+        </article>
+
+        <article class="ppush-item">
+          <div class="ppush-head">
+            <span class="ppush-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></span>
+            <span class="tag brass" id="pwaPushStatus">Підключається на&nbsp;точці</span>
+          </div>
+          <h3>Серверний лист очікування та&nbsp;Web&nbsp;Push</h3>
+          <p id="pwaPushDesc">Готово до&nbsp;запуску після налаштування VAPID-ключів на&nbsp;точці. На&nbsp;цій демо-вітрині браузерні push-сповіщення не&nbsp;надсилаються.</p>
+        </article>
+
+        <article class="ppush-item">
+          <div class="ppush-head">
+            <span class="ppush-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14h4"/></svg></span>
+            <span class="tag ok">Живе демо · Мій візит</span>
+          </div>
+          <h3>Передаваємий абонемент 3&nbsp;з&nbsp;5</h3>
+          <p>Кнопка «Поділитись 1&nbsp;візитом» створює одноразовий код формату <strong>XXXX-XXXX</strong> без&nbsp;реєстрації. Повторне списання заблоковано, активний код можна відкликати.</p>
+        </article>
+      </div>
+
+      <div class="ppush-foot">
+        <a class="btn btn-acc" href="demo/barbershop/classic/?mv=pass" data-av-track="pwa_push_demo_classic">Спробувати абонемент у&nbsp;«Каноні» <span class="arr" aria-hidden="true">→</span></a>
+        <div class="ppush-links">
+          <a href="demo/barbershop/stal/?mv=pass" data-av-track="pwa_push_demo_stal">Сталь і&nbsp;Пара →</a>
+          <a href="demo/barbershop/svoi/?mv=pass" data-av-track="pwa_push_demo_svoi">Свої →</a>
+          <a href="#calc" data-av-track="pwa_push_to_calc">Окупність ↓</a>
         </div>
       </div>
     </div>
@@ -1684,7 +1767,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
         <a class="btn btn-line" href="#zayavka" data-interest="Пакет Преміум">Обрати Преміум</a>
       </article>
     </div>
-    <p class="niche-line rv" id="nicheLine"><b>Для&nbsp;барбершопу:</b> запис 24/7, нагадування за&nbsp;2&nbsp;год і&nbsp;15&nbsp;хв, цикл повернення «Пора знову» кожні 3&nbsp;тижні, сертифікати онлайн. У&nbsp;демо-флагманах також показані сценарії «2 крісла поруч», «Тихий час −10%», картка стилю 9:16 і&nbsp;пульт власника (серверний Web Push і&nbsp;онлайн-оплата у&nbsp;наступній хвилі).</p>
+    <p class="niche-line rv" id="nicheLine"><b>Для&nbsp;барбершопу:</b> запис 24/7, нагадування за&nbsp;2&nbsp;год і&nbsp;15&nbsp;хв, цикл повернення «Пора знову» кожні 3&nbsp;тижні, сертифікати онлайн. У&nbsp;демо-флагманах також показані сценарії «2 крісла поруч», «Тихий час −10%», картка стилю 9:16, передаваємий абонемент 3&nbsp;з&nbsp;5 і&nbsp;пульт власника (серверний Web Push і&nbsp;веб-лист очікування готові до&nbsp;підключення на&nbsp;точці; онлайн-оплата у&nbsp;наступній хвилі).</p>
 
     <details class="inside rv">
       <summary>Що&nbsp;всередині кожного пакета <i aria-hidden="true">+</i></summary>
@@ -1975,7 +2058,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     id: 'barber', name: 'Барбершоп', phrase: 'вашого барбершопу', biz: 'Канон', city: 'Барбершоп · Дніпро', handle: '@kanon.dnipro',
     check: 600, demoKey: 'barber', previewNeutralTone: '#0F1C16',
     examples: ['Борода і Ко', 'Крій Дніпро', 'Бритва на Соборній'],
-    nicheLine: 'Для барбершопу: запис 24/7, нагадування за 2 год і 15 хв, цикл повернення «Пора знову» кожні 3 тижні, сертифікати онлайн. У демо-флагманах також показані сценарії «2 крісла поруч», «Тихий час −10%», картка стилю 9:16 і пульт власника (серверний Web Push і онлайн-оплата у наступній хвилі).',
+    nicheLine: 'Для барбершопу: запис 24/7, нагадування за 2 год і 15 хв, цикл повернення «Пора знову» кожні 3 тижні, сертифікати онлайн. У демо-флагманах також показані сценарії «2 крісла поруч», «Тихий час −10%», картка стилю 9:16, передаваємий абонемент 3 з 5 і пульт власника (серверний Web Push і веб-лист очікування готові до підключення на точці; онлайн-оплата у наступній хвилі).',
     sim: {
       svcs: [
         { id: 'cut', name: 'Чоловіча стрижка', dur: '45 хв', price: 600 },
