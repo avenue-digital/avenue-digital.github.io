@@ -160,6 +160,7 @@
   var heroGlCanvas = document.getElementById("heroGlCanvas");
   var scrollBar = document.getElementById("scrollProgressBar");
   var themeSwatches = document.getElementById("themeSwatches");
+  var footerThemeSwatches = document.getElementById("footerThemeSwatches");
   var palettePopBtn = document.getElementById("palettePopBtn");
   var palettePopDot = document.getElementById("palettePopDot");
   var paletteDrawer = document.getElementById("paletteDrawer");
@@ -195,6 +196,20 @@
         btn.appendChild(dot);
         btn.appendChild(makeEl("span", "", t.label));
         paletteDrawer.appendChild(btn);
+      });
+    }
+    if (footerThemeSwatches) {
+      THEMES.forEach(function (t) {
+        var btn = makeEl("button", "swatch-btn");
+        btn.type = "button";
+        btn.setAttribute("data-theme-id", t.id);
+        btn.setAttribute("aria-label", "Палітра " + t.label);
+        btn.setAttribute("title", t.label);
+        btn.setAttribute("aria-pressed", String(t.id === state.theme));
+        var dot = makeEl("span", "swatch-dot");
+        dot.style.background = t.swatch;
+        btn.appendChild(dot);
+        footerThemeSwatches.appendChild(btn);
       });
     }
     syncThemeUI();
@@ -705,6 +720,14 @@
         onApply: applyTheme
       });
     }
+    if (footerThemeSwatches) {
+      motion.initIrisThemeSwitch({
+        container: footerThemeSwatches,
+        swatchSelector: "[data-theme-id]",
+        getTheme: function () { return state.theme; },
+        onApply: applyTheme
+      });
+    }
   } else {
     var fallbackBind = function (root) {
       if (!root) return;
@@ -715,6 +738,7 @@
     };
     fallbackBind(themeSwatches);
     fallbackBind(paletteDrawer);
+    fallbackBind(footerThemeSwatches);
   }
 
   heroShaderApi = initHeroTunnelShader();
@@ -1409,19 +1433,683 @@
     });
   }
 
-  /* Initial Stage 2 sync & motion engine hooks */
+  /* ================= STAGE 3: FAMILY DUO, PASSPORT & BOOKING ================= */
+  var DUO_PAIRS = {
+    "suv-gt": {
+      label: "SUV + GT-купе",
+      carA: "SUV",
+      factorA: 1.36,
+      carB: "GT-купе",
+      factorB: 1.04
+    },
+    "cross-sedan": {
+      label: "Кросовер + Седан",
+      carA: "Кросовер",
+      factorA: 1.18,
+      carB: "Седан",
+      factorB: 1.0
+    },
+    "two-suv": {
+      label: "Два позашляховики",
+      carA: "SUV 1",
+      factorA: 1.36,
+      carB: "SUV 2",
+      factorB: 1.36
+    }
+  };
+
+  var DUO_PROGRAMS = [
+    {
+      id: "gloss-both",
+      label: "Реставрація глянцю обох авто",
+      desc: "Багатоступеневе полірування у світловому тунелі 3200K з контролем 60°.",
+      basePerCar: 15000,
+      duration: "2 дні",
+      warranty: "24 міс"
+    },
+    {
+      id: "nappa-both",
+      label: "Салон + бар'єр Nappa",
+      desc: "Очищення шкіри, алькантари й захисне матове просочення обох салонів.",
+      basePerCar: 9500,
+      duration: "1 день",
+      warranty: "12 міс"
+    },
+    {
+      id: "ceramic-ozone",
+      label: "Кераміка + озонація",
+      desc: "Двошарове покриття кузова, гідрофоб та делікатна парова обробка салону.",
+      basePerCar: 21000,
+      duration: "3 дні",
+      warranty: "3 роки"
+    }
+  ];
+
+  var PASSPORT_ZONES = [
+    {
+      id: "paint",
+      shortLabel: "Лак дверей",
+      title: "Лак дверей · 118 мкм",
+      location: "Лівий борт · Дверна панель",
+      code: "RM-24-L118",
+      before: "119.8 мкм · 74 GU",
+      after: "118.0 мкм · 98 GU",
+      meterLabel: "Індекс дзеркальності 60°",
+      meterPct: 98,
+      precision: "1.8 мкм безпечний зйом · 98 GU",
+      recipe: "Двоступенева корекція під світлом 3200K, знежирення без розчинників, консервація глибини.",
+      interval: "Через 6 міс або 10 000 км",
+      configPaint: "show-car",
+      configOpt: null
+    },
+    {
+      id: "nappa",
+      shortLabel: "Водійська Nappa",
+      title: "Водійська Nappa · бар'єр",
+      location: "Передній ряд · Боковина та подушка",
+      code: "RM-24-N042",
+      before: "Жирний блиск · сліди деніму",
+      after: "Матова шкіра · 0 сліду",
+      meterLabel: "Стійкість до барвників і тертя",
+      meterPct: 96,
+      precision: "pH 5.5 очищення · мікропористий бар'єр",
+      recipe: "Нейтральна піна, відновлення заводського пігменту в тон Nappa та невидимий захист від джинсів і кави.",
+      interval: "Оновлення бар'єра кожні 12 міс",
+      configPaint: null,
+      configOpt: "barrier"
+    },
+    {
+      id: "wheel",
+      shortLabel: "Кермо алькантара",
+      title: "Кермо алькантара",
+      location: "Кокпіт · Обід і козирок приладів",
+      code: "RM-24-A019",
+      before: "Злежаний ворс · глянець хвату",
+      after: "Сухе зчеплення · об'єм ворсу",
+      meterLabel: "Відновлення фактури волокна",
+      meterPct: 92,
+      precision: "Низька волога · щітка кінського волосу",
+      recipe: "Точкове розчинення жиру без намокання основи, підйом ворсу та антистатична фіксація обода.",
+      interval: "Профілактика кожні 6 міс",
+      configPaint: null,
+      configOpt: "front"
+    },
+    {
+      id: "veneer",
+      shortLabel: "Шпон і Piano Black",
+      title: "Шпон і Piano Black",
+      location: "Центральна консоль · Декоративні панелі",
+      code: "RM-24-V084",
+      before: "Мікроподряпини під сонцем",
+      after: "Чистий глянець · тонка плівка",
+      meterLabel: "Оптична чистота лакованої консолі",
+      meterPct: 97,
+      precision: "Мікрокруги · захисна плівка 150 мкм",
+      recipe: "Делікатне вирівнювання глянцю Piano Black, сухе живлення відкритого горіхового шпону та бронювання.",
+      interval: "Контроль країв через 12 міс",
+      configPaint: null,
+      configOpt: "veneer"
+    },
+    {
+      id: "ozone",
+      shortLabel: "Пар і озон",
+      title: "Парова чистка й озон",
+      location: "Салон · Кліматичний контур і пори шкіри",
+      code: "RM-24-O031",
+      before: "Залишкові запахи · пил у швах",
+      after: "Нейтральне повітря · чисті шви",
+      meterLabel: "Свіжість клімату та гігієна пор",
+      meterPct: 95,
+      precision: "Сухий пар 140°C · цикл озону 45 хв",
+      recipe: "Очищення швів і повітропроводів сухим паром без ароматизаторів, м'яка озонація та провітрювання.",
+      interval: "Щопівроку перед сезоном",
+      configPaint: null,
+      configOpt: "steam"
+    }
+  ];
+
+  var BOX_LABELS = {
+    box1: "Бокс 1 · Світловий тунель",
+    box2: "Бокс 2 · Інтер'єр та Nappa",
+    box12: "Бокс 1+2 · Сімейний дует"
+  };
+
+  var DAY_LABELS = {
+    today: "Сьогодні",
+    tomorrow: "Завтра",
+    friday: "П'ятниця"
+  };
+
+  var stage3State = {
+    duoPair: "suv-gt",
+    duoProgram: "gloss-both",
+    lastDuoTotal: 0,
+    lastDuoSaving: 0,
+    activeZone: "paint",
+    boxId: "box1",
+    dayId: "today",
+    timeId: "16:00",
+    activeDraft: null,
+    lastBooking: null
+  };
+
+  var duoPairSeg = document.getElementById("duoPairSeg");
+  var duoPairSplitOut = document.getElementById("duoPairSplitOut");
+  var duoProgramList = document.getElementById("duoProgramList");
+  var duoRegularOut = document.getElementById("duoRegularOut");
+  var duoTotalOut = document.getElementById("duoTotalOut");
+  var duoSavingOut = document.getElementById("duoSavingOut");
+  var duoTimeOut = document.getElementById("duoTimeOut");
+  var duoFixCta = document.getElementById("duoFixCta");
+  var duoConfirmNote = document.getElementById("duoConfirmNote");
+  var duoSecEl = document.getElementById("s-duo");
+  var duoTotalOdo = null;
+  var duoSavingOdo = null;
+
+  function computeDuoEstimate() {
+    var pair = DUO_PAIRS[stage3State.duoPair] || DUO_PAIRS["suv-gt"];
+    var prog = DUO_PROGRAMS[0];
+    for (var i = 0; i < DUO_PROGRAMS.length; i++) {
+      if (DUO_PROGRAMS[i].id === stage3State.duoProgram) {
+        prog = DUO_PROGRAMS[i];
+        break;
+      }
+    }
+    var priceA = roundedPrice(prog.basePerCar, pair.factorA);
+    var priceB = roundedPrice(prog.basePerCar, pair.factorB);
+    var regularTotal = priceA + priceB;
+    var saving = Math.round(regularTotal * 0.12);
+    var duoTotal = regularTotal - saving;
+    return {
+      pairId: stage3State.duoPair,
+      pairLabel: pair.label,
+      carA: pair.carA,
+      carB: pair.carB,
+      priceA: priceA,
+      priceB: priceB,
+      programId: prog.id,
+      programLabel: prog.label,
+      regularTotal: regularTotal,
+      saving: saving,
+      duoTotal: duoTotal,
+      durationLabel: prog.duration,
+      warrantyLabel: prog.warranty
+    };
+  }
+
+  function buildDuoRows() {
+    if (!duoProgramList) return;
+    DUO_PROGRAMS.forEach(function (prog) {
+      var row = makeEl("button", "choice-row");
+      row.type = "button";
+      row.setAttribute("role", "radio");
+      row.setAttribute("data-duo-program", prog.id);
+      row.setAttribute("aria-checked", String(prog.id === stage3State.duoProgram));
+      var mark = makeEl("span", "choice-mark");
+      var txt = makeEl("span", "choice-txt");
+      txt.appendChild(makeEl("span", "choice-title", prog.label));
+      txt.appendChild(makeEl("span", "choice-desc", prog.desc));
+      var price = makeEl("span", "choice-price num", "");
+      price.setAttribute("data-duo-prog-price", prog.id);
+      row.appendChild(mark);
+      row.appendChild(txt);
+      row.appendChild(price);
+      duoProgramList.appendChild(row);
+    });
+  }
+
+  function renderDuo(animatePrice) {
+    var d = computeDuoEstimate();
+    var pair = DUO_PAIRS[d.pairId];
+    if (duoPairSeg) {
+      var pBtns = duoPairSeg.querySelectorAll("[data-duo-pair]");
+      for (var i = 0; i < pBtns.length; i++) {
+        pBtns[i].setAttribute("aria-selected", String(pBtns[i].getAttribute("data-duo-pair") === d.pairId));
+      }
+    }
+    if (duoPairSplitOut) {
+      duoPairSplitOut.textContent = d.carA + " " + formatUAH(d.priceA) + " + " + d.carB + " " + formatUAH(d.priceB);
+    }
+    DUO_PROGRAMS.forEach(function (prog) {
+      var row = duoProgramList ? duoProgramList.querySelector('[data-duo-program="' + prog.id + '"]') : null;
+      if (row) row.setAttribute("aria-checked", String(prog.id === d.programId));
+      var prEl = duoProgramList ? duoProgramList.querySelector('[data-duo-prog-price="' + prog.id + '"]') : null;
+      if (prEl) {
+        var pairReg = roundedPrice(prog.basePerCar, pair.factorA) + roundedPrice(prog.basePerCar, pair.factorB);
+        var pairDuo = pairReg - Math.round(pairReg * 0.12);
+        prEl.textContent = formatUAH(pairDuo);
+      }
+    });
+
+    if (duoRegularOut) duoRegularOut.textContent = formatUAH(d.regularTotal);
+    if (duoTimeOut) duoTimeOut.textContent = d.durationLabel;
+
+    if (duoTotalOut) {
+      var prevTotal = stage3State.lastDuoTotal;
+      stage3State.lastDuoTotal = d.duoTotal;
+      if (duoTotalOdo && duoTotalOdo.cancel) duoTotalOdo.cancel();
+      if (animatePrice && motion && motion.animateOdometer) {
+        duoTotalOdo = motion.animateOdometer(duoTotalOut, prevTotal, d.duoTotal, formatUAH, 420);
+      } else {
+        duoTotalOut.textContent = formatUAH(d.duoTotal);
+      }
+    }
+
+    if (duoSavingOut) {
+      var prevSav = stage3State.lastDuoSaving;
+      stage3State.lastDuoSaving = d.saving;
+      if (duoSavingOdo && duoSavingOdo.cancel) duoSavingOdo.cancel();
+      if (animatePrice && motion && motion.animateOdometer) {
+        duoSavingOdo = motion.animateOdometer(duoSavingOut, prevSav, d.saving, formatUAH, 420);
+      } else {
+        duoSavingOut.textContent = formatUAH(d.saving);
+      }
+    }
+  }
+
+  function updateDuoScrollSheen() {
+    if (!duoSecEl || isReduced()) return;
+    var r = duoSecEl.getBoundingClientRect();
+    var vh = window.innerHeight || 800;
+    if (r.bottom < 0 || r.top > vh) return;
+    var prog = clamp((vh - r.top) / Math.max(1, vh + r.height), 0, 1);
+    duoSecEl.style.setProperty("--duo-sheen", (18 + prog * 64).toFixed(1) + "%");
+  }
+
+  buildDuoRows();
+  if (duoPairSeg) {
+    duoPairSeg.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-duo-pair]") : null;
+      if (!btn) return;
+      stage3State.duoPair = btn.getAttribute("data-duo-pair");
+      if (duoConfirmNote) duoConfirmNote.textContent = "";
+      renderDuo(true);
+    });
+  }
+  if (duoProgramList) {
+    duoProgramList.addEventListener("click", function (ev) {
+      var row = ev.target && ev.target.closest ? ev.target.closest("[data-duo-program]") : null;
+      if (!row) return;
+      stage3State.duoProgram = row.getAttribute("data-duo-program");
+      if (duoConfirmNote) duoConfirmNote.textContent = "";
+      renderDuo(true);
+    });
+  }
+
+  /* Passport interactive blueprint */
+  var passportPins = document.getElementById("passportPins");
+  var passportZoneTabs = document.getElementById("passportZoneTabs");
+  var ppCodeOut = document.getElementById("ppCodeOut");
+  var ppLocationOut = document.getElementById("ppLocationOut");
+  var ppTitleOut = document.getElementById("ppTitleOut");
+  var ppBeforeOut = document.getElementById("ppBeforeOut");
+  var ppAfterOut = document.getElementById("ppAfterOut");
+  var ppMeterLabel = document.getElementById("ppMeterLabel");
+  var ppMeterValue = document.getElementById("ppMeterValue");
+  var ppMeterFill = document.getElementById("ppMeterFill");
+  var ppPrecisionOut = document.getElementById("ppPrecisionOut");
+  var ppRecipeOut = document.getElementById("ppRecipeOut");
+  var ppIntervalOut = document.getElementById("ppIntervalOut");
+  var ppApplyZoneBtn = document.getElementById("ppApplyZoneBtn");
+
+  function findPassportZone(id) {
+    for (var i = 0; i < PASSPORT_ZONES.length; i++) {
+      if (PASSPORT_ZONES[i].id === id) return PASSPORT_ZONES[i];
+    }
+    return PASSPORT_ZONES[0];
+  }
+
+  function buildPassportTabs() {
+    if (!passportZoneTabs) return;
+    PASSPORT_ZONES.forEach(function (z) {
+      var btn = makeEl("button", "bp-zone-tab");
+      btn.type = "button";
+      btn.setAttribute("data-zone-tab", z.id);
+      btn.setAttribute("aria-pressed", String(z.id === stage3State.activeZone));
+      btn.textContent = z.shortLabel;
+      passportZoneTabs.appendChild(btn);
+    });
+  }
+
+  function selectPassportZone(zoneId) {
+    var z = findPassportZone(zoneId);
+    stage3State.activeZone = z.id;
+    if (passportPins) {
+      var pins = passportPins.querySelectorAll("[data-zone-id]");
+      for (var i = 0; i < pins.length; i++) {
+        var on = pins[i].getAttribute("data-zone-id") === z.id;
+        pins[i].classList.toggle("is-active", on);
+        pins[i].setAttribute("aria-selected", String(on));
+      }
+    }
+    if (passportZoneTabs) {
+      var tabs = passportZoneTabs.querySelectorAll("[data-zone-tab]");
+      for (var t = 0; t < tabs.length; t++) {
+        tabs[t].setAttribute("aria-pressed", String(tabs[t].getAttribute("data-zone-tab") === z.id));
+      }
+    }
+    if (ppCodeOut) ppCodeOut.textContent = z.code;
+    if (ppLocationOut) ppLocationOut.textContent = z.location;
+    if (ppTitleOut) ppTitleOut.textContent = z.title;
+    if (ppBeforeOut) ppBeforeOut.textContent = z.before;
+    if (ppAfterOut) ppAfterOut.textContent = z.after;
+    if (ppMeterLabel) ppMeterLabel.textContent = z.meterLabel;
+    if (ppMeterValue) ppMeterValue.textContent = z.meterPct + "%";
+    if (ppMeterFill) ppMeterFill.style.transform = "scaleX(" + (z.meterPct / 100).toFixed(2) + ")";
+    if (ppPrecisionOut) ppPrecisionOut.textContent = z.precision;
+    if (ppRecipeOut) ppRecipeOut.textContent = z.recipe;
+    if (ppIntervalOut) ppIntervalOut.textContent = z.interval;
+  }
+
+  buildPassportTabs();
+  if (passportPins) {
+    passportPins.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-zone-id]") : null;
+      if (btn) selectPassportZone(btn.getAttribute("data-zone-id"));
+    });
+  }
+  if (passportZoneTabs) {
+    passportZoneTabs.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-zone-tab]") : null;
+      if (btn) selectPassportZone(btn.getAttribute("data-zone-tab"));
+    });
+  }
+  if (ppApplyZoneBtn) {
+    ppApplyZoneBtn.addEventListener("click", function () {
+      var z = findPassportZone(stage3State.activeZone);
+      if (z.configPaint) stage2State.paint = z.configPaint;
+      if (z.configOpt && stage2State.opts.hasOwnProperty(z.configOpt)) {
+        stage2State.opts[z.configOpt] = true;
+        if (z.configOpt === "front") stage2State.opts.full = false;
+      }
+      clearPresetAndRender();
+      var cfgEl = document.getElementById("s-config");
+      if (cfgEl) {
+        var hdrH = hdr ? hdr.offsetHeight : 66;
+        window.scrollTo({ top: Math.max(0, cfgEl.getBoundingClientRect().top + (window.scrollY || 0) - hdrH), behavior: isReduced() ? "auto" : "smooth" });
+      }
+    });
+  }
+
+  /* Booking stage sync & local demo submission */
+  var bookSourceTag = document.getElementById("bookSourceTag");
+  var bookRegularLine = document.getElementById("bookRegularLine");
+  var bookRegularOut = document.getElementById("bookRegularOut");
+  var bookSavingChip = document.getElementById("bookSavingChip");
+  var bookTotalOut = document.getElementById("bookTotalOut");
+  var bookProgramTitle = document.getElementById("bookProgramTitle");
+  var bookTimeOut = document.getElementById("bookTimeOut");
+  var bookWarrantyOut = document.getElementById("bookWarrantyOut");
+  var bookBreakdownList = document.getElementById("bookBreakdownList");
+  var bookEditLink = document.getElementById("bookEditLink");
+  var bookBoxList = document.getElementById("bookBoxList");
+  var bookDaySeg = document.getElementById("bookDaySeg");
+  var bookTimeSeg = document.getElementById("bookTimeSeg");
+  var bookForm = document.getElementById("bookForm");
+  var bookCarInput = document.getElementById("bookCarInput");
+  var bookPhoneInput = document.getElementById("bookPhoneInput");
+  var bookError = document.getElementById("bookError");
+  var bookConfirm = document.getElementById("bookConfirm");
+  var bcCodeOut = document.getElementById("bcCodeOut");
+  var bcProgramOut = document.getElementById("bcProgramOut");
+  var bcSlotOut = document.getElementById("bcSlotOut");
+  var bcCarOut = document.getElementById("bcCarOut");
+  var bcPhoneOut = document.getElementById("bcPhoneOut");
+  var bcTotalOut = document.getElementById("bcTotalOut");
+  var bcDownloadIcs = document.getElementById("bcDownloadIcs");
+  var bcResetBtn = document.getElementById("bcResetBtn");
+
+  function setSelectedBox(boxId) {
+    stage3State.boxId = BOX_LABELS[boxId] ? boxId : "box1";
+    if (!bookBoxList) return;
+    var btns = bookBoxList.querySelectorAll("[data-box-id]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-checked", String(btns[i].getAttribute("data-box-id") === stage3State.boxId));
+    }
+  }
+
+  function renderBookEstimate(draft) {
+    if (!draft) draft = window.__remisnykDraftConfig || null;
+    if (!draft) return;
+    stage3State.activeDraft = draft;
+
+    var isDuo = draft.mode === "duo";
+    if (bookSourceTag) {
+      bookSourceTag.textContent = isDuo ? "Сімейний дует -12%" : (draft.confirmedAt ? "З конфігуратора" : "Типовий сценарій");
+    }
+    if (bookRegularLine) bookRegularLine.hidden = !isDuo;
+    if (isDuo) {
+      if (bookRegularOut) bookRegularOut.textContent = formatUAH(draft.regularPrice);
+      if (bookSavingChip) bookSavingChip.textContent = "-" + formatUAH(draft.savings);
+    }
+    if (bookTotalOut) bookTotalOut.textContent = formatUAH(draft.totalPrice);
+    if (bookProgramTitle) {
+      bookProgramTitle.textContent = isDuo
+        ? (draft.pairLabel + " · " + draft.programLabel)
+        : (draft.bodyLabel + " · " + draft.paintLabel);
+    }
+    if (bookTimeOut) bookTimeOut.textContent = draft.durationLabel || "2 дні";
+    if (bookWarrantyOut) bookWarrantyOut.textContent = draft.warrantyLabel || "24 міс";
+
+    if (bookBreakdownList) {
+      while (bookBreakdownList.firstChild) bookBreakdownList.removeChild(bookBreakdownList.firstChild);
+      var rows = [];
+      if (isDuo && Array.isArray(draft.lines)) {
+        rows = draft.lines;
+      } else {
+        var est = computeEstimate();
+        rows = est.lines.map(function (ln) {
+          return { label: ln.label, value: ln.price === 0 ? "0 грн" : formatUAH(ln.price) };
+        });
+      }
+      rows.forEach(function (item) {
+        var li = makeEl("li", "");
+        li.appendChild(makeEl("span", "", item.label));
+        li.appendChild(makeEl("span", "num", item.value));
+        bookBreakdownList.appendChild(li);
+      });
+    }
+
+    if (bookEditLink) {
+      bookEditLink.setAttribute("href", isDuo ? "#s-duo" : "#s-config");
+      bookEditLink.textContent = isDuo ? "Змінити пару у Сімейному дуеті" : "Змінити програму у конфігураторі";
+    }
+  }
+
+  document.addEventListener("remisnyk:draft-config", function (ev) {
+    renderBookEstimate(ev.detail);
+  });
+
+  if (duoFixCta) {
+    duoFixCta.addEventListener("click", function () {
+      var d = computeDuoEstimate();
+      var draft = {
+        mode: "duo",
+        pairId: d.pairId,
+        pairLabel: d.pairLabel,
+        programId: d.programId,
+        programLabel: d.programLabel,
+        regularPrice: d.regularTotal,
+        savings: d.saving,
+        totalPrice: d.duoTotal,
+        durationLabel: d.durationLabel,
+        warrantyLabel: d.warrantyLabel,
+        recommendedBox: "box12",
+        lines: [
+          { label: d.carA + " · " + d.programLabel, value: formatUAH(d.priceA) },
+          { label: d.carB + " · " + d.programLabel, value: formatUAH(d.priceB) },
+          { label: "Знижка Сімейного дуету", value: "-" + formatUAH(d.saving) }
+        ],
+        confirmedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      window.__remisnykDraftConfig = draft;
+      try {
+        document.dispatchEvent(new CustomEvent("remisnyk:draft-config", { detail: draft }));
+      } catch (e) {}
+      setSelectedBox("box12");
+      if (duoConfirmNote) {
+        duoConfirmNote.textContent = "Дует " + d.pairLabel + " зафіксовано зі знижкою " + formatUAH(d.saving) + ". Переходимо до запису.";
+      }
+      var bookEl = document.getElementById("s-book");
+      if (bookEl) {
+        var hdrH = hdr ? hdr.offsetHeight : 66;
+        window.scrollTo({ top: Math.max(0, bookEl.getBoundingClientRect().top + (window.scrollY || 0) - hdrH), behavior: isReduced() ? "auto" : "smooth" });
+      }
+    });
+  }
+
+  if (bookBoxList) {
+    bookBoxList.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-box-id]") : null;
+      if (btn) setSelectedBox(btn.getAttribute("data-box-id"));
+    });
+  }
+  if (bookDaySeg) {
+    bookDaySeg.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-day-id]") : null;
+      if (!btn) return;
+      stage3State.dayId = btn.getAttribute("data-day-id");
+      var all = bookDaySeg.querySelectorAll("[data-day-id]");
+      for (var i = 0; i < all.length; i++) {
+        all[i].setAttribute("aria-selected", String(all[i].getAttribute("data-day-id") === stage3State.dayId));
+      }
+    });
+  }
+  if (bookTimeSeg) {
+    bookTimeSeg.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-time-id]") : null;
+      if (!btn) return;
+      stage3State.timeId = btn.getAttribute("data-time-id");
+      var all = bookTimeSeg.querySelectorAll("[data-time-id]");
+      for (var i = 0; i < all.length; i++) {
+        all[i].setAttribute("aria-selected", String(all[i].getAttribute("data-time-id") === stage3State.timeId));
+      }
+    });
+  }
+
+  function formatIcsDate(d) {
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + "T" + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + "00Z";
+  }
+
+  function downloadBookingIcs(b) {
+    var base = new Date();
+    var addDays = b.dayId === "tomorrow" ? 1 : (b.dayId === "friday" ? ((5 - base.getDay() + 7) % 7 || 7) : 0);
+    base.setDate(base.getDate() + addDays);
+    var parts = b.timeId.split(":");
+    base.setHours(Number(parts[0]) || 16, Number(parts[1]) || 0, 0, 0);
+    var end = new Date(base.getTime() + 60 * 60 * 1000);
+    var ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Remisnyk Atelier//Demo//UK",
+      "BEGIN:VEVENT",
+      "UID:" + b.code + "@remisnyk.demo",
+      "DTSTAMP:" + formatIcsDate(new Date()),
+      "DTSTART:" + formatIcsDate(base),
+      "DTEND:" + formatIcsDate(end),
+      "SUMMARY:Огляд в ательє Ремісник (" + b.code + ")",
+      "DESCRIPTION:" + b.program + " | " + b.car + " | " + b.totalLabel + " | 0 грн передоплата",
+      "LOCATION:Дніпро, вул. Механізаторів, 14 (демо)",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+    var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "remisnyk-" + b.code.toLowerCase() + ".ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  if (bookForm) {
+    bookForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var car = bookCarInput ? bookCarInput.value.trim() : "";
+      var phone = bookPhoneInput ? bookPhoneInput.value.trim() : "";
+      var digits = phone.replace(/\D/g, "");
+      if (car.length < 3) {
+        if (bookError) bookError.textContent = "Вкажіть марку та модель або номер автомобіля.";
+        if (bookCarInput) bookCarInput.focus();
+        return;
+      }
+      if (digits.length < 9) {
+        if (bookError) bookError.textContent = "Перевірте номер телефону (потрібно щонайменше 9 цифр).";
+        if (bookPhoneInput) bookPhoneInput.focus();
+        return;
+      }
+      if (bookError) bookError.textContent = "";
+
+      var draft = stage3State.activeDraft || window.__remisnykDraftConfig || {};
+      var code = "RM-" + String(1000 + Math.floor(Math.random() * 8999));
+      var progLabel = draft.mode === "duo"
+        ? (draft.pairLabel + " · " + draft.programLabel)
+        : ((draft.bodyLabel || "Седан") + " · " + (draft.paintLabel || "Шоу-кар глянець"));
+      var booking = {
+        code: code,
+        program: progLabel,
+        boxLabel: BOX_LABELS[stage3State.boxId] || BOX_LABELS.box1,
+        dayId: stage3State.dayId,
+        dayLabel: DAY_LABELS[stage3State.dayId] || "Сьогодні",
+        timeId: stage3State.timeId,
+        car: car,
+        phone: phone,
+        totalPrice: Number(draft.totalPrice) || 20100,
+        totalLabel: formatUAH(Number(draft.totalPrice) || 20100),
+        createdAt: new Date().toISOString()
+      };
+      stage3State.lastBooking = booking;
+      try { localStorage.setItem("remisnyk_demo_booking", JSON.stringify(booking)); } catch (e) {}
+
+      if (bcCodeOut) bcCodeOut.textContent = booking.code;
+      if (bcProgramOut) bcProgramOut.textContent = booking.program;
+      if (bcSlotOut) bcSlotOut.textContent = booking.dayLabel + " · " + booking.timeId + " · " + booking.boxLabel;
+      if (bcCarOut) bcCarOut.textContent = booking.car;
+      if (bcPhoneOut) bcPhoneOut.textContent = booking.phone;
+      if (bcTotalOut) bcTotalOut.textContent = booking.totalLabel;
+
+      bookForm.hidden = true;
+      if (bookConfirm) bookConfirm.hidden = false;
+    });
+  }
+
+  if (bcDownloadIcs) {
+    bcDownloadIcs.addEventListener("click", function () {
+      if (stage3State.lastBooking) downloadBookingIcs(stage3State.lastBooking);
+    });
+  }
+
+  if (bcResetBtn) {
+    bcResetBtn.addEventListener("click", function () {
+      if (bookConfirm) bookConfirm.hidden = true;
+      if (bookForm) bookForm.hidden = false;
+      if (bookCarInput) bookCarInput.focus();
+    });
+  }
+
+  /* Initial Stage 2 & Stage 3 sync & motion engine hooks */
   applyLightMode("3200");
   renderConfigurator(false);
+  renderDuo(false);
+  selectPassportZone("paint");
+  renderBookEstimate(window.__remisnykDraftConfig);
+  updateDuoScrollSheen();
 
   if (motion) {
     if (motion.initSpringSegments) motion.initSpringSegments(document);
     if (motion.initTiltAndSheen) {
       motion.initTiltAndSheen(".mat-plate-media", { maxDeg: 4.5, sheen: true });
       motion.initTiltAndSheen("#cfgSummaryCard", { maxDeg: 2.0, sheen: true });
+      motion.initTiltAndSheen("#duoMedia", { maxDeg: 3.0, sheen: true });
+      motion.initTiltAndSheen("#duoLedger, #passportCard, #bookEstimateCard", { maxDeg: 1.8, sheen: true });
     }
   }
 
-  /* Ambient mode wakeup when scrolling through Stage 2 sections */
+  /* Ambient mode wakeup when scrolling through Stage 2 & Stage 3 sections */
   if ("IntersectionObserver" in window && ambientApi) {
     var modeIo = new IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i++) {
@@ -1431,7 +2119,7 @@
         }
       }
     }, { threshold: 0.25 });
-    ["s-tunnel", "s-materials", "s-config"].forEach(function (id) {
+    ["s-tunnel", "s-materials", "s-config", "s-duo", "s-passport", "s-book"].forEach(function (id) {
       var sec = document.getElementById(id);
       if (sec) modeIo.observe(sec);
     });
@@ -1441,6 +2129,7 @@
     updateAdaptiveChrome();
     updateTunnelScrollSweep();
     updateMaterialsScrollSheen();
+    updateDuoScrollSheen();
   }, { passive: true });
   window.addEventListener("resize", updateAdaptiveChrome, { passive: true });
   if ("IntersectionObserver" in window && (heroTrack || heroSection)) {
@@ -1450,7 +2139,7 @@
   updateAdaptiveChrome();
   updateMaterialsScrollSheen();
 
-  /* Expose clean read-only inspection hooks for Stage 2 QA */
+  /* Expose clean read-only inspection hooks for Stage 2 & Stage 3 QA */
   window.RemisnykApp = {
     getState: function () {
       return {
@@ -1468,6 +2157,17 @@
           paint: stage2State.paint,
           opts: Object.assign({}, stage2State.opts),
           totalPrice: stage2State.lastTotal
+        },
+        stage3: {
+          duoPair: stage3State.duoPair,
+          duoProgram: stage3State.duoProgram,
+          duoTotal: stage3State.lastDuoTotal,
+          duoSaving: stage3State.lastDuoSaving,
+          activeZone: stage3State.activeZone,
+          boxId: stage3State.boxId,
+          dayId: stage3State.dayId,
+          timeId: stage3State.timeId,
+          hasBooking: Boolean(stage3State.lastBooking)
         }
       };
     },
@@ -1476,6 +2176,7 @@
     setBeamPercent: function (p) { setBeamPercent(p, true); },
     applyLightMode: applyLightMode,
     selectMaterial: selectMaterial,
-    applyBarrierTest: applyBarrierTest
+    applyBarrierTest: applyBarrierTest,
+    selectPassportZone: selectPassportZone
   };
 })();

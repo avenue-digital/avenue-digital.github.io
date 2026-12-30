@@ -544,36 +544,502 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
   </div>
 </section>
 
-<!-- ================= STRUCTURAL ANCHORS FOR STAGES 3 TO 4 ================= -->
-<div class="stage-anchors" id="stageAnchors" aria-label="Розділи ательє">
-  <section class="anchor-band" id="s-duo" data-ambient-mode="wash">
-    <div class="container anchor-band-inner">
-      <span class="anchor-kicker">Сімейний дует</span>
-      <h2 class="anchor-title">Два авто в одному вікні <em class="num">-12%</em></h2>
+<!-- ================= STAGE 3, SECTION 1: FAMILY DUO (-12%) ================= -->
+<section class="duo-sec" id="s-duo" data-ambient-mode="act" aria-labelledby="duoHeading">
+  <div class="container">
+    <div class="duo-head rv">
+      <div class="duo-head-copy">
+        <span class="sec-kicker">Сімейний дует</span>
+        <h2 class="sec-title" id="duoHeading">Два авто в одному вікні <em class="duo-nowrap">зі знижкою -12%</em></h2>
+        <p class="sec-lead">Заїжджайте парою в паралельні бокси ательє: єдиний огляд під світлом тунелю, спільний графік робіт і видача двох готових авто в один день.</p>
+      </div>
     </div>
-  </section>
-  <section class="anchor-band" id="s-passport" data-ambient-mode="act">
-    <div class="container anchor-band-inner">
-      <span class="anchor-kicker">Паспорт стану</span>
-      <h2 class="anchor-title">Карта мікронів <em>і рецептури салону</em></h2>
+
+    <div class="duo-grid">
+      <div class="duo-visual-col" data-curtain>
+        <div class="duo-media sheen-surface" id="duoMedia">
+          <img src="assets/family-duo-1200.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Смарагдовий SUV та еспресо GT-купе поруч у теплому боксі ательє під лінійним світлом">
+          <div class="duo-media-sheen" aria-hidden="true"></div>
+          <span class="duo-corner-tag num">-12% на пару</span>
+        </div>
+        <dl class="duo-visual-meta">
+          <div class="duo-vm-item">
+            <dt>Логістика</dt>
+            <dd>Одне вікно · Бокс 1 + Бокс 2</dd>
+          </div>
+          <div class="duo-vm-item">
+            <dt>Фіксація</dt>
+            <dd>Спільний фото-звіт обох авто</dd>
+          </div>
+          <div class="duo-vm-item">
+            <dt>Розрахунок</dt>
+            <dd class="num">0 грн передоплата</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="duo-controls-col rv">
+        <div class="duo-block">
+          <div class="cfg-label-row">
+            <span class="cfg-label">Пара автомобілів</span>
+            <span class="cfg-hint num" id="duoPairSplitOut">SUV + GT-купе</span>
+          </div>
+          <div class="seg duo-pair-seg" id="duoPairSeg" role="tablist" aria-label="Вибір пари автомобілів">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-duo-pair="suv-gt">SUV + GT-купе</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-duo-pair="cross-sedan">Кросовер + Седан</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-duo-pair="two-suv">Два позашляховики</button>
+          </div>
+        </div>
+
+        <div class="duo-block">
+          <div class="cfg-label-row">
+            <span class="cfg-label">Спільний візит</span>
+            <span class="cfg-hint">Для обох авто одночасно</span>
+          </div>
+          <div class="duo-program-list" id="duoProgramList" role="radiogroup" aria-label="Програма спільного візиту"></div>
+        </div>
+
+        <div class="duo-ledger sheen-surface" id="duoLedger" aria-live="polite">
+          <div class="duo-ledger-top">
+            <div class="duo-price-pair">
+              <span class="duo-regular-row">
+                <span>Звичайна ціна:</span>
+                <s class="num" id="duoRegularOut">36 000 грн</s>
+              </span>
+              <strong class="duo-total-val num" id="duoTotalOut">31 680 грн</strong>
+            </div>
+            <div class="duo-saving-wrap">
+              <span class="duo-saving-lbl">Економія дуету</span>
+              <strong class="duo-saving-val num" id="duoSavingOut">4 320 грн</strong>
+            </div>
+          </div>
+
+          <dl class="duo-ledger-meta">
+            <div>
+              <dt>Вікно заїзду</dt>
+              <dd>Одне вікно · Бокс 1 + Бокс 2</dd>
+            </div>
+            <div>
+              <dt>Спільний термін</dt>
+              <dd class="num" id="duoTimeOut">2 дні</dd>
+            </div>
+          </dl>
+
+          <button type="button" class="btn duo-cta-btn" id="duoFixCta">Зафіксувати дует (−12%)</button>
+          <p class="duo-confirm-note" id="duoConfirmNote" aria-live="polite"></p>
+        </div>
+      </div>
     </div>
-  </section>
-  <section class="anchor-band" id="s-book" data-ambient-mode="book">
-    <div class="container anchor-band-inner">
-      <span class="anchor-kicker">Запис у тунель</span>
-      <h2 class="anchor-title">Огляд у сухому боксі <em>без передоплати</em></h2>
+  </div>
+</section>
+
+<!-- ================= STAGE 3, SECTION 2: 3D BODY & CABIN PASSPORT ================= -->
+<section class="passport-sec" id="s-passport" data-ambient-mode="wash" aria-labelledby="passportHeading">
+  <div class="container">
+    <div class="passport-head rv">
+      <span class="sec-kicker">Паспорт стану</span>
+      <h2 class="sec-title" id="passportHeading">Карта мікронів <em>і рецептури салону</em></h2>
+      <p class="sec-lead">Натисніть на точку контролю на кресленні кузова чи інтер'єру, щоб побачити стан До і Після, допуски та код гарантійного паспорта.</p>
     </div>
-  </section>
-</div>
+
+    <div class="passport-grid">
+      <div class="passport-stage-col rv">
+        <div class="passport-blueprint sheen-surface" id="passportBlueprint" aria-label="Інтерактивна схема контролю кузова й салону">
+          <div class="bp-header">
+            <span class="bp-title">Архітектурна карта · GT-купе</span>
+            <span class="bp-scale num">Масштаб 1:24 · 5 зон</span>
+          </div>
+
+          <div class="bp-canvas">
+            <svg class="bp-svg" viewBox="0 0 760 440" fill="none" stroke="currentColor" aria-hidden="true">
+              <!-- Guide axes -->
+              <line x1="36" y1="216" x2="724" y2="216" stroke-width="0.8" stroke-dasharray="4 6" opacity="0.28"/>
+              <line x1="380" y1="22" x2="380" y2="418" stroke-width="0.8" stroke-dasharray="3 7" opacity="0.16"/>
+
+              <!-- Side profile elevation label -->
+              <text x="42" y="42" fill="currentColor" stroke="none" font-size="11" letter-spacing="1.6" opacity="0.56">ПРОФІЛЬ КУЗОВА</text>
+
+              <!-- GT-Coupe Side Profile (front left -> rear right) -->
+              <path d="M98 168 L104 144 Q112 126 146 118 L244 106 Q284 100 326 76 Q388 46 474 48 Q544 50 612 88 L646 106 Q664 114 666 138 L664 168 L586 168 A44 44 0 0 0 498 168 L266 168 A44 44 0 0 0 178 168 Z" stroke-width="1.5" opacity="0.88"/>
+              <!-- Greenhouse glass -->
+              <path d="M262 110 Q304 86 346 66 Q400 54 468 56 Q522 58 576 92 L588 106 Z" stroke-width="1.1" opacity="0.52"/>
+              <line x1="418" y1="56" x2="410" y2="108" stroke-width="1" opacity="0.44"/>
+              <!-- Door shut lines & shoulder crease -->
+              <path d="M294 110 L288 164 M436 108 L442 164" stroke-width="1" opacity="0.50"/>
+              <path d="M126 136 Q286 122 440 120 Q554 118 650 126" stroke-width="0.9" opacity="0.34"/>
+              <path d="M358 122 L386 122" stroke-width="1.4" opacity="0.62"/>
+              <!-- Headlight / taillight contours -->
+              <path d="M108 130 Q126 124 150 126" stroke-width="1.2" opacity="0.58"/>
+              <path d="M648 118 L662 122 L660 134" stroke-width="1.2" opacity="0.58"/>
+              <!-- Wheels -->
+              <circle cx="222" cy="168" r="34" stroke-width="1.4" opacity="0.78"/>
+              <circle cx="222" cy="168" r="22" stroke-width="1" opacity="0.46"/>
+              <circle cx="222" cy="168" r="6" stroke-width="1" opacity="0.55"/>
+              <circle cx="542" cy="168" r="34" stroke-width="1.4" opacity="0.78"/>
+              <circle cx="542" cy="168" r="22" stroke-width="1" opacity="0.46"/>
+              <circle cx="542" cy="168" r="6" stroke-width="1" opacity="0.55"/>
+              <!-- Dimension baseline -->
+              <line x1="98" y1="196" x2="666" y2="196" stroke-width="0.8" opacity="0.34"/>
+              <line x1="98" y1="190" x2="98" y2="202" stroke-width="0.8" opacity="0.44"/>
+              <line x1="666" y1="190" x2="666" y2="202" stroke-width="0.8" opacity="0.44"/>
+
+              <!-- Top-down cabin plan label -->
+              <text x="42" y="246" fill="currentColor" stroke="none" font-size="11" letter-spacing="1.6" opacity="0.56">ПЛАН САЛОНУ ТА КУЗОВА</text>
+
+              <!-- GT-Coupe Top-Down Outline -->
+              <path d="M126 266 Q160 250 248 248 L516 248 Q610 252 644 274 Q666 298 666 326 Q666 354 644 378 Q610 400 516 404 L248 404 Q160 402 126 386 Q98 362 98 326 Q98 290 126 266 Z" stroke-width="1.5" opacity="0.88"/>
+              <!-- Hood contour -->
+              <path d="M132 292 Q196 286 242 276 M132 360 Q196 366 242 376" stroke-width="0.9" opacity="0.36"/>
+              <!-- Cabin greenhouse top view -->
+              <path d="M244 274 L526 276 Q586 288 594 326 Q586 364 526 376 L244 378 Q226 352 226 326 Q226 300 244 274 Z" stroke-width="1.2" opacity="0.60"/>
+              <!-- Dashboard & center tunnel -->
+              <path d="M250 278 Q266 326 250 374" stroke-width="1.1" opacity="0.52"/>
+              <rect x="266" y="314" width="218" height="28" rx="5" stroke-width="1.1" opacity="0.64"/>
+              <line x1="292" y1="328" x2="458" y2="328" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.38"/>
+              <!-- Steering wheel (left seat = top) -->
+              <circle cx="277" cy="295" r="14" stroke-width="1.5" opacity="0.86"/>
+              <line x1="277" y1="281" x2="277" y2="309" stroke-width="0.9" opacity="0.50"/>
+              <!-- Front seats (Nappa) -->
+              <rect x="334" y="268" width="76" height="28" rx="6" stroke-width="1.2" opacity="0.78"/>
+              <rect x="394" y="270" width="16" height="24" rx="4" stroke-width="1" opacity="0.55"/>
+              <rect x="334" y="356" width="76" height="28" rx="6" stroke-width="1.2" opacity="0.78"/>
+              <rect x="394" y="358" width="16" height="24" rx="4" stroke-width="1" opacity="0.55"/>
+              <!-- Rear seats -->
+              <path d="M474 282 L528 282 Q546 284 546 304 L546 348 Q546 368 528 370 L474 370 Q462 368 462 350 L462 302 Q462 284 474 282 Z" stroke-width="1.1" opacity="0.48"/>
+              <!-- Air purification concentric rings -->
+              <circle cx="586" cy="326" r="24" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.42"/>
+              <circle cx="586" cy="326" r="38" stroke-width="0.8" stroke-dasharray="2 6" opacity="0.26"/>
+            </svg>
+
+            <div class="bp-pins" id="passportPins" role="tablist" aria-label="Точки контролю на схемі">
+              <button type="button" class="bp-pin is-active" role="tab" aria-selected="true" data-zone-id="paint" style="left:48%;top:31%;">
+                <span class="bp-pin-dot" aria-hidden="true"></span>
+                <span class="bp-pin-label">Лак дверей · <span class="num">118 мкм</span></span>
+              </button>
+              <button type="button" class="bp-pin" role="tab" aria-selected="false" data-zone-id="nappa" style="left:49%;top:64%;">
+                <span class="bp-pin-dot" aria-hidden="true"></span>
+                <span class="bp-pin-label">Водійська Nappa</span>
+              </button>
+              <button type="button" class="bp-pin" role="tab" aria-selected="false" data-zone-id="wheel" style="left:36.5%;top:67%;">
+                <span class="bp-pin-dot" aria-hidden="true"></span>
+                <span class="bp-pin-label">Кермо алькантара</span>
+              </button>
+              <button type="button" class="bp-pin" role="tab" aria-selected="false" data-zone-id="veneer" style="left:57%;top:75%;">
+                <span class="bp-pin-dot" aria-hidden="true"></span>
+                <span class="bp-pin-label">Шпон і Piano Black</span>
+              </button>
+              <button type="button" class="bp-pin" role="tab" aria-selected="false" data-zone-id="ozone" style="left:77%;top:74%;">
+                <span class="bp-pin-dot" aria-hidden="true"></span>
+                <span class="bp-pin-label">Пар і озон</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bp-zone-tabs" id="passportZoneTabs" role="group" aria-label="Швидкий вибір зони паспорта"></div>
+        </div>
+      </div>
+
+      <aside class="passport-card sheen-surface" id="passportCard" aria-live="polite">
+        <div class="pp-top">
+          <span class="sec-kicker">Паспорт ательє</span>
+          <span class="pp-code num" id="ppCodeOut">RM-24-L118</span>
+        </div>
+
+        <div class="pp-title-wrap">
+          <span class="pp-location" id="ppLocationOut">Лівий борт · Дверна панель</span>
+          <h3 class="pp-title" id="ppTitleOut">Лак дверей · 118 мкм</h3>
+        </div>
+
+        <div class="pp-delta">
+          <div class="pp-state">
+            <span class="pp-state-lbl">До робіт</span>
+            <strong class="pp-state-val num" id="ppBeforeOut">119.8 мкм · 74 GU</strong>
+          </div>
+          <svg class="pp-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+          <div class="pp-state pp-state-after">
+            <span class="pp-state-lbl">Після ательє</span>
+            <strong class="pp-state-val num" id="ppAfterOut">118.0 мкм · 98 GU</strong>
+          </div>
+        </div>
+
+        <div class="pp-meter">
+          <div class="pp-meter-head">
+            <span id="ppMeterLabel">Індекс дзеркальності 60°</span>
+            <span class="num" id="ppMeterValue">98%</span>
+          </div>
+          <div class="pp-meter-track" aria-hidden="true">
+            <div class="pp-meter-fill" id="ppMeterFill" style="transform:scaleX(0.98);"></div>
+          </div>
+        </div>
+
+        <dl class="pp-specs">
+          <div class="pp-spec-row">
+            <dt>Точність контролю</dt>
+            <dd class="num" id="ppPrecisionOut">1.8 мкм безпечний зйом · 98 GU</dd>
+          </div>
+          <div class="pp-spec-row">
+            <dt>Рецептура догляду</dt>
+            <dd id="ppRecipeOut">Двоступенева корекція під світлом 3200K, знежирення без розчинників, консервація глибини.</dd>
+          </div>
+          <div class="pp-spec-row">
+            <dt>Повторний огляд</dt>
+            <dd class="num" id="ppIntervalOut">Через 6 міс або 10 000 км</dd>
+          </div>
+        </dl>
+
+        <button type="button" class="btn pp-cta-btn" id="ppApplyZoneBtn">Додати цю зону до кошторису</button>
+      </aside>
+    </div>
+
+    <ul class="craft-standards rv" aria-label="Стандарти якості ательє">
+      <li class="cs-item">
+        <svg class="cs-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+          <circle cx="12" cy="12" r="8"/>
+          <path d="M12 12l4-3.5M12 4v2M4 12h2M20 12h-2"/>
+        </svg>
+        <div class="cs-copy">
+          <strong>Блискомір 60° до і після</strong>
+          <span>Фіксуємо дзеркальність лаку в одиницях GU на кожній контрольній панелі при однаковому освітленні.</span>
+        </div>
+      </li>
+      <li class="cs-item">
+        <svg class="cs-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l6 7a6 6 0 1 1-12 0l6-7z"/>
+          <path d="M9.5 14.5a3 3 0 0 0 3.5 2.5"/>
+        </svg>
+        <div class="cs-copy">
+          <strong>pH-нейтральна хімія без силікону</strong>
+          <span>Повертаємо природну матовість шкірі та шпону без слизької плівки й агресивних розчинників.</span>
+        </div>
+      </li>
+      <li class="cs-item">
+        <svg class="cs-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="13" rx="1"/>
+          <circle cx="12" cy="12.5" r="3"/>
+          <path d="M8 6l1.5-2h5L16 6"/>
+        </svg>
+        <div class="cs-copy">
+          <strong>Фото-звіт перед видачею ключів</strong>
+          <span>Документуємо кожен етап під лінійним світлом тунелю ще до моменту вашого приїзду за автомобілем.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= STAGE 3, SECTION 3: BOOKING STAGE ================= -->
+<section class="book-sec" id="s-book" data-ambient-mode="book" aria-labelledby="bookHeading">
+  <div class="container">
+    <div class="book-head rv">
+      <span class="sec-kicker">Запис на огляд</span>
+      <h2 class="sec-title" id="bookHeading">Сухий бокс <em>без передоплати</em></h2>
+      <p class="sec-lead">Підтверджуємо кошторис після короткого огляду лаку й салону під лінійним світлом. Жодних авансів до початку робіт.</p>
+    </div>
+
+    <div class="book-grid">
+      <aside class="book-estimate sheen-surface" id="bookEstimateCard" aria-label="Підсумок обраної програми">
+        <div class="be-top">
+          <span class="sec-kicker">Обрана програма</span>
+          <span class="be-source-tag" id="bookSourceTag">Типовий сценарій</span>
+        </div>
+
+        <div class="be-price-wrap">
+          <span class="be-regular-line" id="bookRegularLine" hidden>
+            <span>Звичайна ціна:</span>
+            <s class="num" id="bookRegularOut">0 грн</s>
+            <span class="be-save-chip num" id="bookSavingChip">-0 грн</span>
+          </span>
+          <strong class="be-total-val num" id="bookTotalOut">20 100 грн</strong>
+          <span class="be-total-note" id="bookProgramTitle">Шоу-кар глянець 2-3 етапи + Nappa</span>
+        </div>
+
+        <dl class="be-meta">
+          <div>
+            <dt>Орієнтовний час</dt>
+            <dd class="num" id="bookTimeOut">2 дні</dd>
+          </div>
+          <div>
+            <dt>Гарантія</dt>
+            <dd class="num" id="bookWarrantyOut">24 міс</dd>
+          </div>
+        </dl>
+
+        <ul class="be-lines" id="bookBreakdownList"></ul>
+
+        <div class="be-actions">
+          <a href="#s-config" class="be-edit-link" id="bookEditLink">Змінити програму у конфігураторі</a>
+        </div>
+
+        <div class="be-contacts">
+          <span class="be-contacts-lbl">Прямий зв'язок з ательє · демо</span>
+          <div class="be-contact-row">
+            <a href="https://t.me/avenuedigital_ua" target="_blank" rel="noopener" class="be-contact-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 4L3 11l7 2.5L13 20l8-16z"/>
+                <path d="M10 13.5L21 4"/>
+              </svg>
+              <span>Telegram</span>
+            </a>
+            <a href="tel:+380670001248" class="be-contact-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.77.66 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.32 1.7.54 2.6.66A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span class="num">+380 67 000 12 48</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="book-form-wrap">
+        <form class="book-form" id="bookForm" novalidate>
+          <div class="bk-block">
+            <span class="cfg-label">Оберіть бокс</span>
+            <div class="bk-box-list" id="bookBoxList" role="radiogroup" aria-label="Вибір боксу ательє">
+              <button type="button" class="choice-row bk-box-btn" role="radio" aria-checked="true" data-box-id="box1">
+                <span class="choice-mark"></span>
+                <span class="choice-txt">
+                  <span class="choice-title">Бокс 1 · Світловий тунель</span>
+                  <span class="choice-desc">Полірування кузова, контроль лаку 3200K, захисна кераміка.</span>
+                </span>
+                <span class="choice-price">Тунель</span>
+              </button>
+              <button type="button" class="choice-row bk-box-btn" role="radio" aria-checked="false" data-box-id="box2">
+                <span class="choice-mark"></span>
+                <span class="choice-txt">
+                  <span class="choice-title">Бокс 2 · Інтер'єр та Nappa</span>
+                  <span class="choice-desc">Чиста зона шкіри, алькантари, шпону, пари та озонації.</span>
+                </span>
+                <span class="choice-price">Салон</span>
+              </button>
+              <button type="button" class="choice-row bk-box-btn" role="radio" aria-checked="false" data-box-id="box12">
+                <span class="choice-mark"></span>
+                <span class="choice-txt">
+                  <span class="choice-title">Бокс 1+2 · Сімейний дует</span>
+                  <span class="choice-desc">Одночасний заїзд двох автомобілів зі знижкою -12%.</span>
+                </span>
+                <span class="choice-price num">-12%</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bk-block bk-datetime-grid">
+            <div class="bk-dt-col">
+              <span class="cfg-label">День заїзду</span>
+              <div class="seg bk-seg" id="bookDaySeg" role="tablist" aria-label="День візиту">
+                <button type="button" class="seg-btn" role="tab" aria-selected="true" data-day-id="today">Сьогодні</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-day-id="tomorrow">Завтра</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-day-id="friday">П'ятниця</button>
+              </div>
+            </div>
+            <div class="bk-dt-col">
+              <span class="cfg-label">Час огляду</span>
+              <div class="seg bk-seg" id="bookTimeSeg" role="tablist" aria-label="Час візиту">
+                <button type="button" class="seg-btn num" role="tab" aria-selected="false" data-time-id="10:30">10:30</button>
+                <button type="button" class="seg-btn num" role="tab" aria-selected="false" data-time-id="14:00">14:00</button>
+                <button type="button" class="seg-btn num" role="tab" aria-selected="true" data-time-id="16:00">16:00</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bk-block bk-inputs-grid">
+            <label class="bk-field" for="bookCarInput">
+              <span class="bk-field-label">Марка та номер авто</span>
+              <input class="bk-input" id="bookCarInput" name="car" type="text" autocomplete="off" placeholder="Porsche Cayenne · AE 4820 KT" required>
+            </label>
+            <label class="bk-field" for="bookPhoneInput">
+              <span class="bk-field-label">Телефон для підтвердження</span>
+              <input class="bk-input num" id="bookPhoneInput" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 67 000 00 00" required>
+            </label>
+          </div>
+
+          <p class="bk-error" id="bookError" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn bk-submit-btn" id="bookSubmitBtn">Записатися без передоплати</button>
+          <p class="bk-footnote">0 грн передоплата · Демонстраційна форма: заявка фіксується лише локально у вашому браузері.</p>
+        </form>
+
+        <div class="book-confirm" id="bookConfirm" hidden aria-live="polite">
+          <div class="bc-head">
+            <span class="bc-check" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+                <path d="M5 12.5l4.5 4.5L19 7.5"/>
+              </svg>
+            </span>
+            <div>
+              <span class="sec-kicker">Демо-заявку зафіксовано</span>
+              <h3 class="bc-title">Очікуємо вас у сухому боксі</h3>
+            </div>
+            <span class="bc-code num" id="bcCodeOut">RM-4821</span>
+          </div>
+
+          <dl class="bc-summary">
+            <div>
+              <dt>Програма</dt>
+              <dd id="bcProgramOut"></dd>
+            </div>
+            <div>
+              <dt>Бокс і час</dt>
+              <dd class="num" id="bcSlotOut"></dd>
+            </div>
+            <div>
+              <dt>Автомобіль</dt>
+              <dd id="bcCarOut"></dd>
+            </div>
+            <div>
+              <dt>Телефон</dt>
+              <dd class="num" id="bcPhoneOut"></dd>
+            </div>
+            <div>
+              <dt>Сума до огляду</dt>
+              <dd class="num" id="bcTotalOut"></dd>
+            </div>
+          </dl>
+
+          <div class="bc-actions">
+            <button type="button" class="btn bc-ics-btn" id="bcDownloadIcs">Зберегти в календар (.ics)</button>
+            <button type="button" class="bc-reset-btn" id="bcResetBtn">Оформити ще один запис</button>
+          </div>
+          <p class="bc-note">Онлайн-кабінет «Мій гараж» і збереження історії візитів підключаються у наступному оновленні ательє.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <span class="footer-name">Ремісник</span>
-      <span class="footer-note">Бутик-ательє глибокого глянцю та шкіри · Демонстраційний проєкт Avenue Studio</span>
+<footer class="site-footer" id="siteFooter">
+  <div class="container footer-grid">
+    <div class="footer-col-brand">
+      <div class="footer-brand-row">
+        <svg class="footer-mark" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4.5 20.5L8.5 7.5H19.5L23.5 20.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M9.5 14H18.5" stroke-dasharray="2.4 2.6" stroke-linecap="round"/>
+          <path d="M7 23.5H21" stroke-linecap="square"/>
+          <circle cx="14" cy="4.2" r="1.4" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="footer-name">Ремісник</span>
+      </div>
+      <p class="footer-note">Бутик-ательє глибокого глянцю та інтер'єру · Дніпро (демо-студія)</p>
+      <p class="footer-meta num">Щодня · 09:00 до 20:00 · вул. Механізаторів, 14 · 0 грн передоплата</p>
     </div>
-    <div class="footer-meta num">Щодня · 09:00 до 20:00 · 0 грн передоплата</div>
+
+    <div class="footer-col-theme">
+      <span class="footer-lbl">Палітра ательє</span>
+      <div class="footer-theme-swatches" id="footerThemeSwatches" role="group" aria-label="Перемкнути палітру сайту"></div>
+    </div>
+
+    <div class="footer-col-b2b">
+      <span class="footer-lbl">Вітрина проєкту</span>
+      <a href="../../../?demo=remisnyk" class="footer-b2b-link">
+        <span>Avenue Digital · Замовити такий сайт</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+          <path d="M7 17L17 7M9 7h8v8"/>
+        </svg>
+      </a>
+      <span class="footer-demo-hint">Демонстраційна версія без реальних платежів</span>
+    </div>
   </div>
 </footer>
 </div>
