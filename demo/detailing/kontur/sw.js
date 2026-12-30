@@ -11,6 +11,7 @@ var SHELL = [
   "./icon.svg",
   "./icon-192.png",
   "./assets/vendor/qr-mini.js",
+  "./assets/hero-1440.webp",
   "./assets/hero-800.webp",
   "./assets/lkp-swirl-1200.webp",
   "./assets/lkp-mirror-1200.webp",

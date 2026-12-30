@@ -3,6 +3,7 @@
   "niches": [
     {
       "id": "barber", "name": "Барбершоп", "all": "demo/barbershop/",
+      "calcUnits": { "unitSg": "крісло", "unitGenSg": "крісла", "unitGen": "крісел", "unitPl": "крісла", "bizGen": "барбершопу", "placeholder": "Наприклад, Канон · Дніпро" },
       "concepts": [
         { "name": "Сталь і Пара", "url": "demo/barbershop/stal/", "img": "assets/phone/barber-stal.jpg", "ds": "stal", "who": "Чоловічий салон, гоління бритвою", "hook": "Королівське гоління крок за кроком" },
         { "name": "Крій", "url": "demo/barbershop/kriy/", "img": "assets/phone/barber-kriy.jpg", "ds": "kriy", "who": "Стильний барбершоп", "hook": "Лукбук і підбір стрижки під обличчя" },
@@ -15,7 +16,16 @@
       "soon": 0
     },
     {
+      "id": "detailing", "name": "Детейлінг", "all": "",
+      "calcUnits": { "unitSg": "бокс", "unitGenSg": "боксу", "unitGen": "боксів", "unitPl": "бокси", "bizGen": "детейлінг-студії", "placeholder": "Наприклад, КОНТУР · Київ" },
+      "concepts": [
+        { "name": "КОНТУР", "url": "demo/detailing/kontur/", "img": "assets/phone/detailing-kontur.jpg", "ds": "kontur", "who": "Ательє захисту кузова", "hook": "Конфігуратор PPF, тест світла і гідрофобу, паспорт AUTO.RIA" }
+      ],
+      "soon": 2
+    },
+    {
       "id": "sto", "name": "СТО", "all": "",
+      "calcUnits": { "unitSg": "бокс", "unitGenSg": "боксу", "unitGen": "боксів", "unitPl": "бокси", "bizGen": "СТО", "placeholder": "Наприклад, Шина Плюс · Дніпро" },
       "concepts": [
         { "name": "Табло", "url": "demo/sto/", "img": "assets/phone/sto.jpg", "ds": "", "who": "Шиномонтаж і ходова", "hook": "Табло боксів і правило +7 °C" }
       ],
@@ -23,6 +33,7 @@
     },
     {
       "id": "nails", "name": "Манікюр", "all": "",
+      "calcUnits": { "unitSg": "стіл", "unitGenSg": "стола", "unitGen": "столів", "unitPl": "столи", "bizGen": "студії манікюру", "placeholder": "Наприклад, Nude Lab · Львів" },
       "concepts": [
         { "name": "Палітра", "url": "demo/nails/", "img": "assets/phone/nails.jpg", "ds": "", "who": "Нейл-студія", "hook": "Примірка відтінку до запису" }
       ],
@@ -30,6 +41,7 @@
     },
     {
       "id": "lash", "name": "Вії та брови", "all": "",
+      "calcUnits": { "unitSg": "місце", "unitGenSg": "місця", "unitGen": "місць", "unitPl": "місця", "bizGen": "студії брів і вій", "placeholder": "Наприклад, Погляд · Дніпро" },
       "concepts": [
         { "name": "Примірка", "url": "demo/lash/", "img": "assets/phone/lash.jpg", "ds": "", "who": "Lash- і brow-майстер", "hook": "Ефект вій до запису" }
       ],
@@ -37,6 +49,7 @@
     },
     {
       "id": "groom", "name": "Грумінг", "all": "",
+      "calcUnits": { "unitSg": "стіл", "unitGenSg": "стола", "unitGen": "столів", "unitPl": "столи", "bizGen": "грумінг-салону", "placeholder": "Наприклад, Хвостик · Дніпро" },
       "concepts": [
         { "name": "Картка улюбленця", "url": "demo/groom/", "img": "assets/phone/groom.jpg", "ds": "", "who": "Грумінг-салон", "hook": "Порода й вага одразу в записі" }
       ],
@@ -44,6 +57,7 @@
     },
     {
       "id": "massage", "name": "Масаж", "all": "",
+      "calcUnits": { "unitSg": "кабінет", "unitGenSg": "кабінету", "unitGen": "кабінетів", "unitPl": "кабінети", "bizGen": "масажного кабінету", "placeholder": "Наприклад, Тиша · Дніпро" },
       "concepts": [
         { "name": "Дихання", "url": "demo/massage/", "img": "assets/phone/massage.jpg", "ds": "", "who": "Масажний кабінет", "hook": "Спокійний ритм і курс сеансів" }
       ],
@@ -51,6 +65,7 @@
     },
     {
       "id": "dental", "name": "Стоматологія", "all": "",
+      "calcUnits": { "unitSg": "кабінет", "unitGenSg": "кабінету", "unitGen": "кабінетів", "unitPl": "кабінети", "bizGen": "клініки", "placeholder": "Наприклад, Дента+ · Київ" },
       "concepts": [
         { "name": "Прозорий кошторис", "url": "demo/dental/", "img": "assets/phone/dental.jpg", "ds": "", "who": "Приватна клініка", "hook": "Ціна лікування до візиту" }
       ],

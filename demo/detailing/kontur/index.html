@@ -492,6 +492,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
           <a href="https://t.me/avenue_digital" target="_blank" rel="noopener" class="btn btn-primary" id="tgEstimateLink" data-av-track="cfg_send_tg">Надіслати кошторис у Telegram</a>
           <a href="#s-book" class="btn btn-ghost" id="transferToBookBtn">Перенести у запис на огляд</a>
           <button type="button" class="btn btn-ghost" id="exportEstimateBtn">Зберегти кошторис 4:5 PNG</button>
+          <button type="button" class="btn btn-ghost" id="shareConfigBtn">Поділитися розрахунком</button>
           <div class="export-status" id="estimateExportStatus" role="status"></div>
         </div>
       </aside>
@@ -874,7 +875,10 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
           <a href="https://t.me/avenue_digital" target="_blank" rel="noopener" class="btn btn-ghost" style="flex:1;" data-av-track="book_tg_tap">Написати в Telegram</a>
           <a href="tel:+380500000000" class="btn btn-ghost" style="flex:1;" data-av-track="book_call_tap">Подзвонити</a>
         </div>
-        <div class="book-confirm" id="bookConfirm" role="status"></div>
+        <div class="book-confirm" id="bookConfirm" role="status">
+          <p id="bookConfirmText"></p>
+          <button type="button" class="btn btn-ghost book-ics-btn" id="bookIcsBtn" hidden>Додати у Google / Apple Calendar (.ics)</button>
+        </div>
         <div class="book-sound-row">
           <span class="book-sound-note">0 грн передоплата · спокійний інтерфейс без нав'язливих ефектів</span>
           <button type="button" class="chip-btn" id="soundToggleBtn" aria-pressed="false">Звук: вимк.</button>
@@ -960,6 +964,18 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
       <div><div class="kpi-val num" style="color:var(--ok);" id="pultSubRev">79 800 грн</div><div class="kpi-lbl">виручка абонементів мийки</div></div>
       <div><div class="kpi-val num" style="color:var(--accent);" id="pultUplift">+148 000 грн</div><div class="kpi-lbl">ріст чека з конфігуратором</div></div>
       <div><div class="kpi-val num" id="pultHoursSaved">26 год/міс.</div><div class="kpi-lbl">економії на переписці в Direct</div></div>
+    </div>
+
+    <div class="roi-avenue-box" id="roiAvenueBox">
+      <div class="roi-avenue-head">
+        <span class="roi-avenue-lbl">Окупність системи Avenue</span>
+        <div class="seg" role="group" aria-label="Масштаб студії" id="roiScopeSeg">
+          <button type="button" class="seg-btn" data-roi-scope="single" aria-pressed="true">1 студія</button>
+          <button type="button" class="seg-btn" data-roi-scope="chain" aria-pressed="false">Мережа 2-3 філії</button>
+        </div>
+      </div>
+      <div class="roi-avenue-val num" id="pultRoiHeadline">1 замовлення за вашим чеком (42 000 грн) = 4+ роки сайту й системи запису</div>
+      <div class="roi-avenue-sub num" id="pultRoiSub">Тариф «Бізнес»: запуск 2 950 грн + 790 грн/міс. · 0% передоплати</div>
     </div>
 
     <div style="display:grid; gap:8px; margin-top:14px;">

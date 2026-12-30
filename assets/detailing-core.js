@@ -298,6 +298,162 @@
     return base.replace(/#.*$/, "").replace(/\?.*$/, "") + "?" + params.toString() + "#s-passport";
   }
 
+  /* Pure URL share-config encoder/decoder with strict whitelist validation (0 XSS). */
+  function encodeConfigToQuery(input) {
+    var src = input || {};
+    var params = new URLSearchParams();
+    var car = String(src.car || "").trim();
+    for (var i = 0; i < QUICK_CARS.length; i++) {
+      if (QUICK_CARS[i].id === car) { params.set("car", car); break; }
+    }
+    if (src.cls && CLS_MULT[src.cls]) params.set("cls", src.cls);
+
+    var pkg = String(src.pkg || src.preset || "").trim();
+    if (PRESETS[pkg] || pkg === "custom") params.set("pkg", pkg);
+
+    var selList = [];
+    if (src.selected instanceof Set) src.selected.forEach(function (z) { selList.push(z); });
+    else if (Array.isArray(src.zones)) selList = src.zones.slice();
+    else if (Array.isArray(src.selected)) selList = src.selected.slice();
+    var validZones = [];
+    selList.forEach(function (z) {
+      if (getZone(z) && validZones.indexOf(z) < 0) validZones.push(z);
+    });
+    if (validZones.length && (pkg === "custom" || (PRESETS[pkg] && !sameZoneSet(PRESETS[pkg].zones, new Set(validZones))))) {
+      params.set("zones", validZones.join(","));
+    }
+
+    var finish = src.finish === "satin" ? "satin" : "gloss";
+    params.set("finish", finish);
+
+    var addonIds = [];
+    if (Array.isArray(src.addons)) {
+      src.addons.forEach(function (a) { if (getAddon(a) && addonIds.indexOf(a) < 0) addonIds.push(a); });
+    } else if (src.addons && typeof src.addons === "object") {
+      ADDONS.forEach(function (ad) { if (src.addons[ad.id]) addonIds.push(ad.id); });
+    }
+    if (addonIds.length) params.set("addons", addonIds.join(","));
+
+    if (src.oldFilm || src.removeOld) params.set("oldFilm", "1");
+    return params.toString();
+  }
+
+  function decodeConfigFromQuery(search) {
+    var raw = String(search == null ? "" : search).replace(/^\?/, "");
+    if (!raw) return null;
+    var params;
+    try { params = new URLSearchParams(raw); } catch (e) { return null; }
+    var keys = ["car", "cls", "pkg", "finish", "addons", "oldFilm", "zones"];
+    var hasAny = false;
+    for (var i = 0; i < keys.length; i++) {
+      if (params.has(keys[i])) { hasAny = true; break; }
+    }
+    if (!hasAny) return null;
+
+    var car = "";
+    var carCls = "";
+    var rawCar = String(params.get("car") || "").trim();
+    for (var j = 0; j < QUICK_CARS.length; j++) {
+      if (QUICK_CARS[j].id === rawCar) {
+        car = QUICK_CARS[j].id;
+        carCls = QUICK_CARS[j].cls;
+        break;
+      }
+    }
+
+    var rawCls = String(params.get("cls") || "").trim();
+    var cls = CLS_MULT[rawCls] ? rawCls : (carCls || "");
+
+    var rawPkg = String(params.get("pkg") || "").trim();
+    var pkg = (PRESETS[rawPkg] || rawPkg === "custom") ? rawPkg : "";
+
+    var zones = [];
+    var rawZones = String(params.get("zones") || "").trim();
+    if (rawZones) {
+      rawZones.split(",").forEach(function (z) {
+        var id = z.trim();
+        if (getZone(id) && zones.indexOf(id) < 0) zones.push(id);
+      });
+    }
+    if (!zones.length && pkg && PRESETS[pkg]) {
+      zones = PRESETS[pkg].zones.slice();
+    }
+
+    var rawFin = String(params.get("finish") || "").trim();
+    var finish = (rawFin === "satin" || rawFin === "gloss") ? rawFin : "";
+
+    var addons = {};
+    var rawAddons = String(params.get("addons") || "").trim();
+    if (rawAddons) {
+      rawAddons.split(",").forEach(function (a) {
+        var id = a.trim();
+        if (getAddon(id)) addons[id] = true;
+      });
+    } else if (pkg === "styling" && PRESETS.styling.addons) {
+      PRESETS.styling.addons.forEach(function (id) { addons[id] = true; });
+    }
+
+    var removeOld = params.get("oldFilm") === "1";
+
+    return {
+      car: car,
+      cls: cls,
+      pkg: pkg,
+      zones: zones,
+      finish: finish,
+      addons: addons,
+      removeOld: removeOld
+    };
+  }
+
+  function icsEscape(str) {
+    return String(str == null ? "" : str)
+      .replace(/[\u2013\u2014]/g, "-")
+      .replace(/\\/g, "\\\\")
+      .replace(/\r?\n/g, "\\n")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,");
+  }
+
+  function toIcsUtc(d) {
+    var iso = d.toISOString();
+    return iso.replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  }
+
+  /* RFC 5545 .ics calendar event builder for inspection booking. */
+  function buildBookingIcs(opts) {
+    var o = opts || {};
+    var start = o.startDate instanceof Date && !isNaN(o.startDate.getTime()) ? o.startDate : new Date(Date.now() + 86400000);
+    var dur = Math.max(15, Number(o.durationMin) || 45);
+    var end = new Date(start.getTime() + dur * 60000);
+    var now = new Date();
+    var title = String(o.title || "Огляд авто під світлом · КОНТУР").trim();
+    var location = String(o.location || "Детейлінг-студія КОНТУР").trim();
+    var reminder = "Не мийте авто за 12 год до огляду.";
+    var descRaw = String(o.description || "").trim();
+    var desc = descRaw ? (descRaw.indexOf("12 год") >= 0 ? descRaw : descRaw + "\n" + reminder) : reminder;
+    var uid = "kontur-" + start.getTime() + "-" + Math.abs(Math.floor(dur)) + "@avenue-digital.local";
+
+    return [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Avenue Digital//KONTUR//UK",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      "UID:" + uid,
+      "DTSTAMP:" + toIcsUtc(now),
+      "DTSTART:" + toIcsUtc(start),
+      "DTEND:" + toIcsUtc(end),
+      "SUMMARY:" + icsEscape(title),
+      "LOCATION:" + icsEscape(location),
+      "DESCRIPTION:" + icsEscape(desc),
+      "END:VEVENT",
+      "END:VCALENDAR",
+      ""
+    ].join("\r\n");
+  }
+
   /* Date helpers for End-to-End booking timeline: Config -> Handover -> First Safe Wash */
   function computeTimeline(slotOffsetDays, workDays, irDryOn) {
     var now = new Date();
@@ -527,6 +683,9 @@
     calcWashSub: calcWashSub,
     makeRefCode: makeRefCode,
     buildPassportUrl: buildPassportUrl,
+    encodeConfigToQuery: encodeConfigToQuery,
+    decodeConfigFromQuery: decodeConfigFromQuery,
+    buildBookingIcs: buildBookingIcs,
     computeTimeline: computeTimeline,
     exportEstimatePng: exportEstimatePng,
     exportStoryPng: exportStoryPng

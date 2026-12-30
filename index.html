@@ -2325,7 +2325,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
     if ($('c-morning-unit')) $('c-morning-unit').textContent = csMeta.unitSg;
     if ($('o-morning')) $('o-morning').textContent = morning + ' на ' + csMeta.unitSg;
     if ($('c-disclaimer')) $('c-disclaimer').textContent = 'Розрахунок-орієнтир на типових цифрах ' + csMeta.bizGen + '. Реальний результат залежить від графіка й потоку клієнтів.';
-    if ($('c-brand')) $('c-brand').placeholder = csMeta.ph;
+    if ($('c-brand')) $('c-brand').placeholder = csMeta.placeholder || csMeta.ph;
     countTo(loss);
     renderRoiChart(loss);
     $('c-note').innerHTML = loss > 0
@@ -2359,11 +2359,45 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line)}
   }
   var activeCalcCase = 'barber';
   var CALC_CASES = {
-    barber: { lbl: 'Кількість крісел', unitSg: 'крісло', unitGenSg: 'крісла', unitGen: 'крісел', bizGen: 'барбершопу', ph: 'Наприклад, Канон · Дніпро', chairs: 4, check: 600, min: 200, max: 3000, step: 50, no: 2, miss: 3, morning: 1 },
-    detailing: { lbl: 'Кількість боксів', unitSg: 'бокс', unitGenSg: 'боксу', unitGen: 'боксів', bizGen: 'детейлінг-студії', ph: 'Наприклад, КОНТУР · Київ', chairs: 3, check: 12000, min: 500, max: 45000, step: 500, no: 1, miss: 1, morning: 1 },
-    nails: { lbl: 'Кількість столів', unitSg: 'стіл', unitGenSg: 'стола', unitGen: 'столів', bizGen: 'студії манікюру', ph: 'Наприклад, Nude Lab · Львів', chairs: 4, check: 650, min: 200, max: 3000, step: 50, no: 2, miss: 4, morning: 1 },
-    dental: { lbl: 'Кількість кабінетів', unitSg: 'кабінет', unitGenSg: 'кабінету', unitGen: 'кабінетів', bizGen: 'стоматології', ph: 'Наприклад, Дента+ · Київ', chairs: 3, check: 1500, min: 200, max: 6000, step: 100, no: 2, miss: 2, morning: 1 }
+    barber: { lbl: 'Кількість крісел', unitSg: 'крісло', unitGenSg: 'крісла', unitGen: 'крісел', unitPl: 'крісла', bizGen: 'барбершопу', placeholder: 'Наприклад, Канон · Дніпро', chairs: 4, check: 600, min: 200, max: 3000, step: 50, no: 2, miss: 3, morning: 1 },
+    detailing: { lbl: 'Кількість боксів', unitSg: 'бокс', unitGenSg: 'боксу', unitGen: 'боксів', unitPl: 'бокси', bizGen: 'детейлінг-студії', placeholder: 'Наприклад, КОНТУР · Київ', chairs: 3, check: 12000, min: 500, max: 45000, step: 500, no: 1, miss: 1, morning: 1 },
+    sto: { lbl: 'Кількість боксів', unitSg: 'бокс', unitGenSg: 'боксу', unitGen: 'боксів', unitPl: 'бокси', bizGen: 'СТО', placeholder: 'Наприклад, Шина Плюс · Дніпро', chairs: 3, check: 1100, min: 200, max: 6000, step: 100, no: 2, miss: 2, morning: 1 },
+    nails: { lbl: 'Кількість столів', unitSg: 'стіл', unitGenSg: 'стола', unitGen: 'столів', unitPl: 'столи', bizGen: 'студії манікюру', placeholder: 'Наприклад, Nude Lab · Львів', chairs: 4, check: 650, min: 200, max: 3000, step: 50, no: 2, miss: 4, morning: 1 },
+    lash: { lbl: 'Кількість місць', unitSg: 'місце', unitGenSg: 'місця', unitGen: 'місць', unitPl: 'місця', bizGen: 'студії брів і вій', placeholder: 'Наприклад, Погляд · Дніпро', chairs: 3, check: 750, min: 200, max: 3000, step: 50, no: 2, miss: 3, morning: 1 },
+    groom: { lbl: 'Кількість столів', unitSg: 'стіл', unitGenSg: 'стола', unitGen: 'столів', unitPl: 'столи', bizGen: 'грумінг-салону', placeholder: 'Наприклад, Хвостик · Дніпро', chairs: 3, check: 800, min: 200, max: 3000, step: 50, no: 1, miss: 2, morning: 1 },
+    massage: { lbl: 'Кількість кабінетів', unitSg: 'кабінет', unitGenSg: 'кабінету', unitGen: 'кабінетів', unitPl: 'кабінети', bizGen: 'масажного кабінету', placeholder: 'Наприклад, Тиша · Дніпро', chairs: 3, check: 800, min: 200, max: 4000, step: 50, no: 2, miss: 2, morning: 1 },
+    dental: { lbl: 'Кількість кабінетів', unitSg: 'кабінет', unitGenSg: 'кабінету', unitGen: 'кабінетів', unitPl: 'кабінети', bizGen: 'клініки', placeholder: 'Наприклад, Дента+ · Київ', chairs: 3, check: 1500, min: 200, max: 6000, step: 100, no: 2, miss: 2, morning: 1 }
   };
+  function syncCalcUnitsFromNiches(data) {
+    if (!data || !Array.isArray(data.niches)) return;
+    data.niches.forEach(function (n) {
+      if (!n || !n.id || !n.calcUnits) return;
+      var u = n.calcUnits;
+      var target = CALC_CASES[n.id];
+      if (!target) {
+        target = CALC_CASES[n.id] = {
+          lbl: 'Кількість ' + u.unitGen,
+          chairs: 3, check: 800, min: 200, max: 3000, step: 50, no: 2, miss: 2, morning: 1
+        };
+      }
+      if (u.unitSg) target.unitSg = u.unitSg;
+      if (u.unitGenSg) target.unitGenSg = u.unitGenSg;
+      if (u.unitGen) { target.unitGen = u.unitGen; target.lbl = 'Кількість ' + u.unitGen; }
+      if (u.unitPl) target.unitPl = u.unitPl;
+      if (u.bizGen) target.bizGen = u.bizGen;
+      if (u.placeholder) target.placeholder = u.placeholder;
+    });
+    if ($('c-chairs-lbl') && CALC_CASES[activeCalcCase]) {
+      $('c-chairs-lbl').textContent = CALC_CASES[activeCalcCase].lbl;
+    }
+    calc();
+  }
+  if (typeof fetch === 'function' && /^https?:/.test(location.protocol)) {
+    fetch('data/niches.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) syncCalcUnitsFromNiches(data); })
+      .catch(function () {});
+  }
   function applyCalcCase(key) {
     var cs = CALC_CASES[key];
     if (!cs) return;

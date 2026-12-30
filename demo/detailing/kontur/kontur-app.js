@@ -47,6 +47,7 @@
   if (state.nowebgl) docEl.classList.add("is-nowebgl");
 
   var cfg = {
+    car: "",
     cls: "sedan",
     finish: "gloss",
     preset: "front",
@@ -504,6 +505,7 @@
     b.setAttribute("data-qcar", qc.id);
     b.textContent = qc.short;
     b.addEventListener("click", function () {
+      cfg.car = qc.id;
       cfg.cls = qc.cls;
       $("passModelInput").value = qc.model;
       $("plate1Input").value = qc.plate;
@@ -713,6 +715,27 @@
     $("bookCarInput").value = model + " · " + cfg.lastCalc.pkgLabel + " (" + Core.fmtNum(cfg.lastCalc.low) + " грн)";
     updateBookingTimeline();
   });
+
+  if ($("shareConfigBtn")) {
+    $("shareConfigBtn").addEventListener("click", function () {
+      var base = /^https?:/.test(location.protocol)
+        ? (location.origin + location.pathname)
+        : "https://avenue-digital.github.io/demo/detailing/kontur/";
+      var q = Core.encodeConfigToQuery({
+        car: cfg.car,
+        cls: cfg.cls,
+        pkg: cfg.preset,
+        zones: cfg.selected,
+        finish: cfg.finish,
+        addons: cfg.addons,
+        removeOld: cfg.removeOld
+      });
+      var shareUrl = base + (q ? "?" + q : "") + "#s-config";
+      copyText(shareUrl, $("estimateExportStatus"), "Посилання скопійовано");
+      playUiSound("click");
+      track("share_config", cfg.preset + "_" + cfg.finish);
+    });
+  }
 
   /* ================= 7. Screen 4: LFP Photo-Act, Edge & Night Drive ================= */
   var LFP_POINTS = [
@@ -1000,16 +1023,52 @@
       playUiSound("click");
     });
   });
+  var lastBookingIcsData = null;
+  function parseBookingSlotStart() {
+    var sel = $("bookSlotSel");
+    var opt = sel.options[sel.selectedIndex];
+    var offset = opt ? Number(opt.getAttribute("data-day-offset") || 0) : 0;
+    var label = opt ? opt.textContent : "";
+    var m = label.match(/(\d{1,2}):(\d{2})/);
+    var hh = m ? Number(m[1]) : 10;
+    var mm = m ? Number(m[2]) : 0;
+    var now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, hh, mm, 0, 0);
+  }
+
   $("bookForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var car = $("bookCarInput").value.trim();
     var slot = $("bookSlotSel").value;
     var box = $("bookConfirm");
-    box.textContent = "Демо-запис збережено: " + car + " (" + slot + "). Передоплата 0 грн, контакти нікуди не відправляються.";
+    var txtEl = $("bookConfirmText");
+    var icsBtn = $("bookIcsBtn");
+    if (txtEl) txtEl.textContent = "Демо-запис збережено: " + car + " (" + slot + "). Передоплата 0 грн, контакти нікуди не відправляються.";
+    lastBookingIcsData = {
+      title: "Огляд авто: " + car + " · " + STUDIO_NAME,
+      startDate: parseBookingSlotStart(),
+      durationMin: 45,
+      location: STUDIO_NAME + (STUDIO_CITY ? " (" + STUDIO_CITY + ")" : "") + " · " + slot,
+      description: "Авто і захист: " + car + "\nВікно: " + slot + "\nНе мийте авто за 12 год до огляду."
+    };
+    if (icsBtn) icsBtn.hidden = false;
     box.classList.add("is-open");
     playUiSound("click");
     track("booking_demo_submit", cfg.preset);
   });
+
+  if ($("bookIcsBtn")) {
+    $("bookIcsBtn").addEventListener("click", function () {
+      if (!lastBookingIcsData) return;
+      var icsContent = Core.buildBookingIcs(lastBookingIcsData);
+      var blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      triggerDownload(url, "kontur-oglyad.ics");
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      playUiSound("click");
+      track("booking_ics_download", cfg.preset);
+    });
+  }
 
   $("waitlistToggleBtn").addEventListener("click", function () {
     var open = $("waitlistPanel").classList.toggle("is-open");
@@ -1073,6 +1132,21 @@
   });
   b2bDlg.addEventListener("close", function () { mobNavEl.classList.remove("is-hidden"); });
 
+  var roiScope = "single";
+  if ($("roiScopeSeg")) {
+    $("roiScopeSeg").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-roi-scope]");
+      if (!b) return;
+      roiScope = b.getAttribute("data-roi-scope") === "chain" ? "chain" : "single";
+      $("roiScopeSeg").querySelectorAll("[data-roi-scope]").forEach(function (x) {
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      renderPult();
+      playUiSound("click");
+      track("pult_roi_scope", roiScope);
+    });
+  }
+
   function renderPult() {
     var bays = Number($("pultBaysRange").value);
     var avg = Number($("pultCheckRange").value);
@@ -1094,6 +1168,27 @@
     $("pultSubRev").textContent = Core.fmtNum(subRev) + " грн";
     $("pultUplift").textContent = "+" + Core.fmtNum(uplift) + " грн";
     $("pultHoursSaved").textContent = hoursSaved + " год/міс.";
+
+    var isChain = roiScope === "chain";
+    var planName = isChain ? "Преміум" : "Бізнес";
+    var planLaunch = isChain ? 6450 : 2950;
+    var planMonth = isChain ? 1490 : 790;
+    var roiMonths = Math.max(1, Math.floor((avg - planLaunch) / planMonth));
+    var roiPeriodTxt;
+    if (roiMonths >= 24) {
+      var yrs = Math.floor(roiMonths / 12);
+      roiPeriodTxt = yrs + "+ " + (yrs >= 5 ? "років" : "роки");
+    } else if (roiMonths >= 12) {
+      roiPeriodTxt = roiMonths + " міс. (1+ рік)";
+    } else {
+      roiPeriodTxt = roiMonths + " міс.";
+    }
+    if ($("pultRoiHeadline")) {
+      $("pultRoiHeadline").textContent = "1 замовлення (" + Core.fmtNum(avg) + " грн) = " + roiPeriodTxt + (isChain ? " для мережі 2-3 філій" : " сайту й системи запису");
+    }
+    if ($("pultRoiSub")) {
+      $("pultRoiSub").textContent = "Тариф «" + planName + "»: запуск " + Core.fmtNum(planLaunch) + " грн + " + Core.fmtNum(planMonth) + " грн/міс. · 0% передоплати";
+    }
   }
   ["pultBaysRange", "pultCheckRange", "pultRainRange", "pultSubsRange"].forEach(function (id) {
     $(id).addEventListener("input", renderPult);
@@ -1112,6 +1207,41 @@
   }
 
   /* ================= 12. Initial Render & QA API ================= */
+  var shouldScrollToConfig = false;
+  (function applySharedConfigFromUrl() {
+    var decoded = Core.decodeConfigFromQuery(location.search);
+    if (!decoded) return;
+    if (decoded.car) {
+      for (var i = 0; i < Core.QUICK_CARS.length; i++) {
+        if (Core.QUICK_CARS[i].id === decoded.car) {
+          var qc = Core.QUICK_CARS[i];
+          cfg.car = qc.id;
+          cfg.cls = qc.cls;
+          $("passModelInput").value = qc.model;
+          $("plate1Input").value = qc.plate;
+          quickCarsEl.querySelectorAll(".chip-btn").forEach(function (x) {
+            x.setAttribute("aria-pressed", String(x.getAttribute("data-qcar") === qc.id));
+          });
+          break;
+        }
+      }
+    }
+    if (decoded.cls) cfg.cls = decoded.cls;
+    if (decoded.pkg) cfg.preset = decoded.pkg;
+    if (decoded.zones && decoded.zones.length) cfg.selected = new Set(decoded.zones);
+    if (decoded.finish) cfg.finish = decoded.finish;
+    if (decoded.addons) {
+      Object.keys(decoded.addons).forEach(function (k) {
+        if (decoded.addons[k]) cfg.addons[k] = true;
+      });
+    }
+    if (decoded.removeOld) {
+      cfg.removeOld = true;
+      $("removeOldChk").checked = true;
+    }
+    if (qs.has("pkg") && !location.hash) shouldScrollToConfig = true;
+  })();
+
   renderThemeSwatches();
   renderPaintSwatches();
   setPaint(state.paint);
@@ -1125,12 +1255,28 @@
   renderPult();
   updateAdaptiveChrome();
 
+  function scrollToConfigSection() {
+    var cfgSec = $("s-config");
+    if (!cfgSec) return;
+    var hdrH = (hdrEl ? hdrEl.offsetHeight : 62) + (benchEl && docEl.classList.contains("has-bench") ? benchEl.offsetHeight : 0);
+    var y = Math.max(0, Math.round(cfgSec.getBoundingClientRect().top + window.scrollY - hdrH));
+    try { window.scrollTo({ top: y, behavior: "instant" }); }
+    catch (e) { window.scrollTo(0, y); }
+    updateAdaptiveChrome();
+  }
+
   window.addEventListener("DOMContentLoaded", function () {
     renderWash();
     renderPassport();
     scenes.resize();
     scenes.wake();
+    if (shouldScrollToConfig) scrollToConfigSection();
   });
+
+  if (shouldScrollToConfig) {
+    if (document.readyState === "complete") scrollToConfigSection();
+    else window.addEventListener("load", scrollToConfigSection, { once: true });
+  }
 
   window.__KONTUR__ = {
     setTheme: setTheme,
@@ -1162,8 +1308,11 @@
         theme: state.theme,
         paint: state.paint,
         labTab: state.labTab,
+        car: cfg.car,
+        cls: cfg.cls,
         finish: cfg.finish,
         preset: cfg.preset,
+        selectedZones: Array.from(cfg.selected),
         pkgLabel: cfg.lastCalc ? cfg.lastCalc.pkgLabel : "",
         washMonthly: baseSub.monthly,
         pultSubRev: Number($("pultSubsRange").value) * baseSub.monthly,

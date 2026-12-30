@@ -340,8 +340,41 @@ if (!fs.existsSync(konturHtmlPath)) {
   for (const fn of ["manrope-cyrillic.woff2", "manrope-latin.woff2", "unbounded-cyrillic.woff2", "unbounded-latin.woff2"]) {
     if (!fs.existsSync(path.join(root, "assets/fonts", fn))) kErrors.push(`відсутній шрифт assets/fonts/${fn}`);
   }
+  const fontDir = path.join(root, "assets/fonts");
+  const woff2Files = fs.readdirSync(fontDir).filter((f) => f.endsWith(".woff2"));
+  const totalFontBytes = woff2Files.reduce((acc, f) => acc + fs.statSync(path.join(fontDir, f)).size, 0);
+  if (totalFontBytes > 50 * 1024) {
+    kErrors.push(`сумарна вага assets/fonts/*.woff2 перевищує 50 KB (${(totalFontBytes / 1024).toFixed(1)} KB)`);
+  }
+  const konturAssetsDir = path.join(root, konturDir, "assets");
+  const konturWebps = fs.readdirSync(konturAssetsDir).filter((f) => f.endsWith(".webp"));
+  for (const wf of konturWebps) {
+    const sz = fs.statSync(path.join(konturAssetsDir, wf)).size;
+    if (sz > 95 * 1024) kErrors.push(`${wf} перевищує ліміт 95 KB (${(sz / 1024).toFixed(1)} KB)`);
+  }
   if (kErrors.length) fail(`${konturDir}: ${kErrors.join("; ")}`);
-  else ok(`${konturDir}: PWA kontur-pwa-v2, hydro/gloss <= 65-70 KB, 0 дублів src, 0 CDN, 0 blur, 0 тире, 0 innerHTML`);
+  else ok(`${konturDir}: PWA kontur-pwa-v2, шрифти ${(totalFontBytes / 1024).toFixed(1)} KB <= 50 KB, ${konturWebps.length} WebP <= 95 KB, 0 дублів src, 0 CDN, 0 blur, 0 тире, 0 innerHTML`);
+}
+
+// 8. Перевірка data/niches.json: валідний JSON, 0 тире, calcUnits для кожної ніші
+const rawNiches = read("data/niches.json");
+if (/[\u2013\u2014]/.test(rawNiches)) {
+  fail("data/niches.json містить заборонене тире U+2013 або U+2014");
+} else {
+  try {
+    const nichesData = JSON.parse(rawNiches);
+    const missingUnits = (nichesData.niches || []).filter((n) => {
+      const u = n.calcUnits;
+      return !u || !u.unitSg || !u.unitGen || !u.unitPl || !u.bizGen || !u.placeholder;
+    }).map((n) => n.id);
+    if (missingUnits.length) {
+      fail(`data/niches.json: бракує calcUnits для ніш ${missingUnits.join(", ")}`);
+    } else {
+      ok(`data/niches.json: calcUnits заповнено для всіх ${nichesData.niches.length} ніш`);
+    }
+  } catch (err) {
+    fail(`data/niches.json: невалідний JSON (${err.message})`);
+  }
 }
 
 process.exit(bad ? 1 : 0);
