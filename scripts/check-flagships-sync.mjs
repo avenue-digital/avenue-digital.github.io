@@ -290,6 +290,8 @@ if (!fs.existsSync(konturHtmlPath)) {
   const kCss = read(`${konturDir}/kontur.css`);
   const kApp = read(`${konturDir}/kontur-app.js`);
   const kScenes = read(`${konturDir}/kontur-scenes.js`);
+  const kAmbPath = path.join(root, konturDir, "kontur-ambient.js");
+  const kAmb = fs.existsSync(kAmbPath) ? read(`${konturDir}/kontur-ambient.js`) : "";
   const kOsPath = path.join(root, konturDir, "kontur-os.js");
   const kOs = fs.existsSync(kOsPath) ? read(`${konturDir}/kontur-os.js`) : "";
   const kCore = read("assets/detailing-core.js");
@@ -297,11 +299,13 @@ if (!fs.existsSync(konturHtmlPath)) {
   const kManifestPath = path.join(root, konturDir, "manifest.webmanifest");
   const kHydroPath = path.join(root, konturDir, "assets/hydro-macro-1200.webp");
   const kGlossPath = path.join(root, konturDir, "assets/ppf-gloss-card-1200.webp");
+  if (!kAmb) kErrors.push("відсутній kontur-ambient.js");
   if (!kOs) kErrors.push("відсутній kontur-os.js");
   if (!fs.existsSync(kSwPath)) kErrors.push("відсутній sw.js");
   else {
     const kSw = read(`${konturDir}/sw.js`);
-    if (!kSw.includes('var CACHE = "kontur-pwa-v4";')) kErrors.push("sw.js має містити kontur-pwa-v4");
+    if (!kSw.includes('var CACHE = "kontur-pwa-v5";')) kErrors.push("sw.js має містити kontur-pwa-v5");
+    if (!kSw.includes('"./kontur-ambient.js"')) kErrors.push("sw.js має кешувати kontur-ambient.js");
     if (!kSw.includes('"./kontur-os.js"')) kErrors.push("sw.js має кешувати kontur-os.js");
     if (!kSw.includes("cormorant-italic-cyrillic.woff2")) kErrors.push("sw.js має кешувати cormorant-italic-cyrillic.woff2");
     if (!kSw.includes("cormorant-italic-latin.woff2")) kErrors.push("sw.js має кешувати cormorant-italic-latin.woff2");
@@ -336,13 +340,14 @@ if (!fs.existsSync(konturHtmlPath)) {
   }
   if (dupSrc.length) kErrors.push(`дублі img src у kontur/index.html: ${dupSrc.join(", ")}`);
   if (/backdrop-filter|blur\(/i.test(kCss)) kErrors.push("kontur.css містить backdrop-filter / blur()");
-  if (/[\u2013\u2014]/.test(kHtml + kApp + kOs + kCore)) kErrors.push("знайдено тире U+2013/U+2014 у kontur або detailing-core.js");
+  if (/[\u2013\u2014]/.test(kHtml + kApp + kAmb + kOs + kCore)) kErrors.push("знайдено тире U+2013/U+2014 у kontur або detailing-core.js");
   if (/(?:src|href)=["']https?:\/\/(?:fonts\.|cdn\.|unpkg\.|cdnjs\.)/i.test(kHtml)) kErrors.push("знайдено зовнішній CDN у kontur/index.html");
   if (!kHtml.includes("../../../assets/av-track.js")) kErrors.push("не підключено av-track.js");
   if (!kHtml.includes("../../../assets/detailing-core.js")) kErrors.push("не підключено detailing-core.js");
+  if (!kHtml.includes('src="kontur-ambient.js"')) kErrors.push("не підключено kontur-ambient.js");
   if (!kHtml.includes('src="kontur-os.js"')) kErrors.push("не підключено kontur-os.js");
   if (!kHtml.includes('property="og:image"')) kErrors.push("відсутній og:image");
-  if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/i.test(kApp + kScenes + kOs)) kErrors.push("небезпечний HTML-sink у kontur JS");
+  if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/i.test(kApp + kScenes + kAmb + kOs)) kErrors.push("небезпечний HTML-sink у kontur JS");
   for (const fn of ["manrope-cyrillic.woff2", "manrope-latin.woff2", "cormorant-italic-cyrillic.woff2", "cormorant-italic-latin.woff2"]) {
     if (!fs.existsSync(path.join(root, "assets/fonts", fn))) kErrors.push(`відсутній шрифт assets/fonts/${fn}`);
   }
@@ -359,7 +364,7 @@ if (!fs.existsSync(konturHtmlPath)) {
     if (sz > 95 * 1024) kErrors.push(`${wf} перевищує ліміт 95 KB (${(sz / 1024).toFixed(1)} KB)`);
   }
   if (kErrors.length) fail(`${konturDir}: ${kErrors.join("; ")}`);
-  else ok(`${konturDir}: PWA kontur-pwa-v4 + kontur-os.js, шрифти ${(totalFontBytes / 1024).toFixed(1)} KB <= 65 KB, ${konturWebps.length} WebP <= 95 KB, 0 дублів src, 0 CDN, 0 blur, 0 тире, 0 innerHTML`);
+  else ok(`${konturDir}: PWA kontur-pwa-v5 + kontur-ambient.js + kontur-os.js, шрифти ${(totalFontBytes / 1024).toFixed(1)} KB <= 65 KB, ${konturWebps.length} WebP <= 95 KB, 0 дублів src, 0 CDN, 0 blur, 0 тире, 0 innerHTML`);
 }
 
 // 8. Перевірка data/niches.json: валідний JSON, 0 тире, calcUnits для кожної ніші

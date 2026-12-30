@@ -61,6 +61,7 @@
 
   var wState = { cars: 2, visits: 4, highway: false, pmode: "fresh" };
   var irDryOn = true;
+  var ambient = null;
 
   // Defer below-the-fold media hydration until window load (keeps Slow 4G LCP < 1.5s while guaranteeing natW > 0 on click/scroll!)
   var heroImgRef = new Image();
@@ -275,6 +276,7 @@
       metaTheme.setAttribute("content", bgMap[themeId] || "#050506");
     }
     syncPaletteDot();
+    if (ambient) ambient.setTheme(themeId);
     updateAdaptiveChrome();
   }
   function setTheme(id, ev) {
@@ -818,6 +820,11 @@
     if (lampFbAfterImg) lampFbAfterImg.style.clipPath = "inset(0 0 0 " + pct.toFixed(2) + "%)";
     if (lampPct) lampPct.textContent = "Щілина " + Math.round(pct) + "%";
   });
+  ambient = window.KonturAmbient ? window.KonturAmbient.create({
+    theme: state.theme,
+    kelvin: state.lampKelvin,
+    reducedMotion: reducedMotion
+  }) : null;
 
   /* ================= 5. Optical Lab (3-Tab Hub) ================= */
   var KELVIN_INFO = {
@@ -853,6 +860,7 @@
     document.querySelectorAll("[data-kelvin]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-kelvin")) === state.lampKelvin));
     });
+    if (ambient) ambient.setKelvin(state.lampKelvin);
     syncAllSpringSegs(false);
   }
   document.querySelectorAll("[data-kelvin]").forEach(function (b) {
@@ -1906,6 +1914,11 @@
         manifestoProgress: Number(manifestoProgress.toFixed(3)),
         driveSpeed: stats.driveSpeed,
         irTorchMode: stats.irTorchMode,
+        ambientMode: ambient ? ambient.getStats().mode : "hero",
+        ambientKelvin: ambient ? ambient.getStats().kelvin : state.lampKelvin,
+        ambientTheme: ambient ? ambient.getStats().theme : state.theme,
+        ambientFrames: ambient ? ambient.getStats().frames : 0,
+        ambientWeights: ambient ? ambient.getStats().weights : null,
         rafActive: {
           heroGl: stats.rafActive.heroGl,
           smoothScroll: smoothRaf !== 0,
@@ -1914,6 +1927,7 @@
           nightDrive: stats.rafActive.nightDrive,
           irSteam: stats.rafActive.irSteam,
           washSteam: stats.rafActive.washSteam,
+          ambientBg: ambient ? ambient.isActive() : false,
           odometer: odoRaf !== 0,
           scroll: scrollRaf !== 0
         },
@@ -1925,5 +1939,10 @@
         }
       };
     }
+  };
+  window.__konturDebug = {
+    get rafActive() { return window.__KONTUR__.getState().rafActive; },
+    get ambientMode() { return window.__KONTUR__.getState().ambientMode; },
+    get ambientStats() { return ambient ? ambient.getStats() : null; }
   };
 })();

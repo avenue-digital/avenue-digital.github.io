@@ -72,6 +72,7 @@
   --bg-page: radial-gradient(ellipse 85% 42% at 50% 0%, #100F0D 0%, #050506 58%), #050506;
   --bg-solid: #050506;
   --surface: #0C0C0E;
+  --surface-veil: rgba(12, 12, 14, 0.58);
   --surface-2: #131316;
   --elev-card: linear-gradient(180deg, #121215 0%, #0B0B0D 100%);
   --elev-panel: linear-gradient(165deg, #141417 0%, #0A0A0C 100%);
@@ -115,6 +116,7 @@
   --bg-page: linear-gradient(180deg, #F7F4EE 0%, #EEE9DF 100%);
   --bg-solid: #F4F0E8;
   --surface: #FAF8F4;
+  --surface-veil: rgba(250, 248, 244, 0.54);
   --surface-2: #EBE5D9;
   --elev-card: linear-gradient(180deg, #FCFBF8 0%, #F1ECE2 100%);
   --elev-panel: linear-gradient(165deg, #FFFFFF 0%, #F0EBE0 100%);
@@ -158,6 +160,7 @@
   --bg-page: radial-gradient(ellipse 85% 42% at 50% 0%, #0E221A 0%, #060E0B 60%), #060E0B;
   --bg-solid: #060E0B;
   --surface: #0B1713;
+  --surface-veil: rgba(11, 23, 19, 0.56);
   --surface-2: #11211B;
   --elev-card: linear-gradient(180deg, #10201A 0%, #091410 100%);
   --elev-panel: linear-gradient(165deg, #12241D 0%, #08120F 100%);
@@ -201,6 +204,7 @@
   --bg-page: linear-gradient(180deg, #FBFAF8 0%, #F1EFEA 100%);
   --bg-solid: #F7F6F2;
   --surface: #FFFFFF;
+  --surface-veil: rgba(255, 255, 255, 0.52);
   --surface-2: #ECEAE3;
   --elev-card: linear-gradient(180deg, #FFFFFF 0%, #F4F2EC 100%);
   --elev-panel: linear-gradient(165deg, #FFFFFF 0%, #F1EFE9 100%);
@@ -244,6 +248,7 @@
   --bg-page: radial-gradient(ellipse 85% 42% at 50% 0%, #1D1511 0%, #0B0807 60%), #0B0807;
   --bg-solid: #0B0807;
   --surface: #15100E;
+  --surface-veil: rgba(21, 16, 14, 0.56);
   --surface-2: #1E1714;
   --elev-card: linear-gradient(180deg, #1B1411 0%, #110D0B 100%);
   --elev-panel: linear-gradient(165deg, #1E1713 0%, #100C0A 100%);
@@ -337,8 +342,21 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   border-radius: var(--r-stage) !important;
 }
 
+/* ================= PER-SCREEN AMBIENT BACKGROUND CANVAS ================= */
+.ambient-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: block;
+}
+
 /* ================= DRAWER PUSH-BACK SHELL ================= */
 .page-shell {
+  position: relative;
+  z-index: 1;
   transform-origin: 50% 28vh;
   transition: transform 0.42s var(--ease-expo), border-radius 0.42s var(--ease-expo), opacity 0.42s var(--ease);
   will-change: transform;
@@ -841,7 +859,7 @@ body.has-drawer-open .page-shell {
   scroll-margin-top: calc(var(--hdr-h) + var(--bench-h));
 }
 .section-surface {
-  background: var(--surface);
+  background: var(--surface-veil);
   box-shadow: inset 0 1px 0 var(--seam), inset 0 -1px 0 var(--seam);
 }
 .section-head {
@@ -1133,7 +1151,7 @@ body.has-drawer-open .page-shell {
 /* Compact Utility Bar BELOW Hero frame */
 .hero-utility {
   min-height: 76px;
-  background: var(--surface);
+  background: var(--surface-veil);
   border-bottom: 1px solid var(--seam);
   padding-block: 18px;
 }
@@ -1191,7 +1209,7 @@ body.has-drawer-open .page-shell {
 .manifesto {
   padding-block: clamp(72px, 11vw, 152px);
   border-bottom: 1px solid var(--seam);
-  background: var(--bg-solid);
+  background: transparent;
 }
 .manifesto-inner {
   max-width: 1160px;

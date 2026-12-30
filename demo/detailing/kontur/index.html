@@ -44,6 +44,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 .bench-bar{display:none;position:fixed;top:0;left:0;right:0;z-index:70;min-height:36px;background:#070708;color:#F4EFE6;font-size:13px;align-items:center;justify-content:center;padding:6px 14px;flex-wrap:wrap;gap:4px 10px}.has-bench .bench-bar{display:flex}
 .hdr{position:fixed;top:var(--bench-h);left:0;right:0;z-index:60;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:var(--hdr-h);padding:8px clamp(14px,3.2vw,44px);background:var(--hdr-bg);color:var(--hdr-ink);border-bottom:1px solid var(--hdr-line)}
 .scroll-progress{position:fixed;top:var(--bench-h);left:0;right:0;height:1.5px;z-index:68;pointer-events:none;background:transparent}.scroll-progress-bar{width:100%;height:100%;background:var(--accent);transform:scaleX(var(--scroll-p,0));transform-origin:0 50%;will-change:transform}
+.ambient-bg-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:block}.page-shell{position:relative;z-index:1}
 .hdr.is-over-hero{background:transparent;color:#F4EFE6;border-bottom-color:rgba(244,239,230,.08)}.hdr.is-on-dark{background:#060607;color:#F4EFE6}
 .hdr-brand{display:inline-flex;align-items:center;gap:11px;min-height:44px}.hdr-mark{width:24px;height:24px;color:var(--accent)}.hdr.is-over-hero .hdr-mark{color:#C9B28B}.hdr-brand-txt{display:flex;flex-direction:column;line-height:1.08}.hdr-brand-name{font:600 13.5px/1 var(--f-sans);letter-spacing:.26em;text-transform:uppercase}.hdr-brand-sub{font-size:11px;letter-spacing:.04em;color:var(--hdr-ink-2);margin-top:3px}.hdr.is-over-hero .hdr-brand-sub{color:rgba(244,239,230,.70)}
 .hdr-nav{display:flex;align-items:center;justify-content:center;gap:2px}.hdr-link{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;font-size:12.5px;font-weight:500;letter-spacing:.04em;color:var(--hdr-ink-2)}.hdr.is-over-hero .hdr-link{color:rgba(244,239,230,.78)}
@@ -96,10 +97,13 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 <script src="assets/vendor/qr-mini.js" defer></script>
 <script src="../../../assets/detailing-core.js" defer></script>
 <script src="kontur-scenes.js" defer></script>
+<script src="kontur-ambient.js" defer></script>
 <script src="kontur-app.js" defer></script>
 <script src="kontur-os.js" defer></script>
 </head>
 <body>
+
+<canvas id="ambientBgCanvas" class="ambient-bg-canvas" aria-hidden="true"></canvas>
 
 <div class="bench-bar" id="benchBar" role="region" aria-label="Порівняння з перепискою у Direct">
   <span class="bench-old"><strong>40 хв</strong> переписки в Direct за прайсом</span>

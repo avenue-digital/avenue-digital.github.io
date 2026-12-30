@@ -1,11 +1,12 @@
 // Minimal network-first Service Worker for "КОНТУР" detailing PWA.
 // Pre-caches core offline passport shell; safely skips cross-origin and non-GET requests.
-var CACHE = "kontur-pwa-v4";
+var CACHE = "kontur-pwa-v5";
 var SHELL = [
   "./",
   "./index.html",
   "./kontur.css",
   "./kontur-scenes.js",
+  "./kontur-ambient.js",
   "./kontur-app.js",
   "./kontur-os.js",
   "./manifest.webmanifest",
