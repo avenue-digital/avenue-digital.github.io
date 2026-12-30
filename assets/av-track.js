@@ -77,6 +77,7 @@
   }
 
   var activeUtm = captureUtm();
+  getPartnerCode();
 
   function getPartnerCode() {
     var p = '';
@@ -108,6 +109,9 @@
     var bm = p.match(/\/demo\/barbershop\/([a-z0-9-]+)\/?$/);
     if (bm) return 'demo_' + bm[1];
     if (/\/demo\/barbershop\/?$/.test(p)) return 'barber_catalog';
+    var dm = p.match(/\/demo\/detailing\/([a-z0-9-]+)\/?$/);
+    if (dm) return 'demo_' + dm[1];
+    if (/\/demo\/detailing\/?$/.test(p)) return 'detailing_catalog';
     if (/\/demo\/?/.test(p)) return 'demo';
     if (/\/partners\/?$/.test(p)) return 'partners';
     if (/\/oferta\/?$/.test(p)) return 'oferta';

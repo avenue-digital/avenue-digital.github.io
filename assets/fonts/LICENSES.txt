@@ -1,0 +1,4 @@
+Self-hosted fonts (SIL Open Font License 1.1)
+- Manrope (manrope-cyrillic.woff2, manrope-latin.woff2): variable 200..800, Copyright Mikhail Sharanda / Google Fonts, OFL-1.1.
+- Cormorant Garamond Italic (cormorant-italic-cyrillic.woff2, cormorant-italic-latin.woff2): static 400 italic subset, Copyright Christian Thalmann (Catharsis Fonts) / Google Fonts, OFL-1.1.
+Zero external CDN requests at runtime.
