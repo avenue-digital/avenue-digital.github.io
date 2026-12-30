@@ -625,13 +625,42 @@
     if (isCert) {
       c.fillText("ПОДАРУНКОВИЙ", 108, 304);
       c.fillText("СЕРТИФІКАТ", 108, 382);
+      var certTitle = opts.boxLabel ? String(opts.boxLabel) : "Догляд та захист кузова";
+      var certRecipient = opts.recipient ? String(opts.recipient).trim() : "";
+      var certNote = opts.note ? String(opts.note).trim() : "Діє 12 місяців на бронеплівку PPF, кераміку або сервісний абонемент двофазної мийки.";
       c.fillStyle = "#D9B682";
-      c.font = "600 40px Manrope, Segoe UI, system-ui, sans-serif";
-      c.fillText("Догляд та захист кузова · " + fmtNum(opts.amount || 38000) + " грн", 108, 976);
-      c.fillStyle = "#D2CCC2";
-      c.font = "500 32px Manrope, Segoe UI, system-ui, sans-serif";
-      c.fillText("Діє 12 місяців на бронеплівку PPF, кераміку", 108, 1044);
-      c.fillText("або сервісний абонемент двофазної мийки.", 108, 1090);
+      c.font = "600 32px Manrope, Segoe UI, system-ui, sans-serif";
+      c.fillText(certTitle, 108, 886);
+      c.fillStyle = "#EEEDE8";
+      c.font = "600 72px Manrope, Segoe UI, system-ui, sans-serif";
+      c.fillText(fmtNum(opts.amount || 38000) + " грн", 108, 968);
+      if (certRecipient) {
+        c.fillStyle = "#D2CCC2";
+        c.font = "500 34px Manrope, Segoe UI, system-ui, sans-serif";
+        c.fillText("Для кого: " + certRecipient.slice(0, 32), 108, 1030);
+      }
+      c.fillStyle = "#B9B2A7";
+      c.font = "500 28px Manrope, Segoe UI, system-ui, sans-serif";
+      var noteWords = certNote.split(/\s+/);
+      var nLine = "";
+      var nY = certRecipient ? 1090 : 1044;
+      for (var nw = 0; nw < noteWords.length; nw++) {
+        var tryLine = nLine ? nLine + " " + noteWords[nw] : noteWords[nw];
+        if (c.measureText(tryLine).width > 860 && nLine) {
+          c.fillText(nLine, 108, nY);
+          nLine = noteWords[nw];
+          nY += 40;
+          if (nY > 1168) break;
+        } else {
+          nLine = tryLine;
+        }
+      }
+      if (nLine && nY <= 1168) c.fillText(nLine, 108, nY);
+      if (opts.certCode) {
+        c.fillStyle = "#E7CFA4";
+        c.font = "700 28px Manrope, Segoe UI, system-ui, sans-serif";
+        c.fillText("Код сертифіката: " + String(opts.certCode), 108, 1184);
+      }
     } else {
       c.fillText("ПАСПОРТ ЛФП", 108, 304);
       c.fillText("AUTO.RIA", 108, 382);

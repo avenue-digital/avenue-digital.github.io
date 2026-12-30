@@ -970,11 +970,25 @@
     });
   });
 
-  $("transferToBookBtn").addEventListener("click", function () {
+  $("transferToBookBtn").addEventListener("click", function (e) {
     var model = ($("passModelInput").value || "Авто").trim();
     $("bookCarInput").value = model + " · " + cfg.lastCalc.pkgLabel + " (" + Core.fmtNum(cfg.lastCalc.low) + " грн)";
     updateBookingTimeline();
+    if (window.KonturOS && typeof window.KonturOS.openQuickBook === "function") {
+      e.preventDefault();
+      window.KonturOS.openQuickBook({ step: 1, useCalc: true, trigger: this });
+    }
   });
+  var heroBookCta = $("heroBookCta");
+  if (heroBookCta) {
+    heroBookCta.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (window.KonturOS && typeof window.KonturOS.openQuickBook === "function") {
+        e.preventDefault();
+        window.KonturOS.openQuickBook({ step: 1, useCalc: false, trigger: heroBookCta });
+      }
+    });
+  }
 
   if ($("shareConfigBtn")) {
     $("shareConfigBtn").addEventListener("click", function () {
@@ -1244,6 +1258,10 @@
     });
   });
   $("exportCertBtn").addEventListener("click", function () {
+    if (window.KonturOS && typeof window.KonturOS.openCertModal === "function") {
+      window.KonturOS.openCertModal(this);
+      return;
+    }
     var st = $("passExportStatus");
     if (st) st.textContent = "Готуємо сертифікат 9:16...";
     ensureImageReady(hydroImgRef, "assets/hydro-macro-1200.webp").then(function (img) {
@@ -1317,6 +1335,14 @@
     };
     if (icsBtn) icsBtn.hidden = false;
     box.classList.add("is-open");
+    if (window.KonturOS && typeof window.KonturOS.recordExternalBooking === "function") {
+      window.KonturOS.recordExternalBooking({
+        carLabel: car,
+        slotLabel: slot,
+        contact: $("bookPhoneInput").value.trim(),
+        dayOffset: Number($("bookSlotSel").options[$("bookSlotSel").selectedIndex]?.getAttribute("data-day-offset") || 0)
+      });
+    }
     playUiSound("click");
     track("booking_demo_submit", cfg.preset);
   });
@@ -1570,6 +1596,59 @@
     },
     openOwnerModal: openOwnerModal,
     closeOwnerModal: closeOwnerModal,
+    syncSpringSegs: function (instant) { syncAllSpringSegs(Boolean(instant)); },
+    registerSpringSeg: function (seg) {
+      if (!seg || seg._thumb) return;
+      var thumb = document.createElement("span");
+      thumb.className = "seg-thumb";
+      thumb.setAttribute("aria-hidden", "true");
+      seg.insertBefore(thumb, seg.firstChild);
+      seg._thumb = thumb;
+      seg.classList.add("has-thumb");
+      springSegs.push(seg);
+      syncSpringSeg(seg, true);
+    },
+    setMobNavHidden: function (hidden) {
+      if (mobNavEl) mobNavEl.classList.toggle("is-hidden", Boolean(hidden));
+    },
+    playUiSound: playUiSound,
+    track: track,
+    copyText: copyText,
+    triggerDownload: triggerDownload,
+    ensureImageReady: ensureImageReady,
+    getHeroImgRef: function () { return heroImgRef; },
+    getHydroImgRef: function () { return hydroImgRef; },
+    setLastCertPng: function (url) { state.lastPng.cert = String(url || ""); },
+    syncBookForm: function (carText, slotText) {
+      if (carText && $("bookCarInput")) $("bookCarInput").value = carText;
+      if (slotText && $("bookSlotSel")) {
+        var opts = $("bookSlotSel").options;
+        for (var oi = 0; oi < opts.length; oi++) {
+          if (opts[oi].textContent.indexOf(slotText) >= 0) {
+            $("bookSlotSel").selectedIndex = oi;
+            break;
+          }
+        }
+      }
+      updateBookingTimeline();
+    },
+    getBookingContext: function () {
+      var plates = getActivePlates();
+      var calc = cfg.lastCalc || Core.calcConfig(cfg);
+      return {
+        studioName: STUDIO_NAME,
+        studioCity: STUDIO_CITY,
+        paint: state.paint,
+        model: ($("passModelInput").value || "Porsche 911 Carrera").trim(),
+        plate: plates[0] || "AE 9110 KA",
+        plates: plates,
+        refCode: Core.makeRefCode(plates[0]),
+        pkgLabel: calc.pkgLabel,
+        calc: calc,
+        passportUrl: currentPassportUrl(),
+        lfpSummary: "109-124 мкм · рідна фарба"
+      };
+    },
     getState: function () {
       var stats = scenes.getStats();
       var baseSub = Core.calcWashSub(wState.cars, wState.visits, false);

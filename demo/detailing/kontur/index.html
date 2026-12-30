@@ -46,7 +46,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 .hdr.is-over-hero{background:transparent;color:#F2F1ED;border-bottom-color:rgba(255,255,255,.10)}.hdr.is-on-dark{background:#0D1014;color:#F2F1ED}
 .hdr-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px}.hdr-mark{width:26px;height:26px;color:var(--accent)}.hdr.is-over-hero .hdr-mark{color:#A5D6E8}.hdr-brand-txt{display:flex;flex-direction:column;line-height:1.08}.hdr-brand-name{font:600 13px/1 var(--f-disp);letter-spacing:.08em;text-transform:uppercase}.hdr-brand-sub{font-size:11.5px;color:var(--hdr-ink-2);margin-top:2px}.hdr.is-over-hero .hdr-brand-sub{color:rgba(242,241,237,.78)}
 .hdr-nav{display:flex;align-items:center;justify-content:center;gap:4px}.hdr-link{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--hdr-ink-2)}.hdr.is-over-hero .hdr-link{color:rgba(242,241,237,.82)}
-.hdr-right{display:inline-flex;align-items:center;gap:8px;justify-self:end}.theme-swatches{display:inline-flex;align-items:center;min-width:220px;min-height:44px}.swatch-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.swatch-dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-strong)}.palette-pop-btn{display:none;min-width:44px;height:44px;padding:0 10px;border:1px solid var(--line-strong);border-radius:10px;align-items:center;justify-content:center}.palette-drawer{display:none}.hdr-owner-btn{min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:999px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px}.hdr.is-over-hero .hdr-owner-btn{border-color:rgba(242,241,237,.30);color:#F2F1ED}
+.hdr-right{display:inline-flex;align-items:center;gap:8px;justify-self:end}.theme-swatches{display:inline-flex;align-items:center;min-width:220px;min-height:44px}.swatch-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.swatch-dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-strong)}.palette-pop-btn{display:none;min-width:44px;height:44px;padding:0 10px;border:1px solid var(--line-strong);border-radius:10px;align-items:center;justify-content:center}.palette-drawer{display:none}.hdr-owner-btn,.hdr-garage-btn{position:relative;min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:999px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.hdr-garage-badge{min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1}.hdr-garage-badge[hidden],.hero-visit-bar[hidden],.pwa-banner[hidden],.pwa-guide-backdrop[hidden]{display:none!important}.hdr.is-over-hero .hdr-owner-btn,.hdr.is-over-hero .hdr-garage-btn{border-color:rgba(242,241,237,.30);color:#F2F1ED}
 .hero{position:relative;min-height:clamp(620px,88svh,860px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--hdr-h) + var(--bench-h) + 28px);padding-bottom:clamp(34px,4.5vw,58px);background:#0A0C0F;color:#F2F1ED;overflow:hidden}
 .hero-picture{position:absolute;inset:0;z-index:0;transform-origin:68% 55%;will-change:transform}.hero-img{width:100%;height:100%;object-fit:cover;object-position:72% 54%}
 .hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,10,13,.88) 0%,rgba(8,10,13,.50) 44%,rgba(8,10,13,.08) 74%,rgba(8,10,13,.26) 100%),linear-gradient(180deg,rgba(8,10,13,.52) 0%,rgba(8,10,13,.04) 36%,rgba(8,10,13,.18) 64%,rgba(8,10,13,.92) 100%)}
@@ -61,8 +61,8 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 .seg{position:relative;display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:14px;background:var(--surface)}.seg-btn{position:relative;z-index:1;min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center}.seg-btn[aria-selected="true"]{background:var(--ink);color:var(--bg-solid)}.tab-short{display:none}
 .mob-nav{display:none}
 @media(max-width:960px){.hero-body{grid-template-columns:1fr}.hero-desk-slots{display:none}}
-@media(max-width:1120px){.hdr-nav{display:none}}
-@media(max-width:759px){.hdr{grid-template-columns:auto 1fr;gap:8px;padding:6px 12px}.hdr-brand-sub,.hdr-owner-label,.theme-swatches{display:none}.palette-pop-btn{display:inline-flex}.hdr-owner-btn{padding:0 10px;min-width:44px;justify-content:center}.hero{min-height:570px;padding-top:calc(var(--hdr-h) + var(--bench-h) + 168px);padding-bottom:22px}.hero-picture{height:340px;bottom:auto}.hero-img{object-position:68% 62%}.hero-scrim{background:linear-gradient(180deg,rgba(8,10,13,.34) 0%,rgba(8,10,13,.04) 22%,rgba(8,10,13,.16) 38%,rgba(10,12,15,.96) 56%,#0A0C0F 100%)}.h1{font-size:24px;line-height:1.12;max-width:none}.h2{font-size:20px;line-height:1.16}.hero-sub{font-size:14px;margin-top:8px}.hero-actions{margin-top:14px}.hero-actions .btn{flex:1 1 auto}.hero-quick-slot{margin-top:10px;gap:4px 12px;font-size:13px}.hero-utility{min-height:0;padding-block:10px}.router-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.router-btn{padding:0 8px;font-size:13px;text-align:center}.section{padding-block:32px}.section-head{margin-bottom:16px}.tab-long{display:none}.tab-short{display:inline}#labTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}#labTabs .seg-btn{padding:0 6px;white-space:nowrap}.mob-nav{position:fixed;left:0;right:0;bottom:0;z-index:65;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:calc(var(--mob-nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--nav-bg);color:var(--nav-ink);border-top:1px solid var(--nav-line)}.mob-nav.is-on-dark{background:#0D1014;color:#F2F1ED}.mob-indicator{position:absolute;top:0;left:0;width:20%;height:2px;background:var(--accent)}.mob-nav.is-on-dark .mob-indicator{background:#A5D6E8}.mob-item{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--nav-muted)}.mob-item.is-active{color:var(--nav-ink)}.mob-nav.is-on-dark .mob-item.is-active{color:#FFFFFF}.mob-item.is-cta{color:var(--accent)}.mob-nav.is-on-dark .mob-item.is-cta{color:#A5D6E8}}
+@media(max-width:1240px){.hdr-nav{display:none}}
+@media(max-width:759px){.hdr{grid-template-columns:auto 1fr;gap:8px;padding:6px 12px}.hdr-brand-sub,.hdr-owner-label,.hdr-garage-label,.theme-swatches{display:none}.palette-pop-btn{display:inline-flex}.hdr-owner-btn,.hdr-garage-btn{padding:0 10px;min-width:44px;justify-content:center}.hdr-garage-badge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 4px;font-size:10.5px}.hero{min-height:570px;padding-top:calc(var(--hdr-h) + var(--bench-h) + 168px);padding-bottom:22px}.hero-picture{height:340px;bottom:auto}.hero-img{object-position:68% 62%}.hero-scrim{background:linear-gradient(180deg,rgba(8,10,13,.34) 0%,rgba(8,10,13,.04) 22%,rgba(8,10,13,.16) 38%,rgba(10,12,15,.96) 56%,#0A0C0F 100%)}.h1{font-size:24px;line-height:1.12;max-width:none}.h2{font-size:20px;line-height:1.16}.hero-sub{font-size:14px;margin-top:8px}.hero-actions{margin-top:14px}.hero-actions .btn{flex:1 1 auto}.hero-quick-slot{margin-top:10px;gap:4px 12px;font-size:13px}.hero-utility{min-height:0;padding-block:10px}.router-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.router-btn{padding:0 8px;font-size:13px;text-align:center}.section{padding-block:32px}.section-head{margin-bottom:16px}.tab-long{display:none}.tab-short{display:inline}#labTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}#labTabs .seg-btn{padding:0 6px;white-space:nowrap}.mob-nav{position:fixed;left:0;right:0;bottom:0;z-index:65;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:calc(var(--mob-nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--nav-bg);color:var(--nav-ink);border-top:1px solid var(--nav-line)}.mob-nav.is-on-dark{background:#0D1014;color:#F2F1ED}.mob-indicator{position:absolute;top:0;left:0;width:20%;height:2px;background:var(--accent)}.mob-nav.is-on-dark .mob-indicator{background:#A5D6E8}.mob-item{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--nav-muted)}.mob-item.is-active{color:var(--nav-ink)}.mob-nav.is-on-dark .mob-item.is-active{color:#FFFFFF}.mob-item.is-cta{color:var(--accent)}.mob-nav.is-on-dark .mob-item.is-cta{color:#A5D6E8}}
 </style>
 <script>
 (function () {
@@ -94,6 +94,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 <script src="../../../assets/detailing-core.js" defer></script>
 <script src="kontur-scenes.js" defer></script>
 <script src="kontur-app.js" defer></script>
+<script src="kontur-os.js" defer></script>
 </head>
 <body>
 
@@ -131,6 +132,14 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     <button type="button" class="palette-pop-btn" id="palettePopBtn" aria-expanded="false" aria-controls="paletteDrawer" aria-label="Обрати тему сайту">
       <span class="swatch-dot" id="palettePopDot"></span>
     </button>
+    <button type="button" class="hdr-garage-btn" id="hdrGarageBtn" aria-label="Відкрити кабінет Мій гараж" aria-haspopup="dialog" aria-controls="mvPanel">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"/>
+        <path d="M8 21v-7h8v7"/>
+      </svg>
+      <span class="hdr-garage-label">Мій гараж</span>
+      <span class="hdr-garage-badge num" id="hdrGarageBadge" hidden>0</span>
+    </button>
     <button type="button" class="hdr-owner-btn" id="hdrOwnerBtn" aria-label="Відкрити панель для власника студії">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
         <rect x="3" y="4" width="18" height="16" rx="2"/>
@@ -161,7 +170,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
       <h1 class="h1">Захист кузова і PPF без сюрпризів</h1>
       <p class="hero-sub">Ціна до візиту, огляд під рівним студійним світлом, фото-акт перед початком робіт і тепла сушка у чистому боксі.</p>
       <div class="hero-actions">
-        <a href="#s-book" class="btn btn-hero-primary" data-av-track="hero_book_cta">Записатися на огляд</a>
+        <a href="#s-book" class="btn btn-hero-primary" id="heroBookCta" data-av-track="hero_book_cta">Записатися на огляд</a>
         <a href="#s-config" class="hero-text-link" data-av-track="hero_calc_link">Розрахувати ціну</a>
       </div>
       <div class="hero-quick-slot">
@@ -170,6 +179,20 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
           <a href="https://t.me/avenue_digital" target="_blank" rel="noopener" data-av-track="hero_tg_tap">Telegram</a>
           <a href="tel:+380500000000" data-av-track="hero_call_tap">Дзвінок</a>
         </span>
+      </div>
+      <div class="hero-visit-bar" id="heroVisitBar" role="region" aria-label="Ваш найближчий візит" hidden>
+        <div class="hvb-main">
+          <span class="hvb-copy">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            <span class="hvb-demo" id="hvbDemoTag">Демо</span>
+            <span class="num" id="hvbText">Ваш візит: Сьогодні 15:30 · Бокс 1</span>
+          </span>
+          <div class="hvb-acts">
+            <button type="button" class="hvb-btn hvb-btn-accent num" id="hvbShiftBtn">+10 хв</button>
+            <button type="button" class="hvb-btn" id="hvbGarageBtn">Мій гараж</button>
+          </div>
+        </div>
+        <div class="hvb-status num" id="hvbStatus" role="status" aria-live="polite" hidden></div>
       </div>
     </div>
 
@@ -824,7 +847,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 
           <div class="pass-actions">
             <button type="button" class="btn btn-primary" id="exportStoryBtn">Паспорт 9:16 PNG</button>
-            <button type="button" class="btn btn-ghost" id="exportCertBtn">Сертифікат 9:16 PNG</button>
+            <button type="button" class="btn btn-ghost" id="exportCertBtn">Подарувати сертифікат / Сет</button>
             <button type="button" class="btn btn-ghost" id="transferOwnerBtn">Передати новому власнику</button>
           </div>
           <div class="export-status" id="passExportStatus" role="status"></div>
@@ -934,7 +957,9 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 <footer class="site-footer">
   <div class="container footer-inner">
     <span id="footerCopy">КОНТУР · Демо-сайт детейлінг-студії · 0 зовнішніх CDN</span>
-    <div style="display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center;">
+    <div style="display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center;">
+      <button type="button" class="footer-link-btn" id="openCertFootBtn">Подарувати сертифікат / Сет</button>
+      <button type="button" class="footer-link-btn" id="pwaFootBtn">Додати КОНТУР на екран</button>
       <button type="button" class="footer-link-btn" id="openB2bBtn">Автосалонам і власникам студій</button>
       <a href="../../../" style="min-height:44px; display:inline-flex; align-items:center; text-decoration:underline; text-underline-offset:4px;">Avenue Digital</a>
     </div>
@@ -1019,6 +1044,301 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     </div>
   </div>
 </dialog>
+
+<!-- ================= AVENUE OS: 1. QUICK-BOOK DRAWER (#qbPanel) ================= -->
+<div class="os-backdrop" id="qbBackdrop" aria-hidden="true"></div>
+<aside class="os-drawer" id="qbPanel" role="dialog" aria-modal="true" aria-labelledby="qbHeading" aria-hidden="true" tabindex="-1">
+  <div class="os-head">
+    <div>
+      <div class="kicker os-kicker">Демо-запис · 0 грн передоплата</div>
+      <h2 class="h3" id="qbHeading" tabindex="-1">Швидкий запис на огляд</h2>
+      <p class="os-sub">3 кроки без реєстрації · зберігається локально</p>
+    </div>
+    <button type="button" class="dialog-close" id="qbClose" aria-label="Закрити вікно запису">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="qb-stepper" id="qbStepper" role="group" aria-label="Кроки запису">
+    <button type="button" class="qb-step-pill is-active" data-qb-jump="1" aria-current="step"><span class="num">1</span> Послуга</button>
+    <button type="button" class="qb-step-pill" data-qb-jump="2"><span class="num">2</span> Бокс і час</button>
+    <button type="button" class="qb-step-pill" data-qb-jump="3"><span class="num">3</span> Авто</button>
+  </div>
+
+  <div class="os-body" id="qbBody">
+    <div class="qb-pane is-active" id="qbStep1">
+      <div class="qb-prefill" id="qbPrefillBox" hidden>
+        <div class="qb-prefill-txt">
+          <span class="os-label">Із конфігуратора</span>
+          <strong id="qbPrefillLabel">PPF Передня частина · Глянець</strong>
+          <span class="num" id="qbPrefillPrice">38 000 - 44 000 грн</span>
+        </div>
+        <button type="button" class="chip-btn" id="qbUseCalcBtn" aria-pressed="false">Взяти</button>
+      </div>
+
+      <div class="os-label">Оберіть послугу в 1 тап</div>
+      <div class="qb-svc-list" id="qbSvcList" role="group" aria-label="Послуги студії"></div>
+
+      <div class="os-label" style="margin-top:6px;">Швидкі допи</div>
+      <div class="qb-addons-list" id="qbAddonsList" role="group" aria-label="Додаткові роботи"></div>
+
+      <div class="qb-foot">
+        <div class="qb-total-line">
+          <span>Орієнтир</span>
+          <strong class="num" id="qbStep1Total">0 грн</strong>
+        </div>
+        <button type="button" class="btn btn-primary qb-wide-btn" id="qbNext1">Далі: бокс і сухе вікно</button>
+      </div>
+    </div>
+
+    <div class="qb-pane" id="qbStep2">
+      <div class="os-label">Оберіть бокс або пост</div>
+      <div class="qb-box-list" id="qbBoxList" role="group" aria-label="Бокси та пости"></div>
+
+      <div class="os-label" style="margin-top:6px;">Дата заїзду</div>
+      <div class="seg qb-day-seg" id="qbDaySeg" role="group" aria-label="Дата візиту">
+        <button type="button" class="seg-btn" data-qb-day="0" aria-pressed="true">Сьогодні</button>
+        <button type="button" class="seg-btn" data-qb-day="1" aria-pressed="false">Завтра</button>
+        <button type="button" class="seg-btn" data-qb-day="3" aria-pressed="false">Четвер</button>
+      </div>
+
+      <div class="os-label" style="margin-top:6px;">Сухе вікно огляду</div>
+      <div class="qb-slots-grid" id="qbSlotsGrid" role="group" aria-label="Час візиту"></div>
+
+      <div class="qb-foot qb-foot-row">
+        <button type="button" class="btn btn-ghost" id="qbBack2">Назад</button>
+        <button type="button" class="btn btn-primary qb-grow-btn" id="qbNext2">Далі: авто і контакт</button>
+      </div>
+    </div>
+
+    <div class="qb-pane" id="qbStep3">
+      <div class="qb-summary-chip">
+        <strong id="qbSummarySvc">Огляд під світлом</strong>
+        <span class="num" id="qbSummaryMeta">Сьогодні 15:30 · Бокс 1</span>
+      </div>
+
+      <div class="book-two-col">
+        <div class="field">
+          <label for="qbModelInput">Модель авто</label>
+          <input type="text" id="qbModelInput" class="text-input" maxlength="40" placeholder="Porsche 911 Carrera">
+        </div>
+        <div class="field">
+          <label for="qbPlateInput">Держномер</label>
+          <input type="text" id="qbPlateInput" class="plate-input num" maxlength="12" placeholder="AE 9110 KA">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="qbContactInput">Телефон або Telegram</label>
+        <input type="text" id="qbContactInput" class="text-input" inputmode="tel" maxlength="40" placeholder="+380 50 000 00 00 або @username">
+      </div>
+
+      <div class="os-label">Опції заїзду</div>
+      <div class="qb-toggles" id="qbLogOpts">
+        <button type="button" class="opt-toggle" data-qb-opt="morning830" aria-pressed="true"><span>Заїзд о 08:30</span><span class="num">так</span></button>
+        <button type="button" class="opt-toggle" data-qb-opt="fast12" aria-pressed="true"><span>Швидке приймання 12 хв</span><span class="num">так</span></button>
+        <button type="button" class="opt-toggle" data-qb-opt="carrier" aria-pressed="false"><span>Автовоз із салону</span><span class="num">опція</span></button>
+      </div>
+
+      <p class="os-feedback is-warn" id="qbError" role="alert" hidden></p>
+
+      <div class="qb-foot qb-foot-row">
+        <button type="button" class="btn btn-ghost" id="qbBack3">Назад</button>
+        <button type="button" class="btn btn-primary qb-grow-btn" id="qbSubmitBtn">Підтвердити тестовий запис (0 грн)</button>
+      </div>
+    </div>
+
+    <div class="qb-pane" id="qbDonePane">
+      <div class="qb-done-card">
+        <span class="status-pill">Демо-запис підтверджено</span>
+        <h3 class="h3" id="qbDoneTitle">Чекаємо на огляд</h3>
+        <div class="meta-list">
+          <div class="meta-row"><span>Послуга</span><strong id="qbDoneSvc">Огляд під світлом</strong></div>
+          <div class="meta-row"><span>Бокс і час</span><strong class="num" id="qbDoneSlot">Сьогодні 15:30 · Бокс 1</strong></div>
+          <div class="meta-row"><span>Авто</span><strong class="num" id="qbDoneCar">Porsche 911 Carrera</strong></div>
+        </div>
+        <p class="qb-memo">Пам'ятка перед заїздом: не мийте авто за 12 год до огляду. Дані збережено лише локально на вашому пристрої.</p>
+        <div class="os-stack">
+          <button type="button" class="btn btn-primary" id="qbDoneIcsBtn">Додати у Calendar (.ics)</button>
+          <button type="button" class="btn btn-ghost" id="qbDoneGarageBtn">Відкрити «Мій гараж»</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ================= AVENUE OS: 2. MY GARAGE CABINET (#mvPanel) ================= -->
+<div class="os-backdrop" id="mvBackdrop" aria-hidden="true"></div>
+<aside class="os-drawer" id="mvPanel" role="dialog" aria-modal="true" aria-labelledby="mvHeading" aria-hidden="true" tabindex="-1">
+  <div class="os-head">
+    <div>
+      <div class="kicker os-kicker">Без паролів · локальний кабінет</div>
+      <h2 class="h3" id="mvHeading" tabindex="-1">Мій гараж</h2>
+      <p class="os-sub">Візити, історія, паспорт авто і сертифікати</p>
+    </div>
+    <button type="button" class="dialog-close" id="mvClose" aria-label="Закрити кабінет Мій гараж">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="seg mv-tabs" id="mvTabs" role="tablist" aria-label="Розділи кабінету Мій гараж">
+    <button type="button" role="tab" class="seg-btn" id="mvTabActive" data-mv-tab="active" aria-selected="true" aria-controls="mvPaneActive">
+      <span class="tab-long">Активні візити</span><span class="tab-short">Активні</span>
+      <span class="mv-tab-cnt num" id="mvActiveCnt" hidden>0</span>
+    </button>
+    <button type="button" role="tab" class="seg-btn" id="mvTabHistory" data-mv-tab="history" aria-selected="false" aria-controls="mvPaneHistory">
+      <span class="tab-long">Історія і повтор</span><span class="tab-short">Історія</span>
+      <span class="mv-tab-cnt num" id="mvHistCnt" hidden>0</span>
+    </button>
+    <button type="button" role="tab" class="seg-btn" id="mvTabGarage" data-mv-tab="garage" aria-selected="false" aria-controls="mvPaneGarage">
+      <span class="tab-long">Паспорт і бонуси</span><span class="tab-short">Бонуси</span>
+      <span class="mv-tab-cnt num" id="mvCertCnt" hidden>0</span>
+    </button>
+  </div>
+
+  <div class="os-body">
+    <p class="os-feedback" id="mvFeedback" role="status" aria-live="polite" hidden></p>
+
+    <div class="mv-pane is-active" id="mvPaneActive" role="tabpanel" aria-labelledby="mvTabActive"></div>
+    <div class="mv-pane" id="mvPaneHistory" role="tabpanel" aria-labelledby="mvTabHistory" hidden></div>
+    <div class="mv-pane" id="mvPaneGarage" role="tabpanel" aria-labelledby="mvTabGarage" hidden></div>
+
+    <details class="acc-details mv-recover" id="mvRecoverDetails">
+      <summary><span>Відновити візити за номером телефону</span><span class="acc-plus" aria-hidden="true">+</span></summary>
+      <div class="acc-body">
+        <p class="os-sub">Чужі записи за номером не показуються. Для відновлення історії ми надсилаємо особисте посилання підтвердження власнику номера у Telegram.</p>
+        <div class="field">
+          <label for="mvRecoverPhone">Ваш номер телефону</label>
+          <input type="tel" id="mvRecoverPhone" class="text-input num" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+380 50 000 00 00">
+        </div>
+        <button type="button" class="btn btn-primary" id="mvRecoverBtn">Надіслати посилання</button>
+        <p class="os-feedback" id="mvRecoverMsg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </details>
+  </div>
+</aside>
+
+<!-- ================= AVENUE OS: 3. GIFT SETS & CERTIFICATES (#certDialog) ================= -->
+<div class="os-backdrop" id="certBackdrop" aria-hidden="true"></div>
+<aside class="cert-dialog" id="certDialog" role="dialog" aria-modal="true" aria-labelledby="certHeading" aria-hidden="true" tabindex="-1">
+  <div class="os-head">
+    <div>
+      <div class="kicker os-kicker">Подарункові сети · 12 місяців</div>
+      <h2 class="h3" id="certHeading" tabindex="-1">Цифровий сертифікат</h2>
+      <p class="os-sub">Миттєва листівка 9:16 та збереження у «Мій гараж»</p>
+    </div>
+    <button type="button" class="dialog-close" id="certClose" aria-label="Закрити вікно сертифіката">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="cert-body">
+    <div class="cert-preview" id="certPrevCard" aria-label="Прев'ю сертифіката">
+      <div class="cert-prev-top">
+        <span class="cert-prev-brand" id="certPrevBrand">КОНТУР</span>
+        <span class="cert-prev-badge">Демо-бланк · 12 міс.</span>
+      </div>
+      <div class="cert-prev-mid">
+        <div class="cert-prev-set" id="certPrevSet">Сет для двох авто сім'ї (−12%)</div>
+        <div class="cert-prev-amt num"><span id="certPrevAmt">18 500</span> <small>грн</small></div>
+        <div class="cert-prev-sub" id="certPrevDesc">Кераміка + захист салону Nappa і антидощ</div>
+      </div>
+      <div class="cert-prev-bot">
+        <div class="cert-prev-for">
+          <span>Для кого</span>
+          <strong id="certPrevName">Олександра · Porsche 911</strong>
+        </div>
+        <span class="cert-prev-code num" id="certPrevCode">KN-7M4K</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="certNameIn">Для кого (ім'я або авто)</label>
+      <input type="text" id="certNameIn" class="text-input" maxlength="40" value="Олександра · Porsche 911" placeholder="Наприклад: Олександра або BMW X5" autocomplete="off">
+    </div>
+
+    <div class="os-label">Оберіть подарунковий сет</div>
+    <div class="cert-sets-grid" id="certSetsGrid" role="group" aria-label="Подарункові набори">
+      <button type="button" class="cert-set-btn" data-cert-set="family_duo" aria-pressed="true">
+        <strong>Сет для двох авто сім'ї (−12%)</strong>
+        <span class="num">18 500 грн · кераміка + салон Nappa і антидощ</span>
+      </button>
+      <button type="button" class="cert-set-btn" data-cert-set="new_car" aria-pressed="false">
+        <strong>Нове авто з салону</strong>
+        <span class="num">41 500 грн · PPF передня частина</span>
+      </button>
+      <button type="button" class="cert-set-btn" data-cert-set="wash_4" aria-pressed="false">
+        <strong>4 двофазні мийки</strong>
+        <span class="num">2 100 грн · клубний абонемент</span>
+      </button>
+      <button type="button" class="cert-set-btn" data-cert-set="free" aria-pressed="false">
+        <strong>Вільний номінал</strong>
+        <span class="num">5 000 / 15 000 / 45 000 грн</span>
+      </button>
+    </div>
+
+    <div class="seg cert-denoms" id="certDenomsSeg" role="group" aria-label="Номінал сертифіката" hidden>
+      <button type="button" class="seg-btn num" data-cert-amt="5000" aria-pressed="false">5 000 грн</button>
+      <button type="button" class="seg-btn num" data-cert-amt="15000" aria-pressed="true">15 000 грн</button>
+      <button type="button" class="seg-btn num" data-cert-amt="45000" aria-pressed="false">45 000 грн</button>
+    </div>
+
+    <p class="os-feedback" id="certMsg" role="status" aria-live="polite" hidden></p>
+
+    <div class="os-stack">
+      <button type="button" class="btn btn-primary" id="certPngBtn">Завантажити листівку 9:16 PNG</button>
+      <div class="cert-btn-pair">
+        <button type="button" class="btn btn-ghost" id="certShareBtn">Поділитися сертифікатом</button>
+        <button type="button" class="btn btn-ghost" id="certSaveBtn">Зберегти у «Мій гараж»</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ================= AVENUE OS: 4. FLOATING MY GARAGE DOCK (#mvDock) ================= -->
+<aside class="mv-dock is-empty" id="mvDock" role="region" aria-label="Швидкий доступ до активного візиту">
+  <button type="button" class="mv-dock-main" id="mvDockOpen">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"/><path d="M8 21v-7h8v7"/>
+    </svg>
+    <span class="mv-dock-demo">Демо</span>
+    <span class="mv-dock-txt num" id="mvDockTxt">Сьогодні 15:30 · Бокс 1</span>
+  </button>
+  <button type="button" class="mv-dock-close" id="mvDockClose" aria-label="Згорнути плашку візиту">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+</aside>
+
+<!-- ================= AVENUE OS: 5. PWA INSTALL BANNER & GUIDE ================= -->
+<aside class="pwa-banner" id="pwaBanner" role="region" aria-label="Додати КОНТУР на екран" hidden>
+  <span class="pwa-banner-ico" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+  </span>
+  <div class="pwa-banner-copy">
+    <strong id="pwaBannerTitle">Додати КОНТУР на екран</strong>
+    <span>Паспорт авто та запис у 2 тапи</span>
+  </div>
+  <div class="pwa-banner-acts">
+    <button type="button" class="pwa-install-btn" id="pwaInstallBtn">Встановити</button>
+    <button type="button" class="pwa-dismiss-btn" id="pwaDismissBtn" aria-label="Закрити підказку встановлення">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+</aside>
+
+<div class="pwa-guide-backdrop" id="pwaGuideBackdrop" hidden>
+  <div class="pwa-guide" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle" tabindex="-1">
+    <div class="os-head">
+      <h3 class="h3" id="pwaGuideTitle" tabindex="-1">Додати КОНТУР на екран</h3>
+      <button type="button" class="dialog-close" id="pwaGuideClose" aria-label="Закрити інструкцію встановлення">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p class="os-sub" id="pwaGuideIntro">Додайте КОНТУР на головний екран для миттєвого доступу до паспорта авто і запису:</p>
+    <ol class="pwa-steps" id="pwaGuideSteps"></ol>
+    <button type="button" class="btn btn-primary qb-wide-btn" id="pwaGuideOk">Зрозуміло</button>
+  </div>
+</div>
 
 <!-- Mobile Bottom Navigation (<= 759px, 5 targets >= 48px, 0 blur) -->
 <nav class="mob-nav" id="mobNav" aria-label="Мобільна навігація">
