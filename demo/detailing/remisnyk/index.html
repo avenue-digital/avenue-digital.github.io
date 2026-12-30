@@ -14,6 +14,8 @@
 <meta name="twitter:description" content="Світловий тунель полірування, реставрація Nappa і шпону, сімейний дует.">
 <meta name="twitter:image" content="assets/og-remisnyk.jpg">
 <meta name="theme-color" content="#120D0A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/manrope-cyrillic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/manrope-latin.woff2" crossorigin>
@@ -44,7 +46,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 .hdr.is-over-hero{background:linear-gradient(180deg,rgba(18,13,10,.88) 0%,rgba(18,13,10,.52) 100%);color:#F5EFE6;border-bottom-color:rgba(245,239,230,.12)}
 .hdr.is-on-dark{background:#120D0A;color:#F5EFE6;border-bottom-color:rgba(245,239,230,.12)}
 .hero-track{position:relative;height:155vh}
-.hero{position:sticky;top:0;height:100vh;min-height:640px;display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--hdr-h) + 28px);padding-bottom:clamp(54px,7.5vh,84px);background:#120D0A;color:#F5EFE6;overflow:hidden}
+.hero{position:sticky;top:0;height:100vh;min-height:640px;display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--hdr-h) + 28px);padding-bottom:clamp(92px,11vh,118px);background:#120D0A;color:#F5EFE6;overflow:hidden}
 .hero-picture{position:absolute;inset:0;z-index:0;transform-origin:52% 58%;will-change:transform}
 .hero-img{width:100%;height:100%;object-fit:cover;object-position:52% 56%}
 .hero-gl-canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0;pointer-events:none;mix-blend-mode:screen;transition:opacity .55s ease}
@@ -81,8 +83,12 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 })();
 </script>
 <link rel="stylesheet" href="remisnyk.css">
+<script src="../../../assets/av-track.js" defer></script>
+<script src="assets/vendor/qr-mini.js" defer></script>
+<script src="../../../assets/avenue-os-core.js" defer></script>
 <script src="../../../assets/avenue-motion.js" defer></script>
 <script src="remisnyk-app.js" defer></script>
+<script src="remisnyk-os.js" defer></script>
 </head>
 <body>
 
@@ -118,7 +124,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     <button type="button" class="palette-pop-btn" id="palettePopBtn" aria-expanded="false" aria-controls="paletteDrawer" aria-label="Обрати палітру сайту">
       <span class="swatch-dot" id="palettePopDot"></span>
     </button>
-    <button type="button" class="hdr-install-btn" id="hdrInstallBtn" aria-label="Встановити Ремісник як додаток" title="Встановити додаток" hidden>
+    <button type="button" class="hdr-install-btn" id="hdrInstallBtn" aria-label="Встановити Ремісник як додаток" title="Встановити додаток">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
         <path d="M12 4v11M7.5 11.5L12 16l4.5-4.5M5 20h14"/>
       </svg>
@@ -171,9 +177,27 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
           <span>Найближче сухе вікно: <strong class="num">Сьогодні 16:00 · Бокс 1</strong></span>
         </span>
         <span class="hero-mini-links">
+          <button type="button" class="hero-mini-btn" id="heroQuickBookBtn">Швидкий запис</button>
           <a href="#s-config">Кошторис</a>
           <a href="#s-duo">Дует <span class="num">-12%</span></a>
         </span>
+      </div>
+      <div class="hero-visit-bar" id="heroVisitBar" hidden aria-live="polite">
+        <div class="hvb-main">
+          <span class="hvb-copy">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+              <path d="M4 18L7.5 7h9L20 18"/>
+              <path d="M8.5 12h7"/>
+            </svg>
+            <span class="hvb-demo">Демо</span>
+            <span class="num" id="hvbText">Ваш візит: Сьогодні 16:00 · Бокс 1</span>
+          </span>
+          <div class="hvb-acts">
+            <button type="button" class="hvb-btn num" id="hvbShiftBtn">+10 хв</button>
+            <button type="button" class="hvb-btn hvb-btn-accent" id="hvbGarageBtn">Мій гараж</button>
+          </div>
+        </div>
+        <p class="hvb-status" id="hvbStatus" hidden role="status"></p>
       </div>
     </div>
 
@@ -999,9 +1023,10 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 
           <div class="bc-actions">
             <button type="button" class="btn bc-ics-btn" id="bcDownloadIcs">Зберегти в календар (.ics)</button>
+            <button type="button" class="bc-reset-btn" id="bcOpenGarageBtn">Відкрити «Мій гараж»</button>
             <button type="button" class="bc-reset-btn" id="bcResetBtn">Оформити ще один запис</button>
           </div>
-          <p class="bc-note">Онлайн-кабінет «Мій гараж» і збереження історії візитів підключаються у наступному оновленні ательє.</p>
+          <p class="bc-note">Запис синхронізовано з вашим локальним кабінетом «Мій гараж».</p>
         </div>
       </div>
     </div>
@@ -1031,7 +1056,12 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     </div>
 
     <div class="footer-col-b2b">
-      <span class="footer-lbl">Вітрина проєкту</span>
+      <span class="footer-lbl">Сервіси та вітрина</span>
+      <div class="footer-os-links">
+        <button type="button" class="footer-link-btn" id="footQuickBookBtn">Швидкий запис у 3 кроки</button>
+        <button type="button" class="footer-link-btn" id="openCertFootBtn">Подарунковий сертифікат</button>
+        <button type="button" class="footer-link-btn" id="pwaFootBtn">Встановити Ремісник на екран</button>
+      </div>
       <a href="../../../?demo=remisnyk" class="footer-b2b-link">
         <span>Avenue Digital · Замовити такий сайт</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
@@ -1042,6 +1072,340 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     </div>
   </div>
 </footer>
+</div>
+
+<!-- ================= AVENUE OS: 1. QUICK-BOOK DRAWER (#qbPanel) ================= -->
+<div class="os-backdrop" id="qbBackdrop" aria-hidden="true"></div>
+<aside class="os-drawer" id="qbPanel" role="dialog" aria-modal="true" aria-labelledby="qbHeading" aria-hidden="true" tabindex="-1">
+  <div class="os-head">
+    <div>
+      <div class="sec-kicker os-kicker">Демо-запис · 0 грн передоплата</div>
+      <h2 class="os-title" id="qbHeading" tabindex="-1">Швидкий запис на огляд</h2>
+      <p class="os-sub">3 кроки без реєстрації · зберігається локально</p>
+    </div>
+    <button type="button" class="dialog-close" id="qbClose" aria-label="Закрити вікно запису">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="qb-stepper" id="qbStepper" role="group" aria-label="Кроки запису">
+    <button type="button" class="qb-step-pill is-active" data-qb-jump="1" aria-current="step"><span class="num">1</span> Послуга</button>
+    <button type="button" class="qb-step-pill" data-qb-jump="2"><span class="num">2</span> Бокс і час</button>
+    <button type="button" class="qb-step-pill" data-qb-jump="3"><span class="num">3</span> Авто</button>
+  </div>
+
+  <div class="os-body" id="qbBody">
+    <div class="qb-pane is-active" id="qbStep1">
+      <div class="qb-prefill" id="qbPrefillBox" hidden>
+        <div class="qb-prefill-txt">
+          <span class="os-label">Із конфігуратора</span>
+          <strong id="qbPrefillLabel">Седан · Полірування глянцю</strong>
+          <span class="num" id="qbPrefillPrice">20 100 грн</span>
+        </div>
+        <button type="button" class="chip-btn" id="qbUseCalcBtn" aria-pressed="false">Взяти</button>
+      </div>
+
+      <div class="os-label">Оберіть послугу в 1 тап</div>
+      <div class="qb-svc-list" id="qbSvcList" role="group" aria-label="Послуги ательє"></div>
+
+      <div class="os-label os-label-gap">Швидкі допи</div>
+      <div class="qb-addons-list" id="qbAddonsList" role="group" aria-label="Додаткові роботи"></div>
+
+      <div class="qb-foot">
+        <div class="qb-total-line">
+          <span>Орієнтир</span>
+          <strong class="num" id="qbStep1Total">0 грн</strong>
+        </div>
+        <button type="button" class="btn os-btn-primary qb-wide-btn" id="qbNext1">Далі: бокс і сухе вікно</button>
+      </div>
+    </div>
+
+    <div class="qb-pane" id="qbStep2">
+      <div class="os-label">Оберіть бокс ательє</div>
+      <div class="qb-box-list" id="qbBoxList" role="group" aria-label="Бокси ательє"></div>
+
+      <div class="os-label os-label-gap">День заїзду</div>
+      <div class="seg qb-day-seg" id="qbDaySeg" role="group" aria-label="Дата візиту">
+        <button type="button" class="seg-btn" data-qb-day="0" aria-pressed="true">Сьогодні</button>
+        <button type="button" class="seg-btn" data-qb-day="1" aria-pressed="false">Завтра</button>
+        <button type="button" class="seg-btn" data-qb-day="3" aria-pressed="false">П'ятниця</button>
+      </div>
+
+      <div class="os-label os-label-gap">Сухе вікно огляду</div>
+      <div class="qb-slots-grid" id="qbSlotsGrid" role="group" aria-label="Час візиту"></div>
+
+      <div class="qb-foot qb-foot-row">
+        <button type="button" class="btn os-btn-ghost" id="qbBack2">Назад</button>
+        <button type="button" class="btn os-btn-primary qb-grow-btn" id="qbNext2">Далі: авто і контакт</button>
+      </div>
+    </div>
+
+    <div class="qb-pane" id="qbStep3">
+      <div class="qb-summary-chip">
+        <strong id="qbSummarySvc">Огляд під світлом 3200K</strong>
+        <span class="num" id="qbSummaryMeta">Сьогодні 16:00 · Бокс 1</span>
+      </div>
+
+      <div class="os-two-col">
+        <div class="field">
+          <label for="qbModelInput">Модель авто</label>
+          <input type="text" id="qbModelInput" class="text-input" maxlength="40" placeholder="Porsche Cayenne">
+        </div>
+        <div class="field">
+          <label for="qbPlateInput">Держномер</label>
+          <input type="text" id="qbPlateInput" class="text-input plate-input num" maxlength="12" placeholder="AE 4820 KT">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="qbContactInput">Телефон або Telegram</label>
+        <input type="text" id="qbContactInput" class="text-input" inputmode="tel" maxlength="40" placeholder="+380 67 000 00 00 або @username">
+      </div>
+
+      <div class="os-label">Опції заїзду</div>
+      <div class="qb-toggles" id="qbLogOpts">
+        <button type="button" class="opt-toggle" data-qb-opt="morning830" aria-pressed="true"><span>Ранковий заїзд о 08:30</span><span class="num">так</span></button>
+        <button type="button" class="opt-toggle" data-qb-opt="fast12" aria-pressed="true"><span>Огляд під світлом 3200K</span><span class="num">так</span></button>
+        <button type="button" class="opt-toggle" data-qb-opt="carrier" aria-pressed="false"><span>Автовоз для колекційного авто</span><span class="num">опція</span></button>
+      </div>
+
+      <p class="os-feedback is-warn" id="qbError" role="alert" hidden></p>
+
+      <div class="qb-foot qb-foot-row">
+        <button type="button" class="btn os-btn-ghost" id="qbBack3">Назад</button>
+        <button type="button" class="btn os-btn-primary qb-grow-btn" id="qbSubmitBtn">Підтвердити запис (0 грн)</button>
+      </div>
+    </div>
+
+    <div class="qb-pane" id="qbDonePane">
+      <div class="qb-done-card">
+        <span class="mv-tag is-demo">Демо-запис підтверджено</span>
+        <h3 class="os-title" id="qbDoneTitle">Чекаємо на огляд у тунелі</h3>
+        <div class="os-meta-list">
+          <div class="os-meta-row"><span>Послуга</span><strong id="qbDoneSvc">Огляд під світлом 3200K</strong></div>
+          <div class="os-meta-row"><span>Бокс і час</span><strong class="num" id="qbDoneSlot">Сьогодні 16:00 · Бокс 1</strong></div>
+          <div class="os-meta-row"><span>Авто</span><strong class="num" id="qbDoneCar">Porsche Cayenne</strong></div>
+        </div>
+        <p class="qb-memo">Запис збережено лише локально у вашому браузері та додано до кабінету «Мій гараж».</p>
+        <div class="os-stack">
+          <button type="button" class="btn os-btn-primary" id="qbDoneIcsBtn">Додати у Calendar (.ics)</button>
+          <button type="button" class="btn os-btn-ghost" id="qbDoneGarageBtn">Відкрити «Мій гараж»</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ================= AVENUE OS: 2. MY GARAGE CABINET (#mvPanel) ================= -->
+<div class="os-backdrop" id="mvBackdrop" aria-hidden="true"></div>
+<aside class="os-drawer" id="mvPanel" role="dialog" aria-modal="true" aria-labelledby="mvHeading" aria-hidden="true" tabindex="-1">
+  <div class="os-head">
+    <div>
+      <div class="sec-kicker os-kicker">Без паролів · локальний кабінет</div>
+      <h2 class="os-title" id="mvHeading" tabindex="-1">Мій гараж</h2>
+      <p class="os-sub">Візити, історія, карта мікронів і сертифікати</p>
+    </div>
+    <button type="button" class="dialog-close" id="mvClose" aria-label="Закрити кабінет Мій гараж">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="seg mv-tabs" id="mvTabs" role="tablist" aria-label="Розділи кабінету Мій гараж">
+    <button type="button" role="tab" class="seg-btn" id="mvTabActive" data-mv-tab="active" aria-selected="true" aria-controls="mvPaneActive">
+      <span class="tab-long">Активні візити</span><span class="tab-short">Активні</span>
+      <span class="mv-tab-cnt num" id="mvActiveCnt" hidden>0</span>
+    </button>
+    <button type="button" role="tab" class="seg-btn" id="mvTabHistory" data-mv-tab="history" aria-selected="false" aria-controls="mvPaneHistory">
+      <span class="tab-long">Історія</span><span class="tab-short">Історія</span>
+      <span class="mv-tab-cnt num" id="mvHistCnt" hidden>0</span>
+    </button>
+    <button type="button" role="tab" class="seg-btn" id="mvTabGarage" data-mv-tab="garage" aria-selected="false" aria-controls="mvPaneGarage">
+      <span class="tab-long">Паспорт і сети</span><span class="tab-short">Паспорт</span>
+      <span class="mv-tab-cnt num" id="mvCertCnt" hidden>0</span>
+    </button>
+  </div>
+
+  <div class="os-body">
+    <p class="os-feedback" id="mvFeedback" role="status" aria-live="polite" hidden></p>
+
+    <div class="mv-pane is-active" id="mvPaneActive" role="tabpanel" aria-labelledby="mvTabActive"></div>
+    <div class="mv-pane" id="mvPaneHistory" role="tabpanel" aria-labelledby="mvTabHistory" hidden></div>
+    <div class="mv-pane" id="mvPaneGarage" role="tabpanel" aria-labelledby="mvTabGarage" hidden></div>
+
+    <details class="os-acc mv-recover" id="mvRecoverDetails">
+      <summary><span>Відновити візити за номером телефону</span><span class="os-acc-plus" aria-hidden="true">+</span></summary>
+      <div class="os-acc-body">
+        <p class="os-sub">Чужі записи за номером не показуються. На робочій точці посилання підтвердження надходить власнику номера у Telegram.</p>
+        <div class="field">
+          <label for="mvRecoverPhone">Ваш номер телефону</label>
+          <input type="tel" id="mvRecoverPhone" class="text-input num" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+380 67 000 00 00">
+        </div>
+        <button type="button" class="btn os-btn-primary" id="mvRecoverBtn">Надіслати посилання</button>
+        <p class="os-feedback" id="mvRecoverMsg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </details>
+  </div>
+</aside>
+
+<!-- ================= AVENUE OS: 3. GIFT CERTIFICATES (#certDialog) ================= -->
+<div class="os-backdrop" id="certBackdrop" aria-hidden="true"></div>
+<aside class="cert-dialog" id="certDialog" role="dialog" aria-modal="true" aria-labelledby="certHeading" aria-hidden="true" tabindex="-1">
+  <div class="os-head">
+    <div>
+      <div class="sec-kicker os-kicker">Подарункові сети · 12 місяців</div>
+      <h2 class="os-title" id="certHeading" tabindex="-1">Цифровий сертифікат</h2>
+      <p class="os-sub">Листівка 9:16 PNG без номера телефону на зображенні</p>
+    </div>
+    <button type="button" class="dialog-close" id="certClose" aria-label="Закрити вікно сертифіката">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="cert-body">
+    <div class="cert-preview" id="certPrevCard" aria-label="Прев'ю сертифіката">
+      <div class="cert-prev-top">
+        <span class="cert-prev-brand" id="certPrevBrand">Ремісник</span>
+        <span class="cert-prev-badge">Демо-бланк · 12 міс</span>
+      </div>
+      <div class="cert-prev-mid">
+        <div class="cert-prev-set" id="certPrevSet">Сімейний дует -12%</div>
+        <div class="cert-prev-amt num"><span id="certPrevAmt">31 680</span> <small>грн</small></div>
+        <div class="cert-prev-sub" id="certPrevDesc">Глянець або Nappa для двох авто в одному вікні</div>
+      </div>
+      <div class="cert-prev-bot">
+        <div class="cert-prev-for">
+          <span>Для кого</span>
+          <strong id="certPrevName">Porsche Cayenne</strong>
+        </div>
+        <span class="cert-prev-code num" id="certPrevCode">RM-4820</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="certNameIn">Для кого (ім'я або авто)</label>
+      <input type="text" id="certNameIn" class="text-input" maxlength="40" value="Porsche Cayenne" placeholder="Наприклад: Олександра або BMW X5" autocomplete="off">
+    </div>
+
+    <div class="os-label">Оберіть подарунковий сет</div>
+    <div class="cert-sets-grid" id="certSetsGrid" role="group" aria-label="Подарункові набори"></div>
+
+    <div class="seg cert-denoms" id="certDenomsSeg" role="group" aria-label="Номінал сертифіката" hidden></div>
+
+    <p class="os-feedback" id="certMsg" role="status" aria-live="polite" hidden></p>
+
+    <div class="os-stack">
+      <button type="button" class="btn os-btn-primary" id="certPngBtn">Завантажити листівку 9:16 PNG</button>
+      <div class="cert-btn-pair">
+        <button type="button" class="btn os-btn-ghost" id="certShareBtn">Поділитися сертифікатом</button>
+        <button type="button" class="btn os-btn-ghost" id="certSaveBtn">Зберегти у «Мій гараж»</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ================= DEMO OWNER PULT (#ownerDialog) ================= -->
+<div class="os-backdrop" id="ownerBackdrop" aria-hidden="true"></div>
+<aside class="cert-dialog owner-dialog" id="ownerDialog" role="dialog" aria-modal="true" aria-labelledby="ownerHeading" aria-hidden="true" tabindex="-1">
+  <div class="os-head">
+    <div>
+      <div class="sec-kicker os-kicker">Демо-пульт · Для власника ательє</div>
+      <h2 class="os-title" id="ownerHeading" tabindex="-1">Стан боксів і завантаження</h2>
+      <p class="os-sub">Оновлюється локально від кожної створеної демо-броні</p>
+    </div>
+    <button type="button" class="dialog-close" id="ownerClose" aria-label="Закрити пульт власника">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="cert-body">
+    <div class="owner-kpis">
+      <div class="owner-kpi">
+        <span class="os-label">Записи сьогодні</span>
+        <strong class="owner-kpi-val num" id="ownerActiveTotal">5 записів</strong>
+      </div>
+      <div class="owner-kpi">
+        <span class="os-label">Повернення через 6 міс</span>
+        <strong class="owner-kpi-val owner-kpi-accent num" id="ownerRepeatCnt">18 авто</strong>
+      </div>
+    </div>
+
+    <div class="owner-meters">
+      <div class="owner-meter-row">
+        <div class="owner-meter-head">
+          <span>Світловий тунель (Бокс 1)</span>
+          <strong class="num" id="ownerTunnelPct">76%</strong>
+        </div>
+        <div class="owner-meter-track" aria-hidden="true">
+          <div class="owner-meter-fill" id="ownerTunnelBar" style="transform:scaleX(0.76);"></div>
+        </div>
+      </div>
+      <div class="owner-meter-row">
+        <div class="owner-meter-head">
+          <span>Салон та Nappa (Бокс 2)</span>
+          <strong class="num" id="ownerCabinPct">62%</strong>
+        </div>
+        <div class="owner-meter-track" aria-hidden="true">
+          <div class="owner-meter-fill" id="ownerCabinBar" style="transform:scaleX(0.62);"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="os-label">Живе табло боксів</div>
+    <div class="owner-box-board" id="ownerBoxBoard"></div>
+
+    <p class="os-sub">Демо-дані для показу власнику: у робочій версії табло синхронізується з Telegram-пультом, циклом «Пора знову» 6 міс і картою мікронів кожного авто.</p>
+
+    <button type="button" class="btn os-btn-primary qb-wide-btn" id="ownerOkBtn">Зрозуміло</button>
+  </div>
+</aside>
+
+<!-- ================= AVENUE OS: 4. FLOATING MY GARAGE DOCK (#mvDock) ================= -->
+<aside class="mv-dock is-empty" id="mvDock" role="region" aria-label="Швидкий доступ до активного візиту">
+  <button type="button" class="mv-dock-main" id="mvDockOpen">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"/><path d="M8 21v-7h8v7"/>
+    </svg>
+    <span class="mv-dock-demo">Демо</span>
+    <span class="mv-dock-txt num" id="mvDockTxt">Сьогодні 16:00 · Бокс 1</span>
+  </button>
+  <button type="button" class="mv-dock-close" id="mvDockClose" aria-label="Згорнути плашку візиту">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+</aside>
+
+<!-- ================= AVENUE OS: 5. PWA INSTALL BANNER & GUIDE ================= -->
+<aside class="pwa-banner" id="pwaBanner" role="region" aria-label="Встановити Ремісник як додаток" hidden>
+  <span class="pwa-banner-ico" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+      <path d="M4.5 18L8 7h8l3.5 11"/>
+      <path d="M8.5 12.5h7" stroke-dasharray="2.2 2.4"/>
+      <path d="M6.5 21h11"/>
+    </svg>
+  </span>
+  <div class="pwa-banner-copy">
+    <strong id="pwaBannerTitle">Встановити Ремісник як додаток</strong>
+    <span>Мій гараж, карта мікронів і запис офлайн</span>
+  </div>
+  <div class="pwa-banner-acts">
+    <button type="button" class="pwa-install-btn" id="pwaInstallBtn">Встановити</button>
+    <button type="button" class="pwa-dismiss-btn" id="pwaDismissBtn" aria-label="Закрити підказку встановлення">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+</aside>
+
+<div class="pwa-guide-backdrop" id="pwaGuideBackdrop" hidden>
+  <div class="pwa-guide" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle" tabindex="-1">
+    <div class="os-head">
+      <h3 class="os-title" id="pwaGuideTitle" tabindex="-1">Додати Ремісник на екран</h3>
+      <button type="button" class="dialog-close" id="pwaGuideClose" aria-label="Закрити інструкцію встановлення">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p class="os-sub" id="pwaGuideIntro">Додайте Ремісник на головний екран для швидкого доступу до «Мій гараж» і запису:</p>
+    <ol class="pwa-steps" id="pwaGuideSteps"></ol>
+    <button type="button" class="btn os-btn-primary qb-wide-btn" id="pwaGuideOk">Зрозуміло</button>
+  </div>
 </div>
 
 <!-- Mobile Bottom Navigation (<= 759px, 5 targets >= 48px, 0 blur, is-on-dark adaptive) -->
