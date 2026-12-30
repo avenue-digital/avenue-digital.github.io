@@ -25,6 +25,7 @@
   var STORAGE_PWA_DISMISS = "kontur_pwa_dismissed_v1";
   var STORAGE_DOCK_COLLAPSED = "kontur_dock_collapsed_v1";
   var STORAGE_PUSH_PREF = "kontur_push_pref_v1";
+  var STORAGE_VISIT_COUNT = "kontur_visit_count";
   var PWA_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
   var CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
@@ -240,14 +241,17 @@
     return visits.filter(function (v) { return v && v.status !== "active"; });
   }
   function anyOverlayOpen() {
+    var b2b = $("b2bDialog");
     return (qbPanel && qbPanel.classList.contains("is-open")) ||
       (mvPanel && mvPanel.classList.contains("is-open")) ||
       (certDialog && certDialog.classList.contains("is-open")) ||
+      (b2b && b2b.open) ||
       (pwaGuideBackdrop && !pwaGuideBackdrop.hidden);
   }
   function syncOverlayChrome() {
     var open = anyOverlayOpen();
     document.body.style.overflow = open ? "hidden" : "";
+    document.body.classList.toggle("has-drawer-open", open);
     App.setMobNavHidden(open);
     syncPwaVisibility();
     syncDock();
@@ -1184,13 +1188,6 @@
   function syncPwaVisibility() {
     if (!pwaBanner || pwaBanner.hidden) return;
     var suppress = anyOverlayOpen();
-    if (!suppress && window.innerWidth >= 760) {
-      var util = document.querySelector(".hero-utility");
-      if (util) {
-        var ur = util.getBoundingClientRect();
-        if (ur.top < window.innerHeight && ur.bottom > window.innerHeight - 110) suppress = true;
-      }
-    }
     pwaBanner.classList.toggle("is-suppressed", suppress);
     syncPwaFooterClearance();
   }
@@ -1228,10 +1225,13 @@
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     deferredInstallPrompt = e;
+    schedulePwaBanner(1200);
   });
   window.addEventListener("appinstalled", function () {
     deferredInstallPrompt = null;
     hidePwaBanner();
+    var hBtn = $("hdrInstallBtn");
+    if (hBtn) hBtn.hidden = true;
   });
   var scrollBannerArmed = true;
   function syncPwaFooterClearance() {
@@ -1239,7 +1239,7 @@
     var footer = document.querySelector(".site-footer");
     if (!footer) return;
     var fr = footer.getBoundingClientRect();
-    var nearFooter = fr.top < window.innerHeight - 40 && window.innerWidth < 760;
+    var nearFooter = fr.top < window.innerHeight - 140 && window.innerWidth < 760;
     pwaBanner.classList.toggle("is-near-footer", nearFooter);
   }
   window.addEventListener("scroll", function () {
@@ -1254,6 +1254,11 @@
     syncDock();
   }, { passive: true });
 
+  var hdrInstallBtn = $("hdrInstallBtn");
+  if (hdrInstallBtn) {
+    if (isStandalonePwa()) hdrInstallBtn.hidden = true;
+    hdrInstallBtn.addEventListener("click", function () { triggerPwaInstall(this); });
+  }
   if ($("pwaFootBtn")) $("pwaFootBtn").addEventListener("click", function () { triggerPwaInstall(this); });
   if ($("pwaInstallBtn")) $("pwaInstallBtn").addEventListener("click", function () { triggerPwaInstall(this); });
   if ($("pwaDismissBtn")) {
@@ -1267,6 +1272,17 @@
   pwaGuideBackdrop.addEventListener("click", function (e) {
     if (e.target === pwaGuideBackdrop) closePwaGuide();
   });
+
+  // Reload / repeat-visit auto-prompt (matching classic/index.html proven behavior!)
+  var visitCount = 1;
+  try {
+    var prevVisits = parseInt(localStorage.getItem(STORAGE_VISIT_COUNT) || "0", 10);
+    visitCount = (isNaN(prevVisits) ? 0 : prevVisits) + 1;
+    localStorage.setItem(STORAGE_VISIT_COUNT, String(visitCount));
+  } catch (e) {}
+  if (!isStandalonePwa() && !isPwaDismissed() && visitCount >= 2) {
+    schedulePwaBanner(1800);
+  }
 
   /* ================= KEYBOARD ESCAPE & INIT ================= */
   document.addEventListener("keydown", function (e) {
@@ -1296,6 +1312,17 @@
     closeCertModal: closeCertModal,
     openPwaGuide: openPwaGuide,
     closePwaGuide: closePwaGuide,
+    syncOverlayChrome: syncOverlayChrome,
+    getPwaState: function () {
+      return {
+        visitCount: visitCount,
+        standalone: isStandalonePwa(),
+        dismissed: isPwaDismissed(),
+        hidden: pwaBanner ? pwaBanner.hidden : true,
+        isOpen: pwaBanner ? pwaBanner.classList.contains("is-open") : false,
+        isSuppressed: pwaBanner ? pwaBanner.classList.contains("is-suppressed") : false
+      };
+    },
     recordExternalBooking: function (data) {
       if (!data) return;
       var slotStr = String(data.slotLabel || "");

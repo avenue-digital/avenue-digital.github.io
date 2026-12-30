@@ -500,33 +500,33 @@
     var studioName = opts.studioName || "КОНТУР";
     var studioCity = opts.studioCity || "";
 
-    c.fillStyle = "#0B0D10";
+    c.fillStyle = "#050506";
     c.fillRect(0, 0, 1080, 1350);
 
     // Top live car photo header
     var drew = drawCover(c, opts.photoImg, 0, 0, 1080, 460, 0.62, 0.54);
     if (!drew) {
-      c.fillStyle = "#141920";
+      c.fillStyle = "#131316";
       c.fillRect(0, 0, 1080, 460);
     }
     var tg = c.createLinearGradient(0, 0, 0, 460);
-    tg.addColorStop(0, "rgba(11,13,16,0.42)");
-    tg.addColorStop(0.55, "rgba(11,13,16,0.22)");
-    tg.addColorStop(1, "rgba(11,13,16,1.0)");
+    tg.addColorStop(0, "rgba(5,5,6,0.46)");
+    tg.addColorStop(0.55, "rgba(5,5,6,0.22)");
+    tg.addColorStop(1, "rgba(5,5,6,1.0)");
     c.fillStyle = tg;
     c.fillRect(0, 0, 1080, 460);
 
-    c.strokeStyle = "rgba(238,237,232,0.18)";
+    c.strokeStyle = "rgba(244,239,230,0.16)";
     c.lineWidth = 2;
     c.strokeRect(48, 48, 984, 1254);
 
-    c.fillStyle = "#A5D6E8";
-    c.fillRect(92, 94, 180, 4);
-    c.font = "700 26px Manrope, Segoe UI, system-ui, sans-serif";
+    c.fillStyle = "#C9B28B";
+    c.fillRect(92, 94, 180, 3);
+    c.font = "600 25px Manrope, Segoe UI, system-ui, sans-serif";
     c.fillText(studioName.toUpperCase() + (studioCity ? " · " + studioCity.toUpperCase() : ""), 92, 144);
 
-    c.fillStyle = "#EEEDE8";
-    c.font = "600 54px Unbounded, Manrope, Segoe UI, sans-serif";
+    c.fillStyle = "#F4EFE6";
+    c.font = "300 62px Manrope, Segoe UI, system-ui, sans-serif";
     c.fillText("КОШТОРИС", 92, 344);
     c.fillText("ЗАХИСТУ PPF", 92, 412);
 
@@ -534,20 +534,20 @@
     c.beginPath();
     c.arc(114, 492, 18, 0, Math.PI * 2);
     c.fill();
-    c.strokeStyle = "rgba(255,255,255,0.48)";
+    c.strokeStyle = "rgba(244,239,230,0.45)";
     c.lineWidth = 2;
     c.stroke();
-    c.fillStyle = "#C8D0D8";
-    c.font = "500 27px Manrope, Segoe UI, system-ui, sans-serif";
+    c.fillStyle = "#C9C2B6";
+    c.font = "400 27px Manrope, Segoe UI, system-ui, sans-serif";
     c.fillText((opts.model || calc.clsLabel) + " · " + p.name + " · " + calc.finishLabel, 148, 502);
 
-    c.fillStyle = "#A5D6E8";
+    c.fillStyle = "#C9B28B";
     c.font = "600 22px Manrope, Segoe UI, system-ui, sans-serif";
     c.fillText("ОБРАНІ ЗОНИ (" + calc.zoneCount + " ІЗ 8) · " + calc.daysLabel.toUpperCase(), 92, 578);
 
     var zy = 626;
-    c.fillStyle = "#EEEDE8";
-    c.font = "500 28px Manrope, Segoe UI, system-ui, sans-serif";
+    c.fillStyle = "#F4EFE6";
+    c.font = "400 28px Manrope, Segoe UI, system-ui, sans-serif";
     ZONES.forEach(function (z) {
       if (opts.selected.has(z.id)) {
         c.fillText("+  " + z.label, 92, zy);
@@ -555,29 +555,29 @@
       }
     });
 
-    c.strokeStyle = "rgba(238,237,232,0.20)";
+    c.strokeStyle = "rgba(244,239,230,0.18)";
     c.beginPath();
     c.moveTo(92, 996);
     c.lineTo(988, 996);
     c.stroke();
 
-    c.fillStyle = "#A6B0BC";
+    c.fillStyle = "#9C958B";
     c.font = "500 23px Manrope, Segoe UI, system-ui, sans-serif";
     c.fillText("ОРІЄНТОВНА ВИЛКА ДО ОГЛЯДУ", 92, 1052);
-    c.fillStyle = "#EEEDE8";
-    c.font = "600 50px Manrope, Segoe UI, system-ui, sans-serif";
+    c.fillStyle = "#F4EFE6";
+    c.font = "300 54px Manrope, Segoe UI, system-ui, sans-serif";
     c.fillText(fmtNum(calc.low) + " - " + fmtNum(calc.high) + " грн", 92, 1122);
-    c.fillStyle = "#A5D6E8";
-    c.font = "500 24px Manrope, Segoe UI, system-ui, sans-serif";
+    c.fillStyle = "#C9B28B";
+    c.font = "400 24px Manrope, Segoe UI, system-ui, sans-serif";
     c.fillText("Огляд під світлом безкоштовно · Контроль кромок 14 дн.", 92, 1180);
-    c.fillStyle = "#D9B682";
+    c.fillStyle = "#DFC9A3";
     c.font = "500 22px Manrope, Segoe UI, system-ui, sans-serif";
     c.fillText("Демо-кошторис · передоплата 0 грн", 92, 1222);
 
     if (global.QRMini && opts.qrUrl) {
       c.fillStyle = "#FFFFFF";
       c.fillRect(808, 1022, 180, 180);
-      global.QRMini.drawCanvas(cv, opts.qrUrl, 818, 1032, 160, { fg: "#0B0D10", bg: "#FFFFFF" });
+      global.QRMini.drawCanvas(cv, opts.qrUrl, 818, 1032, 160, { fg: "#050506", bg: "#FFFFFF" });
     }
     return cv.toDataURL("image/png");
   }
@@ -593,54 +593,54 @@
     var studioCity = opts.studioCity || "";
     var plates = opts.plates || ["AE 9110 KA"];
 
-    c.fillStyle = isCert ? "#14100B" : "#0A0D10";
+    c.fillStyle = isCert ? "#0B0807" : "#050506";
     c.fillRect(0, 0, 1080, 1920);
 
     // Real full-bleed car photograph backing (no flat dark gradient-only card!)
     var drew = drawCover(c, opts.photoImg, 0, 0, 1080, 1120, isCert ? 0.56 : 0.62, 0.50);
     var og = c.createLinearGradient(0, 0, 0, 1920);
     if (drew) {
-      og.addColorStop(0, isCert ? "rgba(20,16,11,0.74)" : "rgba(10,13,16,0.72)");
-      og.addColorStop(0.32, isCert ? "rgba(20,16,11,0.44)" : "rgba(10,13,16,0.38)");
-      og.addColorStop(0.56, isCert ? "rgba(20,16,11,0.92)" : "rgba(10,13,16,0.94)");
-      og.addColorStop(1, isCert ? "rgba(14,11,8,0.99)" : "rgba(8,10,13,0.99)");
+      og.addColorStop(0, isCert ? "rgba(11,8,7,0.74)" : "rgba(5,5,6,0.72)");
+      og.addColorStop(0.32, isCert ? "rgba(11,8,7,0.44)" : "rgba(5,5,6,0.36)");
+      og.addColorStop(0.56, isCert ? "rgba(11,8,7,0.92)" : "rgba(5,5,6,0.94)");
+      og.addColorStop(1, isCert ? "rgba(8,6,5,0.99)" : "rgba(5,5,6,0.99)");
     } else {
-      og.addColorStop(0, isCert ? "#221A11" : "#121820");
-      og.addColorStop(1, "#080A0D");
+      og.addColorStop(0, isCert ? "#1B1410" : "#121215");
+      og.addColorStop(1, "#050506");
     }
     c.fillStyle = og;
     c.fillRect(0, 0, 1080, 1920);
 
-    c.strokeStyle = isCert ? "rgba(217,182,130,0.45)" : "rgba(165,214,232,0.34)";
-    c.lineWidth = 3;
+    c.strokeStyle = isCert ? "rgba(207,175,121,0.46)" : "rgba(201,178,139,0.36)";
+    c.lineWidth = 2.5;
     c.strokeRect(52, 52, 976, 1816);
 
-    c.fillStyle = isCert ? "#D9B682" : "#A5D6E8";
-    c.fillRect(108, 128, 280, 5);
-    c.font = "700 30px Manrope, Segoe UI, system-ui, sans-serif";
+    c.fillStyle = isCert ? "#CFAF79" : "#C9B28B";
+    c.fillRect(108, 128, 260, 3);
+    c.font = "600 28px Manrope, Segoe UI, system-ui, sans-serif";
     c.fillText(studioName.toUpperCase() + (studioCity ? " · " + studioCity.toUpperCase() : ""), 108, 186);
 
-    c.fillStyle = "#EEEDE8";
-    c.font = "600 58px Unbounded, Manrope, Segoe UI, sans-serif";
+    c.fillStyle = "#F4EFE6";
+    c.font = "300 68px Manrope, Segoe UI, system-ui, sans-serif";
     if (isCert) {
       c.fillText("ПОДАРУНКОВИЙ", 108, 304);
       c.fillText("СЕРТИФІКАТ", 108, 382);
       var certTitle = opts.boxLabel ? String(opts.boxLabel) : "Догляд та захист кузова";
       var certRecipient = opts.recipient ? String(opts.recipient).trim() : "";
       var certNote = opts.note ? String(opts.note).trim() : "Діє 12 місяців на бронеплівку PPF, кераміку або сервісний абонемент двофазної мийки.";
-      c.fillStyle = "#D9B682";
-      c.font = "600 32px Manrope, Segoe UI, system-ui, sans-serif";
+      c.fillStyle = "#CFAF79";
+      c.font = "500 32px Manrope, Segoe UI, system-ui, sans-serif";
       c.fillText(certTitle, 108, 886);
-      c.fillStyle = "#EEEDE8";
-      c.font = "600 72px Manrope, Segoe UI, system-ui, sans-serif";
+      c.fillStyle = "#F4EFE6";
+      c.font = "300 76px Manrope, Segoe UI, system-ui, sans-serif";
       c.fillText(fmtNum(opts.amount || 38000) + " грн", 108, 968);
       if (certRecipient) {
-        c.fillStyle = "#D2CCC2";
-        c.font = "500 34px Manrope, Segoe UI, system-ui, sans-serif";
+        c.fillStyle = "#D4CBC0";
+        c.font = "400 34px Manrope, Segoe UI, system-ui, sans-serif";
         c.fillText("Для кого: " + certRecipient.slice(0, 32), 108, 1030);
       }
-      c.fillStyle = "#B9B2A7";
-      c.font = "500 28px Manrope, Segoe UI, system-ui, sans-serif";
+      c.fillStyle = "#AFA69A";
+      c.font = "400 28px Manrope, Segoe UI, system-ui, sans-serif";
       var noteWords = certNote.split(/\s+/);
       var nLine = "";
       var nY = certRecipient ? 1090 : 1044;
@@ -657,21 +657,21 @@
       }
       if (nLine && nY <= 1168) c.fillText(nLine, 108, nY);
       if (opts.certCode) {
-        c.fillStyle = "#E7CFA4";
-        c.font = "700 28px Manrope, Segoe UI, system-ui, sans-serif";
+        c.fillStyle = "#DFC9A3";
+        c.font = "600 28px Manrope, Segoe UI, system-ui, sans-serif";
         c.fillText("Код сертифіката: " + String(opts.certCode), 108, 1184);
       }
     } else {
       c.fillText("ПАСПОРТ ЛФП", 108, 304);
       c.fillText("AUTO.RIA", 108, 382);
-      c.fillStyle = "#EEEDE8";
-      c.font = "600 46px Manrope, Segoe UI, system-ui, sans-serif";
+      c.fillStyle = "#F4EFE6";
+      c.font = "400 48px Manrope, Segoe UI, system-ui, sans-serif";
       c.fillText(opts.model || "Porsche 911 Carrera", 108, 956);
-      c.fillStyle = "#A5D6E8";
-      c.font = "600 34px Manrope, Segoe UI, system-ui, sans-serif";
+      c.fillStyle = "#C9B28B";
+      c.font = "500 34px Manrope, Segoe UI, system-ui, sans-serif";
       c.fillText(plates.join("  ·  "), 108, 1018);
-      c.fillStyle = "#C6CFD8";
-      c.font = "500 29px Manrope, Segoe UI, system-ui, sans-serif";
+      c.fillStyle = "#C9C2B6";
+      c.font = "400 29px Manrope, Segoe UI, system-ui, sans-serif";
       c.fillText("Рідна фарба: 109-124 мкм (демо-протокол)", 108, 1086);
       c.fillText("Колір: " + p.name + "  ·  " + (opts.pkgLabel || "PPF Передня частина"), 108, 1134);
     }
@@ -679,14 +679,14 @@
     c.fillStyle = "#FFFFFF";
     c.fillRect(300, 1218, 480, 480);
     if (global.QRMini && opts.qrUrl) {
-      global.QRMini.drawCanvas(cv, opts.qrUrl, 322, 1240, 436, { fg: "#0B0D10", bg: "#FFFFFF" });
+      global.QRMini.drawCanvas(cv, opts.qrUrl, 322, 1240, 436, { fg: "#050506", bg: "#FFFFFF" });
     }
 
-    c.fillStyle = "#C6CFD8";
-    c.font = "500 26px Manrope, Segoe UI, system-ui, sans-serif";
+    c.fillStyle = "#B8B0A4";
+    c.font = "400 26px Manrope, Segoe UI, system-ui, sans-serif";
     c.textAlign = "center";
     c.fillText("Код друга: " + (opts.refCode || "KNTR-7429") + " · відкривається за QR-посиланням", 540, 1756);
-    c.fillStyle = isCert ? "#D9B682" : "#A5D6E8";
+    c.fillStyle = isCert ? "#CFAF79" : "#C9B28B";
     c.font = "500 23px Manrope, Segoe UI, system-ui, sans-serif";
     c.fillText("демо-картка · " + studioName, 540, 1804);
 

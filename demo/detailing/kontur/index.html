@@ -14,65 +14,68 @@
 <meta name="twitter:title" content="КОНТУР · Захист кузова і PPF">
 <meta name="twitter:description" content="Конфігуратор PPF, фото-акт ЛФП, тепла сушка та двофазна мийка.">
 <meta name="twitter:image" content="https://avenue-digital.github.io/demo/detailing/kontur/assets/og-kontur.jpg">
-<meta name="theme-color" content="#0B0D10">
+<meta name="theme-color" content="#050506">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/manrope-cyrillic.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/unbounded-cyrillic.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/unbounded-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/manrope-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/cormorant-italic-cyrillic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/cormorant-italic-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/hero-1440.webp" media="(min-width: 760px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero-800.webp" media="(max-width: 759px)" fetchpriority="high">
 <style id="critical-css">
 @font-face{font-family:"ManropeFallback";src:local("Segoe UI"),local("Arial");size-adjust:100%;ascent-override:106.6%;descent-override:30%;line-gap-override:0%}
-@font-face{font-family:"UnboundedFallback";src:local("Arial"),local("Segoe UI");size-adjust:124%;ascent-override:80.2%;descent-override:19.8%;line-gap-override:0%}
-@font-face{font-family:"Manrope";font-style:normal;font-weight:400 700;font-display:swap;src:url("../../../assets/fonts/manrope-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Unbounded";font-style:normal;font-weight:600;font-display:swap;src:url("../../../assets/fonts/unbounded-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Unbounded";font-style:normal;font-weight:600;font-display:swap;src:url("../../../assets/fonts/unbounded-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+00B0,U+00B7,U+00AB,U+00BB,U+00D7,U+0131,U+0152-0153,U+02BC,U+2019,U+20AC,U+20B4,U+2116,U+2212,U+FEFF,U+FFFD}
-:root{--f-sans:"Manrope","ManropeFallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-disp:"Unbounded","UnboundedFallback","Manrope",system-ui,sans-serif;--hdr-h:62px;--mob-nav-h:60px;--bench-h:0px;--mx:50%;--my:24%}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url("../../../assets/fonts/manrope-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url("../../../assets/fonts/manrope-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+00B0,U+00B7,U+00AB,U+00BB,U+00D7,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20B4,U+2116,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url("../../../assets/fonts/cormorant-italic-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url("../../../assets/fonts/cormorant-italic-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+00AB,U+00B0,U+00B7,U+00BB,U+00D7,U+2019,U+20B4,U+2212}
+:root{--f-sans:"Manrope","ManropeFallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-disp:"Manrope","ManropeFallback",system-ui,sans-serif;--f-serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--hdr-h:64px;--mob-nav-h:60px;--bench-h:0px;--mx:62%;--my:42%}
 .has-bench{--bench-h:38px}
-[data-theme="graphite"]{--bg-page:#0B0D10;--bg-solid:#0B0D10;--surface:#12161B;--surface-2:#192028;--ink:#EEEDE8;--ink-2:#ACB6C2;--accent:#A5D6E8;--accent-ink:#0B0D10;--line:rgba(238,237,232,.13);--line-strong:rgba(238,237,232,.28);--hdr-bg:#0D1014;--hdr-ink:#EEEDE8;--hdr-ink-2:#ACB6C2;--hdr-line:rgba(238,237,232,.13);--nav-bg:#0D1014;--nav-ink:#EEEDE8;--nav-muted:#9CA7B4;--nav-line:rgba(238,237,232,.16);color-scheme:dark}
-[data-theme="daybox"]{--bg-page:#ECEAE3;--bg-solid:#ECEAE3;--surface:#E2DFD7;--surface-2:#D6D2C8;--ink:#141517;--ink-2:#3F454D;--accent:#144D66;--accent-ink:#F5F8FA;--line:rgba(20,21,23,.14);--line-strong:rgba(20,21,23,.30);--hdr-bg:#ECEAE3;--hdr-ink:#141517;--hdr-ink-2:#3F454D;--hdr-line:rgba(20,21,23,.14);--nav-bg:#E6E3DC;--nav-ink:#141517;--nav-muted:#484F58;--nav-line:rgba(20,21,23,.16);color-scheme:light}
-[data-theme="titanium"]{--bg-page:linear-gradient(180deg,#1B212A 0%,#0E1216 100%);--bg-solid:#12171D;--surface:#1A2129;--ink:#EFF2F5;--ink-2:#AAB8C6;--accent:#AEC4D8;--accent-ink:#0E1216;--line:rgba(239,242,245,.13);--line-strong:rgba(239,242,245,.28);--hdr-bg:#151B22;--hdr-ink:#EFF2F5;--hdr-ink-2:#AAB8C6;--hdr-line:rgba(239,242,245,.13);--nav-bg:#10151B;--nav-ink:#EFF2F5;--nav-muted:#9AA9B8;--nav-line:rgba(239,242,245,.16);color-scheme:dark}
-[data-theme="quartz"]{--bg-page:linear-gradient(180deg,#EAEFF1 0%,#DAE3E1 100%);--bg-solid:#E3EAEB;--surface:#D9E1E2;--ink:#13181C;--ink-2:#3C484F;--accent:#144D66;--accent-ink:#F4F8FA;--line:rgba(19,24,28,.14);--line-strong:rgba(19,24,28,.30);--hdr-bg:#E6ECEE;--hdr-ink:#13181C;--hdr-ink-2:#3C484F;--hdr-line:rgba(19,24,28,.14);--nav-bg:#DCE4E2;--nav-ink:#13181C;--nav-muted:#455156;--nav-line:rgba(19,24,28,.16);color-scheme:light}
-[data-theme="tungsten"]{--bg-page:linear-gradient(180deg,#1C1712 0%,#0E0C09 100%);--bg-solid:#14110D;--surface:#1F1A14;--ink:#F1EBE1;--ink-2:#BEB19F;--accent:#D2AB70;--accent-ink:#14100B;--line:rgba(241,235,225,.14);--line-strong:rgba(241,235,225,.28);--hdr-bg:#17130E;--hdr-ink:#F1EBE1;--hdr-ink-2:#BEB19F;--hdr-line:rgba(241,235,225,.14);--nav-bg:#110E0A;--nav-ink:#F1EBE1;--nav-muted:#AEA18E;--nav-line:rgba(241,235,225,.16);color-scheme:dark}
+[data-theme="graphite"]{--bg-page:#050506;--bg-solid:#050506;--surface:#0C0C0E;--surface-2:#131316;--ink:#F4EFE6;--ink-2:#9E978D;--accent:#C9B28B;--accent-ink:#050506;--line:rgba(244,239,230,.085);--line-strong:rgba(244,239,230,.22);--hdr-bg:#070708;--hdr-ink:#F4EFE6;--hdr-ink-2:#9E978D;--hdr-line:rgba(244,239,230,.085);--nav-bg:#070708;--nav-ink:#F4EFE6;--nav-muted:#9E978D;--nav-line:rgba(244,239,230,.12);color-scheme:dark}
+[data-theme="daybox"]{--bg-page:#F4F0E8;--bg-solid:#F4F0E8;--surface:#FAF8F4;--surface-2:#EBE5D9;--ink:#0B0B0C;--ink-2:#524D45;--accent:#7C5D2F;--accent-ink:#FAF8F4;--line:rgba(11,11,12,.11);--line-strong:rgba(11,11,12,.26);--hdr-bg:#F4F0E8;--hdr-ink:#0B0B0C;--hdr-ink-2:#524D45;--hdr-line:rgba(11,11,12,.11);--nav-bg:#EFEAE0;--nav-ink:#0B0B0C;--nav-muted:#524D45;--nav-line:rgba(11,11,12,.14);color-scheme:light}
+[data-theme="racing"]{--bg-page:#060E0B;--bg-solid:#060E0B;--surface:#0B1713;--surface-2:#11211B;--ink:#F2EFE9;--ink-2:#9EB0A6;--accent:#D4BD94;--accent-ink:#060E0B;--line:rgba(242,239,233,.09);--line-strong:rgba(242,239,233,.22);--hdr-bg:#07110D;--hdr-ink:#F2EFE9;--hdr-ink-2:#9EB0A6;--hdr-line:rgba(242,239,233,.09);--nav-bg:#07110D;--nav-ink:#F2EFE9;--nav-muted:#9EB0A6;--nav-line:rgba(242,239,233,.12);color-scheme:dark}
+[data-theme="porcelain"]{--bg-page:#F7F6F2;--bg-solid:#F7F6F2;--surface:#FFFFFF;--surface-2:#ECEAE3;--ink:#0C0C0D;--ink-2:#524F49;--accent:#75582C;--accent-ink:#FAF8F4;--line:rgba(12,12,13,.10);--line-strong:rgba(12,12,13,.24);--hdr-bg:#F7F6F2;--hdr-ink:#0C0C0D;--hdr-ink-2:#524F49;--hdr-line:rgba(12,12,13,.10);--nav-bg:#EFECE6;--nav-ink:#0C0C0D;--nav-muted:#524F49;--nav-line:rgba(12,12,13,.13);color-scheme:light}
+[data-theme="espresso"]{--bg-page:#0B0807;--bg-solid:#0B0807;--surface:#15100E;--surface-2:#1E1714;--ink:#F5EFE7;--ink-2:#B3A697;--accent:#CFAF79;--accent-ink:#0B0807;--line:rgba(245,239,231,.09);--line-strong:rgba(245,239,231,.22);--hdr-bg:#0E0A09;--hdr-ink:#F5EFE7;--hdr-ink-2:#B3A697;--hdr-line:rgba(245,239,231,.09);--nav-bg:#0E0A09;--nav-ink:#F5EFE7;--nav-muted:#B3A697;--nav-line:rgba(245,239,231,.12);color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg-page);color:var(--ink);font:400 15px/1.52 var(--f-sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html,body{margin:0;padding:0;background:var(--bg-page);color:var(--ink);font:400 15px/1.55 var(--f-sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;color:inherit;font:inherit}img,svg{display:block;flex:none}h1,h2,h3,p{margin:0}
-.container{width:min(1280px,100%);margin:0 auto;padding-inline:clamp(16px,3.8vw,44px)}
-.bench-bar{display:none;position:fixed;top:0;left:0;right:0;z-index:70;min-height:36px;background:#14181E;color:#EEEDE8;font-size:13px;align-items:center;justify-content:center;padding:6px 14px;flex-wrap:wrap;gap:4px 10px}.has-bench .bench-bar{display:flex}
-.hdr{position:fixed;top:var(--bench-h);left:0;right:0;z-index:60;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:var(--hdr-h);padding:8px clamp(14px,3vw,40px);background:var(--hdr-bg);color:var(--hdr-ink);border-bottom:1px solid var(--hdr-line)}
-.scroll-progress{position:fixed;top:var(--bench-h);left:0;right:0;height:2px;z-index:68;pointer-events:none;background:transparent}.scroll-progress-bar{width:100%;height:100%;background:var(--accent);transform:scaleX(var(--scroll-p,0));transform-origin:0 50%;will-change:transform}
-.hdr.is-over-hero{background:transparent;color:#F2F1ED;border-bottom-color:rgba(255,255,255,.10)}.hdr.is-on-dark{background:#0D1014;color:#F2F1ED}
-.hdr-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px}.hdr-mark{width:26px;height:26px;color:var(--accent)}.hdr.is-over-hero .hdr-mark{color:#A5D6E8}.hdr-brand-txt{display:flex;flex-direction:column;line-height:1.08}.hdr-brand-name{font:600 13px/1 var(--f-disp);letter-spacing:.08em;text-transform:uppercase}.hdr-brand-sub{font-size:11.5px;color:var(--hdr-ink-2);margin-top:2px}.hdr.is-over-hero .hdr-brand-sub{color:rgba(242,241,237,.78)}
-.hdr-nav{display:flex;align-items:center;justify-content:center;gap:4px}.hdr-link{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--hdr-ink-2)}.hdr.is-over-hero .hdr-link{color:rgba(242,241,237,.82)}
-.hdr-right{display:inline-flex;align-items:center;gap:8px;justify-self:end}.theme-swatches{display:inline-flex;align-items:center;min-width:220px;min-height:44px}.swatch-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.swatch-dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-strong)}.palette-pop-btn{display:none;min-width:44px;height:44px;padding:0 10px;border:1px solid var(--line-strong);border-radius:10px;align-items:center;justify-content:center}.palette-drawer{display:none}.hdr-owner-btn,.hdr-garage-btn{position:relative;min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:999px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.hdr-garage-badge{min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1}.hdr-garage-badge[hidden],.hero-visit-bar[hidden],.pwa-banner[hidden],.pwa-guide-backdrop[hidden]{display:none!important}.hdr.is-over-hero .hdr-owner-btn,.hdr.is-over-hero .hdr-garage-btn{border-color:rgba(242,241,237,.30);color:#F2F1ED}
-.hero{position:relative;min-height:clamp(620px,88svh,860px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--hdr-h) + var(--bench-h) + 28px);padding-bottom:clamp(34px,4.5vw,58px);background:#0A0C0F;color:#F2F1ED;overflow:hidden}
-.hero-picture{position:absolute;inset:0;z-index:0;transform-origin:68% 55%;will-change:transform}.hero-img{width:100%;height:100%;object-fit:cover;object-position:72% 54%}
-.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,10,13,.88) 0%,rgba(8,10,13,.50) 44%,rgba(8,10,13,.08) 74%,rgba(8,10,13,.26) 100%),linear-gradient(180deg,rgba(8,10,13,.52) 0%,rgba(8,10,13,.04) 36%,rgba(8,10,13,.18) 64%,rgba(8,10,13,.92) 100%)}
-.hero-light-trace,.hero-led-sweep,.hero-film-vignette{position:absolute;inset:0;z-index:2;pointer-events:none}
-.hero-body{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.55fr);gap:24px 44px;align-items:end}.hero-main-col{max-width:660px}.hero-brand-stamp{margin-bottom:14px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#A5D6E8}
-.hero-desk-slots{padding:16px 20px;border-radius:16px;background:rgba(12,16,22,.68);border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 56px rgba(0,0,0,.45)}.hero-slots-title{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,241,237,.68);margin-bottom:8px}.slot-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(242,241,237,.09);font-size:13.5px}.slot-row:last-child{border-bottom:0}.slot-time{font-weight:700;color:#A5D6E8}
-.h1{font:600 clamp(28px,4.3vw,58px)/1.07 var(--f-disp);letter-spacing:-.028em;max-width:660px}.h2{font:600 clamp(22px,2.9vw,38px)/1.12 var(--f-disp);letter-spacing:-.024em;max-width:24ch}.kicker{font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-.hero-sub{margin-top:16px;font-size:clamp(15px,1.25vw,17.5px);line-height:1.5;color:rgba(242,241,237,.84);max-width:560px}.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}.btn-hero-primary{background:#F2F1ED;color:#0B0D10}.hero-text-link{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:#F2F1ED;text-decoration:underline;text-underline-offset:5px}.hero-quick-slot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:18px;font-size:13.5px;color:rgba(242,241,237,.88)}.hero-quick-slot strong{color:#A5D6E8;font-weight:700}.slot-live-wrap{display:inline-flex;align-items:center;gap:10px}.slot-breath-dot{width:8px;height:8px;border-radius:50%;background:#64CD9D;position:relative;display:inline-block;flex:none}.hero-mini-links{display:inline-flex;gap:4px}.hero-mini-links a{min-height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;color:#E6CA9D;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.hero-utility{background:var(--surface);min-height:76px;padding-block:16px}.hero-utility-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.router-row{display:flex;flex-wrap:wrap;gap:8px}.router-btn{min-height:44px;padding:0 16px;border:1px solid rgba(238,237,232,.08);background:var(--bg-solid);color:var(--ink);font-size:13px;font-weight:600;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.30)}
-.paint-picker{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px}.paint-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}.paint-swatches{display:inline-flex;align-items:center;min-width:220px;min-height:44px}.paint-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.paint-dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-strong)}.paint-name{font-size:13px;font-weight:700;color:var(--ink)}
-.section{padding-block:clamp(54px,6.4vw,96px);overflow-x:clip;scroll-margin-top:calc(var(--hdr-h) + var(--bench-h))}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,38px)}
-.seg{position:relative;display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:14px;background:var(--surface)}.seg-btn{position:relative;z-index:1;min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center}.seg-btn[aria-selected="true"]{background:var(--ink);color:var(--bg-solid)}.tab-short{display:none}
+.container{width:min(1320px,100%);margin:0 auto;padding-inline:clamp(16px,4vw,52px)}
+.bench-bar{display:none;position:fixed;top:0;left:0;right:0;z-index:70;min-height:36px;background:#070708;color:#F4EFE6;font-size:13px;align-items:center;justify-content:center;padding:6px 14px;flex-wrap:wrap;gap:4px 10px}.has-bench .bench-bar{display:flex}
+.hdr{position:fixed;top:var(--bench-h);left:0;right:0;z-index:60;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:var(--hdr-h);padding:8px clamp(14px,3.2vw,44px);background:var(--hdr-bg);color:var(--hdr-ink);border-bottom:1px solid var(--hdr-line)}
+.scroll-progress{position:fixed;top:var(--bench-h);left:0;right:0;height:1.5px;z-index:68;pointer-events:none;background:transparent}.scroll-progress-bar{width:100%;height:100%;background:var(--accent);transform:scaleX(var(--scroll-p,0));transform-origin:0 50%;will-change:transform}
+.hdr.is-over-hero{background:transparent;color:#F4EFE6;border-bottom-color:rgba(244,239,230,.08)}.hdr.is-on-dark{background:#060607;color:#F4EFE6}
+.hdr-brand{display:inline-flex;align-items:center;gap:11px;min-height:44px}.hdr-mark{width:24px;height:24px;color:var(--accent)}.hdr.is-over-hero .hdr-mark{color:#C9B28B}.hdr-brand-txt{display:flex;flex-direction:column;line-height:1.08}.hdr-brand-name{font:600 13.5px/1 var(--f-sans);letter-spacing:.26em;text-transform:uppercase}.hdr-brand-sub{font-size:11px;letter-spacing:.04em;color:var(--hdr-ink-2);margin-top:3px}.hdr.is-over-hero .hdr-brand-sub{color:rgba(244,239,230,.70)}
+.hdr-nav{display:flex;align-items:center;justify-content:center;gap:2px}.hdr-link{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;font-size:12.5px;font-weight:500;letter-spacing:.04em;color:var(--hdr-ink-2)}.hdr.is-over-hero .hdr-link{color:rgba(244,239,230,.78)}
+.hdr-right{display:inline-flex;align-items:center;gap:8px;justify-self:end}.theme-swatches{display:inline-flex;align-items:center;min-width:220px;min-height:44px}.swatch-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.swatch-dot{width:16px;height:16px;border-radius:50%;border:1px solid var(--line-strong)}.palette-pop-btn{display:none;min-width:44px;height:44px;padding:0 10px;border:1px solid var(--line-strong);border-radius:3px;align-items:center;justify-content:center}.palette-drawer{display:none}.hdr-owner-btn,.hdr-garage-btn,.hdr-install-btn{position:relative;min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:3px;font-size:12.5px;font-weight:500;letter-spacing:.03em;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.hdr-install-btn{width:44px;padding:0;justify-content:center}.hdr-garage-badge{min-width:19px;height:19px;padding:0 5px;border-radius:2px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1}.hdr-garage-badge[hidden],.hdr-install-btn[hidden],.hero-visit-bar[hidden],.pwa-banner[hidden],.pwa-guide-backdrop[hidden]{display:none!important}.hdr.is-over-hero .hdr-owner-btn,.hdr.is-over-hero .hdr-garage-btn,.hdr.is-over-hero .hdr-install-btn{border-color:rgba(244,239,230,.24);color:#F4EFE6}
+.hero-track{position:relative;height:155vh}.hero{position:sticky;top:0;height:100vh;min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--hdr-h) + var(--bench-h) + 28px);padding-bottom:clamp(104px,12vh,126px);background:#050506;color:#F4EFE6;overflow:hidden}
+.hero-picture{position:absolute;inset:0;z-index:0;transform-origin:68% 55%;will-change:transform}.hero-img{width:100%;height:100%;object-fit:cover;object-position:68% 54%}.hero-gl-canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .45s ease}.hero-gl-canvas.is-ready{opacity:1}
+.hero-scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(5,5,6,.90) 0%,rgba(5,5,6,.48) 44%,rgba(5,5,6,.06) 76%,rgba(5,5,6,.30) 100%),linear-gradient(180deg,rgba(5,5,6,.56) 0%,rgba(5,5,6,.06) 34%,rgba(5,5,6,.14) 64%,rgba(5,5,6,.94) 100%)}.hero-film-vignette{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-body{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.45fr);gap:24px 48px;align-items:end}.hero-main-col{max-width:740px}.hero-brand-stamp{margin-bottom:16px;font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#C9B28B}
+.hero-desk-slots{padding:18px 22px;border-radius:3px;background:rgba(10,10,12,.78);border:1px solid rgba(244,239,230,.12)}.hero-slots-title{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,239,230,.64);margin-bottom:10px}.slot-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(244,239,230,.085);font-size:13px}.slot-row:last-child{border-bottom:0}.slot-time{font-weight:500;color:#C9B28B}
+.h1{font:300 clamp(40px,5.8vw,82px)/1.02 var(--f-sans);letter-spacing:-.04em;max-width:14ch}.h1 em,.h2 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:#C9B28B}.h2{font:300 clamp(28px,3.8vw,52px)/1.06 var(--f-sans);letter-spacing:-.035em;max-width:22ch}.kicker{font-size:11.5px;font-weight:500;letter-spacing:.20em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.hero-sub{margin-top:18px;font-size:clamp(15px,1.2vw,17px);line-height:1.56;color:rgba(244,239,230,.78);max-width:520px;font-weight:300}.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:3px;font-size:13.5px;font-weight:600;letter-spacing:.03em;white-space:nowrap}.btn-hero-primary{background:#F4EFE6;color:#050506}.hero-text-link{min-height:44px;display:inline-flex;align-items:center;font-size:13.5px;font-weight:500;color:#F4EFE6;text-decoration:underline;text-underline-offset:6px;text-decoration-color:rgba(201,178,139,.6)}.hero-quick-slot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:20px;font-size:13px;color:rgba(244,239,230,.82)}.hero-quick-slot strong{color:#C9B28B;font-weight:600}.slot-live-wrap{display:inline-flex;align-items:center;gap:10px}.slot-breath-dot{width:7px;height:7px;border-radius:50%;background:#64C99A;position:relative;display:inline-block;flex:none}.hero-mini-links{display:inline-flex;gap:4px}.hero-mini-links a{min-height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;color:#DFC9A3;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.hero-utility{background:var(--surface);min-height:76px;padding-block:18px;border-bottom:1px solid var(--line)}.hero-utility-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.router-row{display:flex;flex-wrap:wrap;gap:8px}.router-btn{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg-solid);color:var(--ink);font-size:12.5px;font-weight:500;border-radius:3px}
+.paint-picker{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px}.paint-label{font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}.paint-swatches{display:inline-flex;align-items:center;min-width:220px;min-height:44px}.paint-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.paint-dot{width:20px;height:20px;border-radius:50%;border:1px solid var(--line-strong)}.paint-name{font-size:12.5px;font-weight:500;color:var(--ink)}
+.section{padding-block:clamp(68px,9vw,132px);overflow-x:clip;scroll-margin-top:calc(var(--hdr-h) + var(--bench-h))}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;margin-bottom:clamp(28px,3.6vw,48px)}
+.seg{position:relative;display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:3px;background:var(--surface);border:1px solid var(--line)}.seg-btn{position:relative;z-index:1;min-width:44px;min-height:44px;padding:0 14px;border-radius:2px;font-size:12.5px;font-weight:500;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center}.seg-btn[aria-selected="true"]{background:var(--ink);color:var(--bg-solid)}.tab-short{display:none}
 .mob-nav{display:none}
 @media(max-width:960px){.hero-body{grid-template-columns:1fr}.hero-desk-slots{display:none}}
-@media(max-width:1240px){.hdr-nav{display:none}}
-@media(max-width:759px){.hdr{grid-template-columns:auto 1fr;gap:8px;padding:6px 12px}.hdr-brand-sub,.hdr-owner-label,.hdr-garage-label,.theme-swatches{display:none}.palette-pop-btn{display:inline-flex}.hdr-owner-btn,.hdr-garage-btn{padding:0 10px;min-width:44px;justify-content:center}.hdr-garage-badge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 4px;font-size:10.5px}.hero{min-height:570px;padding-top:calc(var(--hdr-h) + var(--bench-h) + 168px);padding-bottom:22px}.hero-picture{height:340px;bottom:auto}.hero-img{object-position:68% 62%}.hero-scrim{background:linear-gradient(180deg,rgba(8,10,13,.34) 0%,rgba(8,10,13,.04) 22%,rgba(8,10,13,.16) 38%,rgba(10,12,15,.96) 56%,#0A0C0F 100%)}.h1{font-size:24px;line-height:1.12;max-width:none}.h2{font-size:20px;line-height:1.16}.hero-sub{font-size:14px;margin-top:8px}.hero-actions{margin-top:14px}.hero-actions .btn{flex:1 1 auto}.hero-quick-slot{margin-top:10px;gap:4px 12px;font-size:13px}.hero-utility{min-height:0;padding-block:10px}.router-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.router-btn{padding:0 8px;font-size:13px;text-align:center}.section{padding-block:32px}.section-head{margin-bottom:16px}.tab-long{display:none}.tab-short{display:inline}#labTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}#labTabs .seg-btn{padding:0 6px;white-space:nowrap}.mob-nav{position:fixed;left:0;right:0;bottom:0;z-index:65;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:calc(var(--mob-nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--nav-bg);color:var(--nav-ink);border-top:1px solid var(--nav-line)}.mob-nav.is-on-dark{background:#0D1014;color:#F2F1ED}.mob-indicator{position:absolute;top:0;left:0;width:20%;height:2px;background:var(--accent)}.mob-nav.is-on-dark .mob-indicator{background:#A5D6E8}.mob-item{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--nav-muted)}.mob-item.is-active{color:var(--nav-ink)}.mob-nav.is-on-dark .mob-item.is-active{color:#FFFFFF}.mob-item.is-cta{color:var(--accent)}.mob-nav.is-on-dark .mob-item.is-cta{color:#A5D6E8}}
+@media(max-width:1280px){.hdr-nav{display:none}}
+@media(max-width:759px){.hdr{grid-template-columns:auto 1fr;gap:8px;padding:6px 12px}.hdr-brand-sub,.hdr-owner-label,.hdr-garage-label,.theme-swatches{display:none}.palette-pop-btn{display:inline-flex}.hdr-owner-btn,.hdr-garage-btn{padding:0 10px;min-width:44px;justify-content:center}.hdr-garage-badge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 4px;font-size:10.5px}.hero-track{height:auto}.hero{position:relative;height:auto;min-height:610px;padding-top:calc(var(--hdr-h) + var(--bench-h) + 236px);padding-bottom:24px}.hero-picture{height:320px;bottom:auto}.hero-gl-canvas{height:320px;bottom:auto}.hero-img{object-position:64% 56%}.hero-scrim{background:linear-gradient(180deg,rgba(5,5,6,.42) 0%,rgba(5,5,6,.04) 22%,rgba(5,5,6,.06) 54%,rgba(5,5,6,.96) 76%,#050506 100%)}.h1{font-size:32px;line-height:1.06;max-width:none}.h2{font-size:25px;line-height:1.10}.hero-sub{font-size:14px;margin-top:10px}.hero-actions{margin-top:16px}.hero-actions .btn{flex:1 1 auto}.hero-quick-slot{margin-top:12px;gap:4px 12px;font-size:12.5px}.hero-utility{min-height:0;padding-block:12px}.router-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.router-btn{padding:0 8px;font-size:12.5px;text-align:center}.section{padding-block:42px}.section-head{margin-bottom:20px}.tab-long{display:none}.tab-short{display:inline}#labTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}#labTabs .seg-btn{padding:0 6px;white-space:nowrap}.mob-nav{position:fixed;left:0;right:0;bottom:0;z-index:65;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:calc(var(--mob-nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--nav-bg);color:var(--nav-ink);border-top:1px solid var(--nav-line)}.mob-nav.is-on-dark{background:#060607;color:#F4EFE6}.mob-indicator{position:absolute;top:0;left:0;width:20%;height:1.5px;background:var(--accent)}.mob-nav.is-on-dark .mob-indicator{background:#C9B28B}.mob-item{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:500;color:var(--nav-muted)}.mob-item.is-active{color:var(--nav-ink)}.mob-nav.is-on-dark .mob-item.is-active{color:#F4EFE6}.mob-item.is-cta{color:var(--accent)}.mob-nav.is-on-dark .mob-item.is-cta{color:#C9B28B}}
 </style>
 <script>
 (function () {
-  var VALID = { graphite: 1, daybox: 1, titanium: 1, quartz: 1, tungsten: 1 };
+  var VALID = { graphite: 1, daybox: 1, racing: 1, porcelain: 1, espresso: 1 };
   var qs = location.search || "";
   var mt = qs.match(/[?&]theme=([a-z]+)(?:&|$)/);
   var stored = "";
   try { stored = localStorage.getItem("kontur_theme") || ""; } catch (e) {}
   var theme = (mt && VALID[mt[1]]) ? mt[1] : (VALID[stored] ? stored : "graphite");
   document.documentElement.setAttribute("data-theme", theme);
+  var metaBg = { graphite: "#050506", daybox: "#F4F0E8", racing: "#060E0B", porcelain: "#F7F6F2", espresso: "#0B0807" };
+  var mtEl = document.querySelector('meta[name="theme-color"]');
+  if (mtEl && metaBg[theme]) mtEl.setAttribute("content", metaBg[theme]);
 
   var mp = qs.match(/[?&]paint=([a-z]+)(?:&|$)/);
   var VALID_PAINT = { obsidian: 1, silver: 1, emerald: 1, pearl: 1, matte: 1 };
@@ -132,6 +135,11 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     <button type="button" class="palette-pop-btn" id="palettePopBtn" aria-expanded="false" aria-controls="paletteDrawer" aria-label="Обрати тему сайту">
       <span class="swatch-dot" id="palettePopDot"></span>
     </button>
+    <button type="button" class="hdr-install-btn" id="hdrInstallBtn" aria-label="Встановити КОНТУР як додаток" title="Встановити додаток">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+        <path d="M12 4v11M7.5 11.5L12 16l4.5-4.5M5 20h14"/>
+      </svg>
+    </button>
     <button type="button" class="hdr-garage-btn" id="hdrGarageBtn" aria-label="Відкрити кабінет Мій гараж" aria-haspopup="dialog" aria-controls="mvPanel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"/>
@@ -151,23 +159,24 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 </header>
 <div class="palette-drawer" id="paletteDrawer" role="group" aria-label="Оберіть тему"></div>
 
+<div class="page-shell" id="pageShell">
 <main id="top">
 
-<!-- ================= SCREEN 1: HERO (breathing Porsche) ================= -->
+<!-- ================= SCREEN 1: PINNED 155vh HERO WITH 2.5D WEBGL PORSCHE LIGHT SHADER ================= -->
+<div class="hero-track" id="heroTrack">
 <section class="hero" id="s-hero">
   <picture class="hero-picture" aria-hidden="true">
     <source srcset="assets/hero-1440.webp" media="(min-width: 760px)" type="image/webp">
     <img class="hero-img" src="assets/hero-800.webp" srcset="assets/hero-800.webp 800w, assets/hero-1440.webp 1440w" sizes="100vw" width="1440" height="810" fetchpriority="high" decoding="async" alt="">
   </picture>
+  <canvas class="hero-gl-canvas" id="heroGlCanvas" aria-hidden="true"></canvas>
   <div class="hero-scrim" aria-hidden="true"></div>
-  <div class="hero-led-sweep" aria-hidden="true"></div>
-  <div class="hero-light-trace" aria-hidden="true"></div>
   <div class="hero-film-vignette" aria-hidden="true"></div>
 
   <div class="container hero-body">
     <div class="hero-main-col">
       <div class="hero-brand-stamp" id="heroStampText">КОНТУР · Ательє захисту кузова</div>
-      <h1 class="h1">Захист кузова і PPF без сюрпризів</h1>
+      <h1 class="h1">Захист кузова<br><em>без сюрпризів</em></h1>
       <p class="hero-sub">Ціна до візиту, огляд під рівним студійним світлом, фото-акт перед початком робіт і тепла сушка у чистому боксі.</p>
       <div class="hero-actions">
         <a href="#s-book" class="btn btn-hero-primary" id="heroBookCta" data-av-track="hero_book_cta">Записатися на огляд</a>
@@ -197,13 +206,18 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     </div>
 
     <div class="hero-desk-slots" aria-label="Найближчі вікна огляду">
-      <div class="hero-slots-title">Вільні вікна огляду (демо-графік)</div>
+      <div class="hero-slots-title">Вільні вікна огляду · демо</div>
       <div class="slot-row"><span>Сьогодні · Бокс 1</span><span class="slot-time num">15:30</span></div>
       <div class="slot-row"><span>Завтра · Бокс 2</span><span class="slot-time num">10:00</span></div>
       <div class="slot-row"><span>Четвер · Бокс 3</span><span class="slot-time num">13:15</span></div>
     </div>
   </div>
+  <div class="hero-scroll-cue" aria-hidden="true">
+    <span class="hero-scroll-line"></span>
+    <span>Гортайте</span>
+  </div>
 </section>
+</div>
 
 <!-- Compact router & car paint bar BELOW Hero frame so Porsche breathes on 375px -->
 <div class="hero-utility">
@@ -222,13 +236,37 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
   </div>
 </div>
 
+<!-- ================= EDITORIAL SCROLL-SCRUBBED MANIFESTO ================= -->
+<section class="manifesto" id="s-manifesto" aria-label="Філософія ательє КОНТУР">
+  <div class="container manifesto-inner">
+    <p class="manifesto-text">
+      <span class="mf-word">Ми</span>
+      <span class="mf-word">не</span>
+      <span class="mf-word">продаємо</span>
+      <em><span class="mf-word">плівку</span>.</em>
+      <span class="mf-word">Ми</span>
+      <span class="mf-word">зберігаємо</span>
+      <em><span class="mf-word">рідну</span> <span class="mf-word">фарбу</span>,</em>
+      <span class="mf-word">тишу</span>
+      <span class="mf-word">чистого</span>
+      <span class="mf-word">боксу</span>
+      <span class="mf-word">та</span>
+      <span class="mf-word">ціну</span>
+      <span class="mf-word">вашого</span>
+      <span class="mf-word">авто</span>
+      <span class="mf-word">через</span>
+      <em><span class="mf-word">десять</span> <span class="mf-word">років</span>.</em>
+    </p>
+  </div>
+</section>
+
 <!-- ================= SCREEN 2: OPTICAL LABORATORY (3-TAB HUB) ================= -->
 <section class="section" id="s-lab">
   <div class="container">
     <div class="section-head">
       <div>
         <div class="kicker">Оптична лабораторія</div>
-        <h2 class="h2">Перевірте світло, воду і самовідновлення плівки</h2>
+        <h2 class="h2">Перевірте світло, воду <em>і плівку</em></h2>
       </div>
       <div class="seg" role="tablist" aria-label="Режими лабораторії" id="labTabs">
         <button type="button" role="tab" class="seg-btn" data-lab="lamp" aria-selected="true"><span class="tab-long">Лампа До/Після</span><span class="tab-short">Лампа</span></button>
@@ -240,7 +278,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     <!-- Tab 1: Inspection Lamp 3000K-6500K -->
     <div class="lab-panel is-active" id="labLampPanel" role="tabpanel">
       <div class="cinema-breakout">
-        <div class="stage-frame" id="lampStage" data-cinema-reveal role="region" aria-label="Порівняння поверхні до і після полірування під рівним світлом">
+        <div class="stage-frame" id="lampStage" data-cinema-reveal data-curtain role="region" aria-label="Порівняння поверхні до і після полірування під рівним світлом">
           <canvas class="stage-canvas" id="lampCanvas"></canvas>
           <div class="stage-fallback" id="lampFallback">
             <img class="fb-photo" src="assets/lkp-swirl-1200.webp" width="1200" height="675" loading="lazy" fetchpriority="low" alt="Поверхня кузова до полірування: дрібна павутинка">
@@ -281,7 +319,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     <!-- Tab 2: Water & Dirt (35 deg vs 110 deg) -->
     <div class="lab-panel" id="labHydroPanel" role="tabpanel">
       <div class="cinema-breakout">
-        <div class="stage-frame is-hydro" id="hydroStage" data-cinema-reveal role="region" aria-label="Поведінка води на кузові без захисту і з керамікою">
+        <div class="stage-frame is-hydro" id="hydroStage" data-cinema-reveal data-curtain role="region" aria-label="Поведінка води на кузові без захисту і з керамікою">
           <canvas class="stage-canvas" id="hydroCanvas"></canvas>
           <div class="stage-fallback">
             <img class="fb-photo" src="assets/hydro-macro-1200.webp" width="1200" height="675" loading="lazy" fetchpriority="low" alt="Краплі води на кузові з керамічним захистом">
@@ -294,7 +332,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
                 <text x="270" y="458" fill="#A6B0BC" font-size="16" text-anchor="middle">Вода розтікається плівкою</text>
               </g>
               <g id="fbDrop110" opacity="1">
-                <path d="M590 380 C560 280 790 280 760 380 Z" fill="#A5D6E8" fill-opacity="0.58" stroke="#FFFFFF" stroke-width="2"/>
+                <path d="M590 380 C560 280 790 280 760 380 Z" fill="#C9B28B" fill-opacity="0.56" stroke="#F4EFE6" stroke-width="2"/>
                 <circle cx="645" cy="316" r="10" fill="#FFFFFF" fill-opacity="0.65"/>
                 <text x="675" y="428" fill="#EEEDE8" font-size="26" font-weight="600" text-anchor="middle">110° з керамікою</text>
                 <text x="675" y="458" fill="#A6B0BC" font-size="16" text-anchor="middle">Краплі легко скочуються</text>
@@ -319,7 +357,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     <!-- Tab 3: Organic Self-Healing PPF (+60 C) -->
     <div class="lab-panel" id="labHealPanel" role="tabpanel">
       <div class="cinema-breakout">
-        <div class="stage-frame is-hydro" id="healStage" data-cinema-reveal role="region" aria-label="Симуляція самовідновлення прозорої плівки при нагріві до 60 градусів">
+        <div class="stage-frame is-hydro" id="healStage" data-cinema-reveal data-curtain role="region" aria-label="Симуляція самовідновлення прозорої плівки при нагріві до 60 градусів">
           <canvas class="selfheal-canvas" id="selfHealCanvas" width="960" height="540"></canvas>
           <span class="stage-label-l num" id="scratchCountHud">Мікрорисок: 5</span>
           <span class="stage-label-r num" id="tempHud">22 °C</span>
@@ -348,7 +386,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     <div class="section-head">
       <div>
         <div class="kicker">Без «ціни в Direct»</div>
-        <h2 class="h2">Розрахуйте захист за 3 кроки</h2>
+        <h2 class="h2">Розрахуйте захист <em>за 3 кроки</em></h2>
       </div>
       <span class="honest-tag">орієнтир до огляду</span>
     </div>
@@ -544,13 +582,13 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     <div class="section-head">
       <div>
         <div class="kicker">Як ми приймаємо ключі</div>
-        <h2 class="h2">Фото-акт, тепла сушка і чесна гарантія</h2>
+        <h2 class="h2">Фото-акт, тепла сушка <em>і гарантія</em></h2>
       </div>
       <span class="honest-tag">демо-протокол · підключається на точці</span>
     </div>
 
     <div class="cinema-breakout">
-      <div class="cinema-stage" id="irSteamStage" data-cinema-reveal>
+      <div class="cinema-stage" id="irSteamStage" data-cinema-reveal data-curtain>
         <div class="cinema-visual">
           <img src="assets/ir-steam-1200.webp" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 52%;" alt="Тепла сушка під інфрачервоними лампами у чистому боксі">
           <div class="ir-ambient-glow" aria-hidden="true"></div>
@@ -658,7 +696,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
             <button type="button" class="seg-btn num" data-drive-speed="120" aria-pressed="true">120 км/год</button>
           </div>
         </div>
-        <div class="cinema-stage night-drive-stage" id="nightDriveStage" data-cinema-reveal>
+        <div class="cinema-stage night-drive-stage" id="nightDriveStage" data-cinema-reveal data-curtain>
           <div class="cinema-visual">
             <img src="assets/night-rain-drive-1200.webp" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 48%;" alt="Нічна траса під дощем">
             <div class="rain-ambient-sheen" aria-hidden="true"></div>
@@ -718,12 +756,12 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     <div class="section-head">
       <div>
         <div class="kicker">Після захисту</div>
-        <h2 class="h2">Двофазна мийка і цифровий паспорт авто</h2>
+        <h2 class="h2">Двофазна мийка і <em>паспорт авто</em></h2>
       </div>
     </div>
 
     <div class="cinema-breakout">
-      <div class="cinema-stage is-wash-bg" id="washSteamStage" data-cinema-reveal>
+      <div class="cinema-stage is-wash-bg" id="washSteamStage" data-cinema-reveal data-curtain>
         <div class="cinema-visual">
           <img src="assets/foam-steam-wash-1200.webp" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 48%;" alt="М'яка двофазна мийка без щіток із парою турбосушки">
           <div class="wash-ambient-mist" aria-hidden="true"></div>
@@ -811,7 +849,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
       <div class="section-head" style="margin-bottom:18px;">
         <div>
           <div class="kicker">Для перепродажу на AUTO.RIA</div>
-          <h3 class="h2">Цифровий паспорт авто з QR-посиланням</h3>
+          <h3 class="h2">Цифровий паспорт авто з <span style="white-space:nowrap">QR-посиланням</span></h3>
         </div>
         <span class="honest-tag" id="pwaHonestBadge">Офлайн PWA (готовий)</span>
       </div>
@@ -855,10 +893,11 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 
         <div class="pass-preview" id="passPreviewCard">
           <div class="pass-bg-scrim" aria-hidden="true"></div>
+          <div class="pass-holo-glint" aria-hidden="true"></div>
           <div class="pass-content">
             <div class="pass-top">
               <div>
-                <div style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#A5D6E8;" id="passStudioLabel">КОНТУР · Паспорт авто</div>
+                <div style="font-size:11px; letter-spacing:0.20em; text-transform:uppercase; color:#C9B28B;" id="passStudioLabel">КОНТУР · Паспорт авто</div>
                 <div style="font-size:22px; font-weight:700; margin-top:6px;" id="passModelOut">Porsche 911 Carrera</div>
                 <div class="pass-plates" id="passPlatesOut"></div>
               </div>
@@ -882,7 +921,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     <div class="section-head">
       <div>
         <div class="kicker">Заїзд без втрати пів дня</div>
-        <h2 class="h2">Запис на огляд у 3 тапи</h2>
+        <h2 class="h2">Запис на огляд <em>у 3 тапи</em></h2>
       </div>
     </div>
 
@@ -965,6 +1004,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     </div>
   </div>
 </footer>
+</div><!-- /.page-shell -->
 
 <!-- ================= OWNER PULT MODAL (separate B2B contour, 0 focus-ring on close!) ================= -->
 <dialog class="b2b-dialog" id="b2bDialog" aria-labelledby="b2bTitle">
@@ -1310,18 +1350,22 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 </aside>
 
 <!-- ================= AVENUE OS: 5. PWA INSTALL BANNER & GUIDE ================= -->
-<aside class="pwa-banner" id="pwaBanner" role="region" aria-label="Додати КОНТУР на екран" hidden>
+<aside class="pwa-banner" id="pwaBanner" role="region" aria-label="Встановити КОНТУР як додаток" hidden>
   <span class="pwa-banner-ico" aria-hidden="true">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+      <path d="M3 14.5l2.7-4.8c.5-.8 1.3-1.2 2.2-1.2h8.2c.9 0 1.7.4 2.2 1.2l2.7 4.8"/>
+      <line x1="2.5" y1="17.2" x2="21.5" y2="17.2"/>
+      <line x1="6" y1="5.5" x2="18" y2="5.5" opacity="0.6"/>
+    </svg>
   </span>
   <div class="pwa-banner-copy">
-    <strong id="pwaBannerTitle">Додати КОНТУР на екран</strong>
-    <span>Паспорт авто та запис у 2 тапи</span>
+    <strong id="pwaBannerTitle">Встановити КОНТУР як додаток</strong>
+    <span>Паспорт авто, сухі вікна й Мій гараж офлайн</span>
   </div>
   <div class="pwa-banner-acts">
     <button type="button" class="pwa-install-btn" id="pwaInstallBtn">Встановити</button>
     <button type="button" class="pwa-dismiss-btn" id="pwaDismissBtn" aria-label="Закрити підказку встановлення">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
   </div>
 </aside>

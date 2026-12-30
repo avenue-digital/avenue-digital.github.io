@@ -1,10 +1,101 @@
-/* КОНТУР · Demand-driven WebGL optical lab + IR-torch Self-Healing + cinema atmospheric canvases.
-   0 external deps, 0 blur(), auto-sleeps cleanly on idle, clean ?nowebgl=1 CSS/SVG fallback. */
+/* КОНТУР · Awwwards SOTD WebGL/3D Engine (2.5D Sobel Hero Shader + Optical Lab + Air-Blade Hydro + IR Torch + 3D Rain + Steam)
+   0 external deps, 0 blur(), strict idle-sleep on every rAF channel, clean ?nowebgl=1 CSS/SVG fallback. */
 (function (global) {
   "use strict";
 
   var VERT = "attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }";
 
+  /* 2.5D Hero Porsche Fragment Shader: Sobel normals + volumetric LED light sweep + parallax + dust motes + 35mm grain */
+  var FRAG_HERO = [
+    "precision mediump float;",
+    "varying vec2 vUv;",
+    "uniform vec2 uRes;",
+    "uniform vec2 uMouse;",
+    "uniform float uScroll;",
+    "uniform float uSweep;",
+    "uniform float uTime;",
+    "uniform float uImgAsp;",
+    "uniform sampler2D uTexHero;",
+    "float hash12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }",
+    "vec2 coverUv(vec2 uv, vec2 res, float imgAsp, float objX, float objY, float zoom){",
+    "  float boxAsp = res.x / max(1.0, res.y);",
+    "  vec2 sc = boxAsp > imgAsp ? vec2(1.0, imgAsp / boxAsp) : vec2(boxAsp / imgAsp, 1.0);",
+    "  vec2 halfSpan = sc * (0.5 / zoom);",
+    "  float cx = clamp(objX, halfSpan.x + 0.022, 1.0 - halfSpan.x - 0.022);",
+    "  float cy = clamp(objY, halfSpan.y + 0.022, 1.0 - halfSpan.y - 0.022);",
+    "  return (uv - 0.5) * (sc / zoom) + vec2(cx, cy);",
+    "}",
+    "float luma(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }",
+    "void main(){",
+    "  float zoom = 1.08 + uScroll * 0.11;",
+    "  vec2 drift = clamp((uMouse - 0.5) * 0.020, vec2(-0.015), vec2(0.015));",
+    "  vec2 uv = vec2(vUv.x, 1.0 - vUv.y);",
+    "  vec2 texUv = coverUv(uv, uRes, uImgAsp, 0.62, 0.53, zoom) - drift;",
+    "  texUv = clamp(texUv, 0.004, 0.996);",
+    "  vec3 base = texture2D(uTexHero, texUv).rgb;",
+    "  // Compute real Sobel surface normals from Porsche luminance gradients",
+    "  vec2 px = vec2(1.0 / 960.0, 1.0 / 540.0);",
+    "  float tl = luma(texture2D(uTexHero, clamp(texUv + vec2(-px.x, -px.y), 0.002, 0.998)).rgb);",
+    "  float tc = luma(texture2D(uTexHero, clamp(texUv + vec2(0.0, -px.y), 0.002, 0.998)).rgb);",
+    "  float tr = luma(texture2D(uTexHero, clamp(texUv + vec2(px.x, -px.y), 0.002, 0.998)).rgb);",
+    "  float ml = luma(texture2D(uTexHero, clamp(texUv + vec2(-px.x, 0.0), 0.002, 0.998)).rgb);",
+    "  float mr = luma(texture2D(uTexHero, clamp(texUv + vec2(px.x, 0.0), 0.002, 0.998)).rgb);",
+    "  float bl = luma(texture2D(uTexHero, clamp(texUv + vec2(-px.x, px.y), 0.002, 0.998)).rgb);",
+    "  float bc = luma(texture2D(uTexHero, clamp(texUv + vec2(0.0, px.y), 0.002, 0.998)).rgb);",
+    "  float br = luma(texture2D(uTexHero, clamp(texUv + vec2(px.x, px.y), 0.002, 0.998)).rgb);",
+    "  float gx = -tl - 2.0 * ml - bl + tr + 2.0 * mr + br;",
+    "  float gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br;",
+    "  vec3 N = normalize(vec3(-gx * 4.4, gy * 4.4, 1.0));",
+    "  float bodyMask = smoothstep(0.16, 0.56, luma(base)) * smoothstep(0.06, 0.24, uv.y) * smoothstep(0.98, 0.72, uv.y);",
+    "  // Subtle chromatic glint rim along bright Porsche crease contours",
+    "  float edgeMag = clamp(length(vec2(gx, gy)) * 2.2, 0.0, 1.0);",
+    "  vec2 cOff = N.xy * 0.0026 * edgeMag;",
+    "  float rCh = texture2D(uTexHero, clamp(texUv + cOff, 0.002, 0.998)).r;",
+    "  float bCh = texture2D(uTexHero, clamp(texUv - cOff, 0.002, 0.998)).b;",
+    "  vec3 col = vec3(mix(base.r, rCh, 0.34), base.g, mix(base.b, bCh, 0.34));",
+    "  // Sculpted volumetric overhead LED light bar sweeping via scroll + mouse + arrival sweep",
+    "  float sweepPos = mix(0.28, 0.96, clamp(uSweep * 0.56 + uScroll * 0.72 + (uMouse.x - 0.5) * 0.28, 0.0, 1.0));",
+    "  vec3 warmChamp = vec3(1.00, 0.87, 0.66);",
+    "  vec3 coolSilver = vec3(0.91, 0.94, 0.99);",
+    "  vec3 lightCol = mix(warmChamp, coolSilver, clamp(uScroll * 0.85 + uMouse.x * 0.22, 0.0, 1.0));",
+    "  float diag = (vUv.x - sweepPos) * 0.86 + (vUv.y - 0.52) * 0.34;",
+    "  float beamBand = exp(-pow(diag * 4.4, 2.0));",
+    "  float beamCore = exp(-pow(diag * 14.5, 2.0));",
+    "  // Blinn-Phong specular wrapping over real Sobel body normals",
+    "  vec3 Lpos = normalize(vec3((sweepPos - vUv.x) * 1.45, 0.58 + (0.5 - uMouse.y) * 0.42, 0.68));",
+    "  vec3 H = normalize(Lpos + vec3(0.0, 0.0, 1.0));",
+    "  float specBroad = pow(max(0.0, dot(N, H)), 14.0);",
+    "  float specSharp = pow(max(0.0, dot(N, H)), 64.0);",
+    "  col += lightCol * (specBroad * 0.24 * (0.35 + 0.65 * bodyMask) + specSharp * 0.42 * bodyMask);",
+    "  col += lightCol * beamBand * (0.055 + 0.16 * luma(base)) + mix(lightCol, vec3(1.0), 0.5) * beamCore * edgeMag * 0.32;",
+    "  // Ambient champagne key-light hugging pointer softly",
+    "  vec2 aspUv = (vUv - vec2(uMouse.x, 1.0 - uMouse.y)) * vec2(uRes.x / max(1.0, uRes.y), 1.0);",
+    "  float ptrGlow = exp(-dot(aspUv, aspUv) * 3.8);",
+    "  col += warmChamp * ptrGlow * (0.045 + 0.11 * edgeMag);",
+    "  // Volumetric studio dust motes inside the upper LED light cone",
+    "  float beamCone = smoothstep(0.42, 0.96, vUv.y) * (0.35 + 0.65 * exp(-pow((vUv.x - 0.58) * 1.65, 2.0)));",
+    "  if (beamCone > 0.02) {",
+    "    float moteAcc = 0.0;",
+    "    for (int i = 0; i < 8; i++) {",
+    "      float fi = float(i);",
+    "      vec2 seed = vec2(hash12(vec2(fi * 3.7, 1.9)), hash12(vec2(fi * 5.3, 8.1)));",
+    "      vec2 mp = vec2(0.24 + seed.x * 0.66 + sin(uTime * 0.35 + fi * 1.9) * 0.025, 0.44 + fract(seed.y + uTime * (0.012 + seed.x * 0.014)) * 0.52);",
+    "      vec2 md = (vUv - mp) * vec2(uRes.x / max(1.0, uRes.y), 1.0);",
+    "      float r = 0.004 + seed.x * 0.006;",
+    "      moteAcc += exp(-dot(md, md) / (r * r)) * (0.35 + 0.65 * sin(uTime * 1.2 + fi * 2.3) * 0.5 + 0.5);",
+    "    }",
+    "    col += warmChamp * moteAcc * beamCone * 0.24;",
+    "  }",
+    "  // Slightly deepen blacks to pure Obsidian #050506 editorial grade + 35mm grain",
+    "  col = pow(max(col, vec3(0.0)), vec3(1.05));",
+    "  col = mix(col, col * vec3(1.02, 1.00, 0.96), 0.28);",
+    "  float grain = (hash12(floor(gl_FragCoord.xy) + fract(uTime) * 47.0) - 0.5) * 0.018;",
+    "  col += grain;",
+    "  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);",
+    "}"
+  ].join("\n");
+
+  /* Upgraded Optical Lab Lamp Shader: liquid obsidian depth + micro swirl sparkle */
   var FRAG_LAMP = [
     "precision mediump float;",
     "varying vec2 vUv;",
@@ -14,35 +105,41 @@
     "uniform vec3 uPaintTint;",
     "uniform sampler2D uTexBefore;",
     "uniform sampler2D uTexAfter;",
+    "float hash12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }",
     "void main(){",
     "  vec2 texUv = vec2(vUv.x, 1.0 - vUv.y);",
     "  vec3 cBefore = texture2D(uTexBefore, texUv).rgb;",
     "  vec3 cAfter = texture2D(uTexAfter, texUv).rgb;",
     "  float asp = uRes.x / max(1.0, uRes.y);",
     "  float sdx = (vUv.x - uSplit) * asp;",
-    "  float core = exp(-pow(sdx * 46.0, 2.0));",
+    "  float core = exp(-pow(sdx * 52.0, 2.0));",
     "  float slit = exp(-pow(sdx * 16.0, 2.0));",
-    "  float wideCone = exp(-pow(sdx * 3.8, 2.0)) * (0.68 + 0.32 * exp(-pow((vUv.y - 0.5) * 1.45, 2.0)));",
-    "  float halo = exp(-pow(length(vec2(sdx * 1.15, (vUv.y - 0.5) * 1.15)) * 1.85, 2.0));",
+    "  float wideCone = exp(-pow(sdx * 3.4, 2.0)) * (0.68 + 0.32 * exp(-pow((vUv.y - 0.5) * 1.4, 2.0)));",
+    "  float halo = exp(-pow(length(vec2(sdx * 1.1, (vUv.y - 0.5) * 1.1)) * 1.7, 2.0));",
     "  float lumB = dot(cBefore, vec3(0.299, 0.587, 0.114));",
     "  float lumA = dot(cAfter, vec3(0.299, 0.587, 0.114));",
-    "  vec3 befTint = mix(cBefore, cBefore * uPaintTint, 0.55);",
-    "  vec3 aftTint = mix(cAfter, cAfter * uPaintTint, 0.55);",
-    "  vec3 beforeOut = befTint + uBeamCol * (halo * 0.14 + wideCone * 0.14 + smoothstep(0.06, 0.52, lumB) * halo * 0.24);",
-    "  vec3 afterOut = aftTint * 1.04 + mix(vec3(1.0), uBeamCol, 0.50) * (wideCone * 0.12 + smoothstep(0.40, 0.90, lumA) * 0.11);",
-    "  float isAfter = smoothstep(uSplit - 0.0022, uSplit + 0.0022, vUv.x);",
+    "  vec3 befTint = mix(cBefore, cBefore * uPaintTint, 0.52);",
+    "  vec3 aftTint = mix(cAfter, cAfter * uPaintTint, 0.52);",
+    "  // Micro swirl sparkle on damaged side under inspection lamp",
+    "  float swirlGlint = smoothstep(0.24, 0.68, lumB) * pow(hash12(floor(vUv * uRes * 0.45)), 8.0) * halo;",
+    "  vec3 beforeOut = befTint + uBeamCol * (halo * 0.16 + wideCone * 0.15 + smoothstep(0.06, 0.52, lumB) * halo * 0.28 + swirlGlint * 0.85);",
+    "  // Liquid obsidian mirror depth on corrected side",
+    "  vec3 afterOut = pow(max(aftTint, vec3(0.0)), vec3(1.08)) * 1.06 + mix(vec3(1.0), uBeamCol, 0.42) * (wideCone * 0.14 + pow(smoothstep(0.32, 0.88, lumA), 1.4) * 0.20);",
+    "  float isAfter = smoothstep(uSplit - 0.002, uSplit + 0.002, vUv.x);",
     "  vec3 col = mix(beforeOut, afterOut, isAfter);",
-    "  col += uBeamCol * slit * 0.30 + mix(uBeamCol, vec3(1.0), 0.65) * core * 0.24;",
+    "  col += uBeamCol * slit * 0.34 + mix(uBeamCol, vec3(1.0), 0.72) * core * 0.32;",
     "  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);",
     "}"
   ].join("\n");
 
+  /* Upgraded 3D Hydrophobic Refraction + Fresnel + Air-Blade Wake Streaks */
   var FRAG_HYDRO = [
     "precision mediump float;",
     "varying vec2 vUv;",
     "uniform vec2 uRes;",
     "uniform float uMode;",
     "uniform vec2 uAim;",
+    "uniform vec2 uVel;",
     "uniform float uBlast;",
     "uniform float uTime;",
     "uniform vec3 uPaint;",
@@ -52,18 +149,18 @@
     "float fbm(vec2 p){ float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { v += a * vnoise(p); p = p * 2.04 + vec2(1.7, 9.2); a *= 0.5; } return v; }",
     "vec3 lacquer(vec2 uv, float haze){",
     "  float curveY = uv.y - 0.54 + sin(uv.x * 2.5 - 0.4) * 0.068;",
-    "  float stripW = mix(0.040, 0.22, haze);",
+    "  float stripW = mix(0.036, 0.22, haze);",
     "  float strip = exp(-pow(curveY / stripW, 2.0));",
-    "  float subW = mix(0.10, 0.28, haze);",
+    "  float subW = mix(0.095, 0.28, haze);",
     "  float strip2 = exp(-pow((uv.y - 0.22 - cos(uv.x * 2.1) * 0.048) / subW, 2.0));",
-    "  float sharpLine = exp(-pow((uv.y - 0.565 + sin(uv.x * 2.5 - 0.4) * 0.068) / mix(0.010, 0.09, haze), 2.0));",
-    "  float flake = (hash12(floor(uv * uRes * 0.5)) - 0.5) * 0.015 * (1.0 - haze * 0.7);",
-    "  vec3 base = uPaint * (0.48 + 0.66 * smoothstep(0.0, 0.92, uv.y) + 0.36 * strip2) + vec3(flake);",
-    "  vec3 softCol = mix(uPaint * 2.2 + vec3(0.10), vec3(0.96, 0.95, 0.91), 0.80);",
-    "  vec3 c = base + softCol * strip * mix(0.52, 0.16, haze);",
-    "  c += vec3(1.0, 0.99, 0.97) * sharpLine * mix(0.62, 0.05, haze);",
+    "  float sharpLine = exp(-pow((uv.y - 0.565 + sin(uv.x * 2.5 - 0.4) * 0.068) / mix(0.009, 0.09, haze), 2.0));",
+    "  float flake = (hash12(floor(uv * uRes * 0.5)) - 0.5) * 0.016 * (1.0 - haze * 0.7);",
+    "  vec3 base = uPaint * (0.44 + 0.68 * smoothstep(0.0, 0.92, uv.y) + 0.34 * strip2) + vec3(flake);",
+    "  vec3 softCol = mix(uPaint * 2.1 + vec3(0.08), vec3(0.97, 0.91, 0.78), 0.78);",
+    "  vec3 c = base + softCol * strip * mix(0.56, 0.16, haze);",
+    "  c += vec3(1.0, 0.96, 0.88) * sharpLine * mix(0.68, 0.05, haze);",
     "  float edgeGlow = pow(1.0 - clamp(abs(uv.y - 0.48) * 1.9, 0.0, 1.0), 3.0);",
-    "  return c + uPaint * edgeGlow * 0.18;",
+    "  return c + uPaint * edgeGlow * 0.16;",
     "}",
     "void main(){",
     "  float asp = uRes.x / max(1.0, uRes.y);",
@@ -87,17 +184,18 @@
     "    vec2 filmN = vec2(fx, fy) * 19.0;",
     "    vec2 wUv = clamp(uv + filmN * 0.020 * wetMask, 0.002, 0.998);",
     "    vec3 wetBg = lacquer(wUv, 0.78 * wetMask + 0.16);",
-    "    vec3 murky = mix(uPaint * 1.2 + vec3(0.03), vec3(0.42, 0.48, 0.49), 0.36);",
+    "    vec3 murky = mix(uPaint * 1.2 + vec3(0.03), vec3(0.44, 0.42, 0.39), 0.36);",
     "    vec3 filmCol = mix(wetBg, murky, wetMask * 0.38);",
     "    float poolRim = smoothstep(0.33, 0.44, film) * (1.0 - smoothstep(0.46, 0.56, film));",
     "    vec3 wN = normalize(vec3(-filmN * 2.4, 1.0));",
     "    float wSpec = pow(max(0.0, dot(reflect(-vec3(0.0, 0.0, 1.0), wN), normalize(vec3(-0.46, 0.68, 0.56)))), 22.0);",
-    "    filmCol += vec3(0.84, 0.90, 0.92) * (poolRim * max(0.0, dot(wN.xy, vec2(-0.6, 0.8))) * 0.22 + wSpec * 0.15 * wetMask);",
+    "    filmCol += vec3(0.95, 0.90, 0.80) * (poolRim * max(0.0, dot(wN.xy, vec2(-0.6, 0.8))) * 0.22 + wSpec * 0.16 * wetMask);",
     "    filmCol *= (1.0 - smoothstep(0.56, 0.78, film) * 0.14);",
     "    col = mix(filmCol, col, dryClear);",
     "  }",
     "  if (uMode > 0.005) {",
-    "    float bestH = 0.0; vec2 bestDn = vec2(0.0); float bestR = 0.05; float shadow = 0.0; float caustic = 0.0;",
+    "    float bestH = 0.0; vec2 bestDn = vec2(0.0); float bestR = 0.05; float shadow = 0.0; float caustic = 0.0; float wakeTrail = 0.0;",
+    "    vec2 vDir = length(uVel) > 0.001 ? normalize(uVel) : vec2(1.0, 0.0);",
     "    for (int ix = 0; ix < 6; ix++) {",
     "      for (int iy = 0; iy < 5; iy++) {",
     "        vec2 cell = vec2(float(ix), float(iy));",
@@ -105,12 +203,14 @@
     "        float sizeRnd = hash12(cell + vec2(17.3, 5.4));",
     "        if (sizeRnd > 0.90) continue;",
     "        vec2 center = vec2(((float(ix) + 0.14 + rnd.x * 0.72) / 6.0 - 0.5) * asp, (float(iy) + 0.14 + rnd.y * 0.72) / 5.0 - 0.5);",
-    "        center.y -= fract(uTime * (0.045 + sizeRnd * 0.08) + rnd.y) * 0.06;",
+    "        center.y -= fract(uTime * (0.048 + sizeRnd * 0.085) + rnd.y) * 0.07;",
     "        center.x += sin(uTime * 1.6 + rnd.x * 6.2831) * 0.006 * sizeRnd;",
     "        vec2 toAim = center - aimP;",
     "        float aDist = length(toAim);",
-    "        float push = exp(-aDist * aDist * 6.5) * uBlast * (0.14 + sizeRnd * 0.12);",
-    "        center += normalize(toAim + vec2(0.0001)) * push;",
+    "        float blastW = exp(-aDist * aDist * 5.8) * uBlast;",
+    "        float push = blastW * (0.16 + sizeRnd * 0.14);",
+    "        vec2 pushDir = normalize(toAim + vec2(0.0001));",
+    "        center += pushDir * push;",
     "        float r = 0.018 + pow(sizeRnd, 1.5) * 0.064;",
     "        vec2 d = p - center; d.y *= 0.92;",
     "        float dist = length(d) / max(0.001, r);",
@@ -118,24 +218,31 @@
     "          float h = sqrt(max(0.0, 1.0 - dist * dist));",
     "          if (h > bestH) { bestH = h; bestDn = d / max(0.001, r); bestR = r; }",
     "        }",
+    "        // Micro air-blade slip trail behind pushed beads",
+    "        if (blastW > 0.08) {",
+    "          float along = dot(p - center, -pushDir);",
+    "          float perp = abs(dot(p - center, vec2(-pushDir.y, pushDir.x)));",
+    "          if (along > 0.0 && along < r * 3.8) {",
+    "            wakeTrail = max(wakeTrail, exp(-perp * perp / (r * r * 0.22)) * (1.0 - along / (r * 3.8)) * blastW * 0.34);",
+    "          }",
+    "        }",
     "        vec2 shP = (p - center - vec2(0.011, -0.015) * (r / 0.055)) / max(0.001, r); shP.y *= 0.92;",
     "        float shDist = length(shP);",
     "        float outside = 1.0 - smoothstep(0.92, 1.02, 1.0 / max(0.01, dist));",
     "        if (dist >= 0.95) {",
-    "          shadow = max(shadow, smoothstep(1.26, 0.82, shDist) * 0.62 * outside);",
+    "          shadow = max(shadow, smoothstep(1.26, 0.82, shDist) * 0.65 * outside);",
     "          float cSpot = length(p - center - vec2(0.012, -0.016) * (r / 0.052)) / max(0.001, r * 0.40);",
-    "          caustic = max(caustic, exp(-cSpot * cSpot * 2.2) * 0.40);",
+    "          caustic = max(caustic, exp(-cSpot * cSpot * 2.2) * 0.44);",
     "        }",
     "      }",
     "    }",
-    "    // Micro satellite pearl beads for macro photo realism",
     "    for (int mx = 0; mx < 5; mx++) {",
     "      for (int my = 0; my < 4; my++) {",
     "        vec2 mc = vec2(float(mx), float(my)) + vec2(11.3, 4.7);",
     "        vec2 mr = hash22(mc);",
     "        vec2 mpos = vec2(((float(mx) + 0.1 + mr.x * 0.8) / 5.0 - 0.5) * asp, (float(my) + 0.1 + mr.y * 0.8) / 4.0 - 0.5);",
     "        vec2 mt = mpos - aimP;",
-    "        mpos += normalize(mt + vec2(0.0001)) * exp(-dot(mt, mt) * 8.0) * uBlast * 0.18;",
+    "        mpos += normalize(mt + vec2(0.0001)) * exp(-dot(mt, mt) * 7.5) * uBlast * 0.21;",
     "        float rad = 0.009 + mr.x * 0.014;",
     "        vec2 md = p - mpos; float mdist = length(md) / rad;",
     "        if (mdist < 1.0) {",
@@ -144,9 +251,9 @@
     "        }",
     "      }",
     "    }",
-    "    // Soft diffused air-jet specular under cursor (no hard circle line)",
-    "    float jetPuff = exp(-dot(p - aimP, p - aimP) * 14.0) * uBlast * 0.14;",
-    "    vec3 cerCol = col * (1.0 - shadow * dryClear) + vec3(0.86, 0.96, 0.92) * caustic * dryClear + vec3(0.82, 0.93, 1.0) * jetPuff;",
+    "    float jetPuff = exp(-dot(p - aimP, p - aimP) * 12.0) * uBlast * 0.16;",
+    "    float airRibbon = exp(-pow(dot(p - aimP, vec2(-vDir.y, vDir.x)) * 22.0, 2.0)) * exp(-dot(p - aimP, p - aimP) * 5.0) * uBlast * length(uVel) * 0.55;",
+    "    vec3 cerCol = col * (1.0 - shadow * dryClear) + vec3(0.96, 0.90, 0.78) * (caustic * dryClear + wakeTrail * dryClear) + vec3(0.98, 0.92, 0.82) * (jetPuff + airRibbon);",
     "    if (bestH > 0.001) {",
     "      vec3 N = normalize(vec3(bestDn * 1.32, max(0.09, bestH * 0.84)));",
     "      vec2 refOff = N.xy * (0.052 + bestR * 0.92) * (0.45 + 0.55 * bestH);",
@@ -155,30 +262,30 @@
     "        lacquer(clamp(uv - refOff * 1.00, 0.002, 0.998), 0.0).g,",
     "        lacquer(clamp(uv - refOff * 0.94, 0.002, 0.998), 0.0).b",
     "      );",
-    "      refr *= mix(0.24, 1.16, smoothstep(0.0, 0.34, bestH));",
+    "      refr *= mix(0.22, 1.18, smoothstep(0.0, 0.34, bestH));",
     "      float innerCaustic = smoothstep(0.08, 0.72, dot(bestDn, normalize(vec2(0.56, -0.82)))) * smoothstep(0.04, 0.36, bestH) * (1.0 - smoothstep(0.46, 0.86, bestH));",
-    "      refr += mix(uPaint * 2.2, vec3(0.96, 0.99, 0.96), 0.68) * innerCaustic * 0.48;",
+    "      refr += mix(uPaint * 2.2, vec3(0.98, 0.93, 0.82), 0.68) * innerCaustic * 0.52;",
     "      vec3 L1 = normalize(vec3(-0.50, 0.62, 0.60));",
     "      vec3 R = reflect(-vec3(0.0, 0.0, 1.0), N);",
     "      float specCore = pow(max(0.0, dot(R, L1)), 220.0);",
-    "      float specHalo = pow(max(0.0, dot(R, L1)), 38.0) * 0.25;",
-    "      float specGlint = pow(max(0.0, dot(R, normalize(vec3(-0.20, 0.78, 0.58)))), 140.0) * 0.34;",
-    "      float backFres = pow(1.0 - bestH, 3.6) * max(0.0, dot(N.xy, vec2(-0.45, 0.75))) * 0.42;",
-    "      vec3 dropCol = refr + vec3(1.0, 0.99, 0.96) * (specCore * 1.25 + specHalo + specGlint) + vec3(0.90, 0.97, 0.99) * backFres;",
+    "      float specHalo = pow(max(0.0, dot(R, L1)), 36.0) * 0.28;",
+    "      float specGlint = pow(max(0.0, dot(R, normalize(vec3(-0.20, 0.78, 0.58)))), 140.0) * 0.38;",
+    "      float backFres = pow(1.0 - bestH, 3.4) * max(0.0, dot(N.xy, vec2(-0.45, 0.75))) * 0.48;",
+    "      vec3 dropCol = refr + vec3(1.0, 0.97, 0.91) * (specCore * 1.32 + specHalo + specGlint) + vec3(0.98, 0.91, 0.78) * backFres;",
     "      cerCol = mix(cerCol, dropCol, smoothstep(0.0, 0.09, bestH) * dryClear);",
     "    }",
     "    col = cerCol;",
     "  }",
     "  float vig = 1.0 - smoothstep(0.48, 1.24, length((uv - 0.5) * vec2(1.14, 1.0)));",
-    "  col *= (0.76 + 0.24 * vig);",
+    "  col *= (0.72 + 0.28 * vig);",
     "  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);",
     "}"
   ].join("\n");
 
   function kelvinToRGB(k) {
-    if (k <= 3200) return [1.0, 0.76, 0.48];
-    if (k >= 6200) return [0.70, 0.89, 1.0];
-    return [0.97, 0.96, 0.94];
+    if (k <= 3200) return [1.0, 0.76, 0.46];
+    if (k >= 6200) return [0.82, 0.90, 0.99];
+    return [0.98, 0.95, 0.89];
   }
 
   function sizeCanvasToBox(cv) {
@@ -233,6 +340,148 @@
       return { canvas: canvas, gl: gl, prog: prog, buf: buf, posLoc: gl.getAttribLocation(prog, "aPos"), visible: false };
     }
 
+    /* ================= 1. 2.5D HERO WEBGL SHADER (Sobel Normals + Volumetric LED) ================= */
+    var heroCanvas = document.getElementById("heroGlCanvas");
+    var heroSection = document.getElementById("s-hero");
+    var heroGl = null;
+    var heroU = null;
+    var heroTex = null;
+    var heroTexReady = false;
+    var heroImgAsp = 16 / 9;
+    var heroRaf = 0;
+    var heroLastTick = 0;
+    var heroLastWake = performance.now();
+    var heroStartTs = 0;
+    var heroFrames = 0;
+    var heroVis = true;
+    var heroAnim = { mx: 0.62, my: 0.42, tmx: 0.62, tmy: 0.42, scroll: 0, tscroll: 0, sweep: 0, tsweep: 0.48, time: 0 };
+
+    function resizeHeroGl() {
+      if (!heroGl) return;
+      var r = heroGl.canvas.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) return;
+      var dpr = Math.min(global.devicePixelRatio || 1, 1.35);
+      var w = Math.round(r.width * dpr);
+      var h = Math.round(r.height * dpr);
+      if (heroGl.canvas.width !== w || heroGl.canvas.height !== h) {
+        heroGl.canvas.width = w;
+        heroGl.canvas.height = h;
+        heroGl.gl.viewport(0, 0, w, h);
+      }
+    }
+
+    function drawHeroGl(dt) {
+      if (!heroGl || !heroTexReady) return true;
+      var settled = true;
+      var dmx = heroAnim.tmx - heroAnim.mx;
+      var dmy = heroAnim.tmy - heroAnim.my;
+      if (Math.abs(dmx) > 0.001 || Math.abs(dmy) > 0.001) {
+        heroAnim.mx += dmx * 0.11;
+        heroAnim.my += dmy * 0.11;
+        settled = false;
+      } else {
+        heroAnim.mx = heroAnim.tmx;
+        heroAnim.my = heroAnim.tmy;
+      }
+      var ds = heroAnim.tscroll - heroAnim.scroll;
+      if (Math.abs(ds) > 0.001) {
+        heroAnim.scroll += ds * 0.14;
+        settled = false;
+      } else {
+        heroAnim.scroll = heroAnim.tscroll;
+      }
+      var arrivalActive = heroStartTs > 0 && (performance.now() - heroStartTs) < 920;
+      if (arrivalActive) {
+        var at = Math.max(0, Math.min(1, (performance.now() - heroStartTs) / 900));
+        var aEase = 1 - Math.pow(1 - at, 3);
+        heroAnim.sweep = aEase * heroAnim.tsweep;
+        settled = false;
+      } else if (heroAnim.sweep !== heroAnim.tsweep) {
+        heroAnim.sweep = heroAnim.tsweep;
+      }
+      heroAnim.time += dt;
+
+      var gl = heroGl.gl;
+      gl.useProgram(heroGl.prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, heroGl.buf);
+      gl.enableVertexAttribArray(heroGl.posLoc);
+      gl.vertexAttribPointer(heroGl.posLoc, 2, gl.FLOAT, false, 0, 0);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, heroTex);
+      gl.uniform1i(heroU.tex, 0);
+      gl.uniform2f(heroU.res, heroGl.canvas.width, heroGl.canvas.height);
+      gl.uniform2f(heroU.mouse, heroAnim.mx, heroAnim.my);
+      gl.uniform1f(heroU.scroll, heroAnim.scroll);
+      gl.uniform1f(heroU.sweep, heroAnim.sweep);
+      gl.uniform1f(heroU.time, heroAnim.time);
+      gl.uniform1f(heroU.asp, heroImgAsp);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      heroFrames++;
+      return settled;
+    }
+
+    function heroGlTick(now) {
+      heroRaf = 0;
+      if (!heroVis || !heroGl || !heroTexReady || nowebgl) return;
+      var dt = heroLastTick ? Math.min(0.05, (now - heroLastTick) / 1000) : 0.016;
+      heroLastTick = now;
+      var settled = drawHeroGl(dt);
+      var arrivalActive = heroStartTs > 0 && (performance.now() - heroStartTs) < 920;
+      if (!settled || arrivalActive || (performance.now() - heroLastWake) < 420) {
+        heroRaf = requestAnimationFrame(heroGlTick);
+      }
+    }
+
+    function wakeHeroGl() {
+      heroLastWake = performance.now();
+      if (!heroVis || !heroGl || !heroTexReady || nowebgl) return;
+      resizeHeroGl();
+      if (!heroRaf) {
+        heroLastTick = 0;
+        heroRaf = requestAnimationFrame(heroGlTick);
+      }
+    }
+
+    function initHeroGl() {
+      if (nowebgl || !heroCanvas) return;
+      heroGl = makeGL(heroCanvas, FRAG_HERO);
+      if (!heroGl) return;
+      heroU = {
+        res: heroGl.gl.getUniformLocation(heroGl.prog, "uRes"),
+        mouse: heroGl.gl.getUniformLocation(heroGl.prog, "uMouse"),
+        scroll: heroGl.gl.getUniformLocation(heroGl.prog, "uScroll"),
+        sweep: heroGl.gl.getUniformLocation(heroGl.prog, "uSweep"),
+        time: heroGl.gl.getUniformLocation(heroGl.prog, "uTime"),
+        asp: heroGl.gl.getUniformLocation(heroGl.prog, "uImgAsp"),
+        tex: heroGl.gl.getUniformLocation(heroGl.prog, "uTexHero")
+      };
+      var img = new Image();
+      img.onload = function () {
+        if (!heroGl) return;
+        heroImgAsp = (img.naturalWidth || 1440) / Math.max(1, img.naturalHeight || 810);
+        var gl = heroGl.gl;
+        var tx = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, tx);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+        heroTex = tx;
+        heroTexReady = true;
+        heroStartTs = performance.now();
+        heroCanvas.classList.add("is-ready");
+        if (heroSection) heroSection.classList.add("has-hero-gl");
+        resizeHeroGl();
+        drawHeroGl(0);
+        wakeHeroGl();
+      };
+      img.src = global.innerWidth < 760 ? "assets/hero-800.webp" : "assets/hero-1440.webp";
+    }
+    initHeroGl();
+
+    /* ================= 2. OPTICAL LAB (Lamp + Hydro) ================= */
     var lampStage = document.getElementById("lampStage");
     var hydroStage = document.getElementById("hydroStage");
     var lampCtx = null;
@@ -278,6 +527,7 @@
         res: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uRes"),
         mode: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uMode"),
         aim: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uAim"),
+        vel: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uVel"),
         blast: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uBlast"),
         time: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uTime"),
         paint: hydroCtx.gl.getUniformLocation(hydroCtx.prog, "uPaint")
@@ -328,6 +578,8 @@
       hydro: st0.hydroMode,
       hx: 0.5,
       hy: 0.5,
+      vx: 0,
+      vy: 0,
       blast: 0,
       time: 0
     };
@@ -375,7 +627,6 @@
       draw: function (dt) {
         var s = getAppState();
         var settled = true;
-        // Silky inertial lamp divider glide (lerp 0.12)
         var ds = s.lampPos - anim.split;
         if (Math.abs(ds) > 0.0008) {
           anim.split += ds * 0.12;
@@ -392,12 +643,21 @@
         }
         var dm = s.hydroMode - anim.hydro;
         if (Math.abs(dm) > 0.002) { anim.hydro += dm * 0.14; settled = false; } else anim.hydro = s.hydroMode;
+        var prevHx = anim.hx;
+        var prevHy = anim.hy;
         var dx = s.hydroAimX - anim.hx;
         var dy = s.hydroAimY - anim.hy;
-        if (Math.abs(dx) > 0.001 || Math.abs(dy) > 0.001) { anim.hx += dx * 0.18; anim.hy += dy * 0.18; settled = false; }
-        else { anim.hx = s.hydroAimX; anim.hy = s.hydroAimY; }
+        if (Math.abs(dx) > 0.001 || Math.abs(dy) > 0.001) {
+          anim.hx += dx * 0.18;
+          anim.hy += dy * 0.18;
+          settled = false;
+        } else {
+          anim.hx = s.hydroAimX;
+          anim.hy = s.hydroAimY;
+        }
+        anim.vx = anim.vx * 0.72 + (anim.hx - prevHx) * 18.0 * 0.28;
+        anim.vy = anim.vy * 0.72 + (anim.hy - prevHy) * 18.0 * 0.28;
 
-        // Air-blast impulse smoothly decays after pointer stops so idle-sleep holds cleanly!
         var idleMs = performance.now() - this.lastWake;
         if (idleMs > 260) hydroTargetBlast = 0;
         var dbBlast = hydroTargetBlast - anim.blast;
@@ -407,7 +667,7 @@
         } else {
           anim.blast = hydroTargetBlast;
         }
-        if (s.labTab === "hydro" && (idleMs < 950 || anim.blast > 0.01)) {
+        if (s.labTab === "hydro" && (idleMs < 900 || anim.blast > 0.01)) {
           anim.time += dt;
           settled = false;
         }
@@ -436,6 +696,7 @@
           gl2.uniform2f(hydroU.res, hydroCtx.canvas.width, hydroCtx.canvas.height);
           gl2.uniform1f(hydroU.mode, anim.hydro);
           gl2.uniform2f(hydroU.aim, anim.hx, anim.hy);
+          gl2.uniform2f(hydroU.vel, anim.vx, anim.vy);
           gl2.uniform1f(hydroU.blast, anim.blast);
           gl2.uniform1f(hydroU.time, anim.time);
           gl2.uniform3f(hydroU.paint, pm.gl[0], pm.gl[1], pm.gl[2]);
@@ -454,12 +715,12 @@
       var dt = engine.lastTick ? Math.min(0.05, (now - engine.lastTick) / 1000) : 0.016;
       engine.lastTick = now;
       var settled = engine.draw(dt);
-      if (!settled || (performance.now() - engine.lastWake) < 600) {
+      if (!settled || (performance.now() - engine.lastWake) < 520) {
         engine.rafId = requestAnimationFrame(glTick);
       }
     }
 
-    /* ============ Organic Self-Healing PPF Canvas + Interactive IR Torch (Lab Tab 3) ============ */
+    /* ============ Organic Self-Healing PPF Canvas + Ruby-Champagne IR Torch ============ */
     var shCanvas = document.getElementById("selfHealCanvas");
     var shCtx = shCanvas ? shCanvas.getContext("2d") : null;
     var shImg = new Image();
@@ -508,7 +769,7 @@
           var py = by + Math.sin(ang) * len * u + Math.cos(ang) * Math.sin(u * Math.PI) * bend;
           pts.push([Math.max(0.06, Math.min(0.94, px)), Math.max(0.14, Math.min(0.86, py))]);
         }
-        list.push({ pts: pts, alpha: 0.24 + rnd() * 0.10, width: 0.72 + rnd() * 0.36, kind: "marring", user: false });
+        list.push({ pts: pts, alpha: 0.25 + rnd() * 0.10, width: 0.72 + rnd() * 0.36, kind: "marring", user: false });
       }
       for (var k = 0; k < 28; k++) {
         var cx = 0.18 + rnd() * 0.62;
@@ -525,7 +786,7 @@
             Math.max(0.14, Math.min(0.86, cy + Math.sin(a) * ry))
           ]);
         }
-        list.push({ pts: swirlPts, alpha: 0.16 + rnd() * 0.14, width: 0.60 + rnd() * 0.30, kind: "swirl", user: false });
+        list.push({ pts: swirlPts, alpha: 0.17 + rnd() * 0.14, width: 0.60 + rnd() * 0.30, kind: "swirl", user: false });
       }
       return list;
     }
@@ -576,24 +837,24 @@
         }
       } else {
         var g = shCtx.createLinearGradient(0, 0, w, h);
-        g.addColorStop(0, p.hex); g.addColorStop(0.55, "#0A0D10"); g.addColorStop(1, p.hex);
+        g.addColorStop(0, p.hex); g.addColorStop(0.55, "#050506"); g.addColorStop(1, p.hex);
         shCtx.fillStyle = g;
         shCtx.fillRect(0, 0, w, h);
       }
 
       var vig = shCtx.createLinearGradient(0, 0, 0, h);
-      vig.addColorStop(0, "rgba(8,10,13,0.42)");
-      vig.addColorStop(0.32, "rgba(8,10,13,0.06)");
-      vig.addColorStop(0.74, "rgba(8,10,13,0.08)");
-      vig.addColorStop(1, "rgba(8,10,13,0.56)");
+      vig.addColorStop(0, "rgba(5,5,6,0.46)");
+      vig.addColorStop(0.32, "rgba(5,5,6,0.06)");
+      vig.addColorStop(0.74, "rgba(5,5,6,0.08)");
+      vig.addColorStop(1, "rgba(5,5,6,0.58)");
       shCtx.fillStyle = vig;
       shCtx.fillRect(0, 0, w, h);
 
       var lampBar = shCtx.createLinearGradient(w * 0.22, 0, w * 0.76, h);
       lampBar.addColorStop(0, "rgba(255,255,255,0)");
-      lampBar.addColorStop(0.45, "rgba(218,236,246,0.06)");
-      lampBar.addColorStop(0.50, "rgba(255,255,255,0.16)");
-      lampBar.addColorStop(0.55, "rgba(218,236,246,0.05)");
+      lampBar.addColorStop(0.45, "rgba(223,201,163,0.08)");
+      lampBar.addColorStop(0.50, "rgba(255,244,224,0.18)");
+      lampBar.addColorStop(0.55, "rgba(223,201,163,0.06)");
       lampBar.addColorStop(1, "rgba(255,255,255,0)");
       shCtx.fillStyle = lampBar;
       shCtx.fillRect(0, 0, w, h);
@@ -608,9 +869,9 @@
         if (hazeLeft < 0.92) {
           var hx = w * 0.50, hy = h * 0.47, hr = w * 0.34;
           var hz = shCtx.createRadialGradient(hx, hy, hr * 0.06, hx, hy, hr);
-          hz.addColorStop(0, "rgba(210,224,238," + (0.07 * activeRatio).toFixed(3) + ")");
-          hz.addColorStop(0.58, "rgba(196,214,230," + (0.025 * activeRatio).toFixed(3) + ")");
-          hz.addColorStop(1, "rgba(196,214,230,0)");
+          hz.addColorStop(0, "rgba(226,214,196," + (0.07 * activeRatio).toFixed(3) + ")");
+          hz.addColorStop(0.58, "rgba(208,196,178," + (0.025 * activeRatio).toFixed(3) + ")");
+          hz.addColorStop(1, "rgba(208,196,178,0)");
           shCtx.beginPath();
           shCtx.rect(hazeLeft * w, 0, w - hazeLeft * w, h);
           shCtx.clip();
@@ -620,26 +881,24 @@
         shCtx.restore();
       }
 
-      // Dramatic ruby-amber infrared heat front + glowing tube + convection rings
       if (shHealing && shWaveX >= -0.22 && shWaveX <= 1.28) {
         var wx = shWaveX * w;
         var tg = shCtx.createLinearGradient(wx - w * 0.30, 0, wx + w * 0.16, 0);
-        tg.addColorStop(0, "rgba(210,54,32,0)");
-        tg.addColorStop(0.32, "rgba(232,78,38,0.20)");
-        tg.addColorStop(0.66, "rgba(255,160,68,0.42)");
-        tg.addColorStop(0.76, "rgba(255,228,176,0.58)");
-        tg.addColorStop(0.84, "rgba(255,120,48,0.26)");
-        tg.addColorStop(1, "rgba(210,54,32,0)");
+        tg.addColorStop(0, "rgba(182,42,26,0)");
+        tg.addColorStop(0.32, "rgba(218,68,34,0.24)");
+        tg.addColorStop(0.66, "rgba(244,168,84,0.46)");
+        tg.addColorStop(0.76, "rgba(255,228,176,0.62)");
+        tg.addColorStop(0.84, "rgba(232,102,42,0.28)");
+        tg.addColorStop(1, "rgba(182,42,26,0)");
         shCtx.fillStyle = tg;
         shCtx.fillRect(wx - w * 0.32, 0, w * 0.50, h);
 
-        // Glowing quartz IR core bar
         shCtx.save();
         shCtx.globalCompositeOperation = "screen";
         var coreG = shCtx.createLinearGradient(wx - 10, 0, wx + 10, 0);
-        coreG.addColorStop(0, "rgba(255,112,48,0)");
-        coreG.addColorStop(0.5, "rgba(255,234,196,0.78)");
-        coreG.addColorStop(1, "rgba(255,112,48,0)");
+        coreG.addColorStop(0, "rgba(245,108,42,0)");
+        coreG.addColorStop(0.5, "rgba(255,232,190,0.82)");
+        coreG.addColorStop(1, "rgba(245,108,42,0)");
         shCtx.fillStyle = coreG;
         shCtx.fillRect(wx - 10, 0, 20, h);
 
@@ -649,26 +908,25 @@
           var my = h * (0.88 - ((ph * 0.36) % 0.80));
           var mr = 42 + (c % 3) * 24;
           var rg = shCtx.createRadialGradient(mx, my, 2, mx, my, mr);
-          rg.addColorStop(0, "rgba(255,196,120,0.22)");
-          rg.addColorStop(0.55, "rgba(240,88,42,0.10)");
-          rg.addColorStop(1, "rgba(240,88,42,0)");
+          rg.addColorStop(0, "rgba(255,196,120,0.24)");
+          rg.addColorStop(0.55, "rgba(218,74,38,0.12)");
+          rg.addColorStop(1, "rgba(218,74,38,0)");
           shCtx.fillStyle = rg;
           shCtx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
         }
         shCtx.restore();
       }
 
-      // Interactive Ruby-Amber IR Torch beam under cursor
       if (irTorchMode && irTorchX >= 0 && irTorchY >= 0 && !shHealing) {
         shCtx.save();
         shCtx.globalCompositeOperation = "screen";
         var tx = irTorchX * w, ty = irTorchY * h;
-        var tr = Math.max(w, h) * 0.16;
+        var tr = Math.max(w, h) * 0.17;
         var irG = shCtx.createRadialGradient(tx, ty, tr * 0.04, tx, ty, tr);
-        irG.addColorStop(0, "rgba(255,224,168,0.68)");
-        irG.addColorStop(0.32, "rgba(255,134,54,0.42)");
-        irG.addColorStop(0.68, "rgba(220,58,34,0.16)");
-        irG.addColorStop(1, "rgba(220,58,34,0)");
+        irG.addColorStop(0, "rgba(255,224,168,0.72)");
+        irG.addColorStop(0.32, "rgba(238,132,58,0.44)");
+        irG.addColorStop(0.68, "rgba(186,48,28,0.18)");
+        irG.addColorStop(1, "rgba(186,48,28,0)");
         shCtx.fillStyle = irG;
         shCtx.fillRect(tx - tr, ty - tr, tr * 2, tr * 2);
         shCtx.restore();
@@ -685,7 +943,7 @@
         visibleCount++;
         var maxLw = Math.max(0.55, Math.min(1.18, sc.width * scaleW));
         var isWarm = sc.kind === "marring";
-        var tint = isWarm ? "244,232,216" : "212,230,245";
+        var tint = isWarm ? "244,226,196" : "228,218,200";
         var peakA = Math.min(sc.user ? 0.34 : 0.32, sc.alpha);
         drawTaperedHairline(shCtx, sc.pts, w, h, peakA, maxLw, tint, peakA * 0.24);
       });
@@ -829,7 +1087,7 @@
       shCanvas.addEventListener("pointercancel", function () { shDrawing = false; shCurrent = null; });
     }
 
-    /* ============ Cinema Atmospheric Canvases (Night Rain DEFAULT 120 km/h!) ============ */
+    /* ============ 3D Perspective Night Rain Drive (DEFAULT 120 km/h!) ============ */
     var ndCanvas = document.getElementById("nightDriveCanvas");
     var ndCtx = ndCanvas ? ndCanvas.getContext("2d") : null;
     var ndStage = document.getElementById("nightDriveStage");
@@ -839,32 +1097,34 @@
     var ndLast = 0;
     var ndTime = 0;
     var ndDrops = [];
-    for (var di = 0; di < 88; di++) {
+    for (var di = 0; di < 104; di++) {
       ndDrops.push({
+        ang: Math.random() * Math.PI * 2,
+        rad: 0.08 + Math.random() * 0.95,
+        sp: 0.65 + Math.random() * 1.15,
+        r: 1.0 + Math.random() * 2.2,
         x: Math.random(),
         y: Math.random() * 0.95,
-        r: 1.2 + Math.random() * 2.5,
-        v: 0.72 + Math.random() * 1.15,
-        a: 0.22 + Math.random() * 0.36
+        a: 0.22 + Math.random() * 0.42
       });
     }
     var ndStreams = [];
-    for (var si = 0; si < 14; si++) {
+    for (var si = 0; si < 16; si++) {
       ndStreams.push({
         t: Math.random(),
-        lane: 0.10 + (si / 13) * 0.76,
-        speed: 0.56 + Math.random() * 0.44,
-        len: 0.18 + Math.random() * 0.14
+        lane: 0.08 + (si / 15) * 0.80,
+        speed: 0.60 + Math.random() * 0.48,
+        len: 0.19 + Math.random() * 0.15
       });
     }
     var ndBokeh = [];
-    for (var bi = 0; bi < 8; bi++) {
+    for (var bi = 0; bi < 10; bi++) {
       ndBokeh.push({
         t: Math.random(),
-        y: 0.26 + Math.random() * 0.38,
-        r: 18 + Math.random() * 28,
+        y: 0.24 + Math.random() * 0.42,
+        r: 20 + Math.random() * 34,
         warm: bi % 2 === 0,
-        sp: 0.28 + Math.random() * 0.26
+        sp: 0.30 + Math.random() * 0.28
       });
     }
 
@@ -875,47 +1135,49 @@
       ndCtx.clearRect(0, 0, w, h);
       ndTime += dt;
       var sn = ndSpeed / 120;
+      var vx = w * 0.48;
+      var vy = h * 0.44;
 
-      // Oncoming headlight bokeh streaks through wet glass
+      // Oncoming warm champagne-gold & cool headlight bokeh streaks
       if (sn > 0.08) {
         ndCtx.save();
         ndCtx.globalCompositeOperation = "screen";
         ndBokeh.forEach(function (bk) {
-          if (dt > 0) bk.t = (bk.t + dt * bk.sp * (0.4 + sn * 1.35)) % 1.4;
+          if (dt > 0) bk.t = (bk.t + dt * bk.sp * (0.4 + sn * 1.45)) % 1.4;
           var bx = (-0.2 + bk.t * 1.4) * w;
           var by = bk.y * h;
-          var streak = (24 + sn * 120);
+          var streak = (30 + sn * 145);
           var g = ndCtx.createLinearGradient(bx - streak, by, bx + streak * 0.3, by);
-          var col = bk.warm ? "255,198,128" : "182,226,255";
-          var alpha = (0.08 + sn * 0.14) * Math.sin(Math.min(1, bk.t) * Math.PI);
+          var col = bk.warm ? "238,196,124" : "242,244,248";
+          var alpha = (0.09 + sn * 0.16) * Math.sin(Math.min(1, bk.t) * Math.PI);
           g.addColorStop(0, "rgba(" + col + ",0)");
           g.addColorStop(0.55, "rgba(" + col + "," + Math.max(0, alpha).toFixed(3) + ")");
           g.addColorStop(1, "rgba(" + col + ",0)");
           ndCtx.fillStyle = g;
-          ndCtx.fillRect(bx - streak, by - bk.r * 0.4, streak * 1.4, bk.r * 0.8);
+          ndCtx.fillRect(bx - streak, by - bk.r * 0.36, streak * 1.4, bk.r * 0.72);
         });
         ndCtx.restore();
       }
 
-      // Aerodynamic anti-rain slipstreams
+      // Dynamic aerodynamic water slipstream ribbons
       if (sn > 0.1) {
         ndCtx.save();
         ndCtx.lineCap = "round";
         ndStreams.forEach(function (st) {
-          if (dt > 0) st.t = (st.t + dt * st.speed * (0.55 + sn * 1.65)) % 1.35;
+          if (dt > 0) st.t = (st.t + dt * st.speed * (0.55 + sn * 1.75)) % 1.35;
           var head = st.t;
-          var tail = head - st.len * (0.9 + sn * 1.3);
-          var g = ndCtx.createLinearGradient((0.08 + head * 0.96) * w, 0, (0.08 + tail * 0.96) * w, 0);
-          var op = 0.14 + sn * 0.30;
-          g.addColorStop(0, "rgba(182,226,248,0)");
-          g.addColorStop(0.5, "rgba(216,244,255," + op.toFixed(3) + ")");
-          g.addColorStop(1, "rgba(242,251,255,0)");
+          var tail = head - st.len * (0.9 + sn * 1.35);
+          var g = ndCtx.createLinearGradient((0.06 + head * 0.98) * w, 0, (0.06 + tail * 0.98) * w, 0);
+          var op = 0.16 + sn * 0.32;
+          g.addColorStop(0, "rgba(223,201,163,0)");
+          g.addColorStop(0.5, "rgba(244,239,230," + op.toFixed(3) + ")");
+          g.addColorStop(1, "rgba(255,250,242,0)");
           ndCtx.strokeStyle = g;
-          ndCtx.lineWidth = 1.2 + sn * 1.45;
+          ndCtx.lineWidth = 1.1 + sn * 1.5;
           ndCtx.beginPath();
           for (var k = 0; k <= 8; k++) {
             var u = tail + (head - tail) * (k / 8);
-            var sx = (0.08 + u * 0.96) * w;
+            var sx = (0.06 + u * 0.98) * w;
             var arch = Math.sin(Math.max(0, Math.min(1, u)) * Math.PI) * (h * 0.14 * (1 - st.lane * 0.45));
             var sy = st.lane * h - arch + (u - 0.5) * h * -0.14;
             if (k === 0) ndCtx.moveTo(sx, sy); else ndCtx.lineTo(sx, sy);
@@ -925,34 +1187,37 @@
         ndCtx.restore();
       }
 
-      // Razor-fine photographic raindrops / standing beads at 0 km/h
+      // 3D radial oncoming rain streaks from vanishing point (0 km/h shows standing beads)
       ndDrops.forEach(function (d) {
-        if (dt > 0 && ndSpeed > 0) {
-          d.x += dt * (0.38 + sn * 1.18) * d.v;
-          d.y -= dt * (0.14 + sn * 0.42) * d.v;
-          if (d.x > 1.08 || d.y < -0.08) {
-            d.x = Math.random() * 0.88 - 0.08;
-            d.y = 0.32 + Math.random() * 0.68;
-          }
-        }
-        var px = d.x * w;
-        var py = d.y * h;
         if (ndSpeed === 0) {
-          ndCtx.fillStyle = "rgba(222,240,250," + (d.a * 0.85).toFixed(3) + ")";
-          ndCtx.beginPath(); ndCtx.arc(px, py, d.r, 0, Math.PI * 2); ndCtx.fill();
-          ndCtx.fillStyle = "rgba(255,255,255," + (d.a * 0.85).toFixed(3) + ")";
-          ndCtx.beginPath(); ndCtx.arc(px - d.r * 0.3, py - d.r * 0.3, Math.max(0.5, d.r * 0.25), 0, Math.PI * 2); ndCtx.fill();
+          var px0 = d.x * w;
+          var py0 = d.y * h;
+          ndCtx.fillStyle = "rgba(244,239,230," + (d.a * 0.78).toFixed(3) + ")";
+          ndCtx.beginPath(); ndCtx.arc(px0, py0, d.r, 0, Math.PI * 2); ndCtx.fill();
+          ndCtx.fillStyle = "rgba(255,252,244," + (d.a * 0.85).toFixed(3) + ")";
+          ndCtx.beginPath(); ndCtx.arc(px0 - d.r * 0.3, py0 - d.r * 0.3, Math.max(0.5, d.r * 0.25), 0, Math.PI * 2); ndCtx.fill();
         } else {
-          var len = (14 + sn * 42) * (0.55 + d.v * 0.55);
-          var tx = px - len * 0.90;
-          var ty = py + len * 0.32;
-          var peakA = Math.min(0.46, d.a * (0.62 + sn * 0.52));
+          if (dt > 0) {
+            d.rad += dt * (0.45 + sn * 1.15) * d.sp;
+            if (d.rad > 1.25) {
+              d.rad = 0.05 + Math.random() * 0.22;
+              d.ang = Math.random() * Math.PI * 2;
+            }
+          }
+          var cos = Math.cos(d.ang);
+          var sin = Math.sin(d.ang);
+          var rTail = Math.max(0.02, d.rad - (0.04 + sn * 0.14) * d.rad);
+          var tx = vx + cos * rTail * w * 0.62;
+          var ty = vy + sin * rTail * h * 0.72;
+          var px = vx + cos * d.rad * w * 0.62;
+          var py = vy + sin * d.rad * h * 0.72;
+          var peakA = Math.min(0.52, d.a * (0.45 + d.rad * 0.85));
           var rg = ndCtx.createLinearGradient(tx, ty, px, py);
-          rg.addColorStop(0, "rgba(205,235,252,0)");
-          rg.addColorStop(0.72, "rgba(220,242,255," + (peakA * 0.65).toFixed(3) + ")");
-          rg.addColorStop(1, "rgba(250,254,255," + peakA.toFixed(3) + ")");
+          rg.addColorStop(0, "rgba(244,239,230,0)");
+          rg.addColorStop(0.7, "rgba(244,239,230," + (peakA * 0.6).toFixed(3) + ")");
+          rg.addColorStop(1, "rgba(255,250,242," + peakA.toFixed(3) + ")");
           ndCtx.strokeStyle = rg;
-          ndCtx.lineWidth = Math.max(0.65, Math.min(1.45, 0.45 + d.r * 0.34));
+          ndCtx.lineWidth = Math.max(0.7, (0.5 + d.rad * 1.35) * (0.7 + sn * 0.5));
           ndCtx.lineCap = "round";
           ndCtx.beginPath();
           ndCtx.moveTo(tx, ty);
@@ -961,12 +1226,11 @@
         }
       });
 
-      // Subtle wiper sweep shimmer ONLY at 0-60 km/h (at 120 km/h wipers are OFF!)
       if (ndSpeed === 60) {
         var sweep = (Math.sin(ndTime * 1.45) * 0.5 + 0.5);
         var ang = -Math.PI * (0.14 + sweep * 0.62);
         ndCtx.save();
-        ndCtx.strokeStyle = "rgba(210,236,248,0.16)";
+        ndCtx.strokeStyle = "rgba(244,239,230,0.18)";
         ndCtx.lineWidth = 4;
         ndCtx.beginPath();
         ndCtx.moveTo(w * 0.28, h * 0.98);
@@ -993,8 +1257,8 @@
       else if (ndRaf) { cancelAnimationFrame(ndRaf); ndRaf = 0; }
     }
 
-    // Rich rising warm convection (IR) & cool mist (Wash) - viewport-gated!
-    function makeSteamLayer(stageId, canvasId, rgbA, rgbB, xMin, xSpan, count, peakAlpha) {
+    /* ============ Steam + Ember Motes (IR) & Volumetric Mist + Micro-Droplets (Wash) ============ */
+    function makeSteamLayer(stageId, canvasId, rgbA, rgbB, xMin, xSpan, count, peakAlpha, moteRgb) {
       var stg = document.getElementById(stageId);
       var cv = document.getElementById(canvasId);
       var ctx = cv ? cv.getContext("2d") : null;
@@ -1006,9 +1270,19 @@
         puffs.push({
           x: xMin + Math.random() * xSpan,
           ph: Math.random(),
-          r: 0.062 + Math.random() * 0.088,
+          r: 0.064 + Math.random() * 0.092,
           dr: (Math.random() - 0.35) * 0.09,
-          sp: 0.09 + Math.random() * 0.09
+          sp: 0.085 + Math.random() * 0.09
+        });
+      }
+      var motes = [];
+      for (var m = 0; m < 22; m++) {
+        motes.push({
+          x: Math.random(),
+          ph: Math.random(),
+          r: 1.0 + Math.random() * 2.1,
+          sp: 0.12 + Math.random() * 0.16,
+          drift: (Math.random() - 0.5) * 0.06
         });
       }
       function draw(dt) {
@@ -1019,16 +1293,32 @@
           if (dt > 0) p.ph = (p.ph + dt * p.sp) % 1;
           var u = p.ph;
           var cx = (p.x + p.dr * u + Math.sin(u * Math.PI * 2 + p.x * 10) * 0.028) * w;
-          var cy = (0.76 - u * 0.62) * h;
-          var rad = p.r * w * (0.70 + u * 0.78);
+          var cy = (0.78 - u * 0.64) * h;
+          var rad = p.r * w * (0.72 + u * 0.80);
           var a = Math.sin(u * Math.PI) * peakAlpha;
           var g = ctx.createRadialGradient(cx, cy, rad * 0.06, cx, cy, rad);
           g.addColorStop(0, "rgba(" + rgbA + "," + a.toFixed(3) + ")");
-          g.addColorStop(0.55, "rgba(" + rgbB + "," + (a * 0.48).toFixed(3) + ")");
+          g.addColorStop(0.55, "rgba(" + rgbB + "," + (a * 0.46).toFixed(3) + ")");
           g.addColorStop(1, "rgba(" + rgbB + ",0)");
           ctx.fillStyle = g;
           ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
         });
+        if (moteRgb) {
+          ctx.save();
+          ctx.globalCompositeOperation = "screen";
+          motes.forEach(function (m) {
+            if (dt > 0) m.ph = (m.ph + dt * m.sp) % 1;
+            var u = m.ph;
+            var mx = (m.x + m.drift * u + Math.sin(u * Math.PI * 3 + m.x * 8) * 0.015) * w;
+            var my = (0.90 - u * 0.82) * h;
+            var ma = Math.sin(u * Math.PI) * 0.58;
+            ctx.fillStyle = "rgba(" + moteRgb + "," + ma.toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+        }
       }
       function loop(now) {
         raf = 0;
@@ -1051,8 +1341,8 @@
       };
     }
 
-    var irLayer = makeSteamLayer("irSteamStage", "irSteamCanvas", "255,192,118", "235,120,48", 0.20, 0.48, 18, 0.16);
-    var wsLayer = makeSteamLayer("washSteamStage", "washSteamCanvas", "242,249,255", "206,228,242", 0.42, 0.50, 18, 0.19);
+    var irLayer = makeSteamLayer("irSteamStage", "irSteamCanvas", "255,190,112", "218,108,42", 0.18, 0.56, 20, 0.18, "255,212,146");
+    var wsLayer = makeSteamLayer("washSteamStage", "washSteamCanvas", "246,244,238", "220,214,202", 0.36, 0.56, 22, 0.21, "255,250,242");
 
     if (document.readyState === "complete") setTimeout(ensureLampTextures, 1400);
     else global.addEventListener("load", function () { setTimeout(ensureLampTextures, 1400); }, { once: true });
@@ -1062,6 +1352,10 @@
     if ("IntersectionObserver" in global) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (ent) {
+          if (ent.target === heroSection) {
+            heroVis = ent.isIntersecting;
+            if (!heroVis && heroRaf) { cancelAnimationFrame(heroRaf); heroRaf = 0; }
+          }
           if (ent.target === lampStage) {
             if (ent.isIntersecting) { ensureLampTextures(); if (lampCtx) lampCtx.visible = true; engine.wake(); }
             else if (lampCtx) lampCtx.visible = false;
@@ -1081,6 +1375,7 @@
           if (ent.target === wsLayer.stage) wsLayer.setVisible(ent.isIntersecting);
         });
       }, { threshold: 0.05 });
+      if (heroSection) io.observe(heroSection);
       if (lampStage) io.observe(lampStage);
       if (hydroStage) io.observe(hydroStage);
       if (ndStage) io.observe(ndStage);
@@ -1091,7 +1386,18 @@
     return {
       wake: function (withBlast) { engine.wake(withBlast); },
       snap: function () { engine.snap(); engine.wake(); },
+      setHeroPointer: function (nx, ny) {
+        heroAnim.tmx = Math.max(0, Math.min(1, nx));
+        heroAnim.tmy = Math.max(0, Math.min(1, ny));
+        wakeHeroGl();
+      },
+      setHeroScroll: function (p) {
+        heroAnim.tscroll = Math.max(0, Math.min(1, p));
+        if (heroVis && heroTexReady) wakeHeroGl();
+      },
       resize: function () {
+        resizeHeroGl();
+        if (heroTexReady) drawHeroGl(0);
         engine.resize();
         drawSelfHeal();
         sizeCanvasToBox(ndCanvas);
@@ -1107,6 +1413,8 @@
       ensureLampTextures: ensureLampTextures,
       getStats: function () {
         return {
+          heroGlActive: Boolean(heroGl && heroTexReady),
+          heroFrames: heroFrames,
           lampTexReady: lampTexReady,
           shImgReady: shImgReady,
           glFrames: engine.frames,
@@ -1115,6 +1423,7 @@
           tempC: Math.round(shTemp),
           irTorchMode: irTorchMode,
           rafActive: {
+            heroGl: heroRaf !== 0,
             gl: engine.rafId !== 0,
             selfHeal: shRaf !== 0,
             nightDrive: ndRaf !== 0,

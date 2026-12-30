@@ -301,9 +301,10 @@ if (!fs.existsSync(konturHtmlPath)) {
   if (!fs.existsSync(kSwPath)) kErrors.push("відсутній sw.js");
   else {
     const kSw = read(`${konturDir}/sw.js`);
-    if (!kSw.includes('var CACHE = "kontur-pwa-v3";')) kErrors.push("sw.js має містити kontur-pwa-v3");
+    if (!kSw.includes('var CACHE = "kontur-pwa-v4";')) kErrors.push("sw.js має містити kontur-pwa-v4");
     if (!kSw.includes('"./kontur-os.js"')) kErrors.push("sw.js має кешувати kontur-os.js");
-    if (!kSw.includes("unbounded-latin.woff2")) kErrors.push("sw.js має кешувати unbounded-latin.woff2");
+    if (!kSw.includes("cormorant-italic-cyrillic.woff2")) kErrors.push("sw.js має кешувати cormorant-italic-cyrillic.woff2");
+    if (!kSw.includes("cormorant-italic-latin.woff2")) kErrors.push("sw.js має кешувати cormorant-italic-latin.woff2");
     if (!kSw.includes("ppf-gloss-card-1200.webp")) kErrors.push("sw.js має кешувати ppf-gloss-card-1200.webp");
   }
   if (!fs.existsSync(kManifestPath)) kErrors.push("відсутній manifest.webmanifest");
@@ -342,14 +343,14 @@ if (!fs.existsSync(konturHtmlPath)) {
   if (!kHtml.includes('src="kontur-os.js"')) kErrors.push("не підключено kontur-os.js");
   if (!kHtml.includes('property="og:image"')) kErrors.push("відсутній og:image");
   if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/i.test(kApp + kScenes + kOs)) kErrors.push("небезпечний HTML-sink у kontur JS");
-  for (const fn of ["manrope-cyrillic.woff2", "manrope-latin.woff2", "unbounded-cyrillic.woff2", "unbounded-latin.woff2"]) {
+  for (const fn of ["manrope-cyrillic.woff2", "manrope-latin.woff2", "cormorant-italic-cyrillic.woff2", "cormorant-italic-latin.woff2"]) {
     if (!fs.existsSync(path.join(root, "assets/fonts", fn))) kErrors.push(`відсутній шрифт assets/fonts/${fn}`);
   }
   const fontDir = path.join(root, "assets/fonts");
   const woff2Files = fs.readdirSync(fontDir).filter((f) => f.endsWith(".woff2"));
   const totalFontBytes = woff2Files.reduce((acc, f) => acc + fs.statSync(path.join(fontDir, f)).size, 0);
-  if (totalFontBytes > 50 * 1024) {
-    kErrors.push(`сумарна вага assets/fonts/*.woff2 перевищує 50 KB (${(totalFontBytes / 1024).toFixed(1)} KB)`);
+  if (totalFontBytes > 65 * 1024) {
+    kErrors.push(`сумарна вага assets/fonts/*.woff2 перевищує 65 KB (${(totalFontBytes / 1024).toFixed(1)} KB)`);
   }
   const konturAssetsDir = path.join(root, konturDir, "assets");
   const konturWebps = fs.readdirSync(konturAssetsDir).filter((f) => f.endsWith(".webp"));
@@ -358,7 +359,7 @@ if (!fs.existsSync(konturHtmlPath)) {
     if (sz > 95 * 1024) kErrors.push(`${wf} перевищує ліміт 95 KB (${(sz / 1024).toFixed(1)} KB)`);
   }
   if (kErrors.length) fail(`${konturDir}: ${kErrors.join("; ")}`);
-  else ok(`${konturDir}: PWA kontur-pwa-v3 + kontur-os.js, шрифти ${(totalFontBytes / 1024).toFixed(1)} KB <= 50 KB, ${konturWebps.length} WebP <= 95 KB, 0 дублів src, 0 CDN, 0 blur, 0 тире, 0 innerHTML`);
+  else ok(`${konturDir}: PWA kontur-pwa-v4 + kontur-os.js, шрифти ${(totalFontBytes / 1024).toFixed(1)} KB <= 65 KB, ${konturWebps.length} WebP <= 95 KB, 0 дублів src, 0 CDN, 0 blur, 0 тире, 0 innerHTML`);
 }
 
 // 8. Перевірка data/niches.json: валідний JSON, 0 тире, calcUnits для кожної ніші

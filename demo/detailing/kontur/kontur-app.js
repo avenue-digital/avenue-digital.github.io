@@ -22,11 +22,11 @@
   var INIT_MODEL = safeParam(qs.get("m") || "", 36);
 
   var THEMES = [
-    { id: "graphite", label: "Графітовий бокс", dot: "linear-gradient(145deg,#28303A 0%,#0B0D10 100%)" },
-    { id: "daybox", label: "Денний бокс", dot: "linear-gradient(145deg,#F2F0EA 0%,#D6D2C8 100%)" },
-    { id: "titanium", label: "Анодований титан", dot: "linear-gradient(145deg,#475563 0%,#0E1216 100%)" },
-    { id: "quartz", label: "Кварцовий туман", dot: "linear-gradient(145deg,#EAEFF1 0%,#BFCFC9 100%)" },
-    { id: "tungsten", label: "Вольфрам 3000K", dot: "linear-gradient(145deg,#D2AB70 0%,#1C1712 58%,#0E0C09 100%)" }
+    { id: "graphite", label: "Obsidian Carbon", dot: "linear-gradient(145deg,#28241E 0%,#050506 72%)" },
+    { id: "daybox", label: "Atelier Stone", dot: "linear-gradient(145deg,#FAF8F4 0%,#DDD4C5 100%)" },
+    { id: "racing", label: "British Racing Deep", dot: "linear-gradient(145deg,#18362B 0%,#060E0B 100%)" },
+    { id: "porcelain", label: "Porcelain Gallery", dot: "linear-gradient(145deg,#FFFFFF 0%,#DBD7CE 100%)" },
+    { id: "espresso", label: "Saddle Espresso", dot: "linear-gradient(145deg,#CFAF79 0%,#261C17 55%,#0B0807 100%)" }
   ];
 
   var state = {
@@ -227,8 +227,8 @@
     dot.className = "swatch-dot";
     dot.style.background = t.dot;
     b.appendChild(dot);
-    b.addEventListener("click", function () {
-      setTheme(t.id);
+    b.addEventListener("click", function (ev) {
+      setTheme(t.id, ev);
       closePaletteDrawer();
     });
     return b;
@@ -265,15 +265,51 @@
       closePaletteDrawer();
     }
   });
-  function setTheme(id) {
-    var ok = THEMES.some(function (t) { return t.id === id; });
-    state.theme = ok ? id : "graphite";
+  function applyThemeImmediate(themeId) {
+    state.theme = themeId;
     docEl.setAttribute("data-theme", state.theme);
     try { localStorage.setItem("kontur_theme", state.theme); } catch (e) {}
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      var bgMap = { graphite: "#050506", daybox: "#F4F0E8", racing: "#060E0B", porcelain: "#F7F6F2", espresso: "#0B0807" };
+      metaTheme.setAttribute("content", bgMap[themeId] || "#050506");
+    }
     syncPaletteDot();
     updateAdaptiveChrome();
+  }
+  function setTheme(id, ev) {
+    var ok = THEMES.some(function (t) { return t.id === id; });
+    var nextId = ok ? id : "graphite";
+    var useIris = !reducedMotion && typeof document.startViewTransition === "function" && ev && typeof ev.clientX === "number";
+    if (useIris && nextId !== state.theme) {
+      var cx = ev.clientX;
+      var cy = ev.clientY;
+      var maxR = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+      var vt = document.startViewTransition(function () { applyThemeImmediate(nextId); });
+      if (vt && vt.ready && typeof vt.ready.then === "function") {
+        vt.ready.then(function () {
+          try {
+            docEl.animate(
+              {
+                clipPath: [
+                  "circle(0px at " + cx + "px " + cy + "px)",
+                  "circle(" + Math.ceil(maxR) + "px at " + cx + "px " + cy + "px)"
+                ]
+              },
+              {
+                duration: 540,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                pseudoElement: "::view-transition-new(root)"
+              }
+            );
+          } catch (e) {}
+        }).catch(function () {});
+      }
+    } else {
+      applyThemeImmediate(nextId);
+    }
     playUiSound("click");
-    track("theme_toggle", state.theme);
+    track("theme_toggle", nextId);
   }
 
   /* ================= 2. Paint Swatches ================= */
@@ -312,8 +348,8 @@
     $("bookPaintOut").textContent = p.name;
     docEl.style.setProperty("--car-base", p.hex);
     var isLightCar = hexLum(p.hex) > 0.48;
-    docEl.style.setProperty("--car-lbl", isLightCar ? "#141517" : "#F2F1ED");
-    docEl.style.setProperty("--car-lbl-halo", isLightCar ? "rgba(255,255,255,0.68)" : "rgba(11,13,16,0.78)");
+    docEl.style.setProperty("--car-lbl", isLightCar ? "#0B0B0C" : "#F4EFE6");
+    docEl.style.setProperty("--car-lbl-halo", isLightCar ? "rgba(255,255,255,0.72)" : "rgba(5,5,6,0.82)");
     var fbBg = $("fbHydroBg");
     if (fbBg) fbBg.setAttribute("fill", p.hex);
     paintWrap.querySelectorAll(".paint-btn").forEach(function (b, i) {
@@ -325,18 +361,24 @@
     }
   }
 
-  /* ================= 3. Instant Adaptive Chrome + Cinema Scroll + Mobile Scroll-Spy ================= */
+  /* ================= 3. Adaptive Chrome + Smooth-Scroll + Pinned Hero + Manifesto + Curtains ================= */
   var hdrEl = $("siteHdr");
   var heroEl = $("s-hero");
+  var heroTrackEl = $("heroTrack");
   var mobNavEl = $("mobNav");
   var mobIndEl = $("mobIndicator");
   var mobLinks = Array.prototype.slice.call(mobNavEl.querySelectorAll(".mob-item"));
   var revealStages = Array.prototype.slice.call(document.querySelectorAll("[data-cinema-reveal]"));
+  var curtainStages = Array.prototype.slice.call(document.querySelectorAll("[data-curtain]"));
   var parallaxStages = Array.prototype.slice.call(document.querySelectorAll(".cinema-stage"));
+  var manifestoSec = $("s-manifesto");
+  var manifestoWords = manifestoSec ? Array.prototype.slice.call(manifestoSec.querySelectorAll(".mf-word")) : [];
+  var manifestoProgress = 0;
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var scrollRaf = 0;
   var spySections = [
     { id: "s-hero", idx: 0 },
+    { id: "s-manifesto", idx: 0 },
     { id: "s-lab", idx: 0 },
     { id: "s-config", idx: 1 },
     { id: "s-act", idx: 2 },
@@ -344,6 +386,121 @@
     { id: "s-passport", idx: 3 },
     { id: "s-book", idx: 4 }
   ];
+
+  // Lenis-style inertial wheel smooth-scroll (desktop pointer: fine only, strict idle-sleep!)
+  var smoothCurrent = window.scrollY || 0;
+  var smoothTarget = smoothCurrent;
+  var smoothLastEmitted = smoothCurrent;
+  var smoothRaf = 0;
+  var smoothEnabled = !reducedMotion && Boolean(window.matchMedia && window.matchMedia("(pointer: fine)").matches);
+  var smoothSyncing = false;
+
+  function canInnerScroll(el, deltaY) {
+    var node = el;
+    while (node && node !== document.body && node !== document.documentElement) {
+      if (node.tagName === "TEXTAREA" || node.tagName === "SELECT" || node.hasAttribute("data-lenis-prevent")) return true;
+      var cs = window.getComputedStyle(node);
+      if ((cs.overflowY === "auto" || cs.overflowY === "scroll") && node.scrollHeight > node.clientHeight + 2) {
+        if ((deltaY < 0 && node.scrollTop > 0) || (deltaY > 0 && node.scrollTop + node.clientHeight < node.scrollHeight - 1)) {
+          return true;
+        }
+      }
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function smoothTick() {
+    smoothRaf = 0;
+    var actualY = window.scrollY || 0;
+    if (Math.abs(actualY - smoothLastEmitted) > 8) {
+      smoothCurrent = actualY;
+      smoothTarget = actualY;
+      smoothLastEmitted = actualY;
+      updateAdaptiveChrome();
+      return;
+    }
+    var diff = smoothTarget - smoothCurrent;
+    if (Math.abs(diff) < 0.35) {
+      smoothCurrent = smoothTarget;
+      smoothSyncing = true;
+      window.scrollTo(0, Math.round(smoothCurrent));
+      smoothLastEmitted = Math.round(smoothCurrent);
+      smoothSyncing = false;
+      updateAdaptiveChrome();
+      return;
+    }
+    smoothCurrent += diff * 0.11;
+    smoothSyncing = true;
+    var nextY = Math.round(smoothCurrent);
+    window.scrollTo(0, nextY);
+    smoothLastEmitted = nextY;
+    smoothSyncing = false;
+    updateAdaptiveChrome();
+    smoothRaf = requestAnimationFrame(smoothTick);
+  }
+
+  function smoothScrollTo(y) {
+    var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    smoothCurrent = window.scrollY || 0;
+    smoothLastEmitted = smoothCurrent;
+    smoothTarget = Math.max(0, Math.min(maxScroll, y));
+    if (!smoothEnabled) {
+      try { window.scrollTo({ top: smoothTarget, behavior: "smooth" }); } catch (e) { window.scrollTo(0, smoothTarget); }
+      return;
+    }
+    if (!smoothRaf) smoothRaf = requestAnimationFrame(smoothTick);
+  }
+
+  if (smoothEnabled) {
+    window.addEventListener("wheel", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (document.body.classList.contains("has-drawer-open")) return;
+      var b2b = $("b2bDialog");
+      if (b2b && b2b.open) return;
+      if (canInnerScroll(e.target, e.deltaY)) return;
+      e.preventDefault();
+      var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (!smoothRaf) {
+        smoothCurrent = window.scrollY || 0;
+        smoothLastEmitted = smoothCurrent;
+        smoothTarget = smoothCurrent;
+      }
+      smoothTarget = Math.max(0, Math.min(maxScroll, smoothTarget + e.deltaY));
+      if (!smoothRaf) smoothRaf = requestAnimationFrame(smoothTick);
+    }, { passive: false });
+
+    window.addEventListener("scroll", function () {
+      var curY = window.scrollY || 0;
+      if (!smoothSyncing && Math.abs(curY - smoothLastEmitted) > 8) {
+        if (smoothRaf) { cancelAnimationFrame(smoothRaf); smoothRaf = 0; }
+        smoothCurrent = curY;
+        smoothTarget = curY;
+        smoothLastEmitted = curY;
+      }
+    }, { passive: true });
+
+    window.addEventListener("keydown", function (e) {
+      if (/ArrowDown|ArrowUp|PageDown|PageUp|Home|End| /.test(e.key) && smoothRaf) {
+        cancelAnimationFrame(smoothRaf);
+        smoothRaf = 0;
+        smoothCurrent = window.scrollY || 0;
+        smoothTarget = smoothCurrent;
+      }
+    }, { passive: true });
+
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a || e.defaultPrevented) return;
+      var href = a.getAttribute("href");
+      if (!href || href === "#" || href.length < 2) return;
+      var target = document.getElementById(href.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      var offset = target.id === "s-hero" ? 0 : Math.max(0, target.getBoundingClientRect().top + (window.scrollY || 0) - (hdrEl ? hdrEl.offsetHeight : 62));
+      smoothScrollTo(offset);
+    });
+  }
 
   function setMobActive(idx) {
     mobLinks.forEach(function (a, i) { a.classList.toggle("is-active", i === idx); });
@@ -359,10 +516,34 @@
     docEl.style.setProperty("--scroll-p", Math.max(0, Math.min(1, sy / maxScroll)).toFixed(4));
 
     if (!reducedMotion) {
-      var hr = heroEl.getBoundingClientRect();
-      var heroH = Math.max(1, hr.height);
-      var heroP = Math.max(0, Math.min(1, -hr.top / heroH));
+      var heroP = 0;
+      if (heroTrackEl && window.innerWidth >= 760) {
+        var tr = heroTrackEl.getBoundingClientRect();
+        var span = Math.max(1, tr.height - vh);
+        heroP = Math.max(0, Math.min(1, -tr.top / span));
+      } else {
+        var hr0 = heroEl.getBoundingClientRect();
+        heroP = Math.max(0, Math.min(1, -hr0.top / Math.max(1, hr0.height)));
+      }
       heroEl.style.setProperty("--hero-p", heroP.toFixed(4));
+      if (scenes && typeof scenes.setHeroScroll === "function") scenes.setHeroScroll(heroP);
+
+      // Scroll-scrubbed Manifesto words lighting up 0.16 -> 1.0
+      if (manifestoSec && manifestoWords.length) {
+        var mr = manifestoSec.getBoundingClientRect();
+        var mp = Math.max(0, Math.min(1, (vh * 0.86 - mr.top) / Math.max(1, vh * 0.62 + mr.height * 0.25)));
+        manifestoProgress = mp;
+        var count = manifestoWords.length;
+        for (var wi = 0; wi < count; wi++) {
+          var start = (wi / count) * 0.78;
+          var end = start + 0.26;
+          var local = Math.max(0, Math.min(1, (mp - start) / (end - start)));
+          var op = 0.16 + local * 0.84;
+          var lift = (1 - local) * 7;
+          manifestoWords[wi].style.opacity = op.toFixed(3);
+          manifestoWords[wi].style.transform = "translate3d(0," + lift.toFixed(1) + "px,0)";
+        }
+      }
 
       var isDesk = window.innerWidth >= 760;
       if (isDesk) {
@@ -375,13 +556,22 @@
           var eased = 1 - Math.pow(1 - rv, 3);
           stEl.style.setProperty("--reveal", eased.toFixed(3));
         }
+        // Clip-path curtain reveals on big photo scenes (inset 6% 4% -> 0%)
+        for (var ci = 0; ci < curtainStages.length; ci++) {
+          var cEl = curtainStages[ci];
+          var cr = cEl.getBoundingClientRect();
+          if (cr.bottom < -100 || cr.top > vh + 100) continue;
+          var cp = Math.max(0, Math.min(1, (vh * 0.96 - cr.top) / (vh * 0.56)));
+          var cEase = 1 - Math.pow(1 - cp, 3);
+          cEl.style.setProperty("--curtain-p", cEase.toFixed(3));
+        }
       }
       for (var ps = 0; ps < parallaxStages.length; ps++) {
         var pEl = parallaxStages[ps];
         var pr = pEl.getBoundingClientRect();
         if (pr.bottom < -80 || pr.top > vh + 80) continue;
         var mid = (pr.top + pr.height * 0.5 - vh * 0.5) / vh;
-        var py = Math.max(-18, Math.min(18, -mid * 26));
+        var py = Math.max(-18, Math.min(18, -mid * 28));
         pEl.style.setProperty("--stage-py", py.toFixed(1) + "px");
       }
     }
@@ -393,7 +583,7 @@
 
   function updateAdaptiveChrome() {
     var sy = window.scrollY || 0;
-    var r = heroEl.getBoundingClientRect();
+    var r = (heroTrackEl && window.innerWidth >= 760 ? heroTrackEl : heroEl).getBoundingClientRect();
     var overHero = r.bottom > hdrEl.offsetHeight + 10;
     hdrEl.classList.toggle("is-over-hero", overHero && sy <= 40);
     hdrEl.classList.toggle("is-on-dark", overHero && sy > 40);
@@ -425,9 +615,39 @@
   heroEl.addEventListener("pointermove", function (e) {
     if (e.pointerType !== "mouse") return;
     var r = heroEl.getBoundingClientRect();
-    heroEl.style.setProperty("--mx", ((e.clientX - r.left) / Math.max(1, r.width) * 100).toFixed(1) + "%");
-    heroEl.style.setProperty("--my", ((e.clientY - r.top) / Math.max(1, r.height) * 100).toFixed(1) + "%");
+    var nx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+    var ny = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+    heroEl.style.setProperty("--mx", (nx * 100).toFixed(1) + "%");
+    heroEl.style.setProperty("--my", (ny * 100).toFixed(1) + "%");
+    if (scenes && typeof scenes.setHeroPointer === "function") scenes.setHeroPointer(nx, ny);
   }, { passive: true });
+
+  // 3D Perspective Tilt + Specular Lacquer Glint on Configurator Cards & 3D Titanium Passport Card
+  if (!reducedMotion && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+    function bindTiltCard(el, maxDeg) {
+      if (!el) return;
+      el.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
+        var r = el.getBoundingClientRect();
+        var nx = (e.clientX - r.left) / Math.max(1, r.width);
+        var ny = (e.clientY - r.top) / Math.max(1, r.height);
+        var ry = (nx - 0.5) * maxDeg * 2;
+        var rx = (0.5 - ny) * maxDeg * 2;
+        el.style.setProperty("--tilt-x", rx.toFixed(2) + "deg");
+        el.style.setProperty("--tilt-y", ry.toFixed(2) + "deg");
+        el.style.setProperty("--glint-x", (nx * 100).toFixed(1) + "%");
+        el.style.setProperty("--glint-y", (ny * 100).toFixed(1) + "%");
+        el.classList.add("is-tilting");
+      }, { passive: true });
+      el.addEventListener("pointerleave", function () {
+        el.style.setProperty("--tilt-x", "0deg");
+        el.style.setProperty("--tilt-y", "0deg");
+        el.classList.remove("is-tilting");
+      });
+    }
+    document.querySelectorAll(".cfg-media-card").forEach(function (card) { bindTiltCard(card, 5.5); });
+    bindTiltCard($("passPreviewCard"), 7.0);
+  }
 
   // Magnetic pull (+-5px) on Hero primary CTA (desktop fine pointer only)
   var heroPrimaryCta = document.querySelector(".btn-hero-primary");
@@ -621,14 +841,14 @@
       lampFbAfterImg.style.clipPath = "inset(0 0 0 " + pct + "%)";
     }
     var glow = state.lampKelvin === 3000
-      ? "rgba(255, 186, 102, 0.72)"
-      : state.lampKelvin === 6500 ? "rgba(154, 218, 255, 0.76)" : "rgba(236, 240, 245, 0.62)";
-    var core = state.lampKelvin === 3000 ? "#FFD7A3" : (state.lampKelvin === 6500 ? "#D6F1FF" : "#FFFFFF");
+      ? "rgba(255, 190, 108, 0.72)"
+      : state.lampKelvin === 6500 ? "rgba(210, 228, 248, 0.74)" : "rgba(244, 239, 230, 0.62)";
+    var core = state.lampKelvin === 3000 ? "#FFD7A3" : (state.lampKelvin === 6500 ? "#E4EFFA" : "#FAF7F2");
     lampStage.style.setProperty("--lamp-glow", glow);
     lampStage.style.setProperty("--lamp-core", core);
     lampFbTint.style.background = state.lampKelvin === 3000
       ? "rgba(235, 185, 120, 0.25)"
-      : state.lampKelvin === 6500 ? "rgba(165, 214, 240, 0.26)" : "rgba(220, 226, 232, 0.14)";
+      : state.lampKelvin === 6500 ? "rgba(206, 222, 240, 0.22)" : "rgba(226, 220, 208, 0.14)";
     $("kelvinDesc").textContent = KELVIN_INFO[state.lampKelvin];
     document.querySelectorAll("[data-kelvin]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-kelvin")) === state.lampKelvin));
@@ -1404,14 +1624,18 @@
     renderPult();
     if (b2bDlg && b2bDlg.showModal) {
       b2bDlg.showModal();
+      document.body.classList.add("has-drawer-open");
       syncAllSpringSegs(true);
       mobNavEl.classList.add("is-hidden");
+      if (window.KonturOS && typeof window.KonturOS.syncOverlayChrome === "function") window.KonturOS.syncOverlayChrome();
       if (b2bTitle) b2bTitle.focus({ preventScroll: true });
       track("owner_pult_open", tab || "pult");
     }
   }
   function closeOwnerModal() {
     if (b2bDlg && b2bDlg.close) b2bDlg.close();
+    if (window.KonturOS && typeof window.KonturOS.syncOverlayChrome === "function") window.KonturOS.syncOverlayChrome();
+    else document.body.classList.remove("has-drawer-open");
     mobNavEl.classList.remove("is-hidden");
   }
   $("hdrOwnerBtn").addEventListener("click", function () { openOwnerModal("pult"); });
@@ -1421,7 +1645,11 @@
     closeOwnerModal();
     $("s-book").scrollIntoView({ behavior: "smooth" });
   });
-  b2bDlg.addEventListener("close", function () { mobNavEl.classList.remove("is-hidden"); });
+  b2bDlg.addEventListener("close", function () {
+    if (window.KonturOS && typeof window.KonturOS.syncOverlayChrome === "function") window.KonturOS.syncOverlayChrome();
+    else document.body.classList.remove("has-drawer-open");
+    mobNavEl.classList.remove("is-hidden");
+  });
 
   var roiScope = "single";
   if ($("roiScopeSeg")) {
@@ -1594,6 +1822,7 @@
     setPreset: function (pr) {
       if (Core.PRESETS[pr]) { cfg.preset = pr; cfg.selected = new Set(Core.PRESETS[pr].zones); renderConfig(); }
     },
+    scrollTo: smoothScrollTo,
     openOwnerModal: openOwnerModal,
     closeOwnerModal: closeOwnerModal,
     syncSpringSegs: function (instant) { syncAllSpringSegs(Boolean(instant)); },
@@ -1672,9 +1901,14 @@
         lampTexReady: stats.lampTexReady,
         shImgReady: stats.shImgReady,
         glFrames: stats.glFrames,
+        heroGlActive: stats.heroGlActive,
+        heroFrames: stats.heroFrames,
+        manifestoProgress: Number(manifestoProgress.toFixed(3)),
         driveSpeed: stats.driveSpeed,
         irTorchMode: stats.irTorchMode,
         rafActive: {
+          heroGl: stats.rafActive.heroGl,
+          smoothScroll: smoothRaf !== 0,
           gl: stats.rafActive.gl,
           selfHeal: stats.rafActive.selfHeal,
           nightDrive: stats.rafActive.nightDrive,
