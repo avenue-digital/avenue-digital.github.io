@@ -138,14 +138,17 @@
         },
         {
           "slot": 2,
-          "status": "queued",
+          "status": "live",
           "slug": "remisnyk",
           "name": "Ремісник",
-          "style": "Кераміка й інтер'єр",
-          "url": "",
-          "img": "",
-          "hook": "Бутиковий догляд за лаком, шкірою Nappa і глибокий глянець",
-          "eta": "Збираємо"
+          "style": "Бутик-ательє глянцю й шкіри",
+          "character": "Бутик-ательє",
+          "charTagline": "Теплий світловий тунель, матова шкіра Nappa і сімейний дует",
+          "charFeature": "Світловий тунель До/Після, рецептура Nappa і сімейний дует -12%",
+          "url": "demo/detailing/remisnyk/",
+          "img": "assets/phone/detailing-remisnyk.jpg",
+          "hook": "Світловий тунель 3200K, реставрація Nappa і шпону, сімейний дует -12%",
+          "eta": ""
         },
         {
           "slot": 3,

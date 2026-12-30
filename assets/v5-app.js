@@ -254,7 +254,7 @@
         },
         flagships: [
           { slot: 1, status: 'live', slug: 'kontur', name: 'КОНТУР', style: 'Ательє захисту кузова', character: 'Студія повного циклу', charTagline: 'Оптична лабораторія, конфігуратор PPF і паспорт авто для AUTO.RIA', charFeature: 'Живий тест світла, гідрофобу, самовідновлення і фото-акт приймання', url: 'demo/detailing/kontur/', img: 'assets/phone/detailing-kontur.jpg', hook: 'Конфігуратор PPF, тест світла і гідрофобу, фото-акт ЛФП і паспорт AUTO.RIA', eta: '' },
-          { slot: 2, status: 'queued', slug: 'remisnyk', name: 'Ремісник', style: 'Кераміка й інтер\'єр', url: '', img: '', hook: 'Бутиковий догляд за лаком, шкірою Nappa і глибокий глянець', eta: 'Збираємо' },
+          { slot: 2, status: 'live', slug: 'remisnyk', name: 'Ремісник', style: 'Бутик-ательє глянцю й шкіри', character: 'Бутик-ательє', charTagline: 'Теплий світловий тунель, матова шкіра Nappa і сімейний дует', charFeature: 'Світловий тунель До/Після, рецептура Nappa і сімейний дует -12%', url: 'demo/detailing/remisnyk/', img: 'assets/phone/detailing-remisnyk.jpg', hook: 'Світловий тунель 3200K, реставрація Nappa і шпону, сімейний дует -12%', eta: '' },
           { slot: 3, status: 'queued', slug: 'post35', name: 'Пост 35', style: 'Двофазна мийка', url: '', img: '', hook: 'Абонемент двофазної мийки без черг і погодні вікна', eta: 'Збираємо' }
         ]
       },
