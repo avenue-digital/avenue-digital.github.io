@@ -719,25 +719,763 @@
 
   heroShaderApi = initHeroTunnelShader();
 
-  window.addEventListener("scroll", updateAdaptiveChrome, { passive: true });
+  /* ================= STAGE 2: DATA & HELPERS ================= */
+  var LIGHT_MODES = {
+    "3200": {
+      kelvin: 3200,
+      note: "Тепла лінія 3200K м'яко підкреслює глибину темного лаку та виявляє навіть дрібну павутинку."
+    },
+    "5200": {
+      kelvin: 4500,
+      note: "Денний баланс 5200K показує чесну чистоту кольору без теплого відтінку ламп."
+    },
+    "6500": {
+      kelvin: 6500,
+      note: "Точковий контроль фокусує промінь навколо межі порівняння, виявляючи найменші голограми."
+    }
+  };
+
+  var BARRIER_TESTS = {
+    cognac: {
+      materialId: "nappa-cognac",
+      metricMain: "0 жирного блиску · 100% матовість",
+      metricLife: "12 міс захисту волокна",
+      meterLabel: "Збереження природного тону й м'якості",
+      meterPct: 94
+    },
+    ivory: {
+      materialId: "nappa-barrier",
+      metricMain: "0 сліду деніму · 12 міс бар'єру",
+      metricLife: "Гідрофоб кави й води без плівки",
+      meterLabel: "Стійкість світлої Nappa до барвників",
+      meterPct: 98
+    },
+    alcantara: {
+      materialId: "alcantara",
+      metricMain: "0 злипання ворсу · сухе зчеплення",
+      metricLife: "6 до 9 міс захисту обода",
+      meterLabel: "Відновлення фактури й хвату керма",
+      meterPct: 92
+    }
+  };
+
+  var MATERIALS = {
+    "nappa-cognac": {
+      title: "Конячна шкіра Nappa",
+      recipe: "М'яке очищення pH-нейтральною піною, локальний підбір пігменту у тон заводу та матова фіксація без слизької плівки.",
+      effect: "Природна матовість",
+      time: "4 до 6 год",
+      wear: "12 міс",
+      optKey: "front",
+      ctaLabel: "Додати крісла й кермо"
+    },
+    alcantara: {
+      title: "Антрацитова алькантара й кермо",
+      recipe: "Делікатна чистка ворсу низькою вологою, підйом текстури щітками з кінського волосу та антистатичний фініш.",
+      effect: "Сухе зчеплення",
+      time: "2 до 3 год",
+      wear: "6 до 9 міс",
+      optKey: "full",
+      ctaLabel: "Додати повний салон"
+    },
+    "nappa-barrier": {
+      title: "Світла Nappa + бар'єр",
+      recipe: "Двошарове просочення мікропористим бар'єром від фарби джинсів, пролитої кави та УФ без зміни запаху й тактильності.",
+      effect: "0 сліду деніму",
+      time: "3 до 4 год",
+      wear: "12 міс",
+      optKey: "barrier",
+      ctaLabel: "Додати бар'єр Nappa"
+    },
+    "piano-veneer": {
+      title: "Шпон горіха й консоль Piano Black",
+      recipe: "Мікрополірування глянцевої консолі м'якими кругами, консервація матового шпону і тонка прозора захисна плівка.",
+      effect: "Чистий глянець",
+      time: "3 до 5 год",
+      wear: "24 міс",
+      optKey: "veneer",
+      ctaLabel: "Додати шпон і Piano Black"
+    }
+  };
+
+  var BODY_CLASSES = {
+    sedan: { label: "Седан", factor: 1.0 },
+    crossover: { label: "Кросовер", factor: 1.18 },
+    suv: { label: "SUV / Позашляховик", factor: 1.36 }
+  };
+
+  var PAINT_LEVELS = [
+    {
+      id: "interior-only",
+      label: "Лише салон",
+      desc: "Без полірування кузова, повний фокус на шкірі, алькантарі та шпоні.",
+      basePrice: 0,
+      hours: 0,
+      warranty: "12 міс"
+    },
+    {
+      id: "one-step",
+      label: "Корекція 1 етап",
+      desc: "Знімає легку павутинку після мийок та повертає чисту насиченість кольору.",
+      basePrice: 9500,
+      hours: 8,
+      warranty: "12 міс"
+    },
+    {
+      id: "show-car",
+      label: "Шоу-кар глянець 2-3 етапи",
+      desc: "Багатоступеневе вирівнювання лаку до дзеркала під лінійним тунелем 3200K.",
+      basePrice: 16500,
+      hours: 16,
+      warranty: "24 міс"
+    },
+    {
+      id: "mirror-ceramic",
+      label: "Дзеркало + 2 шари кераміки",
+      desc: "Максимум глибини відбиття та стійкий гідрофоб на три роки експлуатації.",
+      basePrice: 24500,
+      hours: 22,
+      warranty: "3 роки"
+    }
+  ];
+
+  var INTERIOR_OPTS = [
+    {
+      id: "front",
+      label: "Передні крісла й кермо",
+      desc: "Делікатне очищення контактних зон, відновлення матовості й хвату керма.",
+      basePrice: 3600,
+      hours: 3
+    },
+    {
+      id: "full",
+      label: "Повний салон",
+      desc: "Усі ряди сидінь, дверні карти, стельова алькантара й килимки.",
+      basePrice: 6800,
+      hours: 6
+    },
+    {
+      id: "barrier",
+      label: "Матовий бар'єр Nappa",
+      desc: "Невидимий захист від фарби джинсів, кави й УФ без жирного блиску.",
+      basePrice: 4200,
+      hours: 2
+    },
+    {
+      id: "veneer",
+      label: "Шпон + Piano Black",
+      desc: "Мікрополірування консолі та тонка прозора захисна плівка на глянець.",
+      basePrice: 3900,
+      hours: 3
+    },
+    {
+      id: "steam",
+      label: "Делікатна озонація й парова чистка",
+      desc: "Сухий теплий пар для пор шкіри й нейтралізація запахів без ароматизаторів.",
+      basePrice: 2600,
+      hours: 2
+    }
+  ];
+
+  var PRESETS = {
+    "light-nappa": { paint: "one-step", opts: { front: true, full: false, barrier: true, veneer: false, steam: false } },
+    "black-lacquer": { paint: "show-car", opts: { front: true, full: false, barrier: false, veneer: false, steam: false } },
+    "piano-console": { paint: "one-step", opts: { front: false, full: false, barrier: false, veneer: true, steam: false } },
+    "collection": { paint: "mirror-ceramic", opts: { front: false, full: true, barrier: true, veneer: true, steam: true } }
+  };
+
+  function formatUAH(val) {
+    var s = String(Math.round(val));
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      var pos = s.length - i;
+      out += s.charAt(i);
+      if (pos > 1 && (pos - 1) % 3 === 0) out += " ";
+    }
+    return out + " грн";
+  }
+
+  function formatDuration(hours) {
+    if (hours <= 0) return "4 год";
+    if (hours <= 6) return hours + " год";
+    if (hours <= 10) return "1 день";
+    if (hours <= 15) return "1.5 дня";
+    if (hours <= 21) return "2 дні";
+    if (hours <= 27) return "2.5 дні";
+    return "3 дні";
+  }
+
+  function roundedPrice(base, factor) {
+    if (base <= 0) return 0;
+    return Math.round((base * factor) / 100) * 100;
+  }
+
+  function buildCheckSvg() {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("width", "12");
+    svg.setAttribute("height", "12");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2.4");
+    svg.setAttribute("stroke-linecap", "square");
+    svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS(NS, "path");
+    path.setAttribute("d", "M3.2 8.4L6.6 11.8L12.8 4.4");
+    svg.appendChild(path);
+    return svg;
+  }
+
+  var stage2State = {
+    tunnelBeam: 58,
+    lightMode: "3200",
+    barrier: "cognac",
+    material: "nappa-cognac",
+    bodyClass: "sedan",
+    preset: "black-lacquer",
+    paint: "show-car",
+    opts: { front: true, full: false, barrier: false, veneer: false, steam: false },
+    lastTotal: 0
+  };
+
+  /* ================= STAGE 2, SECTION 1: LIGHT TUNNEL COMPARATOR ================= */
+  var tunnelStage = document.getElementById("tunnelStage");
+  var tunnelRange = document.getElementById("tunnelRange");
+  var tunnelPctOut = document.getElementById("tunnelPctOut");
+  var tunnelLightSeg = document.getElementById("tunnelLightSeg");
+  var tunnelModeNote = document.getElementById("tunnelModeNote");
+  var userTouchedBeam = false;
+
+  function setBeamPercent(pct, fromUser) {
+    var clamped = Math.round(clamp(Number(pct) || 58, 4, 96));
+    stage2State.tunnelBeam = clamped;
+    if (fromUser) userTouchedBeam = true;
+    if (tunnelStage) tunnelStage.style.setProperty("--beam-x", clamped + "%");
+    if (tunnelRange && String(tunnelRange.value) !== String(clamped)) tunnelRange.value = String(clamped);
+    if (tunnelPctOut) tunnelPctOut.textContent = clamped + "%";
+  }
+
+  function applyLightMode(modeId) {
+    var cfg = LIGHT_MODES[modeId] || LIGHT_MODES["3200"];
+    stage2State.lightMode = LIGHT_MODES[modeId] ? modeId : "3200";
+    if (tunnelStage) tunnelStage.setAttribute("data-light", stage2State.lightMode);
+    if (tunnelModeNote) tunnelModeNote.textContent = cfg.note;
+    if (tunnelLightSeg) {
+      var btns = tunnelLightSeg.querySelectorAll("[data-light-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute("aria-selected", String(btns[i].getAttribute("data-light-mode") === stage2State.lightMode));
+      }
+    }
+    if (ambientApi && ambientApi.setKelvin) ambientApi.setKelvin(cfg.kelvin);
+    syncDraftConfig(false);
+  }
+
+  if (tunnelStage) {
+    var dragging = false;
+    var updateFromPointer = function (ev) {
+      var r = tunnelStage.getBoundingClientRect();
+      var p = ((ev.clientX - r.left) / Math.max(1, r.width)) * 100;
+      setBeamPercent(p, true);
+    };
+    tunnelStage.addEventListener("pointerdown", function (ev) {
+      dragging = true;
+      try { tunnelStage.setPointerCapture(ev.pointerId); } catch (e) {}
+      updateFromPointer(ev);
+    });
+    tunnelStage.addEventListener("pointermove", function (ev) {
+      if (!dragging) return;
+      updateFromPointer(ev);
+    });
+    var endDrag = function (ev) {
+      if (!dragging) return;
+      dragging = false;
+      try { tunnelStage.releasePointerCapture(ev.pointerId); } catch (e) {}
+    };
+    tunnelStage.addEventListener("pointerup", endDrag);
+    tunnelStage.addEventListener("pointercancel", endDrag);
+  }
+
+  if (tunnelRange) {
+    tunnelRange.addEventListener("input", function () {
+      setBeamPercent(tunnelRange.value, true);
+    });
+  }
+
+  if (tunnelLightSeg) {
+    tunnelLightSeg.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-light-mode]") : null;
+      if (btn) applyLightMode(btn.getAttribute("data-light-mode"));
+    });
+  }
+
+  /* Gentle scroll-driven tunnel sweep until the user takes control */
+  var tunnelSecEl = document.getElementById("s-tunnel");
+  function updateTunnelScrollSweep() {
+    if (!tunnelSecEl || userTouchedBeam || isReduced()) return;
+    var r = tunnelSecEl.getBoundingClientRect();
+    var vh = window.innerHeight || 800;
+    if (r.bottom < 0 || r.top > vh) return;
+    var prog = clamp((vh - r.top) / Math.max(1, vh + r.height * 0.4), 0, 1);
+    setBeamPercent(34 + prog * 28, false);
+  }
+
+  /* ================= STAGE 2, SECTION 2: TACTILE MATERIALS ================= */
+  var barrierSeg = document.getElementById("barrierTestSeg");
+  var barrierMetricMain = document.getElementById("barrierMetricMain");
+  var barrierMetricLife = document.getElementById("barrierMetricLife");
+  var barrierMeterLabel = document.getElementById("barrierMeterLabel");
+  var barrierMeterPct = document.getElementById("barrierMeterPct");
+  var barrierFill = document.getElementById("barrierFill");
+  var materialsGrid = document.getElementById("materialsGrid");
+  var matDossierTitle = document.getElementById("matDossierTitle");
+  var matDossierRecipe = document.getElementById("matDossierRecipe");
+  var matDossierEffect = document.getElementById("matDossierEffect");
+  var matDossierTime = document.getElementById("matDossierTime");
+  var matDossierWear = document.getElementById("matDossierWear");
+  var matApplyToConfigBtn = document.getElementById("matApplyToConfigBtn");
+
+  function selectMaterial(matId) {
+    var m = MATERIALS[matId];
+    if (!m) return;
+    stage2State.material = matId;
+    if (materialsGrid) {
+      var plates = materialsGrid.querySelectorAll("[data-material-id]");
+      for (var i = 0; i < plates.length; i++) {
+        var active = plates[i].getAttribute("data-material-id") === matId;
+        plates[i].classList.toggle("is-active", active);
+        var btn = plates[i].querySelector("[data-material-select]");
+        if (btn) btn.setAttribute("aria-pressed", String(active));
+      }
+    }
+    if (matDossierTitle) matDossierTitle.textContent = m.title;
+    if (matDossierRecipe) matDossierRecipe.textContent = m.recipe;
+    if (matDossierEffect) matDossierEffect.textContent = m.effect;
+    if (matDossierTime) matDossierTime.textContent = m.time;
+    if (matDossierWear) matDossierWear.textContent = m.wear;
+    if (matApplyToConfigBtn) {
+      matApplyToConfigBtn.setAttribute("data-apply-opt", m.optKey);
+      matApplyToConfigBtn.textContent = m.ctaLabel;
+    }
+    syncDraftConfig(false);
+  }
+
+  function applyBarrierTest(barrierId) {
+    var b = BARRIER_TESTS[barrierId];
+    if (!b) return;
+    stage2State.barrier = barrierId;
+    if (barrierSeg) {
+      var btns = barrierSeg.querySelectorAll("[data-barrier-id]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute("aria-selected", String(btns[i].getAttribute("data-barrier-id") === barrierId));
+      }
+    }
+    if (barrierMetricMain) barrierMetricMain.textContent = b.metricMain;
+    if (barrierMetricLife) barrierMetricLife.textContent = b.metricLife;
+    if (barrierMeterLabel) barrierMeterLabel.textContent = b.meterLabel;
+    if (barrierMeterPct) barrierMeterPct.textContent = b.meterPct + "%";
+    if (barrierFill) barrierFill.style.transform = "scaleX(" + (b.meterPct / 100).toFixed(2) + ")";
+    selectMaterial(b.materialId);
+  }
+
+  if (barrierSeg) {
+    barrierSeg.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-barrier-id]") : null;
+      if (btn) applyBarrierTest(btn.getAttribute("data-barrier-id"));
+    });
+  }
+
+  if (materialsGrid) {
+    materialsGrid.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-material-select]") : null;
+      if (btn) selectMaterial(btn.getAttribute("data-material-select"));
+    });
+  }
+
+  var materialsSecEl = document.getElementById("s-materials");
+  function updateMaterialsScrollSheen() {
+    if (!materialsSecEl || isReduced()) return;
+    var r = materialsSecEl.getBoundingClientRect();
+    var vh = window.innerHeight || 800;
+    if (r.bottom < 0 || r.top > vh) return;
+    var prog = clamp((vh - r.top) / Math.max(1, vh + r.height), 0, 1);
+    var pos = 18 + prog * 64;
+    materialsSecEl.style.setProperty("--scroll-sheen", pos.toFixed(1) + "%");
+  }
+
+  /* ================= STAGE 2, SECTION 3: CONFIGURATOR ================= */
+  var cfgClassSeg = document.getElementById("cfgClassSeg");
+  var cfgClassFactor = document.getElementById("cfgClassFactor");
+  var cfgPresets = document.getElementById("cfgPresets");
+  var cfgPaintList = document.getElementById("cfgPaintList");
+  var cfgOptList = document.getElementById("cfgOptList");
+  var steamPreviewToggle = document.getElementById("steamPreviewToggle");
+  var steamPreviewStatus = document.getElementById("steamPreviewStatus");
+  var steamPreviewPrice = document.getElementById("steamPreviewPrice");
+  var sumClassOut = document.getElementById("sumClassOut");
+  var sumPriceOut = document.getElementById("sumPriceOut");
+  var sumTimeOut = document.getElementById("sumTimeOut");
+  var sumWarrantyOut = document.getElementById("sumWarrantyOut");
+  var sumBreakdownList = document.getElementById("sumBreakdownList");
+  var cfgSaveCta = document.getElementById("cfgSaveCta");
+  var cfgConfirmNote = document.getElementById("cfgConfirmNote");
+  var odoHandle = null;
+
+  function buildConfigRows() {
+    if (cfgPaintList) {
+      PAINT_LEVELS.forEach(function (pl) {
+        var row = makeEl("button", "choice-row");
+        row.type = "button";
+        row.setAttribute("role", "radio");
+        row.setAttribute("data-paint-id", pl.id);
+        row.setAttribute("aria-checked", String(pl.id === stage2State.paint));
+        var mark = makeEl("span", "choice-mark");
+        var txt = makeEl("span", "choice-txt");
+        txt.appendChild(makeEl("span", "choice-title", pl.label));
+        txt.appendChild(makeEl("span", "choice-desc", pl.desc));
+        var price = makeEl("span", "choice-price num", pl.basePrice === 0 ? "0 грн" : formatUAH(pl.basePrice));
+        price.setAttribute("data-paint-price", pl.id);
+        row.appendChild(mark);
+        row.appendChild(txt);
+        row.appendChild(price);
+        cfgPaintList.appendChild(row);
+      });
+    }
+
+    if (cfgOptList) {
+      INTERIOR_OPTS.forEach(function (opt) {
+        var row = makeEl("button", "choice-row");
+        row.type = "button";
+        row.setAttribute("data-opt-id", opt.id);
+        row.setAttribute("aria-pressed", String(Boolean(stage2State.opts[opt.id])));
+        var mark = makeEl("span", "choice-mark is-check");
+        mark.appendChild(buildCheckSvg());
+        var txt = makeEl("span", "choice-txt");
+        txt.appendChild(makeEl("span", "choice-title", opt.label));
+        txt.appendChild(makeEl("span", "choice-desc", opt.desc));
+        var price = makeEl("span", "choice-price num", "+" + formatUAH(opt.basePrice));
+        price.setAttribute("data-opt-price", opt.id);
+        row.appendChild(mark);
+        row.appendChild(txt);
+        row.appendChild(price);
+        cfgOptList.appendChild(row);
+      });
+    }
+  }
+
+  function computeEstimate() {
+    var bodyInfo = BODY_CLASSES[stage2State.bodyClass] || BODY_CLASSES.sedan;
+    var factor = bodyInfo.factor;
+    var paintInfo = PAINT_LEVELS[0];
+    for (var i = 0; i < PAINT_LEVELS.length; i++) {
+      if (PAINT_LEVELS[i].id === stage2State.paint) {
+        paintInfo = PAINT_LEVELS[i];
+        break;
+      }
+    }
+
+    var lines = [];
+    var total = 0;
+    var hours = paintInfo.hours;
+    var paintPrice = roundedPrice(paintInfo.basePrice, factor);
+    total += paintPrice;
+    lines.push({ label: paintInfo.label, price: paintPrice });
+
+    var chosenOpts = [];
+    for (var j = 0; j < INTERIOR_OPTS.length; j++) {
+      var o = INTERIOR_OPTS[j];
+      if (!stage2State.opts[o.id]) continue;
+      var op = roundedPrice(o.basePrice, factor);
+      total += op;
+      hours += o.hours;
+      chosenOpts.push(o.id);
+      lines.push({ label: o.label, price: op });
+    }
+
+    var warranty = paintInfo.warranty;
+    if (stage2State.paint === "interior-only" && stage2State.opts.veneer) warranty = "24 міс";
+
+    return {
+      bodyClass: stage2State.bodyClass,
+      bodyLabel: bodyInfo.label,
+      factor: factor,
+      paintId: paintInfo.id,
+      paintLabel: paintInfo.label,
+      options: chosenOpts,
+      lines: lines,
+      totalPrice: total,
+      durationHours: hours,
+      durationLabel: formatDuration(hours),
+      warrantyLabel: warranty
+    };
+  }
+
+  function syncDraftConfig(confirmed) {
+    var est = computeEstimate();
+    var draft = {
+      bodyClass: est.bodyClass,
+      bodyLabel: est.bodyLabel,
+      preset: stage2State.preset,
+      paintLevel: est.paintId,
+      paintLabel: est.paintLabel,
+      options: est.options,
+      totalPrice: est.totalPrice,
+      durationHours: est.durationHours,
+      durationLabel: est.durationLabel,
+      warrantyLabel: est.warrantyLabel,
+      lightMode: stage2State.lightMode,
+      activeMaterial: stage2State.material,
+      updatedAt: new Date().toISOString()
+    };
+    if (confirmed) draft.confirmedAt = draft.updatedAt;
+    window.__remisnykDraftConfig = draft;
+    try {
+      document.dispatchEvent(new CustomEvent("remisnyk:draft-config", { detail: draft }));
+    } catch (e) {}
+    return est;
+  }
+
+  function renderConfigurator(animatePrice) {
+    var est = syncDraftConfig(false);
+    var factor = est.factor;
+
+    if (cfgClassSeg) {
+      var cBtns = cfgClassSeg.querySelectorAll("[data-body-class]");
+      for (var i = 0; i < cBtns.length; i++) {
+        cBtns[i].setAttribute("aria-selected", String(cBtns[i].getAttribute("data-body-class") === stage2State.bodyClass));
+      }
+    }
+    if (cfgClassFactor) cfgClassFactor.textContent = "Коефіцієнт " + factor.toFixed(2) + "×";
+    if (sumClassOut) sumClassOut.textContent = est.bodyLabel;
+
+    if (cfgPresets) {
+      var pBtns = cfgPresets.querySelectorAll("[data-preset-id]");
+      for (var p = 0; p < pBtns.length; p++) {
+        pBtns[p].setAttribute("aria-pressed", String(pBtns[p].getAttribute("data-preset-id") === stage2State.preset));
+      }
+    }
+
+    PAINT_LEVELS.forEach(function (pl) {
+      var row = cfgPaintList ? cfgPaintList.querySelector('[data-paint-id="' + pl.id + '"]') : null;
+      if (row) row.setAttribute("aria-checked", String(pl.id === stage2State.paint));
+      var prEl = cfgPaintList ? cfgPaintList.querySelector('[data-paint-price="' + pl.id + '"]') : null;
+      if (prEl) prEl.textContent = pl.basePrice === 0 ? "0 грн" : formatUAH(roundedPrice(pl.basePrice, factor));
+    });
+
+    INTERIOR_OPTS.forEach(function (opt) {
+      var row = cfgOptList ? cfgOptList.querySelector('[data-opt-id="' + opt.id + '"]') : null;
+      if (row) row.setAttribute("aria-pressed", String(Boolean(stage2State.opts[opt.id])));
+      var prEl = cfgOptList ? cfgOptList.querySelector('[data-opt-price="' + opt.id + '"]') : null;
+      if (prEl) prEl.textContent = "+" + formatUAH(roundedPrice(opt.basePrice, factor));
+    });
+
+    var steamOn = Boolean(stage2State.opts.steam);
+    var steamPrice = roundedPrice(2600, factor);
+    if (steamPreviewToggle) steamPreviewToggle.setAttribute("aria-pressed", String(steamOn));
+    if (steamPreviewStatus) {
+      steamPreviewStatus.textContent = steamOn
+        ? "Включено до кошторису · сухий теплий пар у порах шкіри."
+        : "Натисніть, щоб додати теплий сухий пар у ваш кошторис.";
+    }
+    if (steamPreviewPrice) steamPreviewPrice.textContent = (steamOn ? "Додано · " : "+") + formatUAH(steamPrice);
+
+    if (sumTimeOut) sumTimeOut.textContent = est.durationLabel;
+    if (sumWarrantyOut) sumWarrantyOut.textContent = est.warrantyLabel;
+
+    if (sumBreakdownList) {
+      while (sumBreakdownList.firstChild) sumBreakdownList.removeChild(sumBreakdownList.firstChild);
+      est.lines.forEach(function (ln) {
+        var li = makeEl("li", "");
+        li.appendChild(makeEl("span", "", ln.label));
+        li.appendChild(makeEl("span", "num", ln.price === 0 ? "0 грн" : formatUAH(ln.price)));
+        sumBreakdownList.appendChild(li);
+      });
+      if (est.lines.length === 1 && est.lines[0].price === 0) {
+        var noteLi = makeEl("li", "");
+        noteLi.appendChild(makeEl("span", "", "Оберіть принаймні одну зону інтер'єру"));
+        sumBreakdownList.appendChild(noteLi);
+      }
+    }
+
+    if (sumPriceOut) {
+      var prev = stage2State.lastTotal;
+      stage2State.lastTotal = est.totalPrice;
+      if (odoHandle && odoHandle.cancel) odoHandle.cancel();
+      if (animatePrice && motion && motion.animateOdometer) {
+        odoHandle = motion.animateOdometer(sumPriceOut, prev, est.totalPrice, formatUAH, 420);
+      } else {
+        sumPriceOut.textContent = formatUAH(est.totalPrice);
+      }
+    }
+  }
+
+  function clearPresetAndRender() {
+    stage2State.preset = "";
+    if (cfgConfirmNote) cfgConfirmNote.textContent = "";
+    renderConfigurator(true);
+  }
+
+  buildConfigRows();
+
+  if (cfgClassSeg) {
+    cfgClassSeg.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-body-class]") : null;
+      if (!btn) return;
+      stage2State.bodyClass = btn.getAttribute("data-body-class");
+      if (cfgConfirmNote) cfgConfirmNote.textContent = "";
+      renderConfigurator(true);
+    });
+  }
+
+  if (cfgPresets) {
+    cfgPresets.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-preset-id]") : null;
+      if (!btn) return;
+      var pid = btn.getAttribute("data-preset-id");
+      var p = PRESETS[pid];
+      if (!p) return;
+      stage2State.preset = pid;
+      stage2State.paint = p.paint;
+      stage2State.opts = {
+        front: Boolean(p.opts.front),
+        full: Boolean(p.opts.full),
+        barrier: Boolean(p.opts.barrier),
+        veneer: Boolean(p.opts.veneer),
+        steam: Boolean(p.opts.steam)
+      };
+      if (cfgConfirmNote) cfgConfirmNote.textContent = "";
+      renderConfigurator(true);
+    });
+  }
+
+  if (cfgPaintList) {
+    cfgPaintList.addEventListener("click", function (ev) {
+      var row = ev.target && ev.target.closest ? ev.target.closest("[data-paint-id]") : null;
+      if (!row) return;
+      stage2State.paint = row.getAttribute("data-paint-id");
+      clearPresetAndRender();
+    });
+  }
+
+  if (cfgOptList) {
+    cfgOptList.addEventListener("click", function (ev) {
+      var row = ev.target && ev.target.closest ? ev.target.closest("[data-opt-id]") : null;
+      if (!row) return;
+      var oid = row.getAttribute("data-opt-id");
+      stage2State.opts[oid] = !stage2State.opts[oid];
+      if (oid === "full" && stage2State.opts.full) stage2State.opts.front = false;
+      if (oid === "front" && stage2State.opts.front) stage2State.opts.full = false;
+      clearPresetAndRender();
+    });
+  }
+
+  if (steamPreviewToggle) {
+    steamPreviewToggle.addEventListener("click", function () {
+      stage2State.opts.steam = !stage2State.opts.steam;
+      clearPresetAndRender();
+    });
+  }
+
+  if (matApplyToConfigBtn) {
+    matApplyToConfigBtn.addEventListener("click", function () {
+      var key = matApplyToConfigBtn.getAttribute("data-apply-opt");
+      if (key && stage2State.opts.hasOwnProperty(key)) {
+        stage2State.opts[key] = true;
+        if (key === "full") stage2State.opts.front = false;
+        if (key === "front") stage2State.opts.full = false;
+        clearPresetAndRender();
+      }
+      var target = document.getElementById("s-config");
+      if (target) {
+        var hdrH = hdr ? hdr.offsetHeight : 66;
+        var y = Math.max(0, target.getBoundingClientRect().top + (window.scrollY || 0) - hdrH);
+        window.scrollTo({ top: y, behavior: isReduced() ? "auto" : "smooth" });
+      }
+    });
+  }
+
+  if (cfgSaveCta) {
+    cfgSaveCta.addEventListener("click", function () {
+      var est = syncDraftConfig(true);
+      if (cfgConfirmNote) {
+        cfgConfirmNote.textContent = "Кошторис " + formatUAH(est.totalPrice) + " збережено у чернетці. Оберіть зручний час нижче.";
+      }
+      var bookEl = document.getElementById("s-book");
+      if (bookEl) {
+        var hdrH = hdr ? hdr.offsetHeight : 66;
+        var y = Math.max(0, bookEl.getBoundingClientRect().top + (window.scrollY || 0) - hdrH);
+        window.scrollTo({ top: y, behavior: isReduced() ? "auto" : "smooth" });
+      }
+    });
+  }
+
+  /* Initial Stage 2 sync & motion engine hooks */
+  applyLightMode("3200");
+  renderConfigurator(false);
+
+  if (motion) {
+    if (motion.initSpringSegments) motion.initSpringSegments(document);
+    if (motion.initTiltAndSheen) {
+      motion.initTiltAndSheen(".mat-plate-media", { maxDeg: 4.5, sheen: true });
+      motion.initTiltAndSheen("#cfgSummaryCard", { maxDeg: 2.0, sheen: true });
+    }
+  }
+
+  /* Ambient mode wakeup when scrolling through Stage 2 sections */
+  if ("IntersectionObserver" in window && ambientApi) {
+    var modeIo = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          ambientApi.wake();
+          break;
+        }
+      }
+    }, { threshold: 0.25 });
+    ["s-tunnel", "s-materials", "s-config"].forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (sec) modeIo.observe(sec);
+    });
+  }
+
+  window.addEventListener("scroll", function () {
+    updateAdaptiveChrome();
+    updateTunnelScrollSweep();
+    updateMaterialsScrollSheen();
+  }, { passive: true });
   window.addEventListener("resize", updateAdaptiveChrome, { passive: true });
   if ("IntersectionObserver" in window && (heroTrack || heroSection)) {
     var chromeIo = new IntersectionObserver(updateAdaptiveChrome, { threshold: [0, 0.05, 0.5, 1] });
     chromeIo.observe(heroTrack || heroSection);
   }
   updateAdaptiveChrome();
+  updateMaterialsScrollSheen();
 
-  /* Expose clean read-only inspection hooks for Stage 1 QA */
+  /* Expose clean read-only inspection hooks for Stage 2 QA */
   window.RemisnykApp = {
     getState: function () {
       return {
         theme: state.theme,
         tone: state.tone,
         hero: heroShaderApi ? heroShaderApi.getState() : null,
-        raf: motion && motion.getRafState ? motion.getRafState() : null
+        ambient: ambientApi && ambientApi.getStats ? ambientApi.getStats() : null,
+        raf: motion && motion.getRafState ? motion.getRafState() : null,
+        stage2: {
+          tunnelBeam: stage2State.tunnelBeam,
+          lightMode: stage2State.lightMode,
+          barrier: stage2State.barrier,
+          material: stage2State.material,
+          bodyClass: stage2State.bodyClass,
+          paint: stage2State.paint,
+          opts: Object.assign({}, stage2State.opts),
+          totalPrice: stage2State.lastTotal
+        }
       };
     },
     applyTheme: applyTheme,
-    applyTone: applyTone
+    applyTone: applyTone,
+    setBeamPercent: function (p) { setBeamPercent(p, true); },
+    applyLightMode: applyLightMode,
+    selectMaterial: selectMaterial,
+    applyBarrierTest: applyBarrierTest
   };
 })();

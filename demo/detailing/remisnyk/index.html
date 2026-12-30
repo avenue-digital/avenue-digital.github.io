@@ -252,26 +252,300 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
   </div>
 </section>
 
-<!-- ================= STRUCTURAL ANCHORS FOR STAGES 2 TO 4 ================= -->
+<!-- ================= STAGE 2, SECTION 1: LIGHT TUNNEL BEFORE / AFTER ================= -->
+<section class="tunnel-sec" id="s-tunnel" data-ambient-mode="lab" aria-labelledby="tunnelHeading">
+  <div class="container tunnel-grid">
+    <div class="tunnel-stage-col" data-curtain>
+      <div class="tunnel-stage" id="tunnelStage" data-light="3200" style="--beam-x:58%;" role="group" aria-label="Порівняння глянцю до та після у світловому тунелі">
+        <img class="tunnel-img tunnel-img-before" src="assets/tunnel-before-1200.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Дверна панель до полірування: помітна павутинка та голограми під точковим ліхтарем">
+        <div class="tunnel-after-clip" id="tunnelAfterClip">
+          <img class="tunnel-img tunnel-img-after" src="assets/tunnel-after-1200.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Та сама дверна панель після полірування: рівне дзеркальне відбиття лінійного світла тунелю">
+        </div>
+        <div class="tunnel-light-wash" id="tunnelLightWash" aria-hidden="true"></div>
+        <div class="tunnel-beam-line" id="tunnelBeamLine" aria-hidden="true">
+          <span class="tunnel-beam-glow"></span>
+          <span class="tunnel-beam-handle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+              <path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>
+            </svg>
+          </span>
+        </div>
+        <span class="tunnel-tag tunnel-tag-before">До · Павутинка під ліхтарем</span>
+        <span class="tunnel-tag tunnel-tag-after">Після · Рідкий глянець</span>
+      </div>
+
+      <div class="tunnel-scrubber-bar">
+        <span class="tunnel-scrub-side">До</span>
+        <input class="tunnel-range" id="tunnelRange" type="range" min="4" max="96" value="58" step="1" aria-label="Положення світлового променя тунелю">
+        <span class="tunnel-scrub-side">Після</span>
+        <span class="tunnel-scrub-pct num" id="tunnelPctOut">58%</span>
+      </div>
+    </div>
+
+    <div class="tunnel-head-col rv">
+      <span class="sec-kicker">Світловий тунель</span>
+      <h2 class="sec-title" id="tunnelHeading">Інспекція глянцю <em>До і Після</em></h2>
+      <p class="sec-lead">Проведіть променем уздовж панелі: зліва мікроподряпини після мийок, справа дзеркальна глибина без голограм.</p>
+
+      <div class="seg tunnel-light-seg" id="tunnelLightSeg" role="tablist" aria-label="Режим світла інспекції">
+        <button type="button" class="seg-btn" role="tab" aria-selected="true" data-light-mode="3200">Тунель 3200K</button>
+        <button type="button" class="seg-btn" role="tab" aria-selected="false" data-light-mode="5200">Денне світло 5200K</button>
+        <button type="button" class="seg-btn" role="tab" aria-selected="false" data-light-mode="6500">Точковий контроль</button>
+      </div>
+      <p class="tunnel-mode-note" id="tunnelModeNote">Тепла лінія 3200K м'яко підкреслює глибину темного лаку та виявляє навіть дрібну павутинку.</p>
+    </div>
+
+    <dl class="tunnel-metrics rv">
+      <div class="t-metric">
+        <dt class="t-metric-val num">98 GU</dt>
+        <dd class="t-metric-label">Дзеркальність</dd>
+        <dd class="t-metric-sub">Контроль блискоміром під кутом 60 градусів після фінішу</dd>
+      </div>
+      <div class="t-metric">
+        <dt class="t-metric-val num">1.8 мкм</dt>
+        <dd class="t-metric-label">Безпечний зйом</dd>
+        <dd class="t-metric-sub">Зберігаємо заводський резерв прозорого лаку</dd>
+      </div>
+      <div class="t-metric">
+        <dt class="t-metric-val num">3 роки</dt>
+        <dd class="t-metric-label">Гарантія глибини</dd>
+        <dd class="t-metric-sub">Письмова рецептура догляду у паспорті авто</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= STAGE 2, SECTION 2: TACTILE INTERIOR MATERIALS ================= -->
+<section class="materials-sec" id="s-materials" data-ambient-mode="leather" aria-labelledby="materialsHeading">
+  <div class="container">
+    <div class="materials-head rv">
+      <div class="materials-head-copy">
+        <span class="sec-kicker">Матеріали інтер'єру</span>
+        <h2 class="sec-title" id="materialsHeading">Конячна Nappa, <em>алькантара і шпон</em></h2>
+        <p class="sec-lead">Відновлюємо природну матовість і м'якість поверхонь без силіконового блиску. Оберіть тест бар'єра або торкніться фактури.</p>
+      </div>
+
+      <div class="materials-test-wrap">
+        <div class="seg barrier-seg" id="barrierTestSeg" role="tablist" aria-label="Тест бар'єра та прострочки">
+          <button type="button" class="seg-btn" role="tab" aria-selected="true" data-barrier-id="cognac">Конячний шов</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-barrier-id="ivory">Слонова кістка + бар'єр</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-barrier-id="alcantara">Матова алькантара</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="barrier-strip" id="barrierStrip" aria-live="polite">
+      <div class="barrier-stat">
+        <span class="barrier-stat-label">Тест стійкості</span>
+        <strong class="barrier-stat-val num" id="barrierMetricMain">0 жирного блиску · 100% матовість</strong>
+      </div>
+      <div class="barrier-stat">
+        <span class="barrier-stat-label">Термін дії рецептури</span>
+        <strong class="barrier-stat-val num" id="barrierMetricLife">12 міс захисту волокна</strong>
+      </div>
+      <div class="barrier-meter-col">
+        <div class="barrier-meter-head">
+          <span id="barrierMeterLabel">Стійкість до тертя й барвників</span>
+          <span class="num" id="barrierMeterPct">94%</span>
+        </div>
+        <div class="barrier-track" aria-hidden="true">
+          <div class="barrier-fill" id="barrierFill" style="transform:scaleX(0.94);"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="materials-grid" id="materialsGrid">
+      <article class="mat-plate is-active" data-material-id="nappa-cognac">
+        <button type="button" class="mat-plate-btn" data-material-select="nappa-cognac" aria-pressed="true">
+          <div class="mat-plate-media sheen-surface">
+            <img src="assets/nappa-cognac-1200.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Конячна шкіра Nappa з подвійною кремовою прострочкою після делікатного відновлення">
+            <div class="mat-plate-sheen" aria-hidden="true"></div>
+          </div>
+          <div class="mat-plate-meta">
+            <div class="mat-plate-head">
+              <h3 class="mat-plate-title">Конячна шкіра Nappa</h3>
+              <span class="mat-plate-tag num">Матовий фініш</span>
+            </div>
+            <p class="mat-plate-desc">Реставрація фарби, повернення заводської матовості без жирного блиску.</p>
+          </div>
+        </button>
+      </article>
+
+      <article class="mat-plate" data-material-id="alcantara">
+        <button type="button" class="mat-plate-btn" data-material-select="alcantara" aria-pressed="false">
+          <div class="mat-plate-media sheen-surface">
+            <img src="assets/alcantara-wheel-1200.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Антрацитова алькантара на кермі й козирку приладів з ручним швом">
+            <div class="mat-plate-sheen" aria-hidden="true"></div>
+          </div>
+          <div class="mat-plate-meta">
+            <div class="mat-plate-head">
+              <h3 class="mat-plate-title">Антрацитова алькантара й кермо</h3>
+              <span class="mat-plate-tag num">Відновлення ворсу</span>
+            </div>
+            <p class="mat-plate-desc">Делікатна чистка ворсу й відновлення сухого зчеплення обода.</p>
+          </div>
+        </button>
+      </article>
+
+      <article class="mat-plate" data-material-id="nappa-barrier">
+        <button type="button" class="mat-plate-btn" data-material-select="nappa-barrier" aria-pressed="false">
+          <div class="mat-plate-media sheen-surface">
+            <img src="assets/nappa-barrier-1200.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Світла шкіра Nappa з гідрофобними краплями води та кави на поверхні">
+            <div class="mat-plate-sheen" aria-hidden="true"></div>
+          </div>
+          <div class="mat-plate-meta">
+            <div class="mat-plate-head">
+              <h3 class="mat-plate-title">Світла Nappa + бар'єр</h3>
+              <span class="mat-plate-tag num">0 сліду деніму</span>
+            </div>
+            <p class="mat-plate-desc">Захист від фарби джинсів, кави й УФ без зміни тактильності.</p>
+          </div>
+        </button>
+      </article>
+
+      <article class="mat-plate" data-material-id="piano-veneer">
+        <button type="button" class="mat-plate-btn" data-material-select="piano-veneer" aria-pressed="false">
+          <div class="mat-plate-media sheen-surface">
+            <img src="assets/piano-veneer-1200.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Натуральний горіховий шпон поруч із дзеркальною консоллю Piano Black без подряпин">
+            <div class="mat-plate-sheen" aria-hidden="true"></div>
+          </div>
+          <div class="mat-plate-meta">
+            <div class="mat-plate-head">
+              <h3 class="mat-plate-title">Шпон горіха й консоль Piano Black</h3>
+              <span class="mat-plate-tag num">Захисна плівка</span>
+            </div>
+            <p class="mat-plate-desc">Мікрополірування і тонка прозора плівка на глянець салону.</p>
+          </div>
+        </button>
+      </article>
+    </div>
+
+    <div class="mat-dossier" id="materialDossier" aria-live="polite">
+      <div class="mat-dossier-main">
+        <span class="mat-dossier-kicker">Обрана рецептура ательє</span>
+        <h3 class="mat-dossier-title" id="matDossierTitle">Конячна шкіра Nappa</h3>
+        <p class="mat-dossier-recipe" id="matDossierRecipe">М'яке очищення pH-нейтральною піною, локальний підбір пігменту у тон заводу та матова фіксація без слизької плівки.</p>
+      </div>
+      <dl class="mat-dossier-specs">
+        <div>
+          <dt>Ефект</dt>
+          <dd class="num" id="matDossierEffect">Природна матовість</dd>
+        </div>
+        <div>
+          <dt>Час робіт</dt>
+          <dd class="num" id="matDossierTime">4 до 6 год</dd>
+        </div>
+        <div>
+          <dt>Стійкість</dt>
+          <dd class="num" id="matDossierWear">12 міс</dd>
+        </div>
+      </dl>
+      <button type="button" class="btn mat-dossier-cta" id="matApplyToConfigBtn" data-apply-opt="front">Додати до кошторису</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STAGE 2, SECTION 3: CONFIGURATOR GLOSS + INTERIOR ================= -->
+<section class="config-sec" id="s-config" data-ambient-mode="config" aria-labelledby="configHeading">
+  <div class="container">
+    <div class="config-head rv">
+      <span class="sec-kicker">Конфігуратор ательє</span>
+      <h2 class="sec-title" id="configHeading">Глянець + <em>Інтер'єр</em></h2>
+      <p class="sec-lead">Підберіть програму під ваш автомобіль і стан салону. Точна фіксація суми відбувається після короткого огляду під світлом тунелю.</p>
+    </div>
+
+    <div class="config-grid">
+      <div class="config-controls">
+        <div class="cfg-block">
+          <div class="cfg-label-row">
+            <span class="cfg-label">Клас кузова</span>
+            <span class="cfg-hint num" id="cfgClassFactor">Коефіцієнт 1.00×</span>
+          </div>
+          <div class="seg cfg-class-seg" id="cfgClassSeg" role="tablist" aria-label="Клас кузова автомобіля">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-body-class="sedan">Седан</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-body-class="crossover">Кросовер</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-body-class="suv">SUV / Позашляховик</button>
+          </div>
+        </div>
+
+        <div class="cfg-block">
+          <div class="cfg-label-row">
+            <span class="cfg-label">Швидкі сценарії</span>
+            <span class="cfg-hint">Миттєвий підбір зон</span>
+          </div>
+          <div class="preset-row" id="cfgPresets" role="group" aria-label="Швидкі сценарії догляду">
+            <button type="button" class="preset-btn" data-preset-id="light-nappa" aria-pressed="false">Світла шкіра Nappa</button>
+            <button type="button" class="preset-btn" data-preset-id="black-lacquer" aria-pressed="true">Чорний лак після мийок</button>
+            <button type="button" class="preset-btn" data-preset-id="piano-console" aria-pressed="false">Консоль Piano Black</button>
+            <button type="button" class="preset-btn" data-preset-id="collection" aria-pressed="false">Перед продажем / колекція</button>
+          </div>
+        </div>
+
+        <div class="cfg-block">
+          <div class="cfg-label-row">
+            <span class="cfg-label">Рівень робіт із лаком</span>
+            <span class="cfg-hint">Один вибір</span>
+          </div>
+          <div class="paint-list" id="cfgPaintList" role="radiogroup" aria-label="Рівень робіт із лаком"></div>
+        </div>
+
+        <div class="cfg-block cfg-block-last">
+          <div class="cfg-label-row">
+            <span class="cfg-label">Опції інтер'єру</span>
+            <span class="cfg-hint">Комбінуйте потрібні зони</span>
+          </div>
+          <div class="opt-list" id="cfgOptList" role="group" aria-label="Опції інтер'єру"></div>
+
+          <button type="button" class="steam-preview-row" id="steamPreviewToggle" aria-pressed="false">
+            <div class="steam-preview-media">
+              <img src="assets/steam-ozone-1200.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Сухий теплий пар та делікатна озонація шкіряного салону в боксі ательє">
+            </div>
+            <div class="steam-preview-copy">
+              <span class="steam-preview-kicker">Спа-догляд за салоном</span>
+              <strong class="steam-preview-title">Делікатна озонація й парова чистка</strong>
+              <span class="steam-preview-sub" id="steamPreviewStatus">Натисніть, щоб додати теплий сухий пар у ваш кошторис.</span>
+            </div>
+            <span class="steam-preview-badge num" id="steamPreviewPrice">+2 600 грн</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="config-summary sheen-surface" id="cfgSummaryCard" aria-label="Попередній кошторис">
+        <div class="sum-top">
+          <span class="sec-kicker">Попередній кошторис</span>
+          <span class="sum-class-tag" id="sumClassOut">Седан</span>
+        </div>
+
+        <div class="sum-price-wrap">
+          <span class="sum-price-val num" id="sumPriceOut">20 100 грн</span>
+          <span class="sum-price-note">0 грн передоплата · остаточна сума після огляду під світлом тунелю</span>
+        </div>
+
+        <dl class="sum-meta-row">
+          <div>
+            <dt>Час в ательє</dt>
+            <dd class="num" id="sumTimeOut">2 дні</dd>
+          </div>
+          <div>
+            <dt>Гарантія</dt>
+            <dd class="num" id="sumWarrantyOut">24 міс</dd>
+          </div>
+        </dl>
+
+        <div class="sum-breakdown-wrap">
+          <div class="sum-breakdown-head">Обрана рецептура</div>
+          <ul class="sum-breakdown" id="sumBreakdownList"></ul>
+        </div>
+
+        <button type="button" class="btn sum-cta-btn" id="cfgSaveCta">Зафіксувати кошторис і обрати час</button>
+        <p class="sum-confirm-note" id="cfgConfirmNote" aria-live="polite"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STRUCTURAL ANCHORS FOR STAGES 3 TO 4 ================= -->
 <div class="stage-anchors" id="stageAnchors" aria-label="Розділи ательє">
-  <section class="anchor-band" id="s-tunnel" data-ambient-mode="lab">
-    <div class="container anchor-band-inner">
-      <span class="anchor-kicker">Світловий тунель</span>
-      <h2 class="anchor-title">Інспекція глянцю <em>До і Після</em></h2>
-    </div>
-  </section>
-  <section class="anchor-band" id="s-materials" data-ambient-mode="leather">
-    <div class="container anchor-band-inner">
-      <span class="anchor-kicker">Матеріали інтер'єру</span>
-      <h2 class="anchor-title">Конячна Nappa, <em>алькантара і шпон</em></h2>
-    </div>
-  </section>
-  <section class="anchor-band" id="s-config" data-ambient-mode="config">
-    <div class="container anchor-band-inner">
-      <span class="anchor-kicker">Розрахунок зон</span>
-      <h2 class="anchor-title">Прозорий кошторис <em>до візиту</em></h2>
-    </div>
-  </section>
   <section class="anchor-band" id="s-duo" data-ambient-mode="wash">
     <div class="container anchor-band-inner">
       <span class="anchor-kicker">Сімейний дует</span>
