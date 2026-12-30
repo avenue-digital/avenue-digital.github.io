@@ -546,6 +546,34 @@
     }
   });
 
+  /* Hide #pwaBanner immediately when scrolled past Hero (scrollY > 120) so it never overlaps H2/CTA/footer */
+  var pwaBannerEl = $("pwaBanner");
+  var heroSectionEl = $("s-hero");
+  var heroOutOfView = false;
+
+  function syncPwaHeroVisibility() {
+    var sy = window.scrollY || window.pageYOffset || 0;
+    var pastHero = sy > 120 || heroOutOfView;
+    if (document.body) document.body.classList.toggle("is-scrolled-past-hero", pastHero);
+    if (pwaBannerEl) pwaBannerEl.classList.toggle("is-scrolled-past-hero", pastHero);
+  }
+
+  window.addEventListener("scroll", syncPwaHeroVisibility, { passive: true });
+  window.addEventListener("resize", syncPwaHeroVisibility, { passive: true });
+  window.addEventListener("hashchange", syncPwaHeroVisibility);
+  window.addEventListener("load", syncPwaHeroVisibility);
+
+  if ("IntersectionObserver" in window && heroSectionEl) {
+    var pwaHeroIo = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        heroOutOfView = !entries[i].isIntersecting;
+      }
+      syncPwaHeroVisibility();
+    }, { threshold: 0 });
+    pwaHeroIo.observe(heroSectionEl);
+  }
+  syncPwaHeroVisibility();
+
   /* Register minimal network-first Service Worker */
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
     window.addEventListener("load", function () {

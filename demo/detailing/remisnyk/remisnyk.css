@@ -650,7 +650,7 @@
     display: none;
   }
   .hdr-brand-name {
-    font-size: 12.5px;
+    font-size: 13px;
     letter-spacing: .20em;
   }
   .palette-pop-btn {
@@ -847,7 +847,7 @@
     height: 22px;
   }
   .hdr-brand-name {
-    font-size: 12.5px;
+    font-size: 13px;
     letter-spacing: .16em;
   }
   .leather-tab {
@@ -4349,7 +4349,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -4365,10 +4365,13 @@
   border-radius: 2px;
   background: var(--surface-2);
   color: var(--accent);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .06em;
+}
+.mv-dock-txt {
+  font-size: 13px;
 }
 .mv-dock.is-on-dark .mv-dock-demo {
   background: rgba(214, 150, 92, .20);
@@ -4407,17 +4410,24 @@
   align-items: center;
   gap: 10px;
   opacity: 0;
-  transform: translate3d(0, -12px, 0);
-  transition: opacity .24s ease, transform .28s cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+  visibility: hidden;
+  transform: translate3d(0, -10px, 0);
+  transition: opacity .24s ease, transform .28s cubic-bezier(.22, 1, .36, 1), visibility .24s ease;
 }
 .pwa-banner.is-open {
   opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
   transform: translate3d(0, 0, 0);
 }
-.pwa-banner.is-suppressed {
+.pwa-banner.is-suppressed,
+.pwa-banner.is-scrolled-past-hero,
+body.is-scrolled-past-hero .pwa-banner {
   opacity: 0;
   pointer-events: none;
-  transform: translate3d(0, -12px, 0);
+  visibility: hidden;
+  transform: translateY(-10px);
 }
 .pwa-banner[hidden] {
   display: none !important;
@@ -4582,6 +4592,7 @@
     max-width: calc(100vw - 24px);
   }
   .mv-dock-txt {
+    font-size: 13px;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 210px;
@@ -4601,6 +4612,7 @@
   .pwa-banner.is-near-footer {
     opacity: 0;
     pointer-events: none;
-    transform: translate3d(0, -12px, 0);
+    visibility: hidden;
+    transform: translateY(-10px);
   }
 }

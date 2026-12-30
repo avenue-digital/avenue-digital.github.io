@@ -1,6 +1,6 @@
 // Minimal network-first Service Worker for "Ремісник" detailing atelier PWA.
 // Pre-caches full shell & media bank; safely skips cross-origin and non-GET requests.
-var CACHE = "remisnyk-pwa-v2";
+var CACHE = "remisnyk-pwa-v3";
 var SHELL = [
   "./",
   "./index.html",
