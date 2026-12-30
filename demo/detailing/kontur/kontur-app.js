@@ -325,12 +325,16 @@
     }
   }
 
-  /* ================= 3. Instant Adaptive Chrome + Mobile Scroll-Spy ================= */
+  /* ================= 3. Instant Adaptive Chrome + Cinema Scroll + Mobile Scroll-Spy ================= */
   var hdrEl = $("siteHdr");
   var heroEl = $("s-hero");
   var mobNavEl = $("mobNav");
   var mobIndEl = $("mobIndicator");
   var mobLinks = Array.prototype.slice.call(mobNavEl.querySelectorAll(".mob-item"));
+  var revealStages = Array.prototype.slice.call(document.querySelectorAll("[data-cinema-reveal]"));
+  var parallaxStages = Array.prototype.slice.call(document.querySelectorAll(".cinema-stage"));
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scrollRaf = 0;
   var spySections = [
     { id: "s-hero", idx: 0 },
     { id: "s-lab", idx: 0 },
@@ -346,6 +350,47 @@
     mobIndEl.style.transform = "translateX(" + (idx * 100) + "%)";
   }
 
+  function updateCinemaScroll() {
+    scrollRaf = 0;
+    var sy = window.scrollY || 0;
+    var vh = window.innerHeight || 900;
+    var docH = document.documentElement.scrollHeight;
+    var maxScroll = Math.max(1, docH - vh);
+    docEl.style.setProperty("--scroll-p", Math.max(0, Math.min(1, sy / maxScroll)).toFixed(4));
+
+    if (!reducedMotion) {
+      var hr = heroEl.getBoundingClientRect();
+      var heroH = Math.max(1, hr.height);
+      var heroP = Math.max(0, Math.min(1, -hr.top / heroH));
+      heroEl.style.setProperty("--hero-p", heroP.toFixed(4));
+
+      var isDesk = window.innerWidth >= 760;
+      if (isDesk) {
+        for (var rs = 0; rs < revealStages.length; rs++) {
+          var stEl = revealStages[rs];
+          var sr = stEl.getBoundingClientRect();
+          if (sr.bottom < -120 || sr.top > vh + 120) continue;
+          var enter = (vh * 1.02 - sr.top) / (vh * 0.62);
+          var rv = Math.max(0, Math.min(1, enter));
+          var eased = 1 - Math.pow(1 - rv, 3);
+          stEl.style.setProperty("--reveal", eased.toFixed(3));
+        }
+      }
+      for (var ps = 0; ps < parallaxStages.length; ps++) {
+        var pEl = parallaxStages[ps];
+        var pr = pEl.getBoundingClientRect();
+        if (pr.bottom < -80 || pr.top > vh + 80) continue;
+        var mid = (pr.top + pr.height * 0.5 - vh * 0.5) / vh;
+        var py = Math.max(-18, Math.min(18, -mid * 26));
+        pEl.style.setProperty("--stage-py", py.toFixed(1) + "px");
+      }
+    }
+  }
+
+  function scheduleCinemaScroll() {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateCinemaScroll);
+  }
+
   function updateAdaptiveChrome() {
     var sy = window.scrollY || 0;
     var r = heroEl.getBoundingClientRect();
@@ -356,10 +401,9 @@
     var botY = window.innerHeight - 28;
     mobNavEl.classList.toggle("is-on-dark", r.top < botY && r.bottom > botY);
 
-    // Deterministic scroll-spy across ALL 6 screens + top/bottom edge handling
-    if (sy < 40) { setMobActive(0); return; }
+    if (sy < 40) { setMobActive(0); scheduleCinemaScroll(); return; }
     var docH = document.documentElement.scrollHeight;
-    if (sy + window.innerHeight >= docH - 60) { setMobActive(4); return; }
+    if (sy + window.innerHeight >= docH - 60) { setMobActive(4); scheduleCinemaScroll(); return; }
     var probe = window.innerHeight * 0.36;
     var bestIdx = 0;
     for (var i = 0; i < spySections.length; i++) {
@@ -368,11 +412,13 @@
       if (el.getBoundingClientRect().top <= probe) bestIdx = spySections[i].idx;
     }
     setMobActive(bestIdx);
+    scheduleCinemaScroll();
   }
   window.addEventListener("scroll", updateAdaptiveChrome, { passive: true });
   window.addEventListener("resize", function () {
     syncBenchHeight();
     updateAdaptiveChrome();
+    syncAllSpringSegs(true);
     if (scenes) scenes.resize();
   });
 
@@ -383,6 +429,155 @@
     heroEl.style.setProperty("--my", ((e.clientY - r.top) / Math.max(1, r.height) * 100).toFixed(1) + "%");
   }, { passive: true });
 
+  // Magnetic pull (+-5px) on Hero primary CTA (desktop fine pointer only)
+  var heroPrimaryCta = document.querySelector(".btn-hero-primary");
+  if (heroPrimaryCta && !reducedMotion && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+    heroPrimaryCta.addEventListener("pointermove", function (e) {
+      var r = heroPrimaryCta.getBoundingClientRect();
+      var dx = ((e.clientX - (r.left + r.width / 2)) / Math.max(1, r.width / 2)) * 5;
+      var dy = ((e.clientY - (r.top + r.height / 2)) / Math.max(1, r.height / 2)) * 5;
+      heroPrimaryCta.style.setProperty("--mag-x", dx.toFixed(1) + "px");
+      heroPrimaryCta.style.setProperty("--mag-y", dy.toFixed(1) + "px");
+    }, { passive: true });
+    heroPrimaryCta.addEventListener("pointerleave", function () {
+      heroPrimaryCta.style.setProperty("--mag-x", "0px");
+      heroPrimaryCta.style.setProperty("--mag-y", "0px");
+    });
+  }
+
+  // Specular lacquer sheen (--px, --py) on premium surfaces
+  document.querySelectorAll(".cfg-media-card, .trust-item, .summary-panel, .btn-primary, .btn-hero-primary, .addon-btn, .router-btn").forEach(function (el) {
+    el.classList.add("sheen-surface");
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var t = e.target && e.target.closest ? e.target.closest(".sheen-surface") : null;
+    if (!t) return;
+    var r = t.getBoundingClientRect();
+    t.style.setProperty("--px", (e.clientX - r.left).toFixed(0) + "px");
+    t.style.setProperty("--py", (e.clientY - r.top).toFixed(0) + "px");
+  }, { passive: true });
+
+  // Spring Sliding Thumb for ALL .seg controls (2D translate3d for wrapped rows!)
+  var springSegs = [];
+  function syncSpringSeg(seg, instant) {
+    if (!seg) return;
+    var thumb = seg._thumb;
+    if (!thumb) return;
+    var active = seg.querySelector('.seg-btn[aria-selected="true"], .seg-btn[aria-pressed="true"]');
+    if (!active || active.offsetWidth === 0 || active.offsetHeight === 0) {
+      thumb.style.opacity = "0";
+      return;
+    }
+    if (instant || reducedMotion) thumb.classList.add("is-instant");
+    thumb.style.opacity = "1";
+    thumb.style.width = active.offsetWidth + "px";
+    thumb.style.height = active.offsetHeight + "px";
+    thumb.style.transform = "translate3d(" + active.offsetLeft + "px," + active.offsetTop + "px,0)";
+    if (instant || reducedMotion) {
+      void thumb.offsetWidth;
+      thumb.classList.remove("is-instant");
+    }
+  }
+  function syncAllSpringSegs(instant) {
+    springSegs.forEach(function (s) { syncSpringSeg(s, instant); });
+  }
+  function initSpringSegs() {
+    var segRo = ("ResizeObserver" in window) ? new ResizeObserver(function (entries) {
+      entries.forEach(function (ent) { syncSpringSeg(ent.target, true); });
+    }) : null;
+    document.querySelectorAll(".seg").forEach(function (seg) {
+      if (seg._thumb) return;
+      var thumb = document.createElement("span");
+      thumb.className = "seg-thumb";
+      thumb.setAttribute("aria-hidden", "true");
+      seg.insertBefore(thumb, seg.firstChild);
+      seg._thumb = thumb;
+      seg.classList.add("has-thumb");
+      springSegs.push(seg);
+      if (segRo) segRo.observe(seg);
+      syncSpringSeg(seg, true);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { syncAllSpringSegs(true); });
+    }
+  }
+
+  // Rolling Numeric Odometer (380ms easeOutExpo, auto-stops -> odoRaf = 0!)
+  var odoState = {};
+  var odoRaf = 0;
+  function odoSet(id, vals, formatFn, instant) {
+    var el = $(id);
+    if (!el) return;
+    var prev = odoState[id];
+    if (instant || reducedMotion || !prev || prev.target.length !== vals.length) {
+      odoState[id] = { el: el, from: vals.slice(), cur: vals.slice(), target: vals.slice(), start: 0, fmt: formatFn, done: true };
+      el.textContent = formatFn(vals);
+      return;
+    }
+    var changed = vals.some(function (v, i) { return Math.round(v) !== Math.round(prev.cur[i]); });
+    if (!changed) return;
+    prev.from = prev.cur.slice();
+    prev.target = vals.slice();
+    prev.start = performance.now();
+    prev.fmt = formatFn;
+    prev.done = false;
+    if (!odoRaf) odoRaf = requestAnimationFrame(odoTick);
+  }
+  function odoTick(now) {
+    odoRaf = 0;
+    var anyActive = false;
+    Object.keys(odoState).forEach(function (k) {
+      var o = odoState[k];
+      if (o.done) return;
+      var t = Math.min(1, (now - o.start) / 380);
+      var ease = t === 1 ? 1 : (1 - Math.pow(2, -10 * t));
+      o.cur = o.target.map(function (tv, i) { return o.from[i] + (tv - o.from[i]) * ease; });
+      o.el.textContent = o.fmt(o.cur.map(Math.round));
+      if (t >= 1) {
+        o.cur = o.target.slice();
+        o.done = true;
+      } else {
+        anyActive = true;
+      }
+    });
+    if (anyActive) odoRaf = requestAnimationFrame(odoTick);
+  }
+
+  // One-shot Section & Card Scroll-Reveal (IO, instant fallback if reduced motion)
+  function initScrollReveal() {
+    var targets = document.querySelectorAll(
+      ".section-head, .step-row, .tech-step, .trust-item, .summary-panel, .act-diagram, .cmp-table-wrap, .sub-card, .pass-preview"
+    );
+    var staggerCounters = new WeakMap();
+    targets.forEach(function (el) {
+      el.classList.add("rv");
+      var par = el.parentElement;
+      if (par && (el.classList.contains("tech-step") || el.classList.contains("trust-item") || el.classList.contains("step-row"))) {
+        var idx = staggerCounters.get(par) || 0;
+        el.style.setProperty("--d", Math.min(idx * 65, 360) + "ms");
+        staggerCounters.set(par, idx + 1);
+      }
+    });
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      targets.forEach(function (el) { el.classList.add("is-in"); });
+      return;
+    }
+    var rIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (ent) {
+        if (ent.isIntersecting) {
+          ent.target.classList.add("is-in");
+          rIo.unobserve(ent.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
+    targets.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.96) el.classList.add("is-in");
+      else rIo.observe(el);
+    });
+  }
+
   document.addEventListener("focusin", function (e) {
     if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== "range") {
       mobNavEl.classList.add("is-hidden");
@@ -391,7 +586,18 @@
   document.addEventListener("focusout", function () { mobNavEl.classList.remove("is-hidden"); });
 
   /* ================= 4. Scenes Engine ================= */
-  var scenes = window.KonturScenes.create(function () { return state; }, playUiSound);
+  var lampDivider = $("lampDivider");
+  var lampHandle = $("lampHandle");
+  var lampFbAfterImg = $("lampFbAfterImg");
+  var lampRange = $("lampRange");
+  var lampPct = $("lampPct");
+  var scenes = window.KonturScenes.create(function () { return state; }, playUiSound, function (splitPos) {
+    var pct = splitPos * 100;
+    if (lampDivider) lampDivider.style.left = pct.toFixed(2) + "%";
+    if (lampHandle) lampHandle.style.left = pct.toFixed(2) + "%";
+    if (lampFbAfterImg) lampFbAfterImg.style.clipPath = "inset(0 0 0 " + pct.toFixed(2) + "%)";
+    if (lampPct) lampPct.textContent = "Щілина " + Math.round(pct) + "%";
+  });
 
   /* ================= 5. Optical Lab (3-Tab Hub) ================= */
   var KELVIN_INFO = {
@@ -400,20 +606,26 @@
     6500: "Холодне денне світло (6500K): одразу проявляє дрібну павутинку після щіток."
   };
   var lampStage = $("lampStage");
-  var lampDivider = $("lampDivider");
-  var lampHandle = $("lampHandle");
-  var lampRange = $("lampRange");
-  var lampPct = $("lampPct");
-  var lampFbAfterImg = $("lampFbAfterImg");
   var lampFbTint = $("lampFbTint");
+  var lampHint = $("lampHint");
+  var hydroHint = $("hydroHint");
+  var healHint = $("healHint");
 
-  function applyLampUI() {
+  function applyLampUI(syncVisualNow) {
     var pct = Math.round(state.lampPos * 100);
-    lampDivider.style.left = pct + "%";
-    lampHandle.style.left = pct + "%";
     lampRange.value = String(pct);
-    lampPct.textContent = "Щілина " + pct + "%";
-    lampFbAfterImg.style.clipPath = "inset(0 0 0 " + pct + "%)";
+    if (syncVisualNow || state.nowebgl) {
+      lampDivider.style.left = pct + "%";
+      lampHandle.style.left = pct + "%";
+      lampPct.textContent = "Щілина " + pct + "%";
+      lampFbAfterImg.style.clipPath = "inset(0 0 0 " + pct + "%)";
+    }
+    var glow = state.lampKelvin === 3000
+      ? "rgba(255, 186, 102, 0.72)"
+      : state.lampKelvin === 6500 ? "rgba(154, 218, 255, 0.76)" : "rgba(236, 240, 245, 0.62)";
+    var core = state.lampKelvin === 3000 ? "#FFD7A3" : (state.lampKelvin === 6500 ? "#D6F1FF" : "#FFFFFF");
+    lampStage.style.setProperty("--lamp-glow", glow);
+    lampStage.style.setProperty("--lamp-core", core);
     lampFbTint.style.background = state.lampKelvin === 3000
       ? "rgba(235, 185, 120, 0.25)"
       : state.lampKelvin === 6500 ? "rgba(165, 214, 240, 0.26)" : "rgba(220, 226, 232, 0.14)";
@@ -421,29 +633,35 @@
     document.querySelectorAll("[data-kelvin]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-kelvin")) === state.lampKelvin));
     });
+    syncAllSpringSegs(false);
   }
   document.querySelectorAll("[data-kelvin]").forEach(function (b) {
     b.addEventListener("click", function () {
       state.lampKelvin = Number(b.getAttribute("data-kelvin"));
-      applyLampUI();
+      applyLampUI(false);
       scenes.wake();
       playUiSound("click");
     });
   });
   lampRange.addEventListener("input", function () {
     state.lampPos = Math.max(0.08, Math.min(0.92, Number(lampRange.value) / 100));
-    applyLampUI();
+    if (lampHint) lampHint.classList.add("is-dismissed");
+    applyLampUI(true);
     scenes.wake();
   });
   var lampDrag = false;
   function moveLamp(e) {
     var r = lampStage.getBoundingClientRect();
     state.lampPos = Math.max(0.06, Math.min(0.94, (e.clientX - r.left) / Math.max(1, r.width)));
-    applyLampUI();
+    if (lampHint) lampHint.classList.add("is-dismissed");
+    applyLampUI(false);
     scenes.wake();
   }
   lampStage.addEventListener("pointerdown", function (e) { lampDrag = true; lampStage.setPointerCapture(e.pointerId); moveLamp(e); });
-  lampStage.addEventListener("pointermove", function (e) { if (lampDrag) moveLamp(e); });
+  lampStage.addEventListener("pointermove", function (e) {
+    // Follow cursor smoothly on hover even without holding button (desktop cinema feel!)
+    if (lampDrag || e.pointerType === "mouse") moveLamp(e);
+  });
   lampStage.addEventListener("pointerup", function () { lampDrag = false; });
   lampStage.addEventListener("pointercancel", function () { lampDrag = false; });
 
@@ -452,19 +670,20 @@
     $("hydroAngleBadge").textContent = cer ? "110°" : "35°";
     $("hydroModeBadge").textContent = cer ? "Кераміка · краплі 110°" : "Без захисту · плівка 35°";
     $("hydroDesc").textContent = cer
-      ? "Проведіть по панелі: краплі згортаються в кульки, забирають пил і залишають кузов сухішим."
+      ? "Проведіть по панелі: краплі згортаються в кульки, розлітаються від повітря і залишають кузов сухішим."
       : "Без покриття вода липне розводами й утримує дорожній бруд і сіль.";
     var d35 = $("fbDrop35"), d110 = $("fbDrop110");
     if (d35 && d110) { d35.setAttribute("opacity", cer ? "0.3" : "1"); d110.setAttribute("opacity", cer ? "1" : "0.3"); }
     document.querySelectorAll("[data-hydro]").forEach(function (b) {
       b.setAttribute("aria-pressed", String((b.getAttribute("data-hydro") === "ceramic") === cer));
     });
+    syncAllSpringSegs(false);
   }
   document.querySelectorAll("[data-hydro]").forEach(function (b) {
     b.addEventListener("click", function () {
       state.hydroMode = b.getAttribute("data-hydro") === "ceramic" ? 1.0 : 0.0;
       applyHydroUI();
-      scenes.wake();
+      scenes.wake(true);
       playUiSound("click");
     });
   });
@@ -473,7 +692,8 @@
     var r = hydroStage.getBoundingClientRect();
     state.hydroAimX = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
     state.hydroAimY = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
-    scenes.wake();
+    if (hydroHint) hydroHint.classList.add("is-dismissed");
+    scenes.wake(true);
   });
 
   function setLabTab(tab) {
@@ -485,16 +705,41 @@
     document.querySelectorAll("#labTabs [data-lab]").forEach(function (b) {
       b.setAttribute("aria-selected", String(b.getAttribute("data-lab") === t));
     });
+    syncAllSpringSegs(false);
     scenes.resize();
     if (t === "heal") scenes.drawSelfHeal();
-    else scenes.wake();
+    else scenes.wake(t === "hydro");
+    scheduleCinemaScroll();
     track("lab_tab", t);
   }
   document.querySelectorAll("#labTabs [data-lab]").forEach(function (b) {
     b.addEventListener("click", function () { setLabTab(b.getAttribute("data-lab")); });
   });
-  $("heatBtn").addEventListener("click", function () { scenes.triggerHeal(); track("self_heal_run", "heat"); });
-  $("addScratchBtn").addEventListener("click", function () { scenes.addScratch(); });
+  $("heatBtn").addEventListener("click", function () {
+    if (healHint) healHint.classList.add("is-dismissed");
+    scenes.triggerHeal();
+    track("self_heal_run", "heat");
+  });
+  $("addScratchBtn").addEventListener("click", function () {
+    if (healHint) healHint.classList.add("is-dismissed");
+    scenes.addScratch();
+  });
+  if ($("irBeamToggle")) {
+    $("irBeamToggle").addEventListener("click", function () {
+      var next = this.getAttribute("aria-pressed") !== "true";
+      this.setAttribute("aria-pressed", String(next));
+      this.textContent = next ? "ІК-промінь: увімк." : "ІК-промінь під курсором";
+      if (healHint) healHint.classList.add("is-dismissed");
+      scenes.setIrTorch(next);
+      playUiSound("click");
+      track("self_heal_ir_torch", String(next));
+    });
+  }
+  if ($("selfHealCanvas")) {
+    $("selfHealCanvas").addEventListener("pointerdown", function () {
+      if (healHint) healHint.classList.add("is-dismissed");
+    }, { once: true });
+  }
 
   /* ================= 6. 3-Step Configurator ================= */
   var quickCarsEl = $("quickCars");
@@ -630,6 +875,7 @@
     });
   });
 
+  var lastRenderedFinish = cfg.finish;
   function renderConfig() {
     var calc = Core.calcConfig(cfg);
     cfg.lastCalc = calc;
@@ -637,6 +883,8 @@
     document.querySelectorAll("#ppfClassSeg .seg-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-cls") === cfg.cls)); });
     document.querySelectorAll("#ppfFinishSeg .seg-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-fin") === cfg.finish)); });
     document.querySelectorAll("#ppfPresetSeg .seg-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-preset") === cfg.preset)); });
+    syncAllSpringSegs(false);
+
     document.querySelectorAll(".car-zone").forEach(function (p) {
       var zid = p.getAttribute("data-zone");
       var isSel = cfg.selected.has(zid);
@@ -658,6 +906,15 @@
 
     var isSatin = cfg.finish === "satin";
     $("cfgFinishCard").classList.toggle("is-satin-on", isSatin);
+    if (lastRenderedFinish !== cfg.finish) {
+      lastRenderedFinish = cfg.finish;
+      var scanBeam = $("finishScanBeam");
+      if (scanBeam) {
+        scanBeam.classList.remove("is-scanning");
+        void scanBeam.offsetWidth;
+        scanBeam.classList.add("is-scanning");
+      }
+    }
     $("cfgFinishPhotoLabel").textContent = isSatin ? "Сатин · матова плівка" : "Глянець · дзеркальна";
     $("cfgFinishPhotoSub").textContent = isSatin ? "+12% до бази" : "рідний блиск";
 
@@ -665,8 +922,12 @@
     $("nappaPianoBadge").textContent = cfg.addons.piano ? "Додано" : "+2 400 грн";
 
     $("newCarBadge").style.display = cfg.preset === "newcar" ? "inline-flex" : "none";
-    $("ppfPriceUah").textContent = Core.fmtNum(calc.low) + " - " + Core.fmtNum(calc.high) + " грн";
-    $("ppfPriceUsd").textContent = "Орієнтир: $" + Core.fmtNum(calc.usdLow) + " - $" + Core.fmtNum(calc.usdHigh) + " · точний розрахунок при огляді";
+    odoSet("ppfPriceUah", [calc.low, calc.high], function (v) {
+      return Core.fmtNum(v[0]) + " - " + Core.fmtNum(v[1]) + " грн";
+    }, !initialBootDone);
+    odoSet("ppfPriceUsd", [calc.usdLow, calc.usdHigh], function (v) {
+      return "Орієнтир: $" + Core.fmtNum(v[0]) + " - $" + Core.fmtNum(v[1]) + " · точний розрахунок при огляді";
+    }, !initialBootDone);
     $("ppfCount").textContent = calc.zoneCount + " із 8";
     $("ppfPkgSummary").textContent = calc.pkgLabel;
     $("ppfDays").textContent = calc.daysLabel;
@@ -676,7 +937,6 @@
     $("splitV2Note").textContent = calc.visit2Label;
     $("passPkgOut").textContent = calc.pkgLabel;
 
-    // 1-tap Telegram estimate message
     var model = ($("passModelInput").value || "Авто").trim();
     var tgMsg = STUDIO_NAME + ": кошторис для " + model + " (" + calc.pkgLabel + ", " + calc.zoneCount + " із 8 зон): " + Core.fmtNum(calc.low) + "-" + Core.fmtNum(calc.high) + " грн. Хочу огляд.";
     $("tgEstimateLink").href = "https://t.me/avenue_digital?text=" + encodeURIComponent(tgMsg);
@@ -795,6 +1055,7 @@
     b.addEventListener("click", function () {
       var spd = Number(b.getAttribute("data-drive-speed")) || 0;
       document.querySelectorAll("#driveSpeedSeg .seg-btn").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      syncAllSpringSegs(false);
       $("nightSpeedHud").textContent = spd === 0 ? "0 км/год · Спокійні краплі" : spd === 60 ? "60 км/год · Потік антидощу" : "120 км/год · Трасовий зрив";
       $("nightWiperHud").textContent = spd === 0 ? "Двірники: пауза" : spd === 60 ? "Двірники: майже не потрібні" : "Двірники: вимкнено";
       $("nightDriveHeadline").textContent = spd === 0 ? "Дощ без потоку повітря" : spd === 60 ? "Краплі зриваються вгору" : "Чистий огляд на нічній трасі";
@@ -811,6 +1072,7 @@
         ? "Відкритий край плівки за один сезон темніє від пилу й може підриватися струменем мийки високого тиску."
         : "Плівка заводиться за ребро панелі без ножа по фарбі: край захищений від води й пилу.";
       document.querySelectorAll("[data-edge]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      syncAllSpringSegs(false);
       playUiSound("click");
     });
   });
@@ -818,10 +1080,10 @@
   /* ================= 8. Screen 5: Wash Subscription (Single Source!) & Passport ================= */
   function renderWash() {
     var r = Core.calcWashSub(wState.cars, wState.visits, wState.highway);
-    $("washPerVisit").textContent = Core.fmtNum(r.perVisit) + " грн";
-    $("washSubTotal").textContent = Core.fmtNum(r.monthly) + " грн/міс.";
-    $("washBrushDiff").textContent = "+" + Core.fmtNum(r.yearlyDiff) + " грн/рік";
-    $("washPolishSave").textContent = "-" + Core.fmtNum(r.polishSave) + " грн";
+    odoSet("washPerVisit", [r.perVisit], function (v) { return Core.fmtNum(v[0]) + " грн"; }, !initialBootDone);
+    odoSet("washSubTotal", [r.monthly], function (v) { return Core.fmtNum(v[0]) + " грн/міс."; }, !initialBootDone);
+    odoSet("washBrushDiff", [r.yearlyDiff], function (v) { return "+" + Core.fmtNum(v[0]) + " грн/рік"; }, !initialBootDone);
+    odoSet("washPolishSave", [r.polishSave], function (v) { return "-" + Core.fmtNum(v[0]) + " грн"; }, !initialBootDone);
     $("washRoiSummary").textContent = r.netYear >= 0
       ? "Чиста вигода: +" + Core.fmtNum(r.netYear) + " грн/рік (без витрат на полірування після щіток)."
       : "Береже рідну фарбу від щіток і зберігає гарантію на кераміку.";
@@ -832,6 +1094,7 @@
     document.querySelectorAll("#washCarsSeg .seg-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-cars")) === wState.cars)); });
     document.querySelectorAll("#washVisitsSeg .seg-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-visits")) === wState.visits)); });
     $("afterHighwayBtn").setAttribute("aria-pressed", String(wState.highway));
+    syncAllSpringSegs(false);
   }
   document.querySelectorAll("#washCarsSeg .seg-btn").forEach(function (b) { b.addEventListener("click", function () { wState.cars = Number(b.getAttribute("data-cars")); renderWash(); playUiSound("click"); }); });
   document.querySelectorAll("#washVisitsSeg .seg-btn").forEach(function (b) { b.addEventListener("click", function () { wState.visits = Number(b.getAttribute("data-visits")); renderWash(); playUiSound("click"); }); });
@@ -882,6 +1145,7 @@
       $("pmodeDist").textContent = m.dist;
       $("pmodeDry").textContent = m.dry;
       document.querySelectorAll("#protModeSeg .seg-btn").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      syncAllSpringSegs(false);
       playUiSound("click");
     });
   });
@@ -1104,6 +1368,7 @@
     $("modalSalonsPane").classList.toggle("is-active", isSalons);
     $("tabModalPult").setAttribute("aria-selected", String(!isSalons));
     $("tabModalSalons").setAttribute("aria-selected", String(isSalons));
+    syncAllSpringSegs(false);
   }
   $("tabModalPult").addEventListener("click", function () { setModalTab("pult"); });
   $("tabModalSalons").addEventListener("click", function () { setModalTab("salons"); });
@@ -1113,8 +1378,8 @@
     renderPult();
     if (b2bDlg && b2bDlg.showModal) {
       b2bDlg.showModal();
+      syncAllSpringSegs(true);
       mobNavEl.classList.add("is-hidden");
-      // Programmatic focus on heading (tabindex="-1") so close button NEVER gets an ugly focus ring on open!
       if (b2bTitle) b2bTitle.focus({ preventScroll: true });
       track("owner_pult_open", tab || "pult");
     }
@@ -1141,6 +1406,7 @@
       $("roiScopeSeg").querySelectorAll("[data-roi-scope]").forEach(function (x) {
         x.setAttribute("aria-pressed", String(x === b));
       });
+      syncAllSpringSegs(false);
       renderPult();
       playUiSound("click");
       track("pult_roi_scope", roiScope);
@@ -1164,10 +1430,10 @@
     var uplift = Math.round((bays * avg * 0.22 * 5.3) / 500) * 500;
     var hoursSaved = Math.round(subs * 0.4 + bays * 3.5);
     $("pultSubNote").textContent = "Тариф абонемента з екрана догляду: " + baseSub.cars + " авто × " + baseSub.visits + " мийки = " + Core.fmtNum(baseSub.monthly) + " грн/міс.";
-    $("pultRainLoss").textContent = Core.fmtNum(rainLoss) + " грн";
-    $("pultSubRev").textContent = Core.fmtNum(subRev) + " грн";
-    $("pultUplift").textContent = "+" + Core.fmtNum(uplift) + " грн";
-    $("pultHoursSaved").textContent = hoursSaved + " год/міс.";
+    odoSet("pultRainLoss", [rainLoss], function (v) { return Core.fmtNum(v[0]) + " грн"; }, !initialBootDone);
+    odoSet("pultSubRev", [subRev], function (v) { return Core.fmtNum(v[0]) + " грн"; }, !initialBootDone);
+    odoSet("pultUplift", [uplift], function (v) { return "+" + Core.fmtNum(v[0]) + " грн"; }, !initialBootDone);
+    odoSet("pultHoursSaved", [hoursSaved], function (v) { return v[0] + " год/міс."; }, !initialBootDone);
 
     var isChain = roiScope === "chain";
     var planName = isChain ? "Преміум" : "Бізнес";
@@ -1242,10 +1508,11 @@
     if (qs.has("pkg") && !location.hash) shouldScrollToConfig = true;
   })();
 
+  var initialBootDone = false;
   renderThemeSwatches();
   renderPaintSwatches();
   setPaint(state.paint);
-  applyLampUI();
+  applyLampUI(true);
   applyHydroUI();
   renderConfig();
   renderLfp();
@@ -1253,7 +1520,11 @@
   renderWash();
   renderPassport();
   renderPult();
+  initSpringSegs();
+  initScrollReveal();
   updateAdaptiveChrome();
+  updateCinemaScroll();
+  initialBootDone = true;
 
   function scrollToConfigSection() {
     var cfgSec = $("s-config");
@@ -1322,7 +1593,17 @@
         lampTexReady: stats.lampTexReady,
         shImgReady: stats.shImgReady,
         glFrames: stats.glFrames,
-        rafActive: stats.rafActive,
+        driveSpeed: stats.driveSpeed,
+        irTorchMode: stats.irTorchMode,
+        rafActive: {
+          gl: stats.rafActive.gl,
+          selfHeal: stats.rafActive.selfHeal,
+          nightDrive: stats.rafActive.nightDrive,
+          irSteam: stats.rafActive.irSteam,
+          washSteam: stats.rafActive.washSteam,
+          odometer: odoRaf !== 0,
+          scroll: scrollRaf !== 0
+        },
         visible: stats.visible,
         lastPngLengths: {
           estimate: state.lastPng.estimate.length,

@@ -39,29 +39,30 @@
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg-page);color:var(--ink);font:400 15px/1.52 var(--f-sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;color:inherit;font:inherit}img,svg{display:block;flex:none}h1,h2,h3,p{margin:0}
-.container{width:min(1320px,100%);margin:0 auto;padding-inline:clamp(16px,3.8vw,44px)}
+.container{width:min(1280px,100%);margin:0 auto;padding-inline:clamp(16px,3.8vw,44px)}
 .bench-bar{display:none;position:fixed;top:0;left:0;right:0;z-index:70;min-height:36px;background:#14181E;color:#EEEDE8;font-size:13px;align-items:center;justify-content:center;padding:6px 14px;flex-wrap:wrap;gap:4px 10px}.has-bench .bench-bar{display:flex}
 .hdr{position:fixed;top:var(--bench-h);left:0;right:0;z-index:60;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:var(--hdr-h);padding:8px clamp(14px,3vw,40px);background:var(--hdr-bg);color:var(--hdr-ink);border-bottom:1px solid var(--hdr-line)}
-.hdr.is-over-hero{background:transparent;color:#F2F1ED;border-bottom-color:rgba(255,255,255,.14)}.hdr.is-on-dark{background:#0D1014;color:#F2F1ED}
+.scroll-progress{position:fixed;top:var(--bench-h);left:0;right:0;height:2px;z-index:68;pointer-events:none;background:transparent}.scroll-progress-bar{width:100%;height:100%;background:var(--accent);transform:scaleX(var(--scroll-p,0));transform-origin:0 50%;will-change:transform}
+.hdr.is-over-hero{background:transparent;color:#F2F1ED;border-bottom-color:rgba(255,255,255,.10)}.hdr.is-on-dark{background:#0D1014;color:#F2F1ED}
 .hdr-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px}.hdr-mark{width:26px;height:26px;color:var(--accent)}.hdr.is-over-hero .hdr-mark{color:#A5D6E8}.hdr-brand-txt{display:flex;flex-direction:column;line-height:1.08}.hdr-brand-name{font:600 13px/1 var(--f-disp);letter-spacing:.08em;text-transform:uppercase}.hdr-brand-sub{font-size:11.5px;color:var(--hdr-ink-2);margin-top:2px}.hdr.is-over-hero .hdr-brand-sub{color:rgba(242,241,237,.78)}
-.hdr-nav{display:flex;align-items:center;justify-content:center;gap:2px}.hdr-link{min-height:44px;padding:0 11px;display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--hdr-ink-2)}.hdr.is-over-hero .hdr-link{color:rgba(242,241,237,.82)}
-.hdr-right{display:inline-flex;align-items:center;gap:8px;justify-self:end}.theme-swatches{display:inline-flex;align-items:center;min-height:44px}.swatch-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.swatch-dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-strong)}.palette-pop-btn{display:none;min-width:44px;height:44px;padding:0 10px;border:1px solid var(--line-strong);border-radius:2px;align-items:center;justify-content:center}.palette-drawer{display:none}.hdr-owner-btn{min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:2px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px}.hdr.is-over-hero .hdr-owner-btn{border-color:rgba(242,241,237,.38);color:#F2F1ED}
-.hero{position:relative;min-height:clamp(600px,84svh,820px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--hdr-h) + var(--bench-h) + 28px);padding-bottom:clamp(28px,4vw,48px);background:#0A0C0F;color:#F2F1ED;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.12)}
-.hero-picture{position:absolute;inset:0;z-index:0}.hero-img{width:100%;height:100%;object-fit:cover;object-position:72% 54%}
-.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,10,13,.86) 0%,rgba(8,10,13,.56) 44%,rgba(8,10,13,.12) 74%,rgba(8,10,13,.24) 100%),linear-gradient(180deg,rgba(8,10,13,.54) 0%,rgba(8,10,13,.05) 36%,rgba(8,10,13,.22) 66%,rgba(8,10,13,.90) 100%)}
-.hero-light-trace{position:absolute;inset:0;z-index:2;pointer-events:none}
-.hero-body{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.55fr);gap:24px 40px;align-items:end}.hero-main-col{max-width:640px}.hero-brand-stamp{margin-bottom:14px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A5D6E8}
-.hero-desk-slots{border-top:1px solid rgba(242,241,237,.22);padding-top:12px}.hero-slots-title{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,241,237,.72);margin-bottom:6px}.slot-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(242,241,237,.12);font-size:13.5px}.slot-row:last-child{border-bottom:0}.slot-time{font-weight:700;color:#A5D6E8}
-.h1{font:600 clamp(27px,4.1vw,54px)/1.09 var(--f-disp);letter-spacing:-.025em;max-width:15ch}.h2{font:600 clamp(21px,2.75vw,36px)/1.14 var(--f-disp);letter-spacing:-.022em;max-width:24ch}.kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-.hero-sub{margin-top:14px;font-size:clamp(15px,1.25vw,17px);line-height:1.5;color:rgba(242,241,237,.86);max-width:48ch}.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:2px;font-size:14px;font-weight:700;white-space:nowrap}.btn-hero-primary{background:#F2F1ED;color:#0B0D10;border:1px solid #F2F1ED}.hero-text-link{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:#F2F1ED;text-decoration:underline;text-underline-offset:4px}.hero-quick-slot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:16px;font-size:13.5px;color:rgba(242,241,237,.88)}.hero-quick-slot strong{color:#A5D6E8;font-weight:700}.hero-mini-links{display:inline-flex;gap:4px}.hero-mini-links a{min-height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;color:#E6CA9D;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.hero-utility{background:var(--surface);border-bottom:1px solid var(--line);padding-block:14px}.hero-utility-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.router-row{display:flex;flex-wrap:wrap;gap:6px}.router-btn{min-height:44px;padding:0 13px;border:1px solid var(--line-strong);background:var(--bg-solid);color:var(--ink);font-size:13px;font-weight:600;border-radius:2px}
+.hdr-nav{display:flex;align-items:center;justify-content:center;gap:4px}.hdr-link{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--hdr-ink-2)}.hdr.is-over-hero .hdr-link{color:rgba(242,241,237,.82)}
+.hdr-right{display:inline-flex;align-items:center;gap:8px;justify-self:end}.theme-swatches{display:inline-flex;align-items:center;min-width:220px;min-height:44px}.swatch-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.swatch-dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-strong)}.palette-pop-btn{display:none;min-width:44px;height:44px;padding:0 10px;border:1px solid var(--line-strong);border-radius:10px;align-items:center;justify-content:center}.palette-drawer{display:none}.hdr-owner-btn{min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:999px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px}.hdr.is-over-hero .hdr-owner-btn{border-color:rgba(242,241,237,.30);color:#F2F1ED}
+.hero{position:relative;min-height:clamp(620px,88svh,860px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--hdr-h) + var(--bench-h) + 28px);padding-bottom:clamp(34px,4.5vw,58px);background:#0A0C0F;color:#F2F1ED;overflow:hidden}
+.hero-picture{position:absolute;inset:0;z-index:0;transform-origin:68% 55%;will-change:transform}.hero-img{width:100%;height:100%;object-fit:cover;object-position:72% 54%}
+.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,10,13,.88) 0%,rgba(8,10,13,.50) 44%,rgba(8,10,13,.08) 74%,rgba(8,10,13,.26) 100%),linear-gradient(180deg,rgba(8,10,13,.52) 0%,rgba(8,10,13,.04) 36%,rgba(8,10,13,.18) 64%,rgba(8,10,13,.92) 100%)}
+.hero-light-trace,.hero-led-sweep,.hero-film-vignette{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-body{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.55fr);gap:24px 44px;align-items:end}.hero-main-col{max-width:660px}.hero-brand-stamp{margin-bottom:14px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#A5D6E8}
+.hero-desk-slots{padding:16px 20px;border-radius:16px;background:rgba(12,16,22,.68);border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 56px rgba(0,0,0,.45)}.hero-slots-title{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,241,237,.68);margin-bottom:8px}.slot-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(242,241,237,.09);font-size:13.5px}.slot-row:last-child{border-bottom:0}.slot-time{font-weight:700;color:#A5D6E8}
+.h1{font:600 clamp(28px,4.3vw,58px)/1.07 var(--f-disp);letter-spacing:-.028em;max-width:660px}.h2{font:600 clamp(22px,2.9vw,38px)/1.12 var(--f-disp);letter-spacing:-.024em;max-width:24ch}.kicker{font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.hero-sub{margin-top:16px;font-size:clamp(15px,1.25vw,17.5px);line-height:1.5;color:rgba(242,241,237,.84);max-width:560px}.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}.btn-hero-primary{background:#F2F1ED;color:#0B0D10}.hero-text-link{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:#F2F1ED;text-decoration:underline;text-underline-offset:5px}.hero-quick-slot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:18px;font-size:13.5px;color:rgba(242,241,237,.88)}.hero-quick-slot strong{color:#A5D6E8;font-weight:700}.slot-live-wrap{display:inline-flex;align-items:center;gap:10px}.slot-breath-dot{width:8px;height:8px;border-radius:50%;background:#64CD9D;position:relative;display:inline-block;flex:none}.hero-mini-links{display:inline-flex;gap:4px}.hero-mini-links a{min-height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;color:#E6CA9D;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.hero-utility{background:var(--surface);min-height:76px;padding-block:16px}.hero-utility-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.router-row{display:flex;flex-wrap:wrap;gap:8px}.router-btn{min-height:44px;padding:0 16px;border:1px solid rgba(238,237,232,.08);background:var(--bg-solid);color:var(--ink);font-size:13px;font-weight:600;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.30)}
 .paint-picker{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px}.paint-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}.paint-swatches{display:inline-flex;align-items:center;min-width:220px;min-height:44px}.paint-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.paint-dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-strong)}.paint-name{font-size:13px;font-weight:700;color:var(--ink)}
-.section{padding-block:clamp(44px,5.4vw,76px);border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:clamp(20px,2.8vw,32px)}
-.seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}.seg-btn{min-width:44px;min-height:44px;padding:0 13px;border-radius:2px;font-size:13px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center}.seg-btn[aria-selected="true"]{background:var(--ink);color:var(--bg-solid)}.tab-short{display:none}
+.section{padding-block:clamp(54px,6.4vw,96px);overflow-x:clip;scroll-margin-top:calc(var(--hdr-h) + var(--bench-h))}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,38px)}
+.seg{position:relative;display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:14px;background:var(--surface)}.seg-btn{position:relative;z-index:1;min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center}.seg-btn[aria-selected="true"]{background:var(--ink);color:var(--bg-solid)}.tab-short{display:none}
 .mob-nav{display:none}
 @media(max-width:960px){.hero-body{grid-template-columns:1fr}.hero-desk-slots{display:none}}
 @media(max-width:1120px){.hdr-nav{display:none}}
-@media(max-width:759px){.hdr{grid-template-columns:auto 1fr;gap:8px;padding:6px 12px}.hdr-brand-sub,.hdr-owner-label,.theme-swatches{display:none}.palette-pop-btn{display:inline-flex}.hdr-owner-btn{padding:0 10px;min-width:44px;justify-content:center}.hero{min-height:560px;padding-top:calc(var(--hdr-h) + var(--bench-h) + 168px);padding-bottom:18px}.hero-picture{height:340px;bottom:auto}.hero-img{object-position:68% 62%}.hero-scrim{background:linear-gradient(180deg,rgba(8,10,13,.36) 0%,rgba(8,10,13,.04) 22%,rgba(8,10,13,.16) 38%,rgba(10,12,15,.96) 56%,#0A0C0F 100%)}.h1{font-size:24px;line-height:1.12;max-width:none}.h2{font-size:19px;line-height:1.16}.hero-sub{font-size:14px;margin-top:8px}.hero-actions{margin-top:14px}.hero-actions .btn{flex:1 1 auto}.hero-quick-slot{margin-top:10px;font-size:13px}.hero-utility{padding-block:8px}.router-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.router-btn{padding:0 8px;font-size:13px;text-align:center}.section{padding-block:26px}.section-head{margin-bottom:14px}.tab-long{display:none}.tab-short{display:inline}#labTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}#labTabs .seg-btn{padding:0 6px;white-space:nowrap}.mob-nav{position:fixed;left:0;right:0;bottom:0;z-index:65;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:calc(var(--mob-nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--nav-bg);color:var(--nav-ink);border-top:1px solid var(--nav-line)}.mob-nav.is-on-dark{background:#0D1014;color:#F2F1ED}.mob-indicator{position:absolute;top:0;left:0;width:20%;height:2px;background:var(--accent)}.mob-nav.is-on-dark .mob-indicator{background:#A5D6E8}.mob-item{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--nav-muted)}.mob-item.is-active{color:var(--nav-ink)}.mob-nav.is-on-dark .mob-item.is-active{color:#FFFFFF}.mob-item.is-cta{color:var(--accent)}.mob-nav.is-on-dark .mob-item.is-cta{color:#A5D6E8}}
+@media(max-width:759px){.hdr{grid-template-columns:auto 1fr;gap:8px;padding:6px 12px}.hdr-brand-sub,.hdr-owner-label,.theme-swatches{display:none}.palette-pop-btn{display:inline-flex}.hdr-owner-btn{padding:0 10px;min-width:44px;justify-content:center}.hero{min-height:570px;padding-top:calc(var(--hdr-h) + var(--bench-h) + 168px);padding-bottom:22px}.hero-picture{height:340px;bottom:auto}.hero-img{object-position:68% 62%}.hero-scrim{background:linear-gradient(180deg,rgba(8,10,13,.34) 0%,rgba(8,10,13,.04) 22%,rgba(8,10,13,.16) 38%,rgba(10,12,15,.96) 56%,#0A0C0F 100%)}.h1{font-size:24px;line-height:1.12;max-width:none}.h2{font-size:20px;line-height:1.16}.hero-sub{font-size:14px;margin-top:8px}.hero-actions{margin-top:14px}.hero-actions .btn{flex:1 1 auto}.hero-quick-slot{margin-top:10px;gap:4px 12px;font-size:13px}.hero-utility{min-height:0;padding-block:10px}.router-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.router-btn{padding:0 8px;font-size:13px;text-align:center}.section{padding-block:32px}.section-head{margin-bottom:16px}.tab-long{display:none}.tab-short{display:inline}#labTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}#labTabs .seg-btn{padding:0 6px;white-space:nowrap}.mob-nav{position:fixed;left:0;right:0;bottom:0;z-index:65;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:calc(var(--mob-nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--nav-bg);color:var(--nav-ink);border-top:1px solid var(--nav-line)}.mob-nav.is-on-dark{background:#0D1014;color:#F2F1ED}.mob-indicator{position:absolute;top:0;left:0;width:20%;height:2px;background:var(--accent)}.mob-nav.is-on-dark .mob-indicator{background:#A5D6E8}.mob-item{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--nav-muted)}.mob-item.is-active{color:var(--nav-ink)}.mob-nav.is-on-dark .mob-item.is-active{color:#FFFFFF}.mob-item.is-cta{color:var(--accent)}.mob-nav.is-on-dark .mob-item.is-cta{color:#A5D6E8}}
 </style>
 <script>
 (function () {
@@ -102,6 +103,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
   <span><strong>15 сек</strong> онлайн-кошторис і запис</span>
 </div>
 
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
 <header class="hdr is-over-hero" id="siteHdr">
   <a href="#s-hero" class="hdr-brand" aria-label="На початок сторінки">
     <svg class="hdr-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -149,7 +151,9 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
     <img class="hero-img" src="assets/hero-800.webp" srcset="assets/hero-800.webp 800w, assets/hero-1440.webp 1440w" sizes="100vw" width="1440" height="810" fetchpriority="high" decoding="async" alt="">
   </picture>
   <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-led-sweep" aria-hidden="true"></div>
   <div class="hero-light-trace" aria-hidden="true"></div>
+  <div class="hero-film-vignette" aria-hidden="true"></div>
 
   <div class="container hero-body">
     <div class="hero-main-col">
@@ -161,7 +165,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
         <a href="#s-config" class="hero-text-link" data-av-track="hero_calc_link">Розрахувати ціну</a>
       </div>
       <div class="hero-quick-slot">
-        <span>Найближче сухе вікно: <strong class="num">Сьогодні 15:30 · Бокс 1</strong></span>
+        <span class="slot-live-wrap"><span class="slot-breath-dot" aria-hidden="true"></span><span>Найближче сухе вікно: <strong class="num">Сьогодні 15:30 · Бокс 1</strong></span></span>
         <span class="hero-mini-links">
           <a href="https://t.me/avenue_digital" target="_blank" rel="noopener" data-av-track="hero_tg_tap">Telegram</a>
           <a href="tel:+380500000000" data-av-track="hero_call_tap">Дзвінок</a>
@@ -212,20 +216,23 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 
     <!-- Tab 1: Inspection Lamp 3000K-6500K -->
     <div class="lab-panel is-active" id="labLampPanel" role="tabpanel">
-      <div class="stage-frame" id="lampStage" role="region" aria-label="Порівняння поверхні до і після полірування під рівним світлом">
-        <canvas class="stage-canvas" id="lampCanvas"></canvas>
-        <div class="stage-fallback" id="lampFallback">
-          <img class="fb-photo" src="assets/lkp-swirl-1200.webp" width="1200" height="675" loading="lazy" fetchpriority="low" alt="Поверхня кузова до полірування: дрібна павутинка">
-          <img class="fb-photo" id="lampFbAfterImg" src="assets/lkp-mirror-1200.webp" width="1200" height="675" loading="lazy" fetchpriority="low" alt="Поверхня кузова після полірування: рівне дзеркало">
-          <div class="fb-tint" id="lampFbTint"></div>
-        </div>
-        <span class="stage-label-l">До: павутинка</span>
-        <span class="stage-label-r">Після: дзеркало</span>
-        <div class="stage-divider" id="lampDivider" aria-hidden="true"></div>
-        <div class="stage-handle" id="lampHandle" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/>
-          </svg>
+      <div class="cinema-breakout">
+        <div class="stage-frame" id="lampStage" data-cinema-reveal role="region" aria-label="Порівняння поверхні до і після полірування під рівним світлом">
+          <canvas class="stage-canvas" id="lampCanvas"></canvas>
+          <div class="stage-fallback" id="lampFallback">
+            <img class="fb-photo" src="assets/lkp-swirl-1200.webp" width="1200" height="675" loading="lazy" fetchpriority="low" alt="Поверхня кузова до полірування: дрібна павутинка">
+            <img class="fb-photo" id="lampFbAfterImg" src="assets/lkp-mirror-1200.webp" width="1200" height="675" loading="lazy" fetchpriority="low" alt="Поверхня кузова після полірування: рівне дзеркало">
+            <div class="fb-tint" id="lampFbTint"></div>
+          </div>
+          <span class="stage-label-l">До: павутинка</span>
+          <span class="stage-label-r">Після: дзеркало</span>
+          <span class="stage-hint" id="lampHint">Проведіть по капоту</span>
+          <div class="stage-divider" id="lampDivider" aria-hidden="true"></div>
+          <div class="stage-handle" id="lampHandle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/>
+            </svg>
+          </div>
         </div>
       </div>
 
@@ -250,28 +257,31 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 
     <!-- Tab 2: Water & Dirt (35 deg vs 110 deg) -->
     <div class="lab-panel" id="labHydroPanel" role="tabpanel">
-      <div class="stage-frame is-hydro" id="hydroStage" role="region" aria-label="Поведінка води на кузові без захисту і з керамікою">
-        <canvas class="stage-canvas" id="hydroCanvas"></canvas>
-        <div class="stage-fallback">
-          <img class="fb-photo" src="assets/hydro-macro-1200.webp" width="1200" height="675" loading="lazy" fetchpriority="low" alt="Краплі води на кузові з керамічним захистом">
-          <svg class="hydro-fb-svg" viewBox="0 0 960 540" aria-label="Кут краплі 35 проти 110 градусів">
-            <rect width="960" height="540" fill="#0A0E11" fill-opacity="0.58" id="fbHydroBg"/>
-            <line x1="60" y1="380" x2="900" y2="380" stroke="#9AA6B4" stroke-width="2"/>
-            <g id="fbDrop35" opacity="0.35">
-              <path d="M120 380 Q270 326 420 380 Z" fill="#9AD1E6" fill-opacity="0.45" stroke="#D2EAF5" stroke-width="2"/>
-              <text x="270" y="428" fill="#EEEDE8" font-size="26" font-weight="600" text-anchor="middle">35° без захисту</text>
-              <text x="270" y="458" fill="#A6B0BC" font-size="16" text-anchor="middle">Вода розтікається плівкою</text>
-            </g>
-            <g id="fbDrop110" opacity="1">
-              <path d="M590 380 C560 280 790 280 760 380 Z" fill="#A5D6E8" fill-opacity="0.58" stroke="#FFFFFF" stroke-width="2"/>
-              <circle cx="645" cy="316" r="10" fill="#FFFFFF" fill-opacity="0.65"/>
-              <text x="675" y="428" fill="#EEEDE8" font-size="26" font-weight="600" text-anchor="middle">110° з керамікою</text>
-              <text x="675" y="458" fill="#A6B0BC" font-size="16" text-anchor="middle">Краплі легко скочуються</text>
-            </g>
-          </svg>
+      <div class="cinema-breakout">
+        <div class="stage-frame is-hydro" id="hydroStage" data-cinema-reveal role="region" aria-label="Поведінка води на кузові без захисту і з керамікою">
+          <canvas class="stage-canvas" id="hydroCanvas"></canvas>
+          <div class="stage-fallback">
+            <img class="fb-photo" src="assets/hydro-macro-1200.webp" width="1200" height="675" loading="lazy" fetchpriority="low" alt="Краплі води на кузові з керамічним захистом">
+            <svg class="hydro-fb-svg" viewBox="0 0 960 540" aria-label="Кут краплі 35 проти 110 градусів">
+              <rect width="960" height="540" fill="#0A0E11" fill-opacity="0.58" id="fbHydroBg"/>
+              <line x1="60" y1="380" x2="900" y2="380" stroke="#9AA6B4" stroke-width="2"/>
+              <g id="fbDrop35" opacity="0.35">
+                <path d="M120 380 Q270 326 420 380 Z" fill="#9AD1E6" fill-opacity="0.45" stroke="#D2EAF5" stroke-width="2"/>
+                <text x="270" y="428" fill="#EEEDE8" font-size="26" font-weight="600" text-anchor="middle">35° без захисту</text>
+                <text x="270" y="458" fill="#A6B0BC" font-size="16" text-anchor="middle">Вода розтікається плівкою</text>
+              </g>
+              <g id="fbDrop110" opacity="1">
+                <path d="M590 380 C560 280 790 280 760 380 Z" fill="#A5D6E8" fill-opacity="0.58" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="645" cy="316" r="10" fill="#FFFFFF" fill-opacity="0.65"/>
+                <text x="675" y="428" fill="#EEEDE8" font-size="26" font-weight="600" text-anchor="middle">110° з керамікою</text>
+                <text x="675" y="458" fill="#A6B0BC" font-size="16" text-anchor="middle">Краплі легко скочуються</text>
+              </g>
+            </svg>
+          </div>
+          <span class="stage-label-l" id="hydroModeBadge">Кераміка · краплі 110°</span>
+          <span class="stage-label-r num" id="hydroAngleBadge">110°</span>
+          <span class="stage-hint" id="hydroHint">Проведіть по панелі: здуйте краплі</span>
         </div>
-        <span class="stage-label-l" id="hydroModeBadge">Кераміка · краплі 110°</span>
-        <span class="stage-label-r num" id="hydroAngleBadge">110°</span>
       </div>
 
       <div class="stage-controls">
@@ -285,15 +295,19 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
 
     <!-- Tab 3: Organic Self-Healing PPF (+60 C) -->
     <div class="lab-panel" id="labHealPanel" role="tabpanel">
-      <div class="stage-frame is-hydro" role="region" aria-label="Симуляція самовідновлення прозорої плівки при нагріві до 60 градусів">
-        <canvas class="selfheal-canvas" id="selfHealCanvas" width="960" height="540"></canvas>
-        <span class="stage-label-l num" id="scratchCountHud">Мікрорисок: 5</span>
-        <span class="stage-label-r num" id="tempHud">22 °C</span>
+      <div class="cinema-breakout">
+        <div class="stage-frame is-hydro" id="healStage" data-cinema-reveal role="region" aria-label="Симуляція самовідновлення прозорої плівки при нагріві до 60 градусів">
+          <canvas class="selfheal-canvas" id="selfHealCanvas" width="960" height="540"></canvas>
+          <span class="stage-label-l num" id="scratchCountHud">Мікрорисок: 5</span>
+          <span class="stage-label-r num" id="tempHud">22 °C</span>
+          <span class="stage-hint" id="healHint">Проведіть для мікросліду або увімкніть ІК-промінь</span>
+        </div>
       </div>
       <div class="stage-controls">
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
           <button type="button" class="btn btn-primary" id="heatBtn">Прогріти +60 °C / сонце</button>
           <button type="button" class="btn btn-ghost" id="addScratchBtn">Додати мікрориску</button>
+          <button type="button" class="chip-btn" id="irBeamToggle" aria-pressed="false">ІК-промінь під курсором</button>
         </div>
         <span class="status-pill" id="healStatusPill">Готово до тесту</span>
       </div>
@@ -355,6 +369,7 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
             <div class="cfg-media-card" id="cfgFinishCard">
               <img data-defer-src="assets/ppf-gloss-card-1200.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="1200" height="675" loading="eager" decoding="async" alt="Глянцева прозора плівка на капоті та крилі">
               <img class="cfg-satin-layer" id="cfgSatinImg" data-defer-src="assets/satin-matte-1200.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="1200" height="675" loading="eager" decoding="async" style="object-position:50% 48%;" alt="Сатинова матова плівка на темному авто">
+              <div class="finish-scan-beam" id="finishScanBeam" aria-hidden="true"></div>
               <div class="cfg-media-scrim" aria-hidden="true"></div>
               <div class="cfg-media-cap">
                 <span id="cfgFinishPhotoLabel">Глянець · дзеркальна</span>
@@ -511,20 +526,23 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
       <span class="honest-tag">демо-протокол · підключається на точці</span>
     </div>
 
-    <div class="cinema-stage" id="irSteamStage">
-      <div class="cinema-visual">
-        <img src="assets/ir-steam-1200.webp" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 52%;" alt="Тепла сушка під інфрачервоними лампами у чистому боксі">
-        <canvas class="cinema-canvas" id="irSteamCanvas" aria-hidden="true"></canvas>
-        <div class="cinema-scrim" aria-hidden="true"></div>
-        <div class="cinema-hud-top">
-          <span class="cinema-chip is-amber">Тепла сушка · 24 год</span>
-          <span class="cinema-chip num">60 °C лампа · 48% вологість</span>
+    <div class="cinema-breakout">
+      <div class="cinema-stage" id="irSteamStage" data-cinema-reveal>
+        <div class="cinema-visual">
+          <img src="assets/ir-steam-1200.webp" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 52%;" alt="Тепла сушка під інфрачервоними лампами у чистому боксі">
+          <div class="ir-ambient-glow" aria-hidden="true"></div>
+          <canvas class="cinema-canvas" id="irSteamCanvas" aria-hidden="true"></canvas>
+          <div class="cinema-scrim" aria-hidden="true"></div>
+          <div class="cinema-hud-top">
+            <span class="cinema-chip is-amber">Тепла сушка · 24 год</span>
+            <span class="cinema-chip num">60 °C лампа · 48% вологість</span>
+          </div>
         </div>
-      </div>
-      <div class="cinema-hud-bot">
-        <div>
-          <div class="cinema-title">Сушка під тепловими лампами без пилу</div>
-          <div class="cinema-sub">Покриття набирає міцність вдвічі швидше: мити авто можна вже за 7 днів замість 14.</div>
+        <div class="cinema-hud-bot">
+          <div>
+            <div class="cinema-title">Сушка під тепловими лампами без пилу</div>
+            <div class="cinema-sub">Покриття набирає міцність вдвічі швидше: мити авто можна вже за 7 днів замість 14.</div>
+          </div>
         </div>
       </div>
     </div>
@@ -612,23 +630,24 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
           <h3 class="h3">Нічна траса 120 км/год і підворот без шва</h3>
           <div class="seg" role="group" aria-label="Швидкість руху" id="driveSpeedSeg">
-            <button type="button" class="seg-btn num" data-drive-speed="0" aria-pressed="true">0</button>
+            <button type="button" class="seg-btn num" data-drive-speed="0" aria-pressed="false">0</button>
             <button type="button" class="seg-btn num" data-drive-speed="60" aria-pressed="false">60</button>
-            <button type="button" class="seg-btn num" data-drive-speed="120" aria-pressed="false">120 км/год</button>
+            <button type="button" class="seg-btn num" data-drive-speed="120" aria-pressed="true">120 км/год</button>
           </div>
         </div>
-        <div class="cinema-stage night-drive-stage" id="nightDriveStage">
+        <div class="cinema-stage night-drive-stage" id="nightDriveStage" data-cinema-reveal>
           <div class="cinema-visual">
             <img src="assets/night-rain-drive-1200.webp" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 48%;" alt="Нічна траса під дощем">
+            <div class="rain-ambient-sheen" aria-hidden="true"></div>
             <canvas class="cinema-canvas" id="nightDriveCanvas" aria-hidden="true"></canvas>
             <div class="cinema-scrim" aria-hidden="true"></div>
             <div class="cinema-hud-top">
-              <span class="cinema-chip is-cool num" id="nightSpeedHud">0 км/год · Спокійні краплі</span>
-              <span class="cinema-chip" id="nightWiperHud">Двірники: пауза</span>
+              <span class="cinema-chip is-cool num" id="nightSpeedHud">120 км/год · Трасовий зрив</span>
+              <span class="cinema-chip" id="nightWiperHud">Двірники: вимкнено</span>
             </div>
           </div>
           <div class="cinema-hud-bot">
-            <div class="cinema-title" id="nightDriveHeadline">Дощ без потоку повітря</div>
+            <div class="cinema-title" id="nightDriveHeadline">Чистий огляд на нічній трасі</div>
           </div>
         </div>
 
@@ -680,20 +699,23 @@ a{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;c
       </div>
     </div>
 
-    <div class="cinema-stage is-wash-bg" id="washSteamStage">
-      <div class="cinema-visual">
-        <img src="assets/foam-steam-wash-1200.webp" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 48%;" alt="М'яка двофазна мийка без щіток із парою турбосушки">
-        <canvas class="cinema-canvas" id="washSteamCanvas" aria-hidden="true"></canvas>
-        <div class="cinema-scrim" aria-hidden="true"></div>
-        <div class="cinema-hud-top">
-          <span class="cinema-chip is-cool">Очищена вода · м'яка піна</span>
-          <span class="cinema-chip">Без щіток і розводів</span>
+    <div class="cinema-breakout">
+      <div class="cinema-stage is-wash-bg" id="washSteamStage" data-cinema-reveal>
+        <div class="cinema-visual">
+          <img src="assets/foam-steam-wash-1200.webp" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 48%;" alt="М'яка двофазна мийка без щіток із парою турбосушки">
+          <div class="wash-ambient-mist" aria-hidden="true"></div>
+          <canvas class="cinema-canvas" id="washSteamCanvas" aria-hidden="true"></canvas>
+          <div class="cinema-scrim" aria-hidden="true"></div>
+          <div class="cinema-hud-top">
+            <span class="cinema-chip is-cool">Очищена вода · м'яка піна</span>
+            <span class="cinema-chip">Без щіток і розводів</span>
+          </div>
         </div>
-      </div>
-      <div class="cinema-hud-bot">
-        <div>
-          <div class="cinema-title">Очищена вода без плям і безпечна піна для плівки</div>
-          <div class="cinema-sub">Не знімає захисний шар і тримає краї бронеплівки цілими після кожного дощу.</div>
+        <div class="cinema-hud-bot">
+          <div>
+            <div class="cinema-title">Очищена вода без плям і безпечна піна для плівки</div>
+            <div class="cinema-sub">Не знімає захисний шар і тримає краї бронеплівки цілими після кожного дощу.</div>
+          </div>
         </div>
       </div>
     </div>
