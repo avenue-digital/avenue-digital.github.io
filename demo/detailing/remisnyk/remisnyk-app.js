@@ -147,6 +147,12 @@
     return v < lo ? lo : (v > hi ? hi : v);
   }
 
+  function trackEvent(name, val) {
+    if (typeof window.avTrack === "function") {
+      try { window.avTrack(name, val); } catch (e) {}
+    }
+  }
+
   var state = {
     theme: findById(THEMES, docEl.getAttribute("data-theme") || "tabac").id,
     tone: findById(TONES, docEl.getAttribute("data-tone") || "cognac").id
@@ -258,15 +264,16 @@
   function buildToneControls() {
     if (!toneSwatches) return;
     TONES.forEach(function (tone) {
-      var btn = makeEl("button", "tone-btn");
+      var btn = makeEl("button", "leather-tab");
       btn.type = "button";
       btn.setAttribute("data-tone-id", tone.id);
       btn.setAttribute("aria-label", "Тон " + tone.label);
       btn.setAttribute("title", tone.label);
       btn.setAttribute("aria-pressed", String(tone.id === state.tone));
-      var dot = makeEl("span", "tone-dot");
-      dot.style.background = tone.swatch;
-      btn.appendChild(dot);
+      var chip = makeEl("span", "leather-chip");
+      chip.style.background = tone.swatch;
+      btn.appendChild(chip);
+      btn.appendChild(makeEl("span", "", tone.label));
       btn.addEventListener("click", function () {
         applyTone(tone.id);
       });
@@ -287,6 +294,7 @@
       btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-tone-id") === tone.id));
     }
     if (heroShaderApi) heroShaderApi.setTone(tone.rgb, Boolean(silent));
+    if (!silent) trackEvent("tone_switch", tone.id);
   }
 
   /* ================= ADAPTIVE HDR & MOB-NAV ================= */
@@ -683,6 +691,7 @@
     closePaletteDrawer();
     if (ambientApi) ambientApi.setTheme(theme.ambient);
     updateAdaptiveChrome();
+    trackEvent("theme_switch", theme.id);
   }
 
   if (motion) {
@@ -847,7 +856,7 @@
     },
     {
       id: "show-car",
-      label: "Шоу-кар глянець 2-3 етапи",
+      label: "Дзеркальний глянець 2-3 етапи",
       desc: "Багатоступеневе вирівнювання лаку до дзеркала під лінійним тунелем 3200K.",
       basePrice: 16500,
       hours: 16,
@@ -980,7 +989,7 @@
     if (tunnelPctOut) tunnelPctOut.textContent = clamped + "%";
   }
 
-  function applyLightMode(modeId) {
+  function applyLightMode(modeId, fromUser) {
     var cfg = LIGHT_MODES[modeId] || LIGHT_MODES["3200"];
     stage2State.lightMode = LIGHT_MODES[modeId] ? modeId : "3200";
     if (tunnelStage) tunnelStage.setAttribute("data-light", stage2State.lightMode);
@@ -993,6 +1002,7 @@
     }
     if (ambientApi && ambientApi.setKelvin) ambientApi.setKelvin(cfg.kelvin);
     syncDraftConfig(false);
+    if (fromUser) trackEvent("tunnel_light", stage2State.lightMode);
   }
 
   if (tunnelStage) {
@@ -1015,6 +1025,7 @@
       if (!dragging) return;
       dragging = false;
       try { tunnelStage.releasePointerCapture(ev.pointerId); } catch (e) {}
+      trackEvent("tunnel_scrub", String(stage2State.tunnelBeam));
     };
     tunnelStage.addEventListener("pointerup", endDrag);
     tunnelStage.addEventListener("pointercancel", endDrag);
@@ -1024,12 +1035,15 @@
     tunnelRange.addEventListener("input", function () {
       setBeamPercent(tunnelRange.value, true);
     });
+    tunnelRange.addEventListener("change", function () {
+      trackEvent("tunnel_scrub", String(stage2State.tunnelBeam));
+    });
   }
 
   if (tunnelLightSeg) {
     tunnelLightSeg.addEventListener("click", function (ev) {
       var btn = ev.target && ev.target.closest ? ev.target.closest("[data-light-mode]") : null;
-      if (btn) applyLightMode(btn.getAttribute("data-light-mode"));
+      if (btn) applyLightMode(btn.getAttribute("data-light-mode"), true);
     });
   }
 
@@ -1105,14 +1119,22 @@
   if (barrierSeg) {
     barrierSeg.addEventListener("click", function (ev) {
       var btn = ev.target && ev.target.closest ? ev.target.closest("[data-barrier-id]") : null;
-      if (btn) applyBarrierTest(btn.getAttribute("data-barrier-id"));
+      if (btn) {
+        var bid = btn.getAttribute("data-barrier-id");
+        applyBarrierTest(bid);
+        trackEvent("material_barrier", bid);
+      }
     });
   }
 
   if (materialsGrid) {
     materialsGrid.addEventListener("click", function (ev) {
       var btn = ev.target && ev.target.closest ? ev.target.closest("[data-material-select]") : null;
-      if (btn) selectMaterial(btn.getAttribute("data-material-select"));
+      if (btn) {
+        var mid = btn.getAttribute("data-material-select");
+        selectMaterial(mid);
+        trackEvent("material_select", mid);
+      }
     });
   }
 
@@ -1326,7 +1348,7 @@
       stage2State.lastTotal = est.totalPrice;
       if (odoHandle && odoHandle.cancel) odoHandle.cancel();
       if (animatePrice && motion && motion.animateOdometer) {
-        odoHandle = motion.animateOdometer(sumPriceOut, prev, est.totalPrice, formatUAH, 420);
+        odoHandle = motion.animateOdometer(sumPriceOut, prev, est.totalPrice, formatUAH, 200);
       } else {
         sumPriceOut.textContent = formatUAH(est.totalPrice);
       }
@@ -1348,6 +1370,7 @@
       stage2State.bodyClass = btn.getAttribute("data-body-class");
       if (cfgConfirmNote) cfgConfirmNote.textContent = "";
       renderConfigurator(true);
+      trackEvent("config_change", "class_" + stage2State.bodyClass);
     });
   }
 
@@ -1369,6 +1392,7 @@
       };
       if (cfgConfirmNote) cfgConfirmNote.textContent = "";
       renderConfigurator(true);
+      trackEvent("config_change", "preset_" + pid);
     });
   }
 
@@ -1378,6 +1402,7 @@
       if (!row) return;
       stage2State.paint = row.getAttribute("data-paint-id");
       clearPresetAndRender();
+      trackEvent("config_change", "paint_" + stage2State.paint);
     });
   }
 
@@ -1390,6 +1415,7 @@
       if (oid === "full" && stage2State.opts.full) stage2State.opts.front = false;
       if (oid === "front" && stage2State.opts.front) stage2State.opts.full = false;
       clearPresetAndRender();
+      trackEvent("config_change", "opt_" + oid + "_" + (stage2State.opts[oid] ? "1" : "0"));
     });
   }
 
@@ -1397,6 +1423,7 @@
     steamPreviewToggle.addEventListener("click", function () {
       stage2State.opts.steam = !stage2State.opts.steam;
       clearPresetAndRender();
+      trackEvent("config_change", "opt_steam_" + (stage2State.opts.steam ? "1" : "0"));
     });
   }
 
@@ -1421,6 +1448,7 @@
   if (cfgSaveCta) {
     cfgSaveCta.addEventListener("click", function () {
       var est = syncDraftConfig(true);
+      trackEvent("config_save", est.bodyClass + "_" + est.paintId);
       if (cfgConfirmNote) {
         cfgConfirmNote.textContent = "Кошторис " + formatUAH(est.totalPrice) + " збережено у чернетці. Оберіть зручний час нижче.";
       }
@@ -1689,7 +1717,7 @@
       stage3State.lastDuoTotal = d.duoTotal;
       if (duoTotalOdo && duoTotalOdo.cancel) duoTotalOdo.cancel();
       if (animatePrice && motion && motion.animateOdometer) {
-        duoTotalOdo = motion.animateOdometer(duoTotalOut, prevTotal, d.duoTotal, formatUAH, 420);
+        duoTotalOdo = motion.animateOdometer(duoTotalOut, prevTotal, d.duoTotal, formatUAH, 200);
       } else {
         duoTotalOut.textContent = formatUAH(d.duoTotal);
       }
@@ -1700,7 +1728,7 @@
       stage3State.lastDuoSaving = d.saving;
       if (duoSavingOdo && duoSavingOdo.cancel) duoSavingOdo.cancel();
       if (animatePrice && motion && motion.animateOdometer) {
-        duoSavingOdo = motion.animateOdometer(duoSavingOut, prevSav, d.saving, formatUAH, 420);
+        duoSavingOdo = motion.animateOdometer(duoSavingOut, prevSav, d.saving, formatUAH, 200);
       } else {
         duoSavingOut.textContent = formatUAH(d.saving);
       }
@@ -1724,6 +1752,7 @@
       stage3State.duoPair = btn.getAttribute("data-duo-pair");
       if (duoConfirmNote) duoConfirmNote.textContent = "";
       renderDuo(true);
+      trackEvent("duo_select", "pair_" + stage3State.duoPair);
     });
   }
   if (duoProgramList) {
@@ -1733,6 +1762,7 @@
       stage3State.duoProgram = row.getAttribute("data-duo-program");
       if (duoConfirmNote) duoConfirmNote.textContent = "";
       renderDuo(true);
+      trackEvent("duo_select", "prog_" + stage3State.duoProgram);
     });
   }
 
@@ -1805,14 +1835,43 @@
   if (passportPins) {
     passportPins.addEventListener("click", function (ev) {
       var btn = ev.target && ev.target.closest ? ev.target.closest("[data-zone-id]") : null;
-      if (btn) selectPassportZone(btn.getAttribute("data-zone-id"));
+      if (btn) {
+        var zid = btn.getAttribute("data-zone-id");
+        selectPassportZone(zid);
+        trackEvent("passport_zone", zid);
+      }
     });
   }
   if (passportZoneTabs) {
     passportZoneTabs.addEventListener("click", function (ev) {
       var btn = ev.target && ev.target.closest ? ev.target.closest("[data-zone-tab]") : null;
-      if (btn) selectPassportZone(btn.getAttribute("data-zone-tab"));
+      if (btn) {
+        var zid = btn.getAttribute("data-zone-tab");
+        selectPassportZone(zid);
+        trackEvent("passport_zone", zid);
+      }
     });
+  }
+  /* P2 #10: keep decorative blueprint pins out of mobile tab order */
+  var mobilePinMq = window.matchMedia ? window.matchMedia("(max-width: 759px)") : null;
+  function syncPinA11y() {
+    if (!passportPins) return;
+    var isMob = mobilePinMq ? mobilePinMq.matches : ((window.innerWidth || 1024) <= 759);
+    var pins = passportPins.querySelectorAll(".bp-pin");
+    for (var i = 0; i < pins.length; i++) {
+      if (isMob) {
+        pins[i].setAttribute("tabindex", "-1");
+        pins[i].setAttribute("aria-hidden", "true");
+      } else {
+        pins[i].removeAttribute("tabindex");
+        pins[i].removeAttribute("aria-hidden");
+      }
+    }
+  }
+  syncPinA11y();
+  if (mobilePinMq) {
+    if (mobilePinMq.addEventListener) mobilePinMq.addEventListener("change", syncPinA11y);
+    else if (mobilePinMq.addListener) mobilePinMq.addListener(syncPinA11y);
   }
   if (ppApplyZoneBtn) {
     ppApplyZoneBtn.addEventListener("click", function () {
@@ -1948,6 +2007,7 @@
         document.dispatchEvent(new CustomEvent("remisnyk:draft-config", { detail: draft }));
       } catch (e) {}
       setSelectedBox("box12");
+      trackEvent("duo_fix", d.pairId + "_" + d.programId);
       if (duoConfirmNote) {
         duoConfirmNote.textContent = "Дует " + d.pairLabel + " зафіксовано зі знижкою " + formatUAH(d.saving) + ". Переходимо до запису.";
       }
@@ -2048,7 +2108,7 @@
       var code = "RM-" + String(1000 + Math.floor(Math.random() * 8999));
       var progLabel = draft.mode === "duo"
         ? (draft.pairLabel + " · " + draft.programLabel)
-        : ((draft.bodyLabel || "Седан") + " · " + (draft.paintLabel || "Шоу-кар глянець"));
+        : ((draft.bodyLabel || "Седан") + " · " + (draft.paintLabel || "Дзеркальний глянець 2-3 етапи"));
       var booking = {
         code: code,
         program: progLabel,
@@ -2074,6 +2134,44 @@
 
       bookForm.hidden = true;
       if (bookConfirm) bookConfirm.hidden = false;
+      trackEvent("book_submit", stage3State.boxId + "_" + stage3State.dayId);
+    });
+  }
+
+  /* Hero dry slot ribbon -> prefill day/time/box and scroll smoothly to #s-book */
+  var heroRibbonBtns = document.querySelectorAll("[data-hero-slot]");
+  for (var rs = 0; rs < heroRibbonBtns.length; rs++) {
+    heroRibbonBtns[rs].addEventListener("click", function (ev) {
+      var spec = ev.currentTarget.getAttribute("data-hero-slot") || "";
+      var parts = spec.split("|");
+      var dayId = parts[0] || "today";
+      var timeId = parts[1] || "16:00";
+      var boxId = parts[2] || "box1";
+      setSelectedBox(boxId);
+      stage3State.dayId = dayId;
+      stage3State.timeId = timeId;
+      if (bookDaySeg) {
+        var dBtns = bookDaySeg.querySelectorAll("[data-day-id]");
+        for (var i = 0; i < dBtns.length; i++) {
+          dBtns[i].setAttribute("aria-selected", String(dBtns[i].getAttribute("data-day-id") === dayId));
+        }
+      }
+      if (bookTimeSeg) {
+        var tBtns = bookTimeSeg.querySelectorAll("[data-time-id]");
+        for (var j = 0; j < tBtns.length; j++) {
+          tBtns[j].setAttribute("aria-selected", String(tBtns[j].getAttribute("data-time-id") === timeId));
+        }
+      }
+      if (bookConfirm && !bookConfirm.hidden && bookForm) {
+        bookConfirm.hidden = true;
+        bookForm.hidden = false;
+      }
+      trackEvent("hero_slot_pick", boxId + "_" + dayId + "_" + timeId);
+      var bookEl = document.getElementById("s-book");
+      if (bookEl) {
+        var hdrH = hdr ? hdr.offsetHeight : 66;
+        window.scrollTo({ top: Math.max(0, bookEl.getBoundingClientRect().top + (window.scrollY || 0) - hdrH), behavior: isReduced() ? "auto" : "smooth" });
+      }
     });
   }
 
